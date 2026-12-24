@@ -1,0 +1,6 @@
+{
+  "name": "MedChamp V2",
+  "description": "Active-recall MBBS exam revision platform with spaced-repetition study formats, OSPE simulator, cheat sheets, and mastery analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

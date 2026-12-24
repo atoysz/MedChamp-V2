@@ -1,0 +1,275 @@
+export type ModuleId =
+  | 'MSK'
+  | 'CVS'
+  | 'RESPI'
+  | 'URS'
+  | 'CNS'
+  | 'GIT'
+  | 'HNL'
+  | 'REPRO'
+  | 'ENDOCRINE'
+  | 'ICD';
+
+export type DisciplineId = 'ANA' | 'PHY' | 'PAT' | 'PHM' | 'BMM' | 'MMP' | 'PH';
+
+export type SemesterId = 1 | 2 | 3 | 4;
+
+export type StudyFormat = 'MTF' | 'SBAQ' | 'SEQ' | 'OSPE' | 'CLASH' | 'FLASHCARD';
+
+export type TabId = 'home' | 'practice' | 'library' | 'create' | 'analytics';
+
+export type VerificationStatus = 'Verified' | 'AI Draft';
+
+export type ConfidenceLevel = 'Blanked' | 'Shaky' | 'Solid';
+
+export type ErrorTag =
+  | 'Memory Gap'
+  | 'Confused Two'
+  | 'Misread Stem'
+  | 'Trap Wording';
+
+export interface ModuleInfo {
+  id: ModuleId;
+  name: string;
+  semester: SemesterId;
+  accentTone: 'blue' | 'mint' | 'rose';
+}
+
+export interface DisciplineInfo {
+  id: DisciplineId;
+  name: string;
+}
+
+export interface CheatSheetClashTable {
+  title: string;
+  leftHeader: string;
+  rightHeader: string;
+  rows: { feature: string; left: string; right: string }[];
+}
+
+export interface LectureCheatSheet {
+  clinicalPearls: string[];
+  trapWords: { term: string; warning: string }[];
+  clashTables: CheatSheetClashTable[];
+}
+
+export interface Lecture {
+  id: string;
+  module: ModuleId;
+  discipline: DisciplineId;
+  semester: SemesterId;
+  title: string;
+  code: string;
+  cheatSheet: LectureCheatSheet;
+}
+
+interface BaseCard {
+  id: string;
+  format: StudyFormat;
+  module: ModuleId;
+  discipline: DisciplineId;
+  semester: SemesterId;
+  lectureId: string;
+  title: string;
+  verification: VerificationStatus;
+  highYield: boolean;
+  due: boolean;
+  weak: boolean;
+  flagged?: boolean;
+  mnemonic?: string;
+}
+
+export interface MtfStatement {
+  id: string;
+  text: string;
+  isTrue: boolean;
+  trapWord?: string;
+  rationale: string;
+}
+
+export interface MtfCard extends BaseCard {
+  format: 'MTF';
+  stem: string;
+  statements: MtfStatement[];
+}
+
+export interface SbaqOption {
+  letter: 'A' | 'B' | 'C' | 'D';
+  text: string;
+  rationale: string;
+}
+
+export interface SbaqCard extends BaseCard {
+  format: 'SBAQ';
+  vignette: string;
+  question: string;
+  options: SbaqOption[];
+  correctLetter: 'A' | 'B' | 'C' | 'D';
+  clinicalPearl: string;
+}
+
+export interface SeqRubricItem {
+  id: string;
+  label: string;
+  keywords: string[];
+  marks: number;
+}
+
+export interface SeqCard extends BaseCard {
+  format: 'SEQ';
+  prompt: string;
+  modelAnswer: string;
+  rubric: SeqRubricItem[];
+}
+
+export interface OspePin {
+  id: 'A' | 'B' | 'C';
+  x: number;
+  y: number;
+  structure: string;
+  clinicalNote: string;
+}
+
+export interface OspeLabRow {
+  parameter: string;
+  value: string;
+  reference: string;
+  flag: 'High' | 'Low' | 'Normal';
+}
+
+export interface OspeSubQuestion {
+  id: string;
+  label: string;
+  prompt: string;
+  expectedAnswer: string;
+  keywords: string[];
+  marks: number;
+}
+
+export interface OspeCard extends BaseCard {
+  format: 'OSPE';
+  diagramType: 'cns-willis' | 'cvs-coronary';
+  stationPrompt: string;
+  timeLimitSec: number;
+  pins: OspePin[];
+  labPanelTitle: string;
+  labRows: OspeLabRow[];
+  subQuestions: OspeSubQuestion[];
+  stationAnswer: string;
+}
+
+export interface ClashComparisonRow {
+  feature: string;
+  left: string;
+  right: string;
+}
+
+export interface ClashClue {
+  id: string;
+  clue: string;
+  answer: 'left' | 'right';
+  explanation: string;
+}
+
+export interface ClashCard extends BaseCard {
+  format: 'CLASH';
+  leftTitle: string;
+  rightTitle: string;
+  summaryTip: string;
+  comparisonRows: ClashComparisonRow[];
+  clues: ClashClue[];
+}
+
+export interface FlashcardCard extends BaseCard {
+  format: 'FLASHCARD';
+  frontPrompt: string;
+  clozeTemplate: string;
+  backExplanation: string;
+}
+
+export type StudyCard =
+  | MtfCard
+  | SbaqCard
+  | SeqCard
+  | OspeCard
+  | ClashCard
+  | FlashcardCard;
+
+export interface CardAttempt {
+  id: string;
+  cardId: string;
+  module: ModuleId;
+  discipline: DisciplineId;
+  lectureId: string;
+  confidence: ConfidenceLevel;
+  errorTags: ErrorTag[];
+  scoreRatio: number; // 0 to 1
+  timestamp: string;
+}
+
+export interface FilterConfig {
+  semester: SemesterId | 'ALL';
+  module: ModuleId | 'ALL';
+  discipline: DisciplineId | 'ALL';
+  lectureId: string | 'ALL';
+  highYieldOnly: boolean;
+  dueOnly: boolean;
+  weakOnly: boolean;
+  mtfNegativeMarking: boolean;
+}
+
+export interface OspeSimConfig {
+  stationCount: number;
+  minutesPerStation: number;
+  module: ModuleId | 'ALL';
+  passMarkPercent: number;
+  audioBell: boolean;
+}
+
+export interface MockPaperConfig {
+  questionCount: number;
+  format: StudyFormat | 'MIXED';
+  module: ModuleId | 'ALL';
+  totalMinutes: number;
+  passMarkPercent: number;
+  negativeMarking: boolean;
+}
+
+export interface CohortPack {
+  id: string;
+  title: string;
+  authorBatch: string;
+  module: ModuleId;
+  cardCount: number;
+  verifiedBy: string;
+  shareUrl: string;
+  description: string;
+  sampleCards: StudyCard[];
+}
+
+export interface ActiveSession {
+  title: string;
+  mode: 'drill' | 'warmup' | 'ospe-sim' | 'mock-paper';
+  cards: StudyCard[];
+  mtfNegativeMarking: boolean;
+  totalMinutes?: number;
+  minutesPerStation?: number;
+  passMarkPercent?: number;
+  audioBell?: boolean;
+}
+
+export interface DayStreakEntry {
+  dayLabel: string;
+  dateIso: string;
+  cardsReviewed: number;
+  active: boolean;
+}
+
+export interface AppSettings {
+  theme: 'light' | 'dark';
+  hasCompletedOnboarding: boolean;
+  activeModule: ModuleId;
+  scopeAllModules: boolean;
+  examName: string;
+  examDate: string; // YYYY-MM-DD
+}

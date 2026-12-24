@@ -1,0 +1,764 @@
+import { useState } from 'react';
+import {
+  Bell,
+  BookOpenCheck,
+  CheckSquare,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Columns2,
+  FileText,
+  Layers,
+  Microscope,
+  Play,
+  SlidersHorizontal,
+  Stethoscope,
+} from 'lucide-react';
+import { DISCIPLINES, MODULES } from '../data/seedData';
+import type {
+  DisciplineId,
+  FilterConfig,
+  Lecture,
+  MockPaperConfig,
+  ModuleId,
+  OspeSimConfig,
+  SemesterId,
+  StudyCard,
+  StudyFormat,
+} from '../types/medchamp';
+import { filterStudyCards } from '../utils/studyLogic';
+
+interface PracticeTabProps {
+  cards: StudyCard[];
+  lectures: Lecture[];
+  filters: FilterConfig;
+  onChangeFilters: (next: FilterConfig) => void;
+  onLaunchFormatDrill: (format: StudyFormat) => void;
+  onLaunchOspeSim: (config: OspeSimConfig) => void;
+  onLaunchMockPaper: (config: MockPaperConfig) => void;
+}
+
+const FORMAT_CARDS: {
+  id: StudyFormat;
+  name: string;
+  subtitle: string;
+  tone: 'sky' | 'sage' | 'lavender' | 'blush' | 'peach';
+  icon: typeof CheckSquare;
+}[] = [
+  {
+    id: 'MTF',
+    name: 'MTF',
+    subtitle: 'True/False statements with trap-word checks',
+    tone: 'sky',
+    icon: CheckSquare,
+  },
+  {
+    id: 'SBAQ',
+    name: 'SBAQ',
+    subtitle: 'Clinical vignettes & single best answer',
+    tone: 'sage',
+    icon: Stethoscope,
+  },
+  {
+    id: 'SEQ',
+    name: 'SEQ / SAQ',
+    subtitle: 'Short written answers graded by rubric',
+    tone: 'lavender',
+    icon: FileText,
+  },
+  {
+    id: 'OSPE',
+    name: 'OSPE',
+    subtitle: 'Timed pinned diagrams & lab panels',
+    tone: 'blush',
+    icon: Microscope,
+  },
+  {
+    id: 'CLASH',
+    name: 'Clash Decks',
+    subtitle: 'Beat look-alike diseases & drugs side by side',
+    tone: 'peach',
+    icon: Columns2,
+  },
+  {
+    id: 'FLASHCARD',
+    name: 'Flashcards',
+    subtitle: 'Quick flip & fill-in-the-blank cloze recall',
+    tone: 'sky',
+    icon: Layers,
+  },
+];
+
+export default function PracticeTab({
+  cards,
+  lectures,
+  filters,
+  onChangeFilters,
+  onLaunchFormatDrill,
+  onLaunchOspeSim,
+  onLaunchMockPaper,
+}: PracticeTabProps) {
+  const [subTab, setSubTab] = useState<'drill' | 'simulator'>('drill');
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+
+  // Simulator states
+  const [simMode, setSimMode] = useState<'ospe' | 'mock'>('ospe');
+  const [ospeConfig, setOspeConfig] = useState<OspeSimConfig>({
+    stationCount: 4,
+    minutesPerStation: 3,
+    module: filters.module,
+    passMarkPercent: 60,
+    audioBell: true,
+  });
+  const [mockConfig, setMockConfig] = useState<MockPaperConfig>({
+    questionCount: 10,
+    format: 'MIXED',
+    module: filters.module,
+    totalMinutes: 20,
+    passMarkPercent: 60,
+    negativeMarking: filters.mtfNegativeMarking,
+  });
+
+  const matchingLectures = lectures.filter((l) => {
+    if (filters.module !== 'ALL' && l.module !== filters.module) return false;
+    if (filters.discipline !== 'ALL' && l.discipline !== filters.discipline) return false;
+    return true;
+  });
+
+  const activeFilterCount = [
+    filters.semester !== 'ALL',
+    filters.module !== 'ALL',
+    filters.discipline !== 'ALL',
+    filters.lectureId !== 'ALL',
+    filters.highYieldOnly,
+    filters.dueOnly,
+    filters.weakOnly,
+    filters.mtfNegativeMarking,
+  ].filter(Boolean).length;
+
+  const toneClasses = (tone: 'sky' | 'sage' | 'lavender' | 'blush' | 'peach') => {
+    if (tone === 'sage') return 'mc-pill-sage';
+    if (tone === 'lavender') return 'mc-pill-lavender';
+    if (tone === 'blush') return 'mc-pill-blush';
+    if (tone === 'peach') return 'mc-pill-peach';
+    return 'mc-pill-sky';
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header + 2 Sub-Tabs */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
+            Practice
+          </h1>
+          <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+            Choose a study format for quick recall or switch to timed exam simulation.
+          </p>
+        </div>
+
+        <div
+          className="inline-flex p-1 rounded-2xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B] self-start sm:self-auto"
+          role="tablist"
+          aria-label="Practice mode"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subTab === 'drill'}
+            onClick={() => setSubTab('drill')}
+            className={`min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              subTab === 'drill'
+                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
+                : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
+            }`}
+          >
+            Quick Drill
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subTab === 'simulator'}
+            onClick={() => setSubTab('simulator')}
+            className={`min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              subTab === 'simulator'
+                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
+                : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
+            }`}
+          >
+            Exam Simulator
+          </button>
+        </div>
+      </div>
+
+      {subTab === 'drill' ? (
+        <div className="space-y-5">
+          {/* Collapsible Customize Filter Trigger */}
+          <div className="rounded-2xl mc-card overflow-hidden">
+            <button
+              type="button"
+              aria-expanded={filterDrawerOpen}
+              onClick={() => setFilterDrawerOpen((v) => !v)}
+              className="w-full min-h-[52px] px-5 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/70 transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-2.5">
+                <SlidersHorizontal className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+                <span className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                  Customize Filter
+                </span>
+                <span className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                  · {filters.module === 'ALL' ? 'All Modules' : filters.module}
+                  {filters.discipline !== 'ALL' ? ` / ${filters.discipline}` : ''}
+                  {filters.mtfNegativeMarking ? ' / MTF -0.5 ON' : ''}
+                  {activeFilterCount > 0 ? ` (${activeFilterCount} active)` : ''}
+                </span>
+              </div>
+              {filterDrawerOpen ? (
+                <ChevronUp className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6]" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6]" />
+              )}
+            </button>
+
+            {filterDrawerOpen && (
+              <div className="px-5 pb-5 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B] space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  {/* Semester */}
+                  <div>
+                    <label
+                      htmlFor="filter-semester"
+                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    >
+                      Semester
+                    </label>
+                    <select
+                      id="filter-semester"
+                      value={filters.semester}
+                      onChange={(e) =>
+                        onChangeFilters({
+                          ...filters,
+                          semester: e.target.value === 'ALL' ? 'ALL' : (Number(e.target.value) as SemesterId),
+                        })
+                      }
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    >
+                      <option value="ALL">All Semesters (1–4)</option>
+                      <option value="1">Semester 1</option>
+                      <option value="2">Semester 2</option>
+                      <option value="3">Semester 3</option>
+                      <option value="4">Semester 4</option>
+                    </select>
+                  </div>
+
+                  {/* Module */}
+                  <div>
+                    <label
+                      htmlFor="filter-module"
+                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    >
+                      Module
+                    </label>
+                    <select
+                      id="filter-module"
+                      value={filters.module}
+                      onChange={(e) =>
+                        onChangeFilters({
+                          ...filters,
+                          module: e.target.value as ModuleId | 'ALL',
+                          lectureId: 'ALL',
+                        })
+                      }
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    >
+                      <option value="ALL">All Modules</option>
+                      {MODULES.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.id} — {m.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Discipline */}
+                  <div>
+                    <label
+                      htmlFor="filter-discipline"
+                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    >
+                      Discipline
+                    </label>
+                    <select
+                      id="filter-discipline"
+                      value={filters.discipline}
+                      onChange={(e) =>
+                        onChangeFilters({
+                          ...filters,
+                          discipline: e.target.value as DisciplineId | 'ALL',
+                          lectureId: 'ALL',
+                        })
+                      }
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    >
+                      <option value="ALL">All Disciplines</option>
+                      {DISCIPLINES.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.id} — {d.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Lecture */}
+                  <div>
+                    <label
+                      htmlFor="filter-lecture"
+                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    >
+                      Lecture
+                    </label>
+                    <select
+                      id="filter-lecture"
+                      value={filters.lectureId}
+                      onChange={(e) =>
+                        onChangeFilters({ ...filters, lectureId: e.target.value })
+                      }
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    >
+                      <option value="ALL">All Lectures</option>
+                      {matchingLectures.map((lec) => (
+                        <option key={lec.id} value={lec.id}>
+                          {lec.code}: {lec.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Power Toggles */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {(
+                      [
+                        { key: 'highYieldOnly', label: 'High-Yield Only' },
+                        { key: 'dueOnly', label: 'Due Only' },
+                        { key: 'weakOnly', label: 'Weak Only' },
+                        { key: 'mtfNegativeMarking', label: 'MTF Negative Marking (+1 / -0.5)' },
+                      ] as const
+                    ).map((item) => {
+                      const active = filters[item.key];
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          role="switch"
+                          aria-checked={active}
+                          onClick={() =>
+                            onChangeFilters({ ...filters, [item.key]: !active })
+                          }
+                          className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                            active
+                              ? 'mc-btn-primary border-transparent'
+                              : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeFilters({
+                        semester: 'ALL',
+                        module: 'ALL',
+                        discipline: 'ALL',
+                        lectureId: 'ALL',
+                        highYieldOnly: false,
+                        dueOnly: false,
+                        weakOnly: false,
+                        mtfNegativeMarking: false,
+                      })
+                    }
+                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer px-2 py-1"
+                  >
+                    Reset filters
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 6 Study Format Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {FORMAT_CARDS.map((fmt) => {
+              const Icon = fmt.icon;
+              const filteredCount = filterStudyCards(cards, filters, fmt.id).length;
+              const totalFormatCount = cards.filter((c) => c.format === fmt.id).length;
+              return (
+                <button
+                  key={fmt.id}
+                  type="button"
+                  onClick={() => onLaunchFormatDrill(fmt.id)}
+                  className="group text-left rounded-2xl mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF] p-5 transition-all flex flex-col justify-between gap-4 cursor-pointer min-h-[164px]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span
+                      className={`w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 ${toneClasses(
+                        fmt.tone
+                      )}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="text-xs font-mono text-[#5C799B] dark:text-[#96B2D6] tabular-nums">
+                      {filteredCount > 0
+                        ? `${filteredCount} matching`
+                        : `${totalFormatCount} in bank`}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#82B8FF] transition-colors">
+                      {fmt.name}
+                    </h2>
+                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-snug">
+                      {fmt.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
+                    <span className="text-xs font-semibold text-[#16263D] dark:text-[#EDF4FF]">
+                      {filteredCount > 0 ? 'Start Quick Drill' : 'Drill All Available'}
+                    </span>
+                    <Play className="w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        /* Sub-Tab B: Exam Simulator */
+        <div className="rounded-3xl mc-card p-6 sm:p-7 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#D2E4F8] dark:border-[#26416B]">
+            <div>
+              <h2 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                Timed Exam Simulator
+              </h2>
+              <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+                Rehearse real exam pacing under timed station bells or full written paper constraints.
+              </p>
+            </div>
+
+            <div
+              className="inline-flex p-1 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B] self-start"
+              role="group"
+              aria-label="Simulator mode"
+            >
+              <button
+                type="button"
+                aria-pressed={simMode === 'ospe'}
+                onClick={() => setSimMode('ospe')}
+                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  simMode === 'ospe'
+                    ? 'mc-btn-primary shadow-xs'
+                    : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                }`}
+              >
+                OSPE Bell Circuit
+              </button>
+              <button
+                type="button"
+                aria-pressed={simMode === 'mock'}
+                onClick={() => setSimMode('mock')}
+                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  simMode === 'mock'
+                    ? 'mc-btn-primary shadow-xs'
+                    : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                }`}
+              >
+                Mock Paper
+              </button>
+            </div>
+          </div>
+
+          {simMode === 'ospe' ? (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label
+                    htmlFor="sim-ospe-stations"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Station Count
+                  </label>
+                  <select
+                    id="sim-ospe-stations"
+                    value={ospeConfig.stationCount}
+                    onChange={(e) =>
+                      setOspeConfig({ ...ospeConfig, stationCount: Number(e.target.value) })
+                    }
+                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  >
+                    {[2, 4, 6, 8, 10].map((n) => (
+                      <option key={n} value={n}>
+                        {n} stations
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-ospe-mins"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Minutes per Station
+                  </label>
+                  <select
+                    id="sim-ospe-mins"
+                    value={ospeConfig.minutesPerStation}
+                    onChange={(e) =>
+                      setOspeConfig({ ...ospeConfig, minutesPerStation: Number(e.target.value) })
+                    }
+                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  >
+                    {[2, 3, 5, 7].map((m) => (
+                      <option key={m} value={m}>
+                        {m} min / station
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-ospe-module"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Module Scope
+                  </label>
+                  <select
+                    id="sim-ospe-module"
+                    value={ospeConfig.module}
+                    onChange={(e) =>
+                      setOspeConfig({ ...ospeConfig, module: e.target.value as ModuleId | 'ALL' })
+                    }
+                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  >
+                    <option value="ALL">All Modules</option>
+                    {MODULES.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.id} — {m.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-ospe-pass"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Pass Mark (%)
+                  </label>
+                  <input
+                    id="sim-ospe-pass"
+                    type="number"
+                    min={40}
+                    max={90}
+                    step={5}
+                    value={ospeConfig.passMarkPercent}
+                    onChange={(e) =>
+                      setOspeConfig({ ...ospeConfig, passMarkPercent: Number(e.target.value) || 60 })
+                    }
+                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={ospeConfig.audioBell}
+                    onClick={() =>
+                      setOspeConfig({ ...ospeConfig, audioBell: !ospeConfig.audioBell })
+                    }
+                    className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                      ospeConfig.audioBell
+                        ? 'mc-pill-sage'
+                        : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                    }`}
+                  >
+                    <Bell className="w-4 h-4" />
+                    Audio Bell Indicator: {ospeConfig.audioBell ? 'Enabled' : 'Muted'}
+                  </button>
+
+                  <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums inline-flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" />
+                    Total circuit: {ospeConfig.stationCount * ospeConfig.minutesPerStation} mins · Pass {ospeConfig.passMarkPercent}%
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onLaunchOspeSim(ospeConfig)}
+                  className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  Launch OSPE Bell Preview
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div>
+                  <label
+                    htmlFor="sim-mock-count"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Question Count
+                  </label>
+                  <select
+                    id="sim-mock-count"
+                    value={mockConfig.questionCount}
+                    onChange={(e) =>
+                      setMockConfig({ ...mockConfig, questionCount: Number(e.target.value) })
+                    }
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  >
+                    {[5, 10, 15, 25].map((n) => (
+                      <option key={n} value={n}>
+                        {n} questions
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-mock-format"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Paper Format
+                  </label>
+                  <select
+                    id="sim-mock-format"
+                    value={mockConfig.format}
+                    onChange={(e) =>
+                      setMockConfig({ ...mockConfig, format: e.target.value as StudyFormat | 'MIXED' })
+                    }
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  >
+                    <option value="MIXED">Mixed Paper</option>
+                    <option value="MTF">MTF Only</option>
+                    <option value="SBAQ">SBAQ Only</option>
+                    <option value="SEQ">SEQ / SAQ Only</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-mock-module"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Module
+                  </label>
+                  <select
+                    id="sim-mock-module"
+                    value={mockConfig.module}
+                    onChange={(e) =>
+                      setMockConfig({ ...mockConfig, module: e.target.value as ModuleId | 'ALL' })
+                    }
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  >
+                    <option value="ALL">All Modules</option>
+                    {MODULES.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.id}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-mock-timer"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Total Timer (min)
+                  </label>
+                  <input
+                    id="sim-mock-timer"
+                    type="number"
+                    min={5}
+                    max={120}
+                    step={5}
+                    value={mockConfig.totalMinutes}
+                    onChange={(e) =>
+                      setMockConfig({ ...mockConfig, totalMinutes: Number(e.target.value) || 20 })
+                    }
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-mock-pass"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Pass Mark (%)
+                  </label>
+                  <input
+                    id="sim-mock-pass"
+                    type="number"
+                    min={40}
+                    max={90}
+                    step={5}
+                    value={mockConfig.passMarkPercent}
+                    onChange={(e) =>
+                      setMockConfig({ ...mockConfig, passMarkPercent: Number(e.target.value) || 60 })
+                    }
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={mockConfig.negativeMarking}
+                  onClick={() =>
+                    setMockConfig({ ...mockConfig, negativeMarking: !mockConfig.negativeMarking })
+                  }
+                  className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer self-start ${
+                    mockConfig.negativeMarking
+                      ? 'mc-pill-blush'
+                      : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                  }`}
+                >
+                  <BookOpenCheck className="w-4 h-4" />
+                  MTF Negative Marking (+1 / -0.5): {mockConfig.negativeMarking ? 'ON' : 'OFF'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onLaunchMockPaper(mockConfig)}
+                  className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  Launch Mock Paper Preview
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
