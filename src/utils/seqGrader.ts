@@ -59,6 +59,13 @@ const MEDICAL_SYNONYM_GROUPS: string[][] = [
   ['anterior communicating', 'acoma', 'acom'],
   ['middle cerebral', 'mca'],
   ['subarachnoid', 'sah'],
+  // UiTM MBBS microbiology, pathology & neurology synonyms
+  ['neutrophil', 'polymorph', 'polymorphonuclear', 'pmn'],
+  ['hypoglycorrhachia', 'low glucose', 'reduced glucose', 'low csf glucose'],
+  ['high protein', 'elevated protein', 'raised protein'],
+  ['streptococcus pneumoniae', 's pneumoniae', 'pneumococcus'],
+  ['neisseria meningitidis', 'n meningitidis', 'meningococcus'],
+  ['facial nerve', 'cn vii', 'cn 7'],
 ];
 
 export function normalizeMedicalText(text: string): string {
@@ -266,13 +273,13 @@ export function gradeSeqLocally(
   let score = 0;
   let total = 0;
   const results = rubricPoints.map((pt, index) => {
-    total += pt.marks;
+    total = Math.round((total + pt.marks) * 100) / 100;
     const kws = pt.keywords.map((k) => k.trim()).filter(Boolean);
     const matched = hasAnswer ? kws.filter((k) => matchesKeywordFlexibly(answerText, k)) : [];
     const matchedSet = new Set(matched);
     const threshold = kws.length <= 1 ? 1 : Math.ceil(kws.length * 0.5);
     const hit = matched.length >= threshold && hasAnswer;
-    if (hit) score += pt.marks;
+    if (hit) score = Math.round((score + pt.marks) * 100) / 100;
     const missing = kws.filter((k) => !matchedSet.has(k));
     return {
       index,

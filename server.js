@@ -4,6 +4,29 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import admin from 'firebase-admin';
+import {
+  UITM_EXAM_STYLE_RULES,
+  UITM_FEW_SHOT_EXAMPLES,
+  UITM_FEW_SHOT_JSON_EXAMPLES,
+  buildUitmGenerationPrompt,
+  buildUitmGradingPrompt,
+  buildUitmGradingRepairPrompt,
+  buildUitmRepairPrompt,
+  normalizeGradingInput,
+  parseJsonSafely,
+  validateUitmGeneratedBatch,
+  validateUitmGeneratedItem,
+  validateUitmGradeResponse,
+} from './server/prompts/uitmExamFormat.js';
+
+export {
+  UITM_EXAM_STYLE_RULES,
+  UITM_FEW_SHOT_EXAMPLES,
+  UITM_FEW_SHOT_JSON_EXAMPLES,
+  validateUitmGeneratedBatch,
+  validateUitmGeneratedItem,
+  validateUitmGradeResponse,
+};
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -175,7 +198,7 @@ function createDefaultRateLimiter(memoryLimiter) {
   };
 }
 
-async function callGeminiPartsJson({
+async function callGeminiPartsRaw({
   apiKey,
   model,
   parts,
@@ -203,8 +226,16 @@ async function callGeminiPartsJson({
     throw err;
   }
   const data = await resp.json();
-  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-  return JSON.parse(raw);
+  return data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+}
+
+async function callGeminiPartsJson(opts) {
+  const raw = await callGeminiPartsRaw(opts);
+  const parsed = parseJsonSafely(raw);
+  if (!parsed.ok) {
+    throw new Error(parsed.error);
+  }
+  return parsed.data;
 }
 
 export function createMedChampApp(deps = {}) {
@@ -329,12 +360,25 @@ export function createMedChampApp(deps = {}) {
     const safeLec = String(lecture || 'Lecture Notes').slice(0, 120);
     const safeFile = String(fileName || '').slice(0, 80);
     const safeCount = Math.max(1, Math.min(12, Number(count) || 6));
-    const safeFormats =
-      Array.isArray(formats) && formats.length
-        ? formats.filter((f) =>
-            ['mtf', 'sbaq', 'seq', 'clash', 'flashcard'].includes(f)
-          )
-        : ['mtf', 'sbaq', 'seq'];
+    const allowedFormatSet = new Set([
+      'mtf',
+      'sbaq',
+      'baq',
+      'seq',
+      'saq',
+      'pbq',
+      'ospe',
+      'clash',
+      'flashcard',
+    ]);
+    const requestedFormats = Array.isArray(formats)
+      ? formats
+          .map((f) => String(f || '').trim().toLowerCase())
+          .filter((f) => allowedFormatSet.has(f))
+      : [];
+    const safeFormats = requestedFormats.length
+      ? requestedFormats
+      : ['mtf', 'sbaq', 'seq'];
     const sourceLabel = safeFile
       ? `PDF: ${safeFile.replace(/\.[^.]+$/, '')}`.slice(0, 60)
       : mode === 'from_pdf'
@@ -343,6 +387,7 @@ export function createMedChampApp(deps = {}) {
 
     const model = getModel();
     const cacheKey = computeAiCacheKey('/api/ai/generate', model, {
+      formatSpec: 'uitm-v2',
       mode,
       safeRaw,
       safeSlides,
@@ -363,77 +408,83 @@ export function createMedChampApp(deps = {}) {
     const ok = await enforceRateLimit(user.uid, isByok, res);
     if (!ok) return;
 
-    const schemaHint = `{
-  "items": [
-    {
-      "itemType": "mtf" | "sbaq" | "seq" | "clash" | "flashcard",
-      "title": "short 4-9 word title",
-      "module": "${safeMod}",
-      "discipline": "${safeDisc}",
-      "lecture": "${safeLec}",
-      "sourceTag": "${sourceLabel}",
-      "payload": {
-        // for mtf: { "stem": "...", "statements": [{ "label": "A", "text": "...", "answer": true, "rationale": "1-line reason citing Slide N", "trapWord": "optional flipped word" }] }
-        // for sbaq: { "vignette": "...", "question": "...", "options": [{ "label": "A", "text": "...", "isCorrect": false, "why": "1-line reason citing Slide N" }], "clinicalPearl": "..." }
-        // for seq: { "stem": "...", "kind": "SEQ", "totalMarks": 4, "modelAnswer": "... (cite Slide N)", "rubricPoints": [{ "label": "...", "marks": 1, "keywords": ["word1", "word2"] }] }
-        // for clash: { "deckTitle": "...", "columns": ["Col1", "Col2"], "rows": [{ "entity": "...", "columns": { "Col1": "...", "Col2": "..." }, "confusableNote": "..." }], "clues": [{ "prompt": "...", "correctEntity": "...", "explanation": "Slide N: ..." }] }
-        // for flashcard: { "cardStyle": "flip" | "cloze", "front": "question prompt or sentence with {{hidden term}} for cloze", "back": "concise answer citing Slide N", "hint": "optional", "pearl": "optional" }
-      }
-    }
-  ]
-}`;
-
-    const prompt =
-      mode === 'solve_bank'
-        ? `You are a senior medical educator helping a medical student draft answer keys for a past-year exam bank.
-Module: ${safeMod}, Discipline: ${safeDisc}, Lecture: ${safeLec}.
-${safeSlides ? `Ground your answers FIRST in these lecturer slides/notes:\n"""\n${safeSlides}\n"""\n` : ''}
-Parse the following raw past-year questions and draft verified-style answers + crisp 1-line rationales.
-Return ONLY a valid JSON object matching this exact schema:
-${schemaHint}
-Keep rationales concise (max 24 words). Include up to ${safeCount} high-yield items.
-Raw questions:
-"""
-${safeRaw}
-"""`
-        : mode === 'from_pdf'
-          ? `You are a senior medical educator writing exam questions STRICTLY from the uploaded lecture notes below.
-Module: ${safeMod}, Discipline: ${safeDisc}, Lecture: ${safeLec}.
-Requested formats ONLY: ${safeFormats.join(', ')}. Generate EXACTLY ${safeCount} items (distributing evenly across requested formats).
-${strictLectureOnly ? 'CRITICAL LOCALIZATION RULE: Every single question, correct answer, distractor, trap, rubric point, and rationale MUST come EXCLUSIVELY from facts explicitly present in the uploaded lecture notes below. Do NOT introduce outside textbook facts. Cite the exact slide/page (e.g., "Slide 3") in every rationale and model answer.' : 'Focus primarily on the uploaded lecture notes and cite slide numbers (e.g., "Slide 3") in every rationale.'}
-Return ONLY a valid JSON object matching this exact schema:
-${schemaHint}
-Uploaded Lecture Notes:
-"""
-${safeRaw}
-"""`
-          : `You are a medical educator turning lecture notes/learning outcomes into an active-recall sprint quiz.
-Module: ${safeMod}, Discipline: ${safeDisc}, Lecture: ${safeLec}.
-Generate ${safeCount} high-yield items using formats: ${safeFormats.join(', ')}.
-Return ONLY a valid JSON object matching this exact schema:
-${schemaHint}
-Lecture notes:
-"""
-${safeRaw}
-"""`;
+    const prompt = buildUitmGenerationPrompt({
+      mode,
+      rawText: safeRaw,
+      slidesText: safeSlides,
+      module: safeMod,
+      discipline: safeDisc,
+      lecture: safeLec,
+      sourceLabel,
+      formats: safeFormats,
+      count: safeCount,
+      strictLectureOnly: Boolean(strictLectureOnly),
+    });
 
     try {
-      const result = await callGeminiPartsJson({
+      const rawAttempt1 = await callGeminiPartsRaw({
         apiKey,
         model,
         parts: [{ text: prompt }],
         temperature: 0.25,
         fetchFn,
       });
-      const items = Array.isArray(result?.items) ? result.items.slice(0, 12) : [];
-      if (items.length > 0) {
-        await cacheStore.set(
-          cacheKey,
-          { items },
-          { route: '/api/ai/generate', model }
-        );
+
+      let verdict = validateUitmGeneratedBatch(rawAttempt1, {
+        maxItems: 12,
+        allowedFormats: safeFormats,
+      });
+      let repaired = false;
+
+      // Automatic single retry/repair if malformed or violates strict UiTM item rules
+      if (!verdict.valid) {
+        repaired = true;
+        const repairPrompt = buildUitmRepairPrompt({
+          allowedFormats: safeFormats,
+          count: safeCount,
+          module: safeMod,
+          discipline: safeDisc,
+          lecture: safeLec,
+          sourceLabel,
+          validationErrors: verdict.errors,
+          previousOutput: rawAttempt1,
+        });
+        const rawAttempt2 = await callGeminiPartsRaw({
+          apiKey,
+          model,
+          parts: [{ text: repairPrompt }],
+          temperature: 0.15,
+          fetchFn,
+        });
+        verdict = validateUitmGeneratedBatch(rawAttempt2, {
+          maxItems: 12,
+          allowedFormats: safeFormats,
+        });
       }
-      res.json({ items, cached: false, model });
+
+      if (!verdict.valid) {
+        res.status(422).json({
+          error:
+            'AI output failed strict UiTM MBBS exam format validation after automatic repair retry.',
+          validationErrors: verdict.errors,
+        });
+        return;
+      }
+
+      const items = verdict.items.map((item) => ({
+        ...item,
+        module: item.module || safeMod,
+        discipline: item.discipline || safeDisc,
+        lecture: item.lecture || safeLec,
+        sourceTag: item.sourceTag || sourceLabel,
+      }));
+
+      await cacheStore.set(
+        cacheKey,
+        { items },
+        { route: '/api/ai/generate', model }
+      );
+      res.json({ items, cached: false, repaired, model });
     } catch (err) {
       res.status(err.status || 500).json({ error: err.message || 'AI generation failed.' });
     }
@@ -451,21 +502,19 @@ ${safeRaw}
       return;
     }
 
-    const { stem, answerText, rubricPoints } = req.body || {};
-    if (!answerText || typeof answerText !== 'string' || !Array.isArray(rubricPoints)) {
+    const normalized = normalizeGradingInput(req.body || {});
+    if (!normalized.ok) {
       res.status(400).json({ error: 'Missing answer text or rubric points.' });
       return;
     }
 
-    const safeStem = String(stem || '').slice(0, 1500);
-    const safeAnswer = answerText.slice(0, 4000);
-    const safeRubric = rubricPoints.slice(0, 20);
     const model = getModel();
 
     const cacheKey = computeAiCacheKey('/api/ai/grade', model, {
-      safeStem,
-      safeAnswer,
-      safeRubric,
+      mode: normalized.mode,
+      safeStem: normalized.stem,
+      safeAnswer: normalized.answerText,
+      safeRubric: normalized.rubricPoints,
     });
 
     const cached = await cacheStore.get(cacheKey);
@@ -477,35 +526,57 @@ ${safeRaw}
     const ok = await enforceRateLimit(user.uid, isByok, res);
     if (!ok) return;
 
-    const prompt = `Grade this medical student's short-answer bullet points against the mark scheme.
-Question: ${safeStem}
-Student Answer:
-"""
-${safeAnswer}
-"""
-Mark Scheme Rubric:
-${JSON.stringify(safeRubric)}
-
-Return ONLY valid JSON:
-{
-  "results": [
-    { "index": 0, "hit": true, "feedback": "short 1-line note on what was hit or missed" }
-  ],
-  "missingStep": "single most important missing concept or keyword, or empty string if full marks"
-}`;
+    const prompt = buildUitmGradingPrompt(normalized);
 
     try {
-      const result = await callGeminiPartsJson({
+      const rawAttempt1 = await callGeminiPartsRaw({
         apiKey,
         model,
         parts: [{ text: prompt }],
         temperature: 0.15,
         fetchFn,
       });
-      if (Array.isArray(result?.results)) {
-        await cacheStore.set(cacheKey, result, { route: '/api/ai/grade', model });
+
+      let verdict = validateUitmGradeResponse(
+        rawAttempt1,
+        normalized.rubricPoints
+      );
+      let repaired = false;
+
+      if (!verdict.valid) {
+        repaired = true;
+        const repairPrompt = buildUitmGradingRepairPrompt({
+          rubricPoints: normalized.rubricPoints,
+          validationErrors: verdict.errors,
+          previousOutput: rawAttempt1,
+        });
+        const rawAttempt2 = await callGeminiPartsRaw({
+          apiKey,
+          model,
+          parts: [{ text: repairPrompt }],
+          temperature: 0.1,
+          fetchFn,
+        });
+        verdict = validateUitmGradeResponse(
+          rawAttempt2,
+          normalized.rubricPoints
+        );
       }
-      res.json({ ...result, cached: false, model });
+
+      if (!verdict.valid || !verdict.grade) {
+        res.status(422).json({
+          error:
+            'AI grading output failed UiTM mark-by-mark rubric validation after automatic repair retry.',
+          validationErrors: verdict.errors,
+        });
+        return;
+      }
+
+      await cacheStore.set(cacheKey, verdict.grade, {
+        route: '/api/ai/grade',
+        model,
+      });
+      res.json({ ...verdict.grade, cached: false, repaired, model });
     } catch (err) {
       res.status(err.status || 500).json({ error: err.message || 'AI grading failed.' });
     }

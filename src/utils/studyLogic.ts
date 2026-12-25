@@ -103,7 +103,7 @@ export function evaluateSeqRubric(
   let totalMarks = 0;
 
   rubric.forEach((item, idx) => {
-    totalMarks += item.marks;
+    totalMarks = Math.round((totalMarks + item.marks) * 100) / 100;
     const res = local.results[idx];
     const autoHit = res?.hit ?? false;
     const matched =
@@ -112,7 +112,7 @@ export function evaluateSeqRubric(
     const earned = matched ? item.marks : 0;
     if (matched) {
       matchedIds.push(item.id);
-      earnedMarks += earned;
+      earnedMarks = Math.round((earnedMarks + earned) * 100) / 100;
     } else {
       missedIds.push(item.id);
     }
@@ -171,7 +171,7 @@ export function evaluateOspeSubQuestions(
   let totalMarks = 0;
 
   for (const q of subQuestions) {
-    totalMarks += q.marks;
+    totalMarks = Math.round((totalMarks + q.marks) * 100) / 100;
     const raw = (answers[q.id] ?? '').trim();
     const hasAnswer = raw.length > 0;
     const kws = q.keywords.map((k) => k.trim()).filter(Boolean);
@@ -213,7 +213,7 @@ export function evaluateOspeSubQuestions(
     } else {
       missedIds.push(q.id);
     }
-    earnedMarks += earned;
+    earnedMarks = Math.round((earnedMarks + earned) * 100) / 100;
 
     items.push({
       id: q.id,

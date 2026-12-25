@@ -2,6 +2,7 @@ import { getFirebaseIdToken } from '../lib/firebase';
 import type {
   DisciplineId,
   ModuleId,
+  OspeSubQuestion,
   SeqRubricItem,
   StudyCard,
   StudyFormat,
@@ -118,9 +119,7 @@ export async function runStrictAiGenerate(params: {
   lectureTitle: string;
   sessionApiKey?: string;
 }): Promise<StudyCard[]> {
-  const v1Formats = params.formats
-    .filter((f) => f !== 'OSPE')
-    .map((f) => f.toLowerCase());
+  const v1Formats = params.formats.map((f) => f.toLowerCase());
 
   const resp = await fetch('/api/ai/generate', {
     method: 'POST',
@@ -184,9 +183,7 @@ async function runDirectGeminiGenerate(
   },
   apiKey: string
 ): Promise<unknown[]> {
-  const safeFormats = params.formats
-    .filter((f) => f !== 'OSPE')
-    .map((f) => f.toLowerCase());
+  const safeFormats = params.formats.map((f) => f.toLowerCase());
   const prompt = `You are a senior medical educator. Module: ${params.module}, Discipline: ${params.discipline}, Lecture: ${params.lectureTitle}.
 ${
   params.mode === 'solve_bank'
@@ -304,6 +301,45 @@ Return ONLY valid JSON: { "results": [{ "index": 0, "hit": true, "feedback": "..
   if (!resp.ok) {
     throw new Error(
       data.error || 'AI grading unavailable. Local keyword rubric grading remains active.'
+    );
+  }
+  return {
+    results: Array.isArray(data.results) ? data.results : [],
+    missingStep: String(data.missingStep || ''),
+    cached: Boolean(data.cached),
+  };
+}
+
+export async function runAiOspeGrade(params: {
+  stationPrompt: string;
+  subQuestions: OspeSubQuestion[];
+  answers: Record<string, string>;
+  sessionApiKey?: string;
+}): Promise<AiSeqGradeResult> {
+  const resp = await fetch('/api/ai/grade', {
+    method: 'POST',
+    headers: await buildHeaders(params.sessionApiKey),
+    body: JSON.stringify({
+      format: 'ospe',
+      stationPrompt: params.stationPrompt,
+      subQuestions: params.subQuestions.map((q) => ({
+        id: q.id,
+        label: q.label,
+        prompt: q.prompt,
+        expectedAnswer: q.expectedAnswer,
+        keywords: q.keywords,
+        marks: q.marks,
+      })),
+      answers: params.answers,
+    }),
+  });
+
+  const data = (await resp.json().catch(() => ({}))) as Partial<AiSeqGradeResult> & {
+    error?: string;
+  };
+  if (!resp.ok) {
+    throw new Error(
+      data.error || 'AI OSPE grading unavailable. Local keyword grading remains active.'
     );
   }
   return {

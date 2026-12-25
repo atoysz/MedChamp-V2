@@ -26,7 +26,7 @@ import type {
   ErrorTag,
   StudyCard,
 } from '../types/medchamp';
-import { runAiSeqGrade } from '../utils/aiClient';
+import { runAiOspeGrade, runAiSeqGrade } from '../utils/aiClient';
 import {
   calculateMtfScore,
   evaluateClashClues,
@@ -108,6 +108,10 @@ export default function StudyRunner({
   const [selectedPinId, setSelectedPinId] = useState<string | null>(null);
   const [ospeAnswers, setOspeAnswers] = useState<Record<string, string>>({});
   const [ospeOverrides, setOspeOverrides] = useState<Record<string, boolean>>({});
+  const [ospeAiBusy, setOspeAiBusy] = useState(false);
+  const [ospeAiFeedback, setOspeAiFeedback] = useState<Record<number, string>>({});
+  const [ospeAiMissingStep, setOspeAiMissingStep] = useState<string | null>(null);
+  const [ospeAiError, setOspeAiError] = useState<string | null>(null);
 
   const [clashMode, setClashMode] = useState<'drill' | 'matrix'>('drill');
   const [clashAnswers, setClashAnswers] = useState<Record<string, string>>({});
@@ -160,6 +164,10 @@ export default function StudyRunner({
     );
     setOspeAnswers({});
     setOspeOverrides({});
+    setOspeAiBusy(false);
+    setOspeAiFeedback({});
+    setOspeAiMissingStep(null);
+    setOspeAiError(null);
     setClashMode('drill');
     setClashAnswers({});
     setActiveClashIndex(0);
@@ -292,6 +300,42 @@ export default function StudyRunner({
       );
     } finally {
       setSeqAiBusy(false);
+    }
+  };
+
+  const handleAiOspeCheck = async () => {
+    if (!currentCard || currentCard.format !== 'OSPE') return;
+    const hasAny = Object.values(ospeAnswers).some((v) => v.trim().length > 0);
+    if (!hasAny) return;
+    setOspeAiBusy(true);
+    setOspeAiError(null);
+    try {
+      const res = await runAiOspeGrade({
+        stationPrompt: currentCard.stationPrompt,
+        subQuestions: currentCard.subQuestions,
+        answers: ospeAnswers,
+      });
+      const nextOverrides: Record<string, boolean> = { ...ospeOverrides };
+      const nextFeedback: Record<number, string> = {};
+      for (const item of res.results) {
+        const sq = currentCard.subQuestions[item.index];
+        if (sq) {
+          nextOverrides[sq.id] = Boolean(item.hit);
+          if (item.feedback) nextFeedback[item.index] = item.feedback;
+        }
+      }
+      setOspeOverrides(nextOverrides);
+      setOspeAiFeedback(nextFeedback);
+      setOspeAiMissingStep(res.missingStep || null);
+      setRevealed(true);
+    } catch (err) {
+      setOspeAiError(
+        err instanceof Error
+          ? err.message
+          : 'AI OSPE Check unavailable — local keyword grading remains active.'
+      );
+    } finally {
+      setOspeAiBusy(false);
     }
   };
 
@@ -1231,7 +1275,18 @@ export default function StudyRunner({
                         <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
                           OSPE Station Questions (Mark-by-Mark)
                         </span>
-                        <div className="flex items-center gap-2 text-xs font-mono font-semibold tabular-nums">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold tabular-nums">
+                          {Object.values(ospeAnswers).some((v) => v.trim().length > 0) && (
+                            <button
+                              type="button"
+                              disabled={ospeAiBusy}
+                              onClick={() => void handleAiOspeCheck()}
+                              className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            >
+                              <Sparkles className="w-3 h-3" />
+                              {ospeAiBusy ? 'Checking...' : 'AI Station Check'}
+                            </button>
+                          )}
                           <span className="text-[#266042] dark:text-[#8BE2B6]">
                             {ospeEval.earnedMarks}/{ospeEval.totalMarks} marks earned
                           </span>
@@ -1243,8 +1298,19 @@ export default function StudyRunner({
                         </div>
                       </div>
 
+                      {ospeAiError && (
+                        <p className="text-xs text-[#9C365C] dark:text-[#F9ADC7]">
+                          {ospeAiError}
+                        </p>
+                      )}
+                      {ospeAiMissingStep && (
+                        <div className="rounded-xl mc-pill-peach p-2.5 text-xs">
+                          <strong>AI Missing Concept:</strong> {ospeAiMissingStep}
+                        </div>
+                      )}
+
                       <div className="space-y-3">
-                        {ospeEval.items.map((item) => (
+                        {ospeEval.items.map((item, qIdx) => (
                           <div
                             key={item.id}
                             className={`rounded-xl p-3.5 border space-y-2 transition-colors ${
@@ -1305,12 +1371,19 @@ export default function StudyRunner({
 
                             {revealed && (
                               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-                                <span className="text-[#3C587A] dark:text-[#C2D6F2]">
-                                  <strong className="text-[#13294B] dark:text-[#EDF4FF]">
-                                    Marking Key:
-                                  </strong>{' '}
-                                  {item.expectedAnswer}
-                                </span>
+                                <div className="space-y-0.5">
+                                  <span className="block text-[#3C587A] dark:text-[#C2D6F2]">
+                                    <strong className="text-[#13294B] dark:text-[#EDF4FF]">
+                                      Marking Key:
+                                    </strong>{' '}
+                                    {item.expectedAnswer}
+                                  </span>
+                                  {ospeAiFeedback[qIdx] && (
+                                    <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
+                                      AI: {ospeAiFeedback[qIdx]}
+                                    </span>
+                                  )}
+                                </div>
                                 <button
                                   type="button"
                                   onClick={() =>

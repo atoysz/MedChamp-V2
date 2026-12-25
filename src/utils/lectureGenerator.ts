@@ -11,6 +11,10 @@ import type {
   ModuleId,
   MtfCard,
   MtfStatement,
+  OspeDiagramId,
+  OspeLabRow,
+  OspePin,
+  OspeSubQuestion,
   SbaqCard,
   SbaqOption,
   SeqCard,
@@ -835,14 +839,19 @@ export function convertAiItemsToStudyCards(
         const kws = Array.isArray(p.keywords)
           ? p.keywords.map((k) => String(k).trim()).filter(Boolean)
           : ['concept'];
+        const parsedMarks = Number(p.marks);
         return {
           id: `ai-seq-r-${ts}-${idx}-${rIdx}`,
           label: String(p.label || `Point ${rIdx + 1}`).trim(),
-          marks: Math.max(1, Number(p.marks) || 1),
+          marks:
+            Number.isFinite(parsedMarks) && parsedMarks > 0
+              ? Math.round(parsedMarks * 100) / 100
+              : 1,
           keywords: kws.length ? kws : ['concept'],
         };
       });
-      const totalMarks = rubric.reduce((sum, r) => sum + r.marks, 0);
+      const totalMarks =
+        Math.round(rubric.reduce((sum, r) => sum + r.marks, 0) * 100) / 100;
       cards.push({
         ...base,
         id: `ai-seq-${ts}-${idx}`,
@@ -913,6 +922,104 @@ export function convertAiItemsToStudyCards(
         columns: columns.length ? columns : ['Key Feature'],
         rows,
         clues,
+      });
+      return;
+    }
+
+    if (rawType === 'OSPE') {
+      const rawPins = Array.isArray(payload.pins) ? payload.pins : [];
+      const pins: OspePin[] = rawPins.map((p, pIdx) => {
+        const pin = (p || {}) as Record<string, unknown>;
+        return {
+          id: String(pin.id || pin.label || String.fromCharCode(65 + pIdx)),
+          x: Number(pin.x) || 50,
+          y: Number(pin.y) || 50,
+          structure: String(pin.structure || pin.answer || `Structure ${pIdx + 1}`),
+          clinicalNote: pin.clinicalNote ? String(pin.clinicalNote) : undefined,
+        };
+      });
+      const rawLabs = Array.isArray(payload.labRows) ? payload.labRows : [];
+      const labRows: OspeLabRow[] = rawLabs.map((r) => {
+        const row = (r || {}) as Record<string, unknown>;
+        const flagRaw = String(row.flag || 'Normal');
+        const flag: OspeLabRow['flag'] =
+          flagRaw === 'High' || flagRaw === 'high'
+            ? 'High'
+            : flagRaw === 'Low' || flagRaw === 'low'
+              ? 'Low'
+              : flagRaw === 'Pos' || flagRaw === 'pos'
+                ? 'Pos'
+                : 'Normal';
+        return {
+          parameter: String(row.parameter || ''),
+          value: String(row.value || ''),
+          reference: row.reference ? String(row.reference) : undefined,
+          flag,
+        };
+      });
+      const rawSubQs = Array.isArray(payload.subQuestions)
+        ? payload.subQuestions
+        : [];
+      const subQuestions: OspeSubQuestion[] = (
+        rawSubQs.length > 0
+          ? rawSubQs
+          : [
+              {
+                label: 'Q1',
+                prompt: 'Identify the structure shown.',
+                expectedAnswer: title,
+                keywords: ['structure'],
+                marks: 10,
+              },
+            ]
+      ).map((q, qIdx) => {
+        const sq = (q || {}) as Record<string, unknown>;
+        const parsedMarks = Number(sq.marks);
+        const kws = Array.isArray(sq.keywords)
+          ? sq.keywords.map((k) => String(k).trim()).filter(Boolean)
+          : [];
+        return {
+          id: `ai-ospe-q-${ts}-${idx}-${qIdx}`,
+          label: String(sq.label || `Q${qIdx + 1}`),
+          prompt: String(sq.prompt || `Question ${qIdx + 1}`),
+          expectedAnswer: String(
+            sq.expectedAnswer || sq.modelAnswer || 'Verify against lecture slides.'
+          ),
+          keywords: kws.length ? kws : ['concept'],
+          marks:
+            Number.isFinite(parsedMarks) && parsedMarks > 0
+              ? Math.round(parsedMarks * 100) / 100
+              : 2,
+        };
+      });
+      const totalMarks =
+        Number(payload.totalMarks) > 0
+          ? Number(payload.totalMarks)
+          : Math.round(subQuestions.reduce((sum, q) => sum + q.marks, 0) * 100) /
+            100;
+      cards.push({
+        ...base,
+        id: `ai-ospe-${ts}-${idx}`,
+        format: 'OSPE',
+        diagramType:
+          (String(payload.diagramType || payload.svgId || 'custom-image') as OspeDiagramId) ||
+          'custom-image',
+        stationCaption: payload.stationCaption
+          ? String(payload.stationCaption)
+          : undefined,
+        totalMarks,
+        stationPrompt: String(
+          payload.stationPrompt || payload.prompt || payload.scenario || title
+        ),
+        timeLimitSec: Number(payload.timeLimitSec) > 0 ? Number(payload.timeLimitSec) : 180,
+        pins,
+        labRows,
+        subQuestions,
+        stationAnswer:
+          String(payload.stationAnswer || '').trim() ||
+          subQuestions
+            .map((q) => `${q.label}: ${q.expectedAnswer}`)
+            .join(' | '),
       });
       return;
     }

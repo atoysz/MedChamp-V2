@@ -347,7 +347,7 @@ export function payloadToStudyCard(
       return {
         id: String(pt.id || `${id}-r-${idx}`),
         label: String(pt.label || `Point ${idx + 1}`),
-        marks: Math.max(1, Number(pt.marks) || 1),
+        marks: Number(pt.marks) > 0 ? Number(pt.marks) : 1,
         keywords: Array.isArray(pt.keywords)
           ? pt.keywords.map(String).filter(Boolean)
           : [],
@@ -413,7 +413,7 @@ export function payloadToStudyCard(
         keywords: Array.isArray(sq.keywords)
           ? sq.keywords.map(String).filter(Boolean)
           : [],
-        marks: Math.max(1, Number(sq.marks) || 1),
+        marks: Number(sq.marks) > 0 ? Number(sq.marks) : 1,
       };
     });
 
