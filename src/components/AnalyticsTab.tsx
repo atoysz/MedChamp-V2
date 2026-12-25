@@ -1,14 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Flame, Play } from 'lucide-react';
+import {
+  AlertTriangle,
+  Brain,
+  Clock,
+  Flame,
+  Play,
+  Sparkles,
+  Target,
+} from 'lucide-react';
 import { DISCIPLINES, MODULES } from '../data/seedData';
 import type {
   CardAttempt,
   DayStreakEntry,
   DisciplineId,
+  ErrorTag,
   ModuleId,
+  ReviewStateRecord,
   SemesterId,
   StudyCard,
 } from '../types/medchamp';
+import {
+  getWeakModulesDisciplinesFromFsrs,
+  summarizeFsrsMetrics,
+} from '../utils/fsrs';
 import {
   computeErrorTagBreakdown,
   computeMasteryGrid,
@@ -18,26 +32,43 @@ import {
 interface AnalyticsTabProps {
   cards: StudyCard[];
   attempts: CardAttempt[];
+  reviewStates: Record<string, ReviewStateRecord>;
   streakHistory: DayStreakEntry[];
+  consecutiveStreakDays?: number;
   onRequestAllModulesLoad?: () => void;
   onInstantDrill: (module: ModuleId, discipline: DisciplineId) => void;
+  onDrillCards?: (title: string, cards: StudyCard[]) => void;
 }
 
 export default function AnalyticsTab({
   cards,
   attempts,
+  reviewStates,
   streakHistory,
+  consecutiveStreakDays,
   onRequestAllModulesLoad,
   onInstantDrill,
+  onDrillCards,
 }: AnalyticsTabProps) {
   useEffect(() => {
     onRequestAllModulesLoad?.();
   }, [onRequestAllModulesLoad]);
+
   const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
   const [hideEmpty, setHideEmpty] = useState(false);
   const [selectedCell, setSelectedCell] = useState<HeatmapCell | null>(null);
 
   const disciplineIds = DISCIPLINES.map((d) => d.id);
+
+  const fsrsSummary = useMemo(
+    () => summarizeFsrsMetrics(cards, reviewStates),
+    [cards, reviewStates]
+  );
+
+  const weakModuleDisciplines = useMemo(
+    () => getWeakModulesDisciplinesFromFsrs(reviewStates).slice(0, 3),
+    [reviewStates]
+  );
 
   const grid = useMemo(
     () =>
@@ -59,29 +90,132 @@ export default function AnalyticsTab({
 
   const maxTagCount = Math.max(1, ...errorBreakdown.map((b) => b.count));
 
+  const selectedCellFsrs = useMemo(() => {
+    if (!selectedCell) return null;
+    const states = Object.values(reviewStates).filter(
+      (s) =>
+        s.module === selectedCell.module &&
+        s.discipline === selectedCell.discipline
+    );
+    const dueCount = cards.filter(
+      (c) =>
+        c.module === selectedCell.module &&
+        c.discipline === selectedCell.discipline &&
+        c.due
+    ).length;
+    const meanStability =
+      states.length > 0
+        ? (
+            states.reduce((sum, s) => sum + (s.stability || 0), 0) / states.length
+          ).toFixed(1)
+        : null;
+    return { dueCount, meanStability };
+  }, [selectedCell, reviewStates, cards]);
+
+  const handleDrillErrorTag = (tag: ErrorTag) => {
+    if (!onDrillCards) return;
+    const taggedCardIds = new Set<string>();
+    for (const att of attempts) {
+      if (att.errorTags.includes(tag)) taggedCardIds.add(att.cardId);
+    }
+    for (const st of Object.values(reviewStates)) {
+      if (st.errorTags.includes(tag)) taggedCardIds.add(st.itemId);
+    }
+    const matched = cards.filter((c) => taggedCardIds.has(c.id));
+    if (matched.length > 0) {
+      onDrillCards(`Fix "${tag}" (${matched.length})`, matched);
+    }
+  };
+
+  const handleDrillWeakCards = () => {
+    if (!onDrillCards || fsrsSummary.weakestCards.length === 0) return;
+    onDrillCards(
+      `FSRS Weak-Spot Drill (${fsrsSummary.weakestCards.length})`,
+      fsrsSummary.weakestCards.map((w) => w.card)
+    );
+  };
+
   const cellStyle = (pct: number | null) => {
     if (pct === null) {
       return 'bg-[#F6FAFF] dark:bg-[#0E1B30] text-[#5C799B]/60 dark:text-[#96B2D6]/45 border-[#D7E3F4] dark:border-[#26416B]';
     }
-    if (pct < 60) {
-      return 'mc-pill-blush';
-    }
-    if (pct < 80) {
-      return 'mc-pill-peach';
-    }
+    if (pct < 60) return 'mc-pill-blush';
+    if (pct < 80) return 'mc-pill-peach';
     return 'mc-pill-sage';
   };
+
+  const streakDaysDisplay =
+    consecutiveStreakDays ?? streakHistory.filter((d) => d.active).length;
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
-          Analytics
+          Analytics &amp; FSRS Memory
         </h1>
         <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
-          Spot weak Module × Discipline intersections early and eliminate recurring error habits.
+          Adaptive FSRS retention tracking, Module × Discipline heatmap, error habits, and instant weak-spot drills.
         </p>
       </div>
+
+      {/* FSRS Adaptive Memory Strip */}
+      <section
+        aria-label="FSRS memory metrics"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3.5"
+      >
+        <div className="rounded-2xl mc-card p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+            <span>Avg Retrievability</span>
+            <Brain className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+          </div>
+          <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+            {fsrsSummary.avgRetrievabilityPercent}%
+          </div>
+          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+            Target retention 90%
+          </p>
+        </div>
+
+        <div className="rounded-2xl mc-card p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+            <span>Mean Stability</span>
+            <Clock className="w-4 h-4 text-[#266042] dark:text-[#8BE2B6]" />
+          </div>
+          <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+            {fsrsSummary.meanStabilityDays}d
+          </div>
+          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6] tabular-nums">
+            {fsrsSummary.trackedCount} tracked ({fsrsSummary.reviewCount} review ·{' '}
+            {fsrsSummary.learningCount + fsrsSummary.relearningCount} learning)
+          </p>
+        </div>
+
+        <div className="rounded-2xl mc-card p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+            <span>FSRS Due Queue</span>
+            <Target className="w-4 h-4 text-[#5B3E9E] dark:text-[#CBB9FF]" />
+          </div>
+          <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+            {fsrsSummary.dueCount}
+          </div>
+          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+            Due or &lt;90% recall
+          </p>
+        </div>
+
+        <div className="rounded-2xl mc-card p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+            <span>Overconfident Misses</span>
+            <AlertTriangle className="w-4 h-4 text-[#9C365C] dark:text-[#F9ADC7]" />
+          </div>
+          <div className="text-2xl font-bold font-mono text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
+            {fsrsSummary.overconfidentMissCount}
+          </div>
+          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+            Rated Solid, scored &lt;70%
+          </p>
+        </div>
+      </section>
 
       {/* Section 1: Module x Discipline Mastery Heatmap */}
       <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-5">
@@ -91,7 +225,7 @@ export default function AnalyticsTab({
               Module × Discipline Mastery Heatmap
             </h2>
             <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
-              Tap any active cell to inspect mastery and launch an Instant Drill.
+              Tap any active cell to inspect FSRS stability and launch an Instant Drill.
             </p>
           </div>
 
@@ -101,7 +235,9 @@ export default function AnalyticsTab({
               value={semesterFilter}
               onChange={(e) =>
                 setSemesterFilter(
-                  e.target.value === 'ALL' ? 'ALL' : (Number(e.target.value) as SemesterId)
+                  e.target.value === 'ALL'
+                    ? 'ALL'
+                    : (Number(e.target.value) as SemesterId)
                 )
               }
               className="h-9 px-3 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
@@ -212,7 +348,11 @@ export default function AnalyticsTab({
                 {selectedCell.module} · {selectedCell.discipline} ({selectedCell.masteryPercent}% mastery)
               </p>
               <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2] tabular-nums">
-                {selectedCell.cardCount} active-recall {selectedCell.cardCount === 1 ? 'card' : 'cards'} ready for targeted revision.
+                {selectedCell.cardCount} active-recall {selectedCell.cardCount === 1 ? 'card' : 'cards'}
+                {selectedCellFsrs ? ` · ${selectedCellFsrs.dueCount} due` : ''}
+                {selectedCellFsrs?.meanStability
+                  ? ` · ${selectedCellFsrs.meanStability}d mean stability`
+                  : ''}
               </p>
             </div>
             <button
@@ -229,6 +369,92 @@ export default function AnalyticsTab({
         )}
       </section>
 
+      {/* Instant Weak-Spot Drills (FSRS Priority) */}
+      {(fsrsSummary.weakestCards.length > 0 || weakModuleDisciplines.length > 0) && (
+        <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+                Instant Weak-Spot Drills
+              </h2>
+              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+                Cards with lowest FSRS retrievability, high difficulty, or overconfident misses.
+              </p>
+            </div>
+
+            {fsrsSummary.weakestCards.length > 0 && onDrillCards && (
+              <button
+                type="button"
+                onClick={handleDrillWeakCards}
+                className="min-h-[40px] px-4 py-2 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer self-start sm:self-auto"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                Drill Top {fsrsSummary.weakestCards.length} Weak Spots
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {fsrsSummary.weakestCards.slice(0, 4).map(({ card, state, retrievabilityPercent }) => (
+              <div
+                key={card.id}
+                className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                    <span className="px-2 py-0.5 rounded-md mc-pill-sky font-semibold">
+                      {card.module} · {card.discipline}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-md font-semibold ${
+                        state.overconfidentMiss ? 'mc-pill-blush' : 'mc-pill-peach'
+                      }`}
+                    >
+                      {state.overconfidentMiss ? 'Overconfident Miss' : `R: ${retrievabilityPercent}%`}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] truncate">
+                    {card.title}
+                  </p>
+                </div>
+                {onDrillCards && (
+                  <button
+                    type="button"
+                    onClick={() => onDrillCards(`Weak Spot · ${card.title}`, [card])}
+                    className="min-h-[36px] px-3 rounded-xl mc-pill-blush text-xs font-semibold shrink-0 inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    Drill
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {weakModuleDisciplines.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+                Weakest Intersections:
+              </span>
+              {weakModuleDisciplines.map((wd) => (
+                <button
+                  key={`${wd.module}:${wd.discipline}`}
+                  type="button"
+                  onClick={() => onInstantDrill(wd.module, wd.discipline)}
+                  className="px-3 py-1.5 rounded-xl mc-pill-peach text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:brightness-95"
+                >
+                  <span>
+                    {wd.module} · {wd.discipline} ({wd.avgRetrievabilityPercent}% R)
+                  </span>
+                  <Play className="w-3 h-3 fill-current" />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Section 2: Error-Tag Breakdown + 7-Day Study Streak */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Error-Tag Breakdown Bar Chart */}
@@ -238,7 +464,7 @@ export default function AnalyticsTab({
               Error-Tag Breakdown
             </h2>
             <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
-              Why marks were dropped across recent active-recall sessions.
+              Why marks were dropped across recent active-recall sessions. Tap any tag to drill those cards.
             </p>
           </div>
 
@@ -252,9 +478,15 @@ export default function AnalyticsTab({
                 'bg-[#D98A3C] dark:bg-[#F8C982]',
               ];
               return (
-                <div key={item.tag} className="space-y-1.5">
+                <button
+                  key={item.tag}
+                  type="button"
+                  disabled={item.count === 0 || !onDrillCards}
+                  onClick={() => handleDrillErrorTag(item.tag)}
+                  className="w-full text-left space-y-1.5 cursor-pointer disabled:cursor-default group"
+                >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                    <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#82B8FF] transition-colors">
                       {item.tag}
                     </span>
                     <span className="font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
@@ -267,7 +499,7 @@ export default function AnalyticsTab({
                       style={{ width: `${item.count === 0 ? 0 : widthPct}%` }}
                     />
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -286,7 +518,7 @@ export default function AnalyticsTab({
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl mc-pill-peach text-xs font-bold tabular-nums">
               <Flame className="w-4 h-4" />
-              {streakHistory.filter((d) => d.active).length}d streak
+              {streakDaysDisplay}d streak
             </span>
           </div>
 

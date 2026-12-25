@@ -7,7 +7,9 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "start": "node server.js",
+    "test": "tsx --test src/utils/studyLogic.test.ts src/utils/milestone3.test.ts src/utils/fsrs.test.ts src/utils/milestone4.test.ts",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

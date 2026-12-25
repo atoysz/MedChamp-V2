@@ -16,6 +16,7 @@ import {
   Lightbulb,
   Pencil,
   RotateCcw,
+  Sparkles,
   StickyNote,
   X,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ import type {
   ErrorTag,
   StudyCard,
 } from '../types/medchamp';
+import { runAiSeqGrade } from '../utils/aiClient';
 import {
   calculateMtfScore,
   evaluateClashClues,
@@ -46,6 +48,8 @@ interface StudyRunnerProps {
     confidence: ConfidenceLevel;
     errorTags: ErrorTag[];
     scoreRatio: number;
+    mtfNetScore?: number;
+    missedSubItems?: string[];
   }) => void;
   onToggleFlag: (cardId: string) => void;
   onSaveMnemonic: (cardId: string, note: string) => void;
@@ -97,6 +101,10 @@ export default function StudyRunner({
   const [sbaqPick, setSbaqPick] = useState<string | null>(null);
   const [seqText, setSeqText] = useState('');
   const [seqOverrides, setSeqOverrides] = useState<Record<string, boolean>>({});
+  const [seqAiBusy, setSeqAiBusy] = useState(false);
+  const [seqAiFeedback, setSeqAiFeedback] = useState<Record<number, string>>({});
+  const [seqAiMissingStep, setSeqAiMissingStep] = useState<string | null>(null);
+  const [seqAiError, setSeqAiError] = useState<string | null>(null);
   const [selectedPinId, setSelectedPinId] = useState<string | null>(null);
   const [ospeAnswers, setOspeAnswers] = useState<Record<string, string>>({});
   const [ospeOverrides, setOspeOverrides] = useState<Record<string, boolean>>({});
@@ -141,6 +149,10 @@ export default function StudyRunner({
     setSbaqPick(null);
     setSeqText('');
     setSeqOverrides({});
+    setSeqAiBusy(false);
+    setSeqAiFeedback({});
+    setSeqAiMissingStep(null);
+    setSeqAiError(null);
     setSelectedPinId(
       currentCard.format === 'OSPE' && currentCard.pins.length > 0
         ? currentCard.pins[0].id
@@ -249,16 +261,66 @@ export default function StudyRunner({
     );
   };
 
+  const handleAiSeqCheck = async () => {
+    if (!currentCard || currentCard.format !== 'SEQ' || !seqText.trim()) return;
+    setSeqAiBusy(true);
+    setSeqAiError(null);
+    try {
+      const res = await runAiSeqGrade({
+        stem: currentCard.prompt,
+        answerText: seqText,
+        rubric: currentCard.rubric,
+      });
+      const nextOverrides: Record<string, boolean> = { ...seqOverrides };
+      const nextFeedback: Record<number, string> = {};
+      for (const item of res.results) {
+        const pt = currentCard.rubric[item.index];
+        if (pt) {
+          nextOverrides[pt.id] = Boolean(item.hit);
+          if (item.feedback) nextFeedback[item.index] = item.feedback;
+        }
+      }
+      setSeqOverrides(nextOverrides);
+      setSeqAiFeedback(nextFeedback);
+      setSeqAiMissingStep(res.missingStep || null);
+      setRevealed(true);
+    } catch (err) {
+      setSeqAiError(
+        err instanceof Error
+          ? err.message
+          : 'AI Rubric Check unavailable — local keyword grading remains active.'
+      );
+    } finally {
+      setSeqAiBusy(false);
+    }
+  };
+
   const handleCommitAndNext = (chosenConfidence?: ConfidenceLevel) => {
     if (!currentCard) return;
     const finalConfidence = chosenConfidence ?? confidence ?? 'Solid';
     const ratio = computeCurrentRatio();
+
+    let missedSubItems: string[] = [];
+    if (currentCard.format === 'MTF') {
+      missedSubItems = currentCard.statements
+        .filter((s) => {
+          const pick = mtfAnswers[s.id] ?? 'abstain';
+          return pick !== 'abstain' && (pick === 'true') !== s.isTrue;
+        })
+        .map((s, idx) => s.label ?? String.fromCharCode(65 + idx));
+    } else if (currentCard.format === 'SEQ' && seqEval) {
+      missedSubItems = seqEval.missedIds;
+    } else if (currentCard.format === 'OSPE' && ospeEval) {
+      missedSubItems = ospeEval.missedIds;
+    }
 
     onRecordAttempt({
       card: currentCard,
       confidence: finalConfidence,
       errorTags: selectedTags,
       scoreRatio: ratio,
+      mtfNetScore: currentCard.format === 'MTF' ? (mtfScore?.netScore ?? 0) : 0,
+      missedSubItems,
     });
 
     setSessionScores((prev) => [...prev, ratio]);
@@ -958,7 +1020,18 @@ export default function StudyRunner({
                         <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
                           {revealed ? 'Mark-by-Mark Examiner Breakdown' : 'Live Rubric Point Tracker'}
                         </span>
-                        <div className="flex items-center gap-2 text-xs font-mono font-semibold tabular-nums">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold tabular-nums">
+                          {seqText.trim().length > 0 && (
+                            <button
+                              type="button"
+                              disabled={seqAiBusy}
+                              onClick={() => void handleAiSeqCheck()}
+                              className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            >
+                              <Sparkles className="w-3 h-3" />
+                              {seqAiBusy ? 'Checking...' : 'AI Rubric Check'}
+                            </button>
+                          )}
                           <span className="text-[#266042] dark:text-[#8BE2B6]">
                             {seqEval.earnedMarks}/{seqEval.totalMarks} marks earned
                           </span>
@@ -969,6 +1042,17 @@ export default function StudyRunner({
                           )}
                         </div>
                       </div>
+
+                      {seqAiError && (
+                        <p className="text-xs text-[#9C365C] dark:text-[#F9ADC7]">
+                          {seqAiError}
+                        </p>
+                      )}
+                      {seqAiMissingStep && (
+                        <div className="rounded-xl mc-pill-peach p-2.5 text-xs">
+                          <strong>AI Missing Concept:</strong> {seqAiMissingStep}
+                        </div>
+                      )}
 
                       <ul className="space-y-2.5">
                         {seqEval.points.map((pt, ptIdx) => (
@@ -1015,6 +1099,7 @@ export default function StudyRunner({
                                   </span>
                                   {revealed && (
                                     <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
+                                      {seqAiFeedback[ptIdx] ? `AI: ${seqAiFeedback[ptIdx]} · ` : ''}
                                       {pt.feedback}
                                     </span>
                                   )}

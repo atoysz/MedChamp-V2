@@ -1,4 +1,5 @@
 import type { OspeDiagramId, OspePin } from '../types/medchamp';
+import { useResolvedOspeImage } from '../utils/ospeImageStorage';
 import { OSPE_DIAGRAM_TITLES, OspeSvgGraphic } from './ospeSvgs';
 
 interface OspeDiagramProps {
@@ -22,6 +23,7 @@ export default function OspeDiagram({
 }: OspeDiagramProps) {
   const selectedPin = pins.find((p) => p.id === selectedPinId) ?? null;
   const headerTitle = stationCaption || OSPE_DIAGRAM_TITLES[diagramType] || 'OSPE Station';
+  const resolvedImageUrl = useResolvedOspeImage(imageUrl);
 
   return (
     <div className="space-y-3">
@@ -39,9 +41,9 @@ export default function OspeDiagram({
 
         {/* Interactive Image / SVG Canvas with Overlaid Accessible Pin Buttons */}
         <div className="relative w-full aspect-[4/3] max-h-[320px] mx-auto flex items-center justify-center p-2">
-          {imageUrl ? (
+          {resolvedImageUrl ? (
             <img
-              src={imageUrl}
+              src={resolvedImageUrl}
               alt={headerTitle}
               className="w-full h-full object-contain rounded-xl"
             />

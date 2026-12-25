@@ -6,6 +6,7 @@ import type {
   StudyCard,
   VerificationStatus,
 } from '../types/medchamp';
+import { storeOspeImage } from '../utils/ospeImageStorage';
 import { validateCardFormat } from '../utils/studyLogic';
 import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
 
@@ -13,34 +14,6 @@ interface InlineCardEditorProps {
   card: StudyCard;
   onSave: (updated: StudyCard) => void;
   onClose: () => void;
-}
-
-function compressImageToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const maxDim = 1024;
-        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(String(reader.result));
-          return;
-        }
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const webp = canvas.toDataURL('image/webp', 0.82);
-        resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.82));
-      };
-      img.onerror = reject;
-      img.src = String(reader.result);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 }
 
 export default function InlineCardEditor({
@@ -65,12 +38,12 @@ export default function InlineCardEditor({
     const file = e.target.files?.[0];
     if (!file || draft.format !== 'OSPE') return;
     try {
-      const dataUrl = await compressImageToDataUrl(file);
+      const stored = await storeOspeImage(file);
       setDraft({
         ...draft,
         diagramType: 'custom-image',
         mediaKind: 'uploaded_image',
-        imageUrl: dataUrl,
+        imageUrl: stored.imageUrl,
       });
     } catch {
       setErrors(['Failed to process uploaded image.']);

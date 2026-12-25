@@ -52,6 +52,9 @@ interface LibraryTabProps {
   clonedPackIds: string[];
   deletedSeedCount?: number;
   incomingSharedPack?: CohortPack | null;
+  isDeckAdmin?: boolean;
+  onSaveSharedCard?: (card: StudyCard) => void;
+  onDeleteSharedCard?: (cardId: string) => void;
   onDismissIncomingPack?: () => void;
   onPreviewSharedPack?: (pack: CohortPack) => void;
   onPublishCohortPack?: (pack: CohortPack) => void;
@@ -80,6 +83,9 @@ export default function LibraryTab({
   clonedPackIds,
   deletedSeedCount = 0,
   incomingSharedPack = null,
+  isDeckAdmin = false,
+  onSaveSharedCard,
+  onDeleteSharedCard,
   onDismissIncomingPack,
   onPreviewSharedPack,
   onPublishCohortPack,
@@ -956,6 +962,11 @@ export default function LibraryTab({
                                       Flagged
                                     </span>
                                   )}
+                                  {card.isShared && (
+                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold mc-pill-sky">
+                                      Shared Bank
+                                    </span>
+                                  )}
                                 </div>
                                 <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
                                   {card.title}
@@ -963,6 +974,32 @@ export default function LibraryTab({
                               </div>
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0">
+                              {isDeckAdmin && onSaveSharedCard && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onSaveSharedCard(card);
+                                    setLibraryBanner(`Published "${card.title}" to sharedItems.`);
+                                  }}
+                                  className="min-h-[36px] px-2.5 rounded-xl mc-pill-peach text-[11px] font-semibold cursor-pointer"
+                                  title="Deck Admin: publish to sharedItems"
+                                >
+                                  {card.isShared ? 'Update Shared' : 'Share'}
+                                </button>
+                              )}
+                              {isDeckAdmin && card.isShared && onDeleteSharedCard && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onDeleteSharedCard(card.id);
+                                    setLibraryBanner(`Removed "${card.title}" from sharedItems.`);
+                                  }}
+                                  aria-label={`Remove shared ${card.title}`}
+                                  className="min-h-[36px] min-w-[36px] rounded-xl mc-pill-blush flex items-center justify-center cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
                               {onUpdateCard && (
                                 <button
                                   type="button"

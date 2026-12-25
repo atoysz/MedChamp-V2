@@ -11,6 +11,10 @@ import type {
   OspeSubQuestion,
 } from '../../types/medchamp';
 import { renderPdfPageToDataUrl } from '../../utils/pdfExtractor';
+import {
+  storeOspeImage,
+  useResolvedOspeImage,
+} from '../../utils/ospeImageStorage';
 import { validateCardFormat } from '../../utils/studyLogic';
 import { OSPE_DIAGRAM_TITLES, OspeSvgGraphic } from '../ospeSvgs';
 
@@ -22,38 +26,6 @@ interface SlideToOspeBuilderProps {
   pdfPageCount?: number;
   allowBuiltInDiagrams?: boolean;
   onSaveOspe: (card: OspeCard) => void;
-}
-
-function compressImageToWebp(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const maxDim = 1024;
-        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(String(reader.result));
-          return;
-        }
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const webp = canvas.toDataURL('image/webp', 0.82);
-        resolve(
-          webp.startsWith('data:image/webp')
-            ? webp
-            : canvas.toDataURL('image/jpeg', 0.8)
-        );
-      };
-      img.onerror = reject;
-      img.src = String(reader.result);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 }
 
 export default function SlideToOspeBuilder({
@@ -74,6 +46,8 @@ export default function SlideToOspeBuilder({
     allowBuiltInDiagrams ? 'kidney_ureter' : 'custom-image'
   );
   const [imageUrl, setImageUrl] = useState<string>('');
+  const [imageMeta, setImageMeta] = useState<string | null>(null);
+  const resolvedPreviewUrl = useResolvedOspeImage(imageUrl);
   const [stationPrompt, setStationPrompt] = useState(
     'Identify the pinned structures and answer the station questions below.'
   );
@@ -110,8 +84,12 @@ export default function SlideToOspeBuilder({
     setError(null);
     setRenderingSlide(true);
     try {
-      const url = await renderPdfPageToDataUrl(pdfFile, slidePage);
-      setImageUrl(url);
+      const rawUrl = await renderPdfPageToDataUrl(pdfFile, slidePage);
+      const stored = await storeOspeImage(rawUrl);
+      setImageUrl(stored.imageUrl);
+      setImageMeta(
+        `WebP · ${Math.max(1, Math.round(stored.sizeBytes / 1024))} KB · External storage ready`
+      );
       setDiagramType('custom-image');
       if (!title.trim()) {
         setTitle(`${lectureTitle} — Slide ${slidePage} OSPE`);
@@ -130,8 +108,11 @@ export default function SlideToOspeBuilder({
     if (!file) return;
     setError(null);
     try {
-      const url = await compressImageToWebp(file);
-      setImageUrl(url);
+      const stored = await storeOspeImage(file);
+      setImageUrl(stored.imageUrl);
+      setImageMeta(
+        `WebP · ${Math.max(1, Math.round(stored.sizeBytes / 1024))} KB · External storage ready`
+      );
       setDiagramType('custom-image');
     } catch {
       setError('Failed to process uploaded image.');
@@ -283,10 +264,17 @@ export default function SlideToOspeBuilder({
         {/* Interactive Click-to-Pin Canvas */}
         {(imageUrl || diagramType !== 'custom-image') && (
           <div className="space-y-2">
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#4F86E8]" />
-              Click anywhere on the image below to place a new pin.
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#4F86E8]" />
+                Click anywhere on the image below to place a new pin.
+              </p>
+              {imageMeta && (
+                <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full mc-pill-sage">
+                  {imageMeta}
+                </span>
+              )}
+            </div>
             <div
               onClick={handleCanvasClick}
               role="button"
@@ -303,9 +291,9 @@ export default function SlideToOspeBuilder({
               }}
               className="relative w-full max-w-xl aspect-[4/3] mx-auto rounded-2xl bg-white dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden cursor-crosshair select-none flex items-center justify-center p-2"
             >
-              {diagramType === 'custom-image' && imageUrl ? (
+              {diagramType === 'custom-image' && resolvedPreviewUrl ? (
                 <img
-                  src={imageUrl}
+                  src={resolvedPreviewUrl}
                   alt="OSPE slide preview"
                   className="w-full h-full object-contain pointer-events-none"
                 />

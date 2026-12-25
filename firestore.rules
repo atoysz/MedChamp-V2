@@ -1,0 +1,356 @@
+rules_version = '2';
+
+// ============================================================================
+// Assumed Data Model (MedChamp V2 — 100% Backward-Compatible with V1)
+// ============================================================================
+// 1. Collection studyItems (ID: custom_{ts}_{rand})
+//    Required fields: ownerId (string 1..128, immutable), itemType (enum mtf|sbaq|seq|ospe|clash|flashcard),
+//    module (10-module enum), discipline (7-discipline enum), lecture (string <=140),
+//    sourceTag (string <=80), highYieldCount (int 1..20), verificationStatus (enum verified|ai_draft|unverified),
+//    title (string 1..220), payloadJson (string 2..24000), createdAt (int ms, immutable), updatedAt (int ms).
+// 2. Collection reviewStates (ID: {uid}_{itemId})
+//    Required V1 fields: ownerId (string 1..128, immutable), itemId (string 1..140, immutable),
+//    module (10-module enum), discipline (7-discipline enum), lecture (string <=140),
+//    itemType (6-type enum), confidence (enum blanked|shaky|solid),
+//    errorTag (enum none|memory_gap|confused_two|misread_stem|trap_wording),
+//    overconfidentMiss (bool), lastScore (number 0..100), mtfNetScore (number -10..10),
+//    attempts (int 1..10000), correctCount (int 0..attempts), intervalDays (number 0..365),
+//    nextReviewAt (int ms), lastReviewedAt (int ms), missedSubItemsJson (string 2..4000).
+//    Optional V2 FSRS fields: stability (number 0..3650), difficulty (number 1..10),
+//    reps (int 0..10000), lapses (int 0..10000), fsrsState (enum new|learning|review|relearning),
+//    retrievability (number 0..1), errorTagsJson (string 2..600).
+// 3. Collection cohortPacks (ID: pack_{ts}_{rand})
+//    Required fields: ownerId (string 1..128, immutable), authorName (string 1..80, no email fallback),
+//    title (string 1..160), description (string <=500), module (10-module enum or MIXED),
+//    discipline (7-discipline enum or MIXED), isPublic (bool),
+//    shareCode (string 1..32, pattern ^[A-Z0-9-]+$), itemCount (int 1..200),
+//    itemsJson (string 2..120000), createdAt (int ms, immutable), updatedAt (int ms).
+// 4. Collection cardAnnotations (ID: {uid}_{itemId})
+//    Required fields: ownerId (string 1..128, immutable), itemId (string 1..140, immutable),
+//    isFlagged (bool), mnemonic (string <=600), updatedAt (int ms).
+// 5. Collection dailyActivity (ID: {uid}_{YYYY-MM-DD})
+//    Required fields: ownerId (string 1..128, immutable), dateKey (string 10, pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$, immutable),
+//    cardsReviewed (int 0..2000), scoreSum (number 0..200000, <= cardsReviewed*100),
+//    mtfAttempts (int 0..2000, <= cardsReviewed), mtfNetSum (number -20000..20000), updatedAt (int ms).
+// 6. Collection sharedItems (ID: shared_{ts}_{rand} or seed_* override, length 1..140)
+//    Required fields: identical to StudyItem — ownerId (string 1..128, immutable),
+//    itemType (enum mtf|sbaq|seq|ospe|clash|flashcard), module (10-module enum),
+//    discipline (7-discipline enum), lecture (string <=140), sourceTag (string <=80),
+//    highYieldCount (int 1..20), verificationStatus (enum verified|ai_draft|unverified),
+//    title (string 1..220), payloadJson (string 2..24000), createdAt (int ms, immutable), updatedAt (int ms).
+// 7. Collection ospeMedia (ID: {mediaId}) — V2 external cloud fallback for compressed WebP/JPEG OSPE images
+//    Required fields: ownerId (string 1..128, immutable), mimeType (enum image/webp|image/jpeg),
+//    dataUrl (string 20..600000), sizeBytes (int 1..500000), width (int 1..4096),
+//    height (int 1..4096), isPublic (bool), createdAt (int ms, immutable).
+// 8. Collection aiExplanationCache (ID: {cacheId}) — server.js Firebase Admin SDK only
+// 9. Collection aiUsageLimits (ID: {usageId}) — server.js Firebase Admin SDK writes, owner get-only
+// 10. Collection subscriptions (ID: {uid}) — future DuitNow QR / FPX schema hook, owner get-only
+//
+// Access Matrix:
+// - studyItems: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid)
+// - reviewStates: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid, ID == uid + '_' + itemId)
+// - cohortPacks: get/list -> authenticated owner OR isPublic == true (?pack=<id> & Batch Deck Hub);
+//                create/update/delete -> owner only
+// - cardAnnotations: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid, ID == uid + '_' + itemId)
+// - dailyActivity: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid, ID == uid + '_' + dateKey)
+// - sharedItems: get/list -> any non-anonymous authenticated user (isAuthenticated());
+//                create/update/delete -> verified Deck Admin only (isDeckAdmin(): email_verified == true && email == 'adamummi12@gmail.com')
+// - ospeMedia: get -> authenticated owner OR isPublic == true;
+//              list/create/update/delete -> non-anonymous owner only
+// - aiExplanationCache: read/write -> denied (Admin SDK only)
+// - aiUsageLimits: get -> non-anonymous owner only; list/write -> denied (Admin SDK only)
+// - subscriptions: get -> non-anonymous user where uid == request.auth.uid; list/write -> denied
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isDeckAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'adamummi12@gmail.com';
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidModule(m) {
+      return m in ['MSK', 'CVS', 'RESPI', 'URS', 'CNS', 'GIT', 'HNL', 'REPRO', 'ENDOCRINE', 'ICD'];
+    }
+
+    function isValidDiscipline(d) {
+      return d in ['ANA', 'PHY', 'PAT', 'PHM', 'BMM', 'MMP', 'PH'];
+    }
+
+    function isValidItemType(t) {
+      return t in ['mtf', 'sbaq', 'seq', 'ospe', 'clash', 'flashcard'];
+    }
+
+    function isValidEpochMs(ts) {
+      return ts is int && ts > 0 && ts <= request.time.toMillis() + 300000;
+    }
+
+    function isValidStudyItem(data) {
+      return hasRequiredFields([
+          'ownerId', 'itemType', 'module', 'discipline', 'lecture', 'sourceTag',
+          'highYieldCount', 'verificationStatus', 'title', 'payloadJson', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'itemType', 'module', 'discipline', 'lecture', 'sourceTag',
+          'highYieldCount', 'verificationStatus', 'title', 'payloadJson', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && isValidItemType(data.itemType)
+        && isValidModule(data.module)
+        && isValidDiscipline(data.discipline)
+        && data.lecture is string && data.lecture.size() <= 140
+        && data.sourceTag is string && data.sourceTag.size() <= 80
+        && data.highYieldCount is int && data.highYieldCount >= 1 && data.highYieldCount <= 20
+        && data.verificationStatus in ['verified', 'ai_draft', 'unverified']
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 220
+        && data.payloadJson is string && data.payloadJson.size() >= 2 && data.payloadJson.size() <= 24000
+        && isValidEpochMs(data.createdAt)
+        && isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidReviewState(data) {
+      return hasRequiredFields([
+          'ownerId', 'itemId', 'module', 'discipline', 'lecture', 'itemType',
+          'confidence', 'errorTag', 'overconfidentMiss', 'lastScore', 'mtfNetScore',
+          'attempts', 'correctCount', 'intervalDays', 'nextReviewAt', 'lastReviewedAt',
+          'missedSubItemsJson'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'itemId', 'module', 'discipline', 'lecture', 'itemType',
+          'confidence', 'errorTag', 'overconfidentMiss', 'lastScore', 'mtfNetScore',
+          'attempts', 'correctCount', 'intervalDays', 'nextReviewAt', 'lastReviewedAt',
+          'missedSubItemsJson',
+          'stability', 'difficulty', 'reps', 'lapses', 'fsrsState', 'retrievability', 'errorTagsJson'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.itemId is string && data.itemId.size() > 0 && data.itemId.size() <= 140
+        && isValidModule(data.module)
+        && isValidDiscipline(data.discipline)
+        && data.lecture is string && data.lecture.size() <= 140
+        && isValidItemType(data.itemType)
+        && data.confidence in ['blanked', 'shaky', 'solid']
+        && data.errorTag in ['none', 'memory_gap', 'confused_two', 'misread_stem', 'trap_wording']
+        && data.overconfidentMiss is bool
+        && data.lastScore is number && data.lastScore >= 0 && data.lastScore <= 100
+        && data.mtfNetScore is number && data.mtfNetScore >= -10 && data.mtfNetScore <= 10
+        && data.attempts is int && data.attempts >= 1 && data.attempts <= 10000
+        && data.correctCount is int && data.correctCount >= 0 && data.correctCount <= data.attempts
+        && data.intervalDays is number && data.intervalDays >= 0 && data.intervalDays <= 365
+        && isValidEpochMs(data.lastReviewedAt)
+        && data.nextReviewAt is int
+        && data.nextReviewAt >= data.lastReviewedAt
+        && data.nextReviewAt <= data.lastReviewedAt + 31708800000
+        && data.missedSubItemsJson is string && data.missedSubItemsJson.size() >= 2 && data.missedSubItemsJson.size() <= 4000
+        && (!('stability' in data) || (data.stability is number && data.stability >= 0 && data.stability <= 3650))
+        && (!('difficulty' in data) || (data.difficulty is number && data.difficulty >= 1 && data.difficulty <= 10))
+        && (!('reps' in data) || (data.reps is int && data.reps >= 0 && data.reps <= 10000))
+        && (!('lapses' in data) || (data.lapses is int && data.lapses >= 0 && data.lapses <= 10000))
+        && (!('fsrsState' in data) || (data.fsrsState in ['new', 'learning', 'review', 'relearning']))
+        && (!('retrievability' in data) || (data.retrievability is number && data.retrievability >= 0 && data.retrievability <= 1))
+        && (!('errorTagsJson' in data) || (data.errorTagsJson is string && data.errorTagsJson.size() >= 2 && data.errorTagsJson.size() <= 600));
+    }
+
+    function isValidCohortPack(data) {
+      return hasRequiredFields([
+          'ownerId', 'authorName', 'title', 'description', 'module', 'discipline',
+          'isPublic', 'shareCode', 'itemCount', 'itemsJson', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'authorName', 'title', 'description', 'module', 'discipline',
+          'isPublic', 'shareCode', 'itemCount', 'itemsJson', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.authorName is string && data.authorName.size() > 0 && data.authorName.size() <= 80
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+        && data.description is string && data.description.size() <= 500
+        && (isValidModule(data.module) || data.module == 'MIXED')
+        && (isValidDiscipline(data.discipline) || data.discipline == 'MIXED')
+        && data.isPublic is bool
+        && data.shareCode is string && data.shareCode.size() > 0 && data.shareCode.size() <= 32
+        && data.shareCode.matches('^[A-Z0-9-]+$')
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 200
+        && data.itemsJson is string && data.itemsJson.size() >= 2 && data.itemsJson.size() <= 120000
+        && isValidEpochMs(data.createdAt)
+        && isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidCardAnnotation(data) {
+      return hasRequiredFields(['ownerId', 'itemId', 'isFlagged', 'mnemonic', 'updatedAt'])
+        && hasOnlyAllowedFields(['ownerId', 'itemId', 'isFlagged', 'mnemonic', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.itemId is string && data.itemId.size() > 0 && data.itemId.size() <= 140
+        && data.isFlagged is bool
+        && data.mnemonic is string && data.mnemonic.size() <= 600
+        && isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidDailyActivity(data) {
+      return hasRequiredFields([
+          'ownerId', 'dateKey', 'cardsReviewed', 'scoreSum',
+          'mtfAttempts', 'mtfNetSum', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'dateKey', 'cardsReviewed', 'scoreSum',
+          'mtfAttempts', 'mtfNetSum', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.dateKey is string && data.dateKey.size() == 10
+        && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.cardsReviewed is int && data.cardsReviewed >= 0 && data.cardsReviewed <= 2000
+        && data.scoreSum is number && data.scoreSum >= 0 && data.scoreSum <= 200000
+        && data.scoreSum <= data.cardsReviewed * 100
+        && data.mtfAttempts is int && data.mtfAttempts >= 0 && data.mtfAttempts <= 2000
+        && data.mtfAttempts <= data.cardsReviewed
+        && data.mtfNetSum is number && data.mtfNetSum >= -20000 && data.mtfNetSum <= 20000
+        && isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidOspeMedia(data) {
+      return hasRequiredFields([
+          'ownerId', 'mimeType', 'dataUrl', 'sizeBytes',
+          'width', 'height', 'isPublic', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'mimeType', 'dataUrl', 'sizeBytes',
+          'width', 'height', 'isPublic', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.mimeType in ['image/webp', 'image/jpeg']
+        && data.dataUrl is string && data.dataUrl.size() >= 20 && data.dataUrl.size() <= 600000
+        && data.sizeBytes is int && data.sizeBytes >= 1 && data.sizeBytes <= 500000
+        && data.width is int && data.width >= 1 && data.width <= 4096
+        && data.height is int && data.height >= 1 && data.height <= 4096
+        && data.isPublic is bool
+        && isValidEpochMs(data.createdAt);
+    }
+
+    match /studyItems/{itemId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidStudyItem(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidStudyItem(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /reviewStates/{stateId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && stateId == request.auth.uid + '_' + request.resource.data.itemId
+        && isValidReviewState(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && stateId == request.auth.uid + '_' + request.resource.data.itemId
+        && isValidReviewState(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'itemId']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /cohortPacks/{packId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || resource.data.isPublic == true);
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCohortPack(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidCohortPack(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /cardAnnotations/{annotId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && annotId == request.auth.uid + '_' + request.resource.data.itemId
+        && isValidCardAnnotation(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && annotId == request.auth.uid + '_' + request.resource.data.itemId
+        && isValidCardAnnotation(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'itemId']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /dailyActivity/{activityId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && activityId == request.auth.uid + '_' + request.resource.data.dateKey
+        && isValidDailyActivity(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && activityId == request.auth.uid + '_' + request.resource.data.dateKey
+        && isValidDailyActivity(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'dateKey']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /sharedItems/{itemId} {
+      allow get, list: if isAuthenticated();
+      allow create: if isDeckAdmin()
+        && itemId.size() > 0 && itemId.size() <= 140
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidStudyItem(request.resource.data);
+      allow update: if isDeckAdmin()
+        && itemId.size() > 0 && itemId.size() <= 140
+        && isValidStudyItem(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isDeckAdmin();
+    }
+
+    match /ospeMedia/{mediaId} {
+      allow get: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || resource.data.isPublic == true);
+      allow list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidOspeMedia(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidOspeMedia(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /aiExplanationCache/{cacheId} {
+      allow read, write: if false;
+    }
+
+    match /aiUsageLimits/{usageId} {
+      allow get: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow list, write: if false;
+    }
+
+    match /subscriptions/{uid} {
+      allow get: if isAuthenticated() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

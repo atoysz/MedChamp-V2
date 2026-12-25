@@ -4,11 +4,16 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { User } from 'firebase/auth';
 import {
   BarChart3,
   BookOpen,
+  Cloud,
+  CloudOff,
   Compass,
   Home,
+  LogIn,
+  LogOut,
   Moon,
   PlusCircle,
   RotateCcw,
@@ -27,12 +32,39 @@ import {
   loadModuleSeeds,
 } from './data/seeds';
 import { MODULE_MAP, makeLectureId } from './data/taxonomy';
+import {
+  isFirebaseConfigured,
+  signInWithGoogle,
+  signOutUser,
+  subscribeAuthState,
+} from './lib/firebase';
+import {
+  deleteSharedItem,
+  deleteStudyItem,
+  fetchCohortPackById,
+  isDeckAdminUser,
+  publishCohortPack as publishCohortPackRemote,
+  recordDailyActivity as recordDailyActivityRemote,
+  saveCardAnnotation as saveCardAnnotationRemote,
+  saveSharedItem,
+  saveStudyItem as saveStudyItemRemote,
+  subscribeCardAnnotations,
+  subscribeCohortPacks,
+  subscribeDailyActivity,
+  subscribePublicCohortPacks,
+  subscribeReviewStates,
+  subscribeSharedItems,
+  subscribeStudyItems,
+  syncReviewStateDoc,
+  updateStudyItem as updateStudyItemRemote,
+} from './lib/firestoreStore';
 import type {
   ActiveSession,
   AppSettings,
   CardAttempt,
   CohortPack,
   ConfidenceLevel,
+  DailyActivityRecord,
   DayStreakEntry,
   DisciplineId,
   ErrorTag,
@@ -41,12 +73,22 @@ import type {
   MockPaperConfig,
   ModuleId,
   OspeSimConfig,
+  ReviewStateRecord,
   StudyCard,
   StudyFormat,
   TabId,
   VerificationStatus,
 } from './types/medchamp';
 import { resolvePackFromSearch } from './utils/cohortPacks';
+import {
+  buildDailyActivityAndStreak,
+  formatUtcDateKey,
+  hydrateReviewStatesFromAttempts,
+  isReviewDue,
+  isReviewWeak,
+  rankDueCardsByFsrsUrgency,
+  scheduleNextFsrsReview,
+} from './utils/fsrs';
 import {
   computeDaysUntilExam,
   computeWeakLectures,
@@ -71,6 +113,8 @@ interface PersistedState {
   deletedCardIds: string[];
   cardStatusOverrides: Record<string, { due: boolean; weak: boolean }>;
   attempts: CardAttempt[];
+  reviewStates: Record<string, ReviewStateRecord>;
+  dailyActivity: Record<string, DailyActivityRecord>;
   streak: DayStreakEntry[];
   clonedPackIds: string[];
   customCohortPacks: CohortPack[];
@@ -109,6 +153,8 @@ function loadInitialState(): PersistedState {
         deletedCardIds: parsed.deletedCardIds ?? [],
         cardStatusOverrides: parsed.cardStatusOverrides ?? {},
         attempts: parsed.attempts ?? SEED_ATTEMPTS,
+        reviewStates: parsed.reviewStates ?? {},
+        dailyActivity: parsed.dailyActivity ?? {},
         streak: parsed.streak ?? SEED_STREAK,
         clonedPackIds: parsed.clonedPackIds ?? [],
         customCohortPacks: parsed.customCohortPacks ?? [],
@@ -139,6 +185,8 @@ function loadInitialState(): PersistedState {
         deletedCardIds: [],
         cardStatusOverrides: {},
         attempts: SEED_ATTEMPTS,
+        reviewStates: {},
+        dailyActivity: {},
         streak: legacy.streak ?? SEED_STREAK,
         clonedPackIds: [],
         customCohortPacks: [],
@@ -160,6 +208,8 @@ function loadInitialState(): PersistedState {
     deletedCardIds: [],
     cardStatusOverrides: {},
     attempts: SEED_ATTEMPTS,
+    reviewStates: {},
+    dailyActivity: {},
     streak: SEED_STREAK,
     clonedPackIds: [],
     customCohortPacks: [],
@@ -194,7 +244,23 @@ export default function App() {
     Record<string, { due: boolean; weak: boolean }>
   >(initial.cardStatusOverrides);
   const [attempts, setAttempts] = useState<CardAttempt[]>(initial.attempts);
+  const [reviewStates, setReviewStates] = useState<
+    Record<string, ReviewStateRecord>
+  >(() =>
+    Object.keys(initial.reviewStates).length > 0
+      ? initial.reviewStates
+      : hydrateReviewStatesFromAttempts(initial.attempts, [])
+  );
+  const [dailyActivity, setDailyActivity] = useState<
+    Record<string, DailyActivityRecord>
+  >(initial.dailyActivity);
   const [streak, setStreak] = useState<DayStreakEntry[]>(initial.streak);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authMessage, setAuthMessage] = useState<string | null>(null);
+  const [remoteStudyItems, setRemoteStudyItems] = useState<StudyCard[]>([]);
+  const [remoteSharedItems, setRemoteSharedItems] = useState<StudyCard[]>([]);
+  const [remotePublicPacks, setRemotePublicPacks] = useState<CohortPack[]>([]);
   const [clonedPackIds, setClonedPackIds] = useState<string[]>(initial.clonedPackIds);
   const [customCohortPacks, setCustomCohortPacks] = useState<CohortPack[]>(
     initial.customCohortPacks
@@ -261,17 +327,124 @@ export default function App() {
     }
   }, [settings.activeModule, settings.scopeAllModules, ensureModuleLoaded, ensureAllModulesLoaded]);
 
-  // Merge loaded seed chunks + custom cards + inline edits + due/weak status overrides
+  // Firebase Auth & 6-Collection Cloud Sync (graceful Offline Guest fallback)
+  useEffect(() => {
+    const unsub = subscribeAuthState((user) => {
+      setAuthUser(user);
+      if (!user) {
+        setRemoteStudyItems([]);
+        setRemoteSharedItems([]);
+        setRemotePublicPacks([]);
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (!authUser) return;
+    const unsubs: Array<() => void> = [];
+
+    unsubs.push(
+      subscribeStudyItems(authUser.uid, (items) => {
+        setRemoteStudyItems(items);
+      })
+    );
+    unsubs.push(
+      subscribeSharedItems((items) => {
+        setRemoteSharedItems(items);
+      })
+    );
+    unsubs.push(
+      subscribeReviewStates(authUser.uid, (remoteStates) => {
+        setReviewStates((prev) => ({ ...prev, ...remoteStates }));
+      })
+    );
+    unsubs.push(
+      subscribeCohortPacks(authUser.uid, (packs) => {
+        setCustomCohortPacks((prev) => {
+          const map = new Map(prev.map((p) => [p.id, p]));
+          for (const p of packs) map.set(p.id, p);
+          return Array.from(map.values());
+        });
+      })
+    );
+    unsubs.push(
+      subscribePublicCohortPacks((packs) => {
+        setRemotePublicPacks(packs);
+      })
+    );
+    unsubs.push(
+      subscribeCardAnnotations(authUser.uid, (annots) => {
+        const flagged: string[] = [];
+        const mnemonics: Record<string, string> = {};
+        for (const a of Object.values(annots)) {
+          if (a.isFlagged) flagged.push(a.itemId);
+          if (a.mnemonic) mnemonics[a.itemId] = a.mnemonic;
+        }
+        setFlaggedCardIds((prev) => Array.from(new Set([...prev, ...flagged])));
+        setSavedMnemonics((prev) => ({ ...prev, ...mnemonics }));
+      })
+    );
+    unsubs.push(
+      subscribeDailyActivity(authUser.uid, (remoteDaily) => {
+        setDailyActivity((prev) => ({ ...prev, ...remoteDaily }));
+      })
+    );
+
+    if (typeof window !== 'undefined') {
+      const packParam = new URLSearchParams(window.location.search).get('pack')?.trim();
+      if (packParam && packParam.startsWith('pack_')) {
+        void fetchCohortPackById(packParam).then((pack) => {
+          if (pack) setIncomingSharedPack(pack);
+        });
+      }
+    }
+
+    return () => {
+      for (const u of unsubs) u();
+    };
+  }, [authUser]);
+
+  // Merge loaded seed chunks + sharedItems (with seed_* override) + custom/remote items + FSRS due/weak state
   const cards = useMemo<StudyCard[]>(() => {
     const deletedSet = new Set(deletedCardIds);
     const seedList = Object.values(loadedSeedModules).flat().filter(Boolean) as StudyCard[];
-    const merged = [...customCards, ...seedList].filter((c) => !deletedSet.has(c.id));
+    const sharedById = new Map(remoteSharedItems.map((s) => [s.id, s]));
+    const overriddenSeeds = seedList.map((s) => sharedById.get(s.id) ?? s);
+    const extraShared = remoteSharedItems.filter((s) => !s.id.startsWith('seed_'));
+
+    const customById = new Map<string, StudyCard>();
+    for (const c of customCards) customById.set(c.id, c);
+    for (const r of remoteStudyItems) customById.set(r.id, r);
+
+    const merged = [
+      ...Array.from(customById.values()),
+      ...extraShared,
+      ...overriddenSeeds,
+    ].filter((c) => !deletedSet.has(c.id));
+
     return merged.map((c) => {
       const base = editedCards[c.id] ?? c;
+      const fsrsState = reviewStates[base.id];
       const status = cardStatusOverrides[base.id];
-      return status ? { ...base, due: status.due, weak: status.weak } : base;
+      const due = fsrsState
+        ? isReviewDue(fsrsState, base.due)
+        : (status?.due ?? base.due);
+      const weak = fsrsState
+        ? isReviewWeak(fsrsState, base.weak)
+        : (status?.weak ?? base.weak);
+      return { ...base, due, weak };
     });
-  }, [loadedSeedModules, customCards, editedCards, deletedCardIds, cardStatusOverrides]);
+  }, [
+    loadedSeedModules,
+    remoteSharedItems,
+    remoteStudyItems,
+    customCards,
+    editedCards,
+    deletedCardIds,
+    cardStatusOverrides,
+    reviewStates,
+  ]);
 
   const lectures = useMemo(
     () => buildLecturesForCards(cards, SEED_LECTURES),
@@ -298,6 +471,8 @@ export default function App() {
         deletedCardIds,
         cardStatusOverrides,
         attempts,
+        reviewStates,
+        dailyActivity,
         streak,
         clonedPackIds,
         customCohortPacks,
@@ -315,6 +490,8 @@ export default function App() {
     deletedCardIds,
     cardStatusOverrides,
     attempts,
+    reviewStates,
+    dailyActivity,
     streak,
     clonedPackIds,
     customCohortPacks,
@@ -348,8 +525,13 @@ export default function App() {
     [settings.examDate]
   );
 
-  const todayEntry = streak[streak.length - 1];
-  const streakCount = streak.filter((d) => d.active).length;
+  const { streakHistory: liveStreak, consecutiveDays: streakCount, todayReviewed } =
+    useMemo(
+      () => buildDailyActivityAndStreak(dailyActivity, streak),
+      [dailyActivity, streak]
+    );
+  const todayEntry = { cardsReviewed: todayReviewed };
+  const isDeckAdmin = useMemo(() => isDeckAdminUser(authUser), [authUser]);
 
   const applyOverrides = useCallback(
     (list: StudyCard[]) => {
@@ -426,8 +608,15 @@ export default function App() {
     const modPool = applyOverrides([
       ...customCards.filter((c) => c.module === settings.activeModule),
       ...modSeeds,
-    ]);
-    const duePool = modPool.filter((c) => c.due);
+    ]).map((c) => ({
+      ...c,
+      due: isReviewDue(reviewStates[c.id], c.due),
+      weak: isReviewWeak(reviewStates[c.id], c.weak),
+    }));
+    const duePool = rankDueCardsByFsrsUrgency(
+      modPool.filter((c) => c.due),
+      reviewStates
+    );
     const chosen = duePool.length > 0 ? duePool : modPool.slice(0, 5);
     if (chosen.length === 0) return;
     setActiveSession({
@@ -565,6 +754,8 @@ export default function App() {
     confidence: ConfidenceLevel;
     errorTags: ErrorTag[];
     scoreRatio: number;
+    mtfNetScore?: number;
+    missedSubItems?: string[];
   }) => {
     const newAttempt: CardAttempt = {
       id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -575,18 +766,57 @@ export default function App() {
       confidence: payload.confidence,
       errorTags: payload.errorTags,
       scoreRatio: payload.scoreRatio,
+      mtfNetScore: payload.mtfNetScore,
+      missedSubItems: payload.missedSubItems,
       timestamp: new Date().toISOString(),
     };
 
     setAttempts((prev) => [...prev, newAttempt]);
 
+    const nextFsrs = scheduleNextFsrsReview({
+      card: payload.card,
+      existing: reviewStates[payload.card.id],
+      confidence: payload.confidence,
+      errorTags: payload.errorTags,
+      scoreRatio: payload.scoreRatio,
+      mtfNetScore: payload.mtfNetScore ?? 0,
+      missedSubItems: payload.missedSubItems ?? [],
+      ownerId: authUser?.uid || 'local',
+    });
+
+    setReviewStates((prev) => ({
+      ...prev,
+      [payload.card.id]: nextFsrs,
+    }));
+
     setCardStatusOverrides((prev) => ({
       ...prev,
       [payload.card.id]: {
-        due: payload.confidence === 'Blanked',
-        weak: payload.confidence !== 'Solid',
+        due: nextFsrs.intervalDays <= 0.25,
+        weak: isReviewWeak(nextFsrs, false),
       },
     }));
+
+    const todayKey = formatUtcDateKey();
+    const existingDaily = dailyActivity[todayKey];
+    const scorePercent = Math.round(payload.scoreRatio * 100);
+    const isMtf = payload.card.format === 'MTF';
+    const mtfNet = payload.mtfNetScore ?? 0;
+
+    setDailyActivity((prev) => {
+      const cur = prev[todayKey];
+      const nextRec: DailyActivityRecord = {
+        id: `${authUser?.uid || 'local'}_${todayKey}`,
+        ownerId: authUser?.uid || 'local',
+        dateKey: todayKey,
+        cardsReviewed: (cur?.cardsReviewed ?? 0) + 1,
+        scoreSum: Number(((cur?.scoreSum ?? 0) + scorePercent).toFixed(2)),
+        mtfAttempts: (cur?.mtfAttempts ?? 0) + (isMtf ? 1 : 0),
+        mtfNetSum: Number(((cur?.mtfNetSum ?? 0) + (isMtf ? mtfNet : 0)).toFixed(2)),
+        updatedAt: Date.now(),
+      };
+      return { ...prev, [todayKey]: nextRec };
+    });
 
     // Increment today's reviewed count in 7-day streak
     setStreak((prev) =>
@@ -596,16 +826,40 @@ export default function App() {
           : d
       )
     );
+
+    if (authUser) {
+      void syncReviewStateDoc(nextFsrs).catch(() => {});
+      void recordDailyActivityRemote({
+        dateKey: todayKey,
+        scorePercent,
+        isMtf,
+        mtfNetScore: mtfNet,
+        existing: existingDaily,
+      }).catch(() => {});
+    }
   };
 
   const handleToggleFlag = (cardId: string) => {
+    const nextFlagged = !flaggedCardIds.includes(cardId);
     setFlaggedCardIds((prev) =>
-      prev.includes(cardId) ? prev.filter((id) => id !== cardId) : [...prev, cardId]
+      nextFlagged ? [...prev, cardId] : prev.filter((id) => id !== cardId)
     );
+    if (authUser) {
+      void saveCardAnnotationRemote(cardId, {
+        isFlagged: nextFlagged,
+        mnemonic: savedMnemonics[cardId] ?? '',
+      }).catch(() => {});
+    }
   };
 
   const handleSaveMnemonic = (cardId: string, note: string) => {
     setSavedMnemonics((prev) => ({ ...prev, [cardId]: note }));
+    if (authUser) {
+      void saveCardAnnotationRemote(cardId, {
+        isFlagged: flaggedCardIds.includes(cardId),
+        mnemonic: note,
+      }).catch(() => {});
+    }
   };
 
   const handleUpdateCard = (updated: StudyCard) => {
@@ -621,6 +875,9 @@ export default function App() {
           }
         : null
     );
+    if (authUser && updated.id.startsWith('custom_')) {
+      void updateStudyItemRemote(updated).catch(() => {});
+    }
   };
 
   const handleClonePack = (pack: CohortPack) => {
@@ -635,6 +892,11 @@ export default function App() {
 
   const handleAddCards = (newCards: StudyCard[]) => {
     setCustomCards((prev) => [...newCards, ...prev]);
+    if (authUser) {
+      for (const c of newCards) {
+        void saveStudyItemRemote(c).catch(() => {});
+      }
+    }
   };
 
   const handleBulkMoveCards = (
@@ -671,6 +933,13 @@ export default function App() {
     const idSet = new Set(cardIds);
     setCustomCards((prev) => prev.filter((c) => !idSet.has(c.id)));
     setDeletedCardIds((prev) => Array.from(new Set([...prev, ...cardIds])));
+    if (authUser) {
+      for (const id of cardIds) {
+        if (id.startsWith('custom_')) {
+          void deleteStudyItem(id).catch(() => {});
+        }
+      }
+    }
   };
 
   const handleBulkVerifyCards = (
@@ -709,6 +978,31 @@ export default function App() {
       pack,
       ...prev.filter((p) => p.id !== pack.id),
     ]);
+    if (authUser && pack.sampleCards.length > 0) {
+      void publishCohortPackRemote({
+        title: pack.title,
+        description: pack.description,
+        module: pack.module,
+        discipline: pack.sampleCards[0]?.discipline ?? 'MIXED',
+        isPublic: true,
+        items: pack.sampleCards,
+      }).catch(() => {});
+    }
+  };
+
+  const handleSignIn = async () => {
+    setAuthBusy(true);
+    setAuthMessage(null);
+    const res = await signInWithGoogle();
+    if (res.errorMessage) setAuthMessage(res.errorMessage);
+    setAuthBusy(false);
+  };
+
+  const handleSignOut = async () => {
+    setAuthBusy(true);
+    await signOutUser();
+    setAuthMessage(null);
+    setAuthBusy(false);
   };
 
   const handleDismissIncomingPack = () => {
@@ -782,8 +1076,56 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Bottom Rail Controls: Replay Onboarding + Light/Midnight Dark Toggle */}
+        {/* Bottom Rail Controls: Cloud Sync / Offline Guest + Replay Onboarding + Light/Midnight Dark Toggle */}
         <div className="space-y-2 pt-4 border-t border-[#D2E4F8] dark:border-[#26416B]">
+          <div className="rounded-xl bg-[#F5FAFF] dark:bg-[#172A46]/80 border border-[#C7DDF6] dark:border-[#32548A] p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-[#13294B] dark:text-[#EDF4FF] truncate">
+                {authUser ? (
+                  <Cloud className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6] shrink-0" />
+                ) : (
+                  <CloudOff className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+                )}
+                <span className="truncate">
+                  {authUser
+                    ? authUser.displayName || authUser.email || 'Cloud Synced'
+                    : 'Offline Guest'}
+                </span>
+              </span>
+              {isDeckAdmin && (
+                <span className="px-1.5 py-0.5 rounded mc-pill-peach text-[10px] font-bold shrink-0">
+                  Admin
+                </span>
+              )}
+            </div>
+            {authMessage && (
+              <p className="text-[10px] text-[#4C688C] dark:text-[#96B2D6] leading-snug">
+                {authMessage}
+              </p>
+            )}
+            {authUser ? (
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void handleSignOut()}
+                className="w-full min-h-[30px] px-2.5 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <LogOut className="w-3 h-3" />
+                Sign out
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void handleSignIn()}
+                className="w-full min-h-[30px] px-2.5 rounded-lg mc-pill-sky text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <LogIn className="w-3 h-3" />
+                {isFirebaseConfigured ? 'Sign in with Google' : 'Local Sync Active'}
+              </button>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={() => setShowOnboarding(true)}
@@ -837,6 +1179,20 @@ export default function App() {
             className="min-h-[34px] px-3 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
           >
             {settings.scopeAllModules ? 'All Blocks' : settings.activeModule}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => (authUser ? void handleSignOut() : void handleSignIn())}
+            aria-label={authUser ? 'Cloud synced — tap to sign out' : 'Offline guest — tap to sign in'}
+            title={authUser ? 'Cloud Synced' : 'Offline Guest'}
+            className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
+          >
+            {authUser ? (
+              <Cloud className="w-4 h-4 text-[#266042] dark:text-[#8BE2B6]" />
+            ) : (
+              <CloudOff className="w-4 h-4 text-[#4F86E8]" />
+            )}
           </button>
 
           <button
@@ -914,10 +1270,19 @@ export default function App() {
               cards={cards}
               seedModuleCounts={SEED_MODULE_COUNTS}
               flaggedCardIds={flaggedCardIds}
-              cohortPacks={[...customCohortPacks, ...SEED_COHORT_PACKS]}
+              cohortPacks={[...customCohortPacks, ...remotePublicPacks, ...SEED_COHORT_PACKS]}
               clonedPackIds={clonedPackIds}
               deletedSeedCount={deletedCardIds.length}
               incomingSharedPack={incomingSharedPack}
+              isDeckAdmin={isDeckAdmin}
+              onSaveSharedCard={(card) => {
+                void saveSharedItem(card, card.id.startsWith('seed_') ? card.id : undefined).catch(
+                  () => {}
+                );
+              }}
+              onDeleteSharedCard={(cardId) => {
+                void deleteSharedItem(cardId).catch(() => {});
+              }}
               onDismissIncomingPack={handleDismissIncomingPack}
               onPreviewSharedPack={(pack) => setIncomingSharedPack(pack)}
               onPublishCohortPack={handlePublishCohortPack}
@@ -954,10 +1319,20 @@ export default function App() {
             <AnalyticsTab
               cards={cards}
               attempts={attempts}
-              streakHistory={streak}
+              reviewStates={reviewStates}
+              streakHistory={liveStreak}
+              consecutiveStreakDays={streakCount}
               onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
               onInstantDrill={(mod, disc) =>
                 void handleInstantDrillFromAnalytics(mod, disc)
+              }
+              onDrillCards={(title, deck) =>
+                setActiveSession({
+                  title,
+                  mode: 'drill',
+                  cards: deck,
+                  mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+                })
               }
             />
           )}

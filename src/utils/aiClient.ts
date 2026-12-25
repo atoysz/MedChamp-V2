@@ -1,11 +1,26 @@
-import type { DisciplineId, ModuleId, StudyCard, StudyFormat } from '../types/medchamp';
+import { getFirebaseIdToken } from '../lib/firebase';
+import type {
+  DisciplineId,
+  ModuleId,
+  SeqRubricItem,
+  StudyCard,
+  StudyFormat,
+} from '../types/medchamp';
 import { convertAiItemsToStudyCards } from './lectureGenerator';
 import type { ExtractedSlide } from './pdfExtractor';
 
-function buildHeaders(sessionApiKey?: string): Record<string, string> {
+const CLIENT_GEMINI_MODEL =
+  (import.meta.env?.VITE_GEMINI_MODEL as string | undefined)?.trim() ||
+  'gemini-2.5-flash-lite';
+
+async function buildHeaders(sessionApiKey?: string): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
   };
+  const idToken = await getFirebaseIdToken();
+  if (idToken) {
+    headers['Authorization'] = `Bearer ${idToken}`;
+  }
   if (sessionApiKey && sessionApiKey.trim()) {
     headers['x-gemini-api-key'] = sessionApiKey.trim();
   }
@@ -20,7 +35,7 @@ export async function runGeminiVisionOcr(
 
   const resp = await fetch('/api/ai/ocr', {
     method: 'POST',
-    headers: buildHeaders(sessionApiKey),
+    headers: await buildHeaders(sessionApiKey),
     body: JSON.stringify({ pages: pages.slice(0, 6) }),
   });
 
@@ -34,7 +49,8 @@ export async function runGeminiVisionOcr(
   };
   if (!resp.ok) {
     throw new Error(
-      data.error || `Gemini Vision OCR failed (${resp.status}). Use Offline Browser OCR instead.`
+      data.error ||
+        `Gemini Vision OCR failed (${resp.status}). Use Offline Browser OCR instead.`
     );
   }
   return Array.isArray(data.pages) ? data.pages : [];
@@ -63,9 +79,9 @@ Return ONLY valid JSON: { "pages": [{ "pageNumber": 1, "text": "..." }] }`,
     parts.push({ inlineData: { mimeType, data: match[2] } });
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-    apiKey
-  )}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    CLIENT_GEMINI_MODEL
+  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const resp = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -108,7 +124,7 @@ export async function runStrictAiGenerate(params: {
 
   const resp = await fetch('/api/ai/generate', {
     method: 'POST',
-    headers: buildHeaders(params.sessionApiKey),
+    headers: await buildHeaders(params.sessionApiKey),
     body: JSON.stringify({
       mode: params.mode,
       rawText: params.rawText,
@@ -175,7 +191,9 @@ async function runDirectGeminiGenerate(
 ${
   params.mode === 'solve_bank'
     ? `Draft verified-style answer keys & 1-line rationales for these past-year questions.${
-        params.slidesText ? `\nReference slides:\n${params.slidesText.slice(0, 10000)}` : ''
+        params.slidesText
+          ? `\nReference slides:\n${params.slidesText.slice(0, 10000)}`
+          : ''
       }`
     : `${
         params.strictLectureOnly
@@ -187,9 +205,9 @@ Formats: ${safeFormats.join(', ')}. Generate up to ${params.count} items.
 Return ONLY valid JSON: { "items": [ { "itemType": "mtf"|"sbaq"|"seq"|"clash"|"flashcard", "title": "...", "payload": { ... } } ] }.
 Input:\n"""\n${params.rawText.slice(0, 20000)}\n"""`;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-    apiKey
-  )}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    CLIENT_GEMINI_MODEL
+  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const resp = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -210,4 +228,87 @@ Input:\n"""\n${params.rawText.slice(0, 20000)}\n"""`;
   const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
   const parsed = JSON.parse(raw) as { items?: unknown[] };
   return Array.isArray(parsed.items) ? parsed.items : [];
+}
+
+export interface AiSeqGradeResult {
+  results: Array<{ index: number; hit: boolean; feedback: string }>;
+  missingStep: string;
+  cached?: boolean;
+}
+
+export async function runAiSeqGrade(params: {
+  stem: string;
+  answerText: string;
+  rubric: SeqRubricItem[];
+  sessionApiKey?: string;
+}): Promise<AiSeqGradeResult> {
+  const rubricPoints = params.rubric.map((r) => ({
+    label: r.label,
+    marks: r.marks,
+    keywords: r.keywords,
+  }));
+
+  const resp = await fetch('/api/ai/grade', {
+    method: 'POST',
+    headers: await buildHeaders(params.sessionApiKey),
+    body: JSON.stringify({
+      stem: params.stem,
+      answerText: params.answerText,
+      rubricPoints,
+    }),
+  });
+
+  if (resp.status === 404 && params.sessionApiKey?.trim()) {
+    const prompt = `Grade this medical student's short-answer bullet points against the mark scheme.
+Question: ${params.stem.slice(0, 1500)}
+Student Answer:
+"""
+${params.answerText.slice(0, 4000)}
+"""
+Mark Scheme Rubric:
+${JSON.stringify(rubricPoints.slice(0, 20))}
+Return ONLY valid JSON: { "results": [{ "index": 0, "hit": true, "feedback": "..." }], "missingStep": "..." }`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      CLIENT_GEMINI_MODEL
+    )}:generateContent?key=${encodeURIComponent(params.sessionApiKey.trim())}`;
+    const directResp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.15,
+          responseMimeType: 'application/json',
+        },
+      }),
+    });
+    if (!directResp.ok) {
+      throw new Error(`AI grading failed (${directResp.status}).`);
+    }
+    const data = (await directResp.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const parsed = JSON.parse(
+      data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}'
+    ) as AiSeqGradeResult;
+    return {
+      results: Array.isArray(parsed.results) ? parsed.results : [],
+      missingStep: String(parsed.missingStep || ''),
+    };
+  }
+
+  const data = (await resp.json().catch(() => ({}))) as Partial<AiSeqGradeResult> & {
+    error?: string;
+  };
+  if (!resp.ok) {
+    throw new Error(
+      data.error || 'AI grading unavailable. Local keyword rubric grading remains active.'
+    );
+  }
+  return {
+    results: Array.isArray(data.results) ? data.results : [],
+    missingStep: String(data.missingStep || ''),
+    cached: Boolean(data.cached),
+  };
 }

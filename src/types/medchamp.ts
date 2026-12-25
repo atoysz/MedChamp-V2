@@ -89,6 +89,8 @@ interface BaseCard {
   weak: boolean;
   flagged?: boolean;
   mnemonic?: string;
+  isShared?: boolean;
+  ownerId?: string;
 }
 
 export interface MtfStatement {
@@ -243,7 +245,70 @@ export interface CardAttempt {
   confidence: ConfidenceLevel;
   errorTags: ErrorTag[];
   scoreRatio: number; // 0 to 1
+  mtfNetScore?: number;
+  missedSubItems?: string[];
   timestamp: string;
+}
+
+export type FsrsState = 'new' | 'learning' | 'review' | 'relearning';
+
+export type FsrsGrade = 1 | 2 | 3 | 4;
+
+export type V1ErrorTag =
+  | 'none'
+  | 'memory_gap'
+  | 'confused_two'
+  | 'misread_stem'
+  | 'trap_wording';
+
+export type V1ItemType = 'mtf' | 'sbaq' | 'seq' | 'ospe' | 'clash' | 'flashcard';
+
+export interface ReviewStateRecord {
+  id: string;
+  ownerId: string;
+  itemId: string;
+  module: ModuleId;
+  discipline: DisciplineId;
+  lecture: string;
+  itemType: V1ItemType;
+  confidence: ConfidenceLevel;
+  errorTags: ErrorTag[];
+  overconfidentMiss: boolean;
+  lastScore: number; // 0..100
+  mtfNetScore: number; // -10..10
+  attempts: number;
+  correctCount: number;
+  intervalDays: number;
+  nextReviewAt: number;
+  lastReviewedAt: number;
+  missedSubItems: string[];
+  // FSRS-4.5 DSR adaptive fields
+  stability: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+  fsrsState: FsrsState;
+  retrievability: number;
+}
+
+export interface CardAnnotationRecord {
+  id: string;
+  ownerId: string;
+  itemId: string;
+  isFlagged: boolean;
+  mnemonic: string;
+  updatedAt: number;
+}
+
+export interface DailyActivityRecord {
+  id: string;
+  ownerId: string;
+  dateKey: string; // YYYY-MM-DD
+  cardsReviewed: number;
+  scoreSum: number;
+  mtfAttempts: number;
+  mtfNetSum: number;
+  updatedAt: number;
 }
 
 export interface FilterConfig {
