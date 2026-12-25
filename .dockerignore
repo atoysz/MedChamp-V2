@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+coverage/
+
+# V1 reference archive (never ship in Docker image)
+_v1_ref/
+
+# Version control & editor/OS files
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets & logs
+.env*
+!.env.example
+*.log
+npm-debug.log*

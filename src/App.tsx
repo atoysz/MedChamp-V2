@@ -314,9 +314,30 @@ export default function App() {
       grouped[card.module] = grouped[card.module] ?? [];
       grouped[card.module]!.push(card);
     }
-    setLoadedSeedModules((prev) => ({ ...prev, ...grouped }));
+    setLoadedSeedModules((prev) => {
+      let changed = false;
+      const next: Partial<Record<ModuleId, StudyCard[]>> = { ...prev };
+      for (const mod of Object.keys(grouped) as ModuleId[]) {
+        if (!prev[mod]) {
+          next[mod] = grouped[mod];
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
     return all;
   }, []);
+
+  const handleRequestAllModulesLoad = useCallback(() => {
+    void ensureAllModulesLoaded();
+  }, [ensureAllModulesLoaded]);
+
+  const handleRequestModuleLoad = useCallback(
+    (mod: ModuleId) => {
+      void ensureModuleLoaded(mod);
+    },
+    [ensureModuleLoaded]
+  );
 
   // Lazy-load only the active module on mount (or all if scopeAllModules is active)
   useEffect(() => {
@@ -1255,8 +1276,8 @@ export default function App() {
               lectures={lectures}
               filters={practiceFilters}
               onChangeFilters={setPracticeFilters}
-              onRequestModuleLoad={(mod) => void ensureModuleLoaded(mod)}
-              onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
+              onRequestModuleLoad={handleRequestModuleLoad}
+              onRequestAllModulesLoad={handleRequestAllModulesLoad}
               onLaunchFormatDrill={(fmt) => void handleLaunchFormatDrill(fmt)}
               onLaunchOspeSim={(cfg) => void handleLaunchOspeSim(cfg)}
               onLaunchMockPaper={(cfg) => void handleLaunchMockPaper(cfg)}
@@ -1286,8 +1307,8 @@ export default function App() {
               onDismissIncomingPack={handleDismissIncomingPack}
               onPreviewSharedPack={(pack) => setIncomingSharedPack(pack)}
               onPublishCohortPack={handlePublishCohortPack}
-              onRequestModuleLoad={(mod) => void ensureModuleLoaded(mod)}
-              onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
+              onRequestModuleLoad={handleRequestModuleLoad}
+              onRequestAllModulesLoad={handleRequestAllModulesLoad}
               onDrillCards={(title, deck) =>
                 setActiveSession({
                   title,
@@ -1322,7 +1343,7 @@ export default function App() {
               reviewStates={reviewStates}
               streakHistory={liveStreak}
               consecutiveStreakDays={streakCount}
-              onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
+              onRequestAllModulesLoad={handleRequestAllModulesLoad}
               onInstantDrill={(mod, disc) =>
                 void handleInstantDrillFromAnalytics(mod, disc)
               }
