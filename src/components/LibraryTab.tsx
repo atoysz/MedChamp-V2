@@ -1035,7 +1035,9 @@ export default function LibraryTab({
                           className="w-full min-h-[42px] rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
-                          Drill All {lectureCards.length} Cards
+                          {lectureCards.length === 1
+                            ? 'Drill 1 Card'
+                            : `Drill All ${lectureCards.length} Cards`}
                         </button>
                       </div>
                     </>

@@ -61,19 +61,19 @@ function loadFirebaseConfig(): FirebaseAppletConfig | null {
   return null;
 }
 
-const firebaseConfig = loadFirebaseConfig();
-export const isFirebaseConfigured = Boolean(
-  firebaseConfig?.apiKey && firebaseConfig?.projectId
-);
+let firebaseConfig: FirebaseAppletConfig | null = loadFirebaseConfig();
+export let isFirebaseConfigured = false;
 
 let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
 let auth: Auth | null = null;
 let storage: FirebaseStorage | null = null;
 
-if (isFirebaseConfigured && firebaseConfig) {
+function initFirebaseFromConfig(cfg: FirebaseAppletConfig | null): boolean {
+  if (!cfg?.apiKey || !cfg?.projectId) return false;
+  if (app && db && auth) return true;
   try {
-    app = initializeApp(firebaseConfig);
+    app = initializeApp(cfg);
     db = initializeFirestore(
       app,
       {
@@ -81,17 +81,61 @@ if (isFirebaseConfigured && firebaseConfig) {
           tabManager: persistentMultipleTabManager(),
         }),
       },
-      firebaseConfig.firestoreDatabaseId
+      cfg.firestoreDatabaseId
     );
     auth = getAuth(app);
-    storage = firebaseConfig.storageBucket ? getStorage(app) : null;
+    storage = cfg.storageBucket ? getStorage(app) : null;
+    firebaseConfig = cfg;
+    isFirebaseConfigured = true;
+    return true;
   } catch (err) {
     console.warn('Firebase initialization skipped (Offline Guest mode):', err);
     app = null;
     db = null;
     auth = null;
     storage = null;
+    isFirebaseConfigured = false;
+    return false;
   }
+}
+
+initFirebaseFromConfig(firebaseConfig);
+
+let initPromise: Promise<boolean> | null = null;
+
+/**
+ * Ensures Firebase is initialized before the UI renders.
+ * If no build-time config (firebase-applet-config.json / VITE_FIREBASE_*) was bundled,
+ * fetches public runtime Firebase web config from GET /api/config on Cloud Run.
+ */
+export function ensureFirebaseInitialized(): Promise<boolean> {
+  if (isFirebaseConfigured) return Promise.resolve(true);
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    return Promise.resolve(false);
+  }
+  if (!initPromise) {
+    initPromise = (async () => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 3500);
+      try {
+        const resp = await fetch('/api/config', {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        if (!resp.ok) return false;
+        const data = (await resp.json()) as { firebase?: FirebaseAppletConfig | null };
+        if (data?.firebase?.apiKey && data?.firebase?.projectId) {
+          return initFirebaseFromConfig(data.firebase);
+        }
+        return false;
+      } catch {
+        return false;
+      } finally {
+        window.clearTimeout(timer);
+      }
+    })();
+  }
+  return initPromise;
 }
 
 export { app, db, auth, storage };

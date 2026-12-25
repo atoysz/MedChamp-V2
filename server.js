@@ -53,16 +53,74 @@ function getUtcDateKey(date = new Date()) {
 }
 
 // Initialize Firebase Admin safely if credentials/config exist
-let projectId = process.env.GOOGLE_CLOUD_PROJECT || '';
+let fileFirebaseConfig = null;
 const cfgPath = path.join(__dirname, 'firebase-applet-config.json');
 if (fs.existsSync(cfgPath)) {
   try {
     const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
-    if (parsed.projectId) projectId = parsed.projectId;
+    if (parsed && typeof parsed === 'object') {
+      fileFirebaseConfig = parsed;
+    }
   } catch {
     // ignore malformed config during startup
   }
 }
+
+function resolvePublicFirebaseConfig() {
+  if (fileFirebaseConfig?.apiKey && fileFirebaseConfig?.projectId) {
+    const cfg = {
+      apiKey: String(fileFirebaseConfig.apiKey).trim(),
+      authDomain: String(fileFirebaseConfig.authDomain || '').trim(),
+      projectId: String(fileFirebaseConfig.projectId).trim(),
+      storageBucket: String(fileFirebaseConfig.storageBucket || '').trim(),
+      messagingSenderId: String(fileFirebaseConfig.messagingSenderId || '').trim(),
+      appId: String(fileFirebaseConfig.appId || '').trim(),
+    };
+    if (fileFirebaseConfig.firestoreDatabaseId) {
+      cfg.firestoreDatabaseId = String(fileFirebaseConfig.firestoreDatabaseId).trim();
+    }
+    return cfg;
+  }
+
+  const pick = (...names) => {
+    for (const name of names) {
+      const val = String(process.env[name] || '').trim();
+      if (val) return val;
+    }
+    return '';
+  };
+
+  const apiKey = pick('FIREBASE_API_KEY', 'VITE_FIREBASE_API_KEY');
+  const projectIdVal = pick(
+    'FIREBASE_PROJECT_ID',
+    'VITE_FIREBASE_PROJECT_ID',
+    'GOOGLE_CLOUD_PROJECT',
+    'GCLOUD_PROJECT'
+  );
+  if (!apiKey || !projectIdVal) return null;
+
+  const cfg = {
+    apiKey,
+    authDomain: pick('FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_AUTH_DOMAIN') || `${projectIdVal}.firebaseapp.com`,
+    projectId: projectIdVal,
+    storageBucket: pick('FIREBASE_STORAGE_BUCKET', 'VITE_FIREBASE_STORAGE_BUCKET') || `${projectIdVal}.firebasestorage.app`,
+    messagingSenderId: pick('FIREBASE_MESSAGING_SENDER_ID', 'VITE_FIREBASE_MESSAGING_SENDER_ID'),
+    appId: pick('FIREBASE_APP_ID', 'VITE_FIREBASE_APP_ID'),
+  };
+  const dbId = pick('FIREBASE_DATABASE_ID', 'VITE_FIREBASE_DATABASE_ID');
+  if (dbId) cfg.firestoreDatabaseId = dbId;
+  return cfg;
+}
+
+const projectId =
+  String(
+    process.env.GOOGLE_CLOUD_PROJECT ||
+      process.env.GCLOUD_PROJECT ||
+      process.env.FIREBASE_PROJECT_ID ||
+      process.env.VITE_FIREBASE_PROJECT_ID ||
+      fileFirebaseConfig?.projectId ||
+      ''
+  ).trim();
 
 let adminReady = false;
 try {
@@ -313,10 +371,25 @@ export function createMedChampApp(deps = {}) {
   }
 
   app.get('/api/health', (_req, res) => {
+    const fbCfg = resolvePublicFirebaseConfig();
     res.json({
       status: 'ok',
       model: getModel(),
+      projectId: projectId || fbCfg?.projectId || null,
+      adminReady,
+      firebaseConfigured: Boolean(fbCfg),
+      aiConfigured: Boolean(getServerApiKey()),
       time: new Date().toISOString(),
+    });
+  });
+
+  app.get('/api/config', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const firebase = resolvePublicFirebaseConfig();
+    res.json({
+      firebase,
+      aiConfigured: Boolean(getServerApiKey()),
+      model: getModel(),
     });
   });
 

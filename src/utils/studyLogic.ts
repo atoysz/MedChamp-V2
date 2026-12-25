@@ -331,7 +331,7 @@ export function filterStudyCards(
 
 export function computeDaysUntilExam(
   examDateIso: string,
-  referenceDate: Date = new Date('2026-12-24T12:00:00Z')
+  referenceDate: Date = new Date()
 ): number | null {
   if (!examDateIso || !/^\d{4}-\d{2}-\d{2}$/.test(examDateIso)) {
     return null;

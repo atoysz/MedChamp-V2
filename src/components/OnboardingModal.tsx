@@ -62,9 +62,8 @@ export default function OnboardingModal({
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF]/80 dark:bg-[#0E1B30]/80">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/aistudio/image_2d86f620.png"
+              src="/icon-192.png"
               alt="MedChamp logo"
-              referrerPolicy="no-referrer"
               className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
             />
             <span className="text-xs font-semibold tracking-wide text-[#4C688C] dark:text-[#96B2D6]">

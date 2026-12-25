@@ -424,12 +424,18 @@ export default function PracticeTab({
               const Icon = fmt.icon;
               const filteredCount = filterStudyCards(cards, filters, fmt.id).length;
               const totalFormatCount = cards.filter((c) => c.format === fmt.id).length;
+              const isDisabled = filteredCount === 0;
               return (
                 <button
                   key={fmt.id}
                   type="button"
+                  disabled={isDisabled}
                   onClick={() => onLaunchFormatDrill(fmt.id)}
-                  className="group text-left rounded-2xl mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF] p-5 transition-all flex flex-col justify-between gap-4 cursor-pointer min-h-[164px]"
+                  className={`group text-left rounded-2xl mc-card p-5 transition-all flex flex-col justify-between gap-4 min-h-[164px] ${
+                    isDisabled
+                      ? 'opacity-50 cursor-not-allowed'
+                      : 'hover:border-[#4F86E8] dark:hover:border-[#82B8FF] cursor-pointer'
+                  }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span
@@ -447,7 +453,13 @@ export default function PracticeTab({
                   </div>
 
                   <div>
-                    <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#82B8FF] transition-colors">
+                    <h2
+                      className={`text-base font-bold text-[#13294B] dark:text-[#EDF4FF] transition-colors ${
+                        isDisabled
+                          ? ''
+                          : 'group-hover:text-[#1D4ED8] dark:group-hover:text-[#82B8FF]'
+                      }`}
+                    >
                       {fmt.name}
                     </h2>
                     <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-snug">
@@ -459,7 +471,11 @@ export default function PracticeTab({
                     <span className="text-xs font-semibold text-[#16263D] dark:text-[#EDF4FF]">
                       {filteredCount > 0 ? 'Start Quick Drill' : 'Drill All Available'}
                     </span>
-                    <Play className="w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] group-hover:translate-x-0.5 transition-transform" />
+                    <Play
+                      className={`w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] transition-transform ${
+                        isDisabled ? '' : 'group-hover:translate-x-0.5'
+                      }`}
+                    />
                   </div>
                 </button>
               );

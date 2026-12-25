@@ -1,5 +1,13 @@
-import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import { createRoot } from 'react-dom/client';
+import { ensureFirebaseInitialized } from './lib/firebase.ts';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const rootEl = document.getElementById('root')!;
+
+async function bootstrap() {
+  await ensureFirebaseInitialized();
+  const { default: App } = await import('./App.tsx');
+  createRoot(rootEl).render(<App />);
+}
+
+void bootstrap();
