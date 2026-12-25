@@ -99,7 +99,7 @@ export default function OnboardingModal({
           <div className="p-6 sm:p-7 space-y-6">
             <div className="space-y-1.5">
               <p className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
-                Welcome to MedChamp V2
+                Welcome to MedChamp
               </p>
               <h2
                 id="onboarding-heading"

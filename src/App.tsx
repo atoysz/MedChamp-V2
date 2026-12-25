@@ -1064,9 +1064,14 @@ export default function App() {
               referrerPolicy="no-referrer"
               className="w-9 h-9 rounded-xl object-cover shadow-xs border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
             />
-            <span className="text-lg font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
-              MedChamp V2
-            </span>
+            <div className="min-w-0 leading-tight">
+              <div className="text-lg font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
+                MedChamp
+              </div>
+              <p className="text-[11px] font-medium text-[#5C799B] dark:text-[#96B2D6] whitespace-nowrap">
+                Drill Smarter. Score Higher
+              </p>
+            </div>
           </div>
 
           {/* 5 Top-Level Tabs */}
@@ -1188,9 +1193,14 @@ export default function App() {
             referrerPolicy="no-referrer"
             className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
           />
-          <span className="text-base font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
-            MedChamp V2
-          </span>
+          <div className="min-w-0 leading-tight">
+            <div className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
+              MedChamp
+            </div>
+            <p className="text-[10px] font-medium text-[#5C799B] dark:text-[#96B2D6] truncate">
+              Drill Smarter. Score Higher
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -1361,9 +1371,12 @@ export default function App() {
 
         {/* Subtle Educational Disclaimer Footer */}
         <footer className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pb-24 md:pb-8 pt-2">
-          <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 text-center sm:text-left">
-            MedChamp is an educational exam-revision tool for medical students—not for clinical diagnosis or medical advice.
-          </p>
+          <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-[#4C688C] dark:text-[#96B2D6] text-center sm:text-left">
+            <p>
+              MedChamp is an educational exam-revision tool for medical students—not for clinical diagnosis or medical advice.
+            </p>
+            <p className="font-medium shrink-0">made by atoy</p>
+          </div>
         </footer>
       </div>
 
