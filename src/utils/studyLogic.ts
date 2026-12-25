@@ -1,5 +1,6 @@
 import type {
   CardAttempt,
+  ClashClue,
   DisciplineId,
   ErrorTag,
   FilterConfig,
@@ -13,6 +14,19 @@ import type {
   StudyCard,
   StudyFormat,
 } from '../types/medchamp';
+import {
+  gradeSeqLocally,
+  matchesKeywordFlexibly,
+  normalizeMedicalText,
+  stemMedicalWord,
+} from './seqGrader';
+
+export {
+  gradeSeqLocally,
+  matchesKeywordFlexibly,
+  normalizeMedicalText,
+  stemMedicalWord,
+};
 
 export type MtfChoice = 'true' | 'false' | 'abstain';
 
@@ -47,7 +61,8 @@ export function calculateMtfScore(
 
   const maxScore = statements.length;
   const rawNet = negativeMarking ? correct - wrong * 0.5 : correct;
-  const netScore = Math.max(0, Math.round(rawNet * 10) / 10);
+  // Preserve signed net score (can be negative with +1 / -0.5) matching MBBS V1 scoring
+  const netScore = Math.round(rawNet * 10) / 10;
   const ratio = maxScore > 0 ? Math.max(0, Math.min(1, netScore / maxScore)) : 0;
 
   return { correct, wrong, abstained, maxScore, netScore, ratio };
@@ -60,7 +75,10 @@ export interface SeqRubricPointResult {
   earned: number;
   matched: boolean;
   matchedKeyword: string | null;
+  matchedKeywords: string[];
+  missingKeywords: string[];
   expectedKeywords: string[];
+  feedback: string;
 }
 
 export interface SeqEvaluationResult {
@@ -77,20 +95,17 @@ export function evaluateSeqRubric(
   rubric: SeqRubricItem[],
   manualOverrides: Record<string, boolean> = {}
 ): SeqEvaluationResult {
-  const normalized = answerText.trim().toLowerCase();
+  const local = gradeSeqLocally(answerText, rubric);
   const matchedIds: string[] = [];
   const missedIds: string[] = [];
   const points: SeqRubricPointResult[] = [];
   let earnedMarks = 0;
   let totalMarks = 0;
 
-  for (const item of rubric) {
+  rubric.forEach((item, idx) => {
     totalMarks += item.marks;
-    const foundKw =
-      normalized.length > 0
-        ? item.keywords.find((kw) => normalized.includes(kw.toLowerCase())) ?? null
-        : null;
-    const autoHit = foundKw !== null;
+    const res = local.results[idx];
+    const autoHit = res?.hit ?? false;
     const matched =
       item.id in manualOverrides ? Boolean(manualOverrides[item.id]) : autoHit;
 
@@ -102,16 +117,20 @@ export function evaluateSeqRubric(
       missedIds.push(item.id);
     }
 
+    const matchedKeywords = res?.matchedKeywords ?? [];
     points.push({
       id: item.id,
       label: item.label,
       marks: item.marks,
       earned,
       matched,
-      matchedKeyword: foundKw,
+      matchedKeyword: matchedKeywords[0] ?? null,
+      matchedKeywords,
+      missingKeywords: res?.missingKeywords ?? item.keywords,
       expectedKeywords: item.keywords,
+      feedback: res?.feedback ?? '',
     });
-  }
+  });
 
   const ratio = totalMarks > 0 ? earnedMarks / totalMarks : 0;
   return { earnedMarks, totalMarks, ratio, matchedIds, missedIds, points };
@@ -125,7 +144,10 @@ export interface OspeSubQuestionResult {
   marks: number;
   earned: number;
   matched: boolean;
+  status: 'earned' | 'partial' | 'missed';
   matchedKeyword: string | null;
+  matchedKeywords: string[];
+  missingKeywords: string[];
 }
 
 export interface OspeEvaluationResult {
@@ -150,21 +172,48 @@ export function evaluateOspeSubQuestions(
 
   for (const q of subQuestions) {
     totalMarks += q.marks;
-    const text = (answers[q.id] ?? '').trim().toLowerCase();
-    const foundKw =
-      text.length > 0
-        ? q.keywords.find((kw) => text.includes(kw.toLowerCase())) ?? null
-        : null;
-    const matched =
-      q.id in manualOverrides ? Boolean(manualOverrides[q.id]) : foundKw !== null;
-    const earned = matched ? q.marks : 0;
+    const raw = (answers[q.id] ?? '').trim();
+    const hasAnswer = raw.length > 0;
+    const kws = q.keywords.map((k) => k.trim()).filter(Boolean);
+    const matchedKeywords = hasAnswer
+      ? kws.filter((kw) => matchesKeywordFlexibly(raw, kw))
+      : [];
+    const matchedSet = new Set(matchedKeywords);
+    const missingKeywords = kws.filter((kw) => !matchedSet.has(kw));
+
+    let earned = 0;
+    if (q.id in manualOverrides) {
+      earned = manualOverrides[q.id] ? q.marks : 0;
+    } else if (hasAnswer && matchedKeywords.length > 0) {
+      if (q.marks <= 1) {
+        earned = q.marks;
+      } else {
+        const targetKws = Math.min(kws.length, q.marks);
+        if (matchedKeywords.length >= targetKws) {
+          earned = q.marks;
+        } else {
+          earned = Math.max(
+            1,
+            Math.min(q.marks, Math.round((matchedKeywords.length / kws.length) * q.marks))
+          );
+        }
+      }
+    }
+
+    const matched = earned >= q.marks && q.marks > 0;
+    const status: 'earned' | 'partial' | 'missed' =
+      earned >= q.marks && q.marks > 0
+        ? 'earned'
+        : earned > 0
+          ? 'partial'
+          : 'missed';
 
     if (matched) {
       matchedIds.push(q.id);
-      earnedMarks += earned;
     } else {
       missedIds.push(q.id);
     }
+    earnedMarks += earned;
 
     items.push({
       id: q.id,
@@ -174,12 +223,92 @@ export function evaluateOspeSubQuestions(
       marks: q.marks,
       earned,
       matched,
-      matchedKeyword: foundKw,
+      status,
+      matchedKeyword: matchedKeywords[0] ?? null,
+      matchedKeywords,
+      missingKeywords,
     });
   }
 
   const ratio = totalMarks > 0 ? earnedMarks / totalMarks : 0;
   return { earnedMarks, totalMarks, ratio, matchedIds, missedIds, items };
+}
+
+export interface ClashEvaluationResult {
+  correct: number;
+  total: number;
+  ratio: number;
+  items: {
+    id: string;
+    prompt: string;
+    pickedEntity: string | null;
+    correctEntity: string;
+    isCorrect: boolean;
+    explanation: string;
+  }[];
+}
+
+export function evaluateClashClues(
+  clues: ClashClue[],
+  answers: Record<string, string>
+): ClashEvaluationResult {
+  let correct = 0;
+  const items = clues.map((c) => {
+    const picked = answers[c.id] ?? null;
+    const isCorrect = picked === c.correctEntity;
+    if (isCorrect) correct += 1;
+    return {
+      id: c.id,
+      prompt: c.prompt,
+      pickedEntity: picked,
+      correctEntity: c.correctEntity,
+      isCorrect,
+      explanation: c.explanation,
+    };
+  });
+  const total = clues.length;
+  const ratio = total > 0 ? correct / total : 1;
+  return { correct, total, ratio, items };
+}
+
+export function validateCardFormat(card: StudyCard): string[] {
+  const errors: string[] = [];
+  if (!card.title.trim()) errors.push('Card title is required.');
+
+  if (card.format === 'MTF') {
+    if (card.statements.length !== 5) {
+      errors.push(`MTF must have strictly 5 statements (A–E), found ${card.statements.length}.`);
+    }
+    if (card.statements.some((s) => !s.text.trim())) {
+      errors.push('All 5 MTF statements must have non-empty text.');
+    }
+  } else if (card.format === 'SBAQ') {
+    if (card.options.length !== 4) {
+      errors.push(`SBAQ must have strictly 4 choices (A–D), found ${card.options.length}.`);
+    }
+    if (!['A', 'B', 'C', 'D'].includes(card.correctLetter)) {
+      errors.push('SBAQ must specify a valid correctLetter (A–D).');
+    }
+    if (card.options.some((o) => !o.text.trim())) {
+      errors.push('All 4 SBAQ options must have non-empty text.');
+    }
+  } else if (card.format === 'SEQ') {
+    if (!card.prompt.trim()) errors.push('SEQ prompt is required.');
+    if (card.rubric.length === 0) errors.push('SEQ must have at least 1 rubric point.');
+  } else if (card.format === 'OSPE') {
+    if (card.subQuestions.length === 0) {
+      errors.push('OSPE must have at least 1 sub-question.');
+    }
+  } else if (card.format === 'CLASH') {
+    if (card.rows.length < 2) errors.push('Clash Deck requires at least 2 entities.');
+    if (card.clues.length === 0) errors.push('Clash Deck requires at least 1 clue.');
+  } else if (card.format === 'FLASHCARD') {
+    if (!card.frontPrompt.trim() && !card.clozeTemplate?.trim()) {
+      errors.push('Flashcard prompt or cloze template is required.');
+    }
+  }
+
+  return errors;
 }
 
 export function filterStudyCards(
@@ -266,7 +395,11 @@ export function computeMasteryGrid(
   attempts: CardAttempt[],
   semesterFilter: SemesterId | 'ALL',
   hideEmpty: boolean
-): { visibleModules: ModuleInfo[]; visibleDisciplines: DisciplineId[]; cells: Record<string, HeatmapCell> } {
+): {
+  visibleModules: ModuleInfo[];
+  visibleDisciplines: DisciplineId[];
+  cells: Record<string, HeatmapCell>;
+} {
   const semModules =
     semesterFilter === 'ALL'
       ? modules
@@ -405,8 +538,10 @@ export function parsePastYearBank(
 
     const tfLines = lines.filter((l) => /\((T|F|True|False)\)\s*$/i.test(l));
     if (tfLines.length >= 2) {
-      const stemLine = lines.find((l) => !/\((T|F|True|False)\)\s*$/i.test(l)) ?? `Past-Year MTF Stem #${idx + 1}`;
-      const statements: MtfStatement[] = tfLines.map((line, sIdx) => {
+      const stemLine =
+        lines.find((l) => !/\((T|F|True|False)\)\s*$/i.test(l)) ??
+        `Past-Year MTF Stem #${idx + 1}`;
+      const statements: MtfStatement[] = tfLines.slice(0, 5).map((line, sIdx) => {
         const match = line.match(/\((T|F|True|False)\)\s*$/i);
         const flag = match ? match[1].toLowerCase() : 't';
         const isTrue = flag === 't' || flag === 'true';
@@ -416,6 +551,7 @@ export function parsePastYearBank(
           .trim();
         return {
           id: `pyq-s-${idx}-${sIdx}`,
+          label: String.fromCharCode(65 + sIdx) as 'A' | 'B' | 'C' | 'D' | 'E',
           text: cleanText,
           isTrue,
           rationale: isTrue
@@ -423,6 +559,17 @@ export function parsePastYearBank(
             : 'False — Check stem qualifier against lecture notes.',
         };
       });
+
+      while (statements.length < 5) {
+        const sIdx = statements.length;
+        statements.push({
+          id: `pyq-s-${idx}-${sIdx}`,
+          label: String.fromCharCode(65 + sIdx) as 'A' | 'B' | 'C' | 'D' | 'E',
+          text: 'Additional statement — edit to complete 5-statement MBBS MTF stem.',
+          isTrue: false,
+          rationale: 'Placeholder statement to maintain 5-statement MBBS format.',
+        });
+      }
 
       const card: StudyCard = {
         id: `pyq-mtf-${Date.now()}-${idx}`,
@@ -448,7 +595,6 @@ export function parsePastYearBank(
       return;
     }
 
-    // Fallback Q&A / Cloze flashcard parsing
     const qaMatch = block.match(/Q:\s*([\s\S]+?)\s*A:\s*([\s\S]+)/i);
     const front = qaMatch ? qaMatch[1].trim() : lines[0];
     const answer = qaMatch
@@ -467,6 +613,7 @@ export function parsePastYearBank(
       highYield: true,
       due: true,
       weak: false,
+      cardStyle: 'cloze',
       frontPrompt: front,
       clozeTemplate: `Key answer: {{${answer}}}`,
       backExplanation: 'Parsed from Past-Year Question Bank import.',

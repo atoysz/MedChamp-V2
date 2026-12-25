@@ -33,6 +33,8 @@ interface PracticeTabProps {
   lectures: Lecture[];
   filters: FilterConfig;
   onChangeFilters: (next: FilterConfig) => void;
+  onRequestModuleLoad?: (mod: ModuleId) => void;
+  onRequestAllModulesLoad?: () => void;
   onLaunchFormatDrill: (format: StudyFormat) => void;
   onLaunchOspeSim: (config: OspeSimConfig) => void;
   onLaunchMockPaper: (config: MockPaperConfig) => void;
@@ -94,6 +96,8 @@ export default function PracticeTab({
   lectures,
   filters,
   onChangeFilters,
+  onRequestModuleLoad,
+  onRequestAllModulesLoad,
   onLaunchFormatDrill,
   onLaunchOspeSim,
   onLaunchMockPaper,
@@ -261,13 +265,16 @@ export default function PracticeTab({
                     <select
                       id="filter-module"
                       value={filters.module}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        const mod = e.target.value as ModuleId | 'ALL';
+                        if (mod === 'ALL') onRequestAllModulesLoad?.();
+                        else onRequestModuleLoad?.(mod);
                         onChangeFilters({
                           ...filters,
-                          module: e.target.value as ModuleId | 'ALL',
+                          module: mod,
                           lectureId: 'ALL',
-                        })
-                      }
+                        });
+                      }}
                       className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
                     >
                       <option value="ALL">All Modules</option>

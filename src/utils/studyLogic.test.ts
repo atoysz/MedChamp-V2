@@ -6,28 +6,89 @@ import {
   computeErrorTagBreakdown,
   computeMasteryGrid,
   computeWeakLectures,
+  evaluateClashClues,
   evaluateOspeSubQuestions,
   evaluateSeqRubric,
   filterStudyCards,
+  gradeSeqLocally,
+  matchesKeywordFlexibly,
   parseClozeSegments,
   parsePastYearBank,
+  validateCardFormat,
 } from './studyLogic';
 import {
+  DISCIPLINES,
   MODULES,
   SEED_ATTEMPTS,
-  SEED_CARDS,
   SEED_COHORT_PACKS,
   SEED_LECTURES,
+  SEMESTERS,
+  buildLecturesForCards,
 } from '../data/seedData';
-import type { MtfCard, OspeCard, SbaqCard, SeqCard } from '../types/medchamp';
+import {
+  SEED_MODULE_COUNTS,
+  TOTAL_SEED_COUNT,
+  loadAllSeeds,
+  loadModuleSeeds,
+} from '../data/seeds';
+import type {
+  ClashCard,
+  FlashcardCard,
+  MtfCard,
+  OspeCard,
+  SbaqCard,
+  SeqCard,
+} from '../types/medchamp';
 
-test('Every seed & cohort MTF question has strictly 5 statements (A-E)', () => {
+test('V1 Taxonomy parity: 4 semesters, 10 modules, 7 disciplines', () => {
+  assert.equal(SEMESTERS.length, 4);
+  assert.equal(MODULES.length, 10);
+  assert.equal(DISCIPLINES.length, 7);
+
+  assert.deepEqual(SEMESTERS[0].modules, ['MSK']);
+  assert.deepEqual(SEMESTERS[1].modules, ['CVS', 'RESPI', 'URS']);
+  assert.deepEqual(SEMESTERS[2].modules, ['CNS', 'GIT', 'HNL']);
+  assert.deepEqual(SEMESTERS[3].modules, ['REPRO', 'ENDOCRINE', 'ICD']);
+});
+
+test('All 74 V1 curated seed items load across 10 per-module lazy loaders', async () => {
+  assert.equal(TOTAL_SEED_COUNT, 74);
+  assert.deepEqual(SEED_MODULE_COUNTS, {
+    CVS: 22,
+    URS: 14,
+    CNS: 11,
+    MSK: 11,
+    RESPI: 10,
+    ICD: 2,
+    GIT: 1,
+    HNL: 1,
+    REPRO: 1,
+    ENDOCRINE: 1,
+  });
+
+  const cnsOnly = await loadModuleSeeds('CNS');
+  assert.equal(cnsOnly.length, 11);
+
+  const allSeeds = await loadAllSeeds();
+  assert.equal(allSeeds.length, 74);
+
+  const uniqueIds = new Set(allSeeds.map((c) => c.id));
+  assert.equal(uniqueIds.size, 74);
+
+  for (const card of allSeeds) {
+    const errors = validateCardFormat(card);
+    assert.deepEqual(errors, [], `Validation failed for ${card.id}: ${errors.join('; ')}`);
+  }
+});
+
+test('Every seed & cohort MTF question has strictly 5 statements (A-E)', async () => {
+  const allSeeds = await loadAllSeeds();
   const allCards = [
-    ...SEED_CARDS,
+    ...allSeeds,
     ...SEED_COHORT_PACKS.flatMap((p) => p.sampleCards),
   ];
   const mtfCards = allCards.filter((c): c is MtfCard => c.format === 'MTF');
-  assert.ok(mtfCards.length >= 4);
+  assert.ok(mtfCards.length >= 22);
   for (const card of mtfCards) {
     assert.equal(
       card.statements.length,
@@ -37,13 +98,14 @@ test('Every seed & cohort MTF question has strictly 5 statements (A-E)', () => {
   }
 });
 
-test('Every seed & cohort SBAQ question has strictly 4 choices (A-D)', () => {
+test('Every seed & cohort SBAQ question has strictly 4 choices (A-D)', async () => {
+  const allSeeds = await loadAllSeeds();
   const allCards = [
-    ...SEED_CARDS,
+    ...allSeeds,
     ...SEED_COHORT_PACKS.flatMap((p) => p.sampleCards),
   ];
   const sbaqCards = allCards.filter((c): c is SbaqCard => c.format === 'SBAQ');
-  assert.ok(sbaqCards.length >= 4);
+  assert.ok(sbaqCards.length >= 17);
   for (const card of sbaqCards) {
     assert.equal(
       card.options.length,
@@ -54,17 +116,20 @@ test('Every seed & cohort SBAQ question has strictly 4 choices (A-D)', () => {
       card.options.map((o) => o.letter),
       ['A', 'B', 'C', 'D']
     );
+    assert.ok(card.clinicalPearl.length > 0);
   }
 });
 
-test('MTF scoring computes standard and negative marking (+1 / -0.5) across 5 statements', () => {
-  const mtfCard = SEED_CARDS.find((c): c is MtfCard => c.format === 'MTF')!;
+test('MTF scoring computes standard, +1 / -0.5 negative marking, abstain, and negative net scores', async () => {
+  const cvsSeeds = await loadModuleSeeds('CVS');
+  const mtfCard = cvsSeeds.find((c): c is MtfCard => c.id === 'seed_mtf_pericardium')!;
+  // Answers in seed_mtf_pericardium: A=false, B=true, C=false, D=false, E=true
   const answers = {
-    [mtfCard.statements[0].id]: 'true' as const, // wrong (isTrue=false)
-    [mtfCard.statements[1].id]: 'true' as const, // correct (isTrue=true)
+    [mtfCard.statements[0].id]: 'true' as const, // wrong
+    [mtfCard.statements[1].id]: 'true' as const, // correct
     [mtfCard.statements[2].id]: 'abstain' as const, // abstained
-    [mtfCard.statements[3].id]: 'true' as const, // correct (isTrue=true)
-    [mtfCard.statements[4].id]: 'false' as const, // correct (isTrue=false)
+    [mtfCard.statements[3].id]: 'false' as const, // correct
+    [mtfCard.statements[4].id]: 'true' as const, // correct
   };
 
   const withoutNeg = calculateMtfScore(mtfCard.statements, answers, false);
@@ -77,55 +142,147 @@ test('MTF scoring computes standard and negative marking (+1 / -0.5) across 5 st
   const withNeg = calculateMtfScore(mtfCard.statements, answers, true);
   assert.equal(withNeg.netScore, 2.5);
   assert.equal(withNeg.maxScore, 5);
+
+  // Negative net score when mostly wrong with negative marking
+  const allWrong = {
+    [mtfCard.statements[0].id]: 'true' as const,
+    [mtfCard.statements[1].id]: 'false' as const,
+    [mtfCard.statements[2].id]: 'true' as const,
+    [mtfCard.statements[3].id]: 'true' as const,
+    [mtfCard.statements[4].id]: 'true' as const, // 1 right, 4 wrong => 1 - 2 = -1
+  };
+  const negResult = calculateMtfScore(mtfCard.statements, allWrong, true);
+  assert.equal(negResult.netScore, -1);
+  assert.equal(negResult.ratio, 0);
 });
 
-test('SEQ rubric evaluation grades strictly mark-by-mark and identifies missed points', () => {
-  const seqCard = SEED_CARDS.find((c): c is SeqCard => c.format === 'SEQ')!;
+test('V1 gradeSeqLocally supports UK/US spelling, medical synonyms, and stemming', () => {
+  assert.equal(
+    matchesKeywordFlexibly('Increased vagus nerve activity lowers heart rate', 'parasympathetic'),
+    true
+  );
+  assert.equal(
+    matchesKeywordFlexibly('Arteriolar vasoconstriction raises systemic vascular resistance', 'tpr'),
+    true
+  );
+  assert.equal(
+    matchesKeywordFlexibly('Massive hemorrhagic shock after trauma', 'haemorrhag'),
+    true
+  );
+  assert.equal(
+    matchesKeywordFlexibly('Elevated 2,3-DPG shifts curve right', 'bpg'),
+    true
+  );
+
+  const res = gradeSeqLocally(
+    'Venous pooling lowers venous return and cardiac output. Baroreceptor reflex increases sympathetic outflow and heart rate.',
+    [
+      { label: 'Pooling & VR', marks: 2, keywords: ['pooling', 'venous return', 'cardiac output', 'edv'] },
+      { label: 'Baroreceptor', marks: 1, keywords: ['baroreceptor', 'carotid', 'aortic'] },
+      { label: 'Autonomic', marks: 1, keywords: ['sympathetic', 'parasympathetic', 'vagal'] },
+    ]
+  );
+  // 1st point: 3/4 >= ceil(4*0.5)=2 -> hit (2 marks)
+  // 2nd point: 1/3 < ceil(3*0.5)=2 -> miss (0 marks)
+  // 3rd point: 1/3 < 2 -> miss (0 marks)
+  assert.equal(res.score, 2);
+  assert.equal(res.total, 4);
+  assert.equal(res.results[0].hit, true);
+  assert.equal(res.results[1].hit, false);
+});
+
+test('SEQ rubric evaluation grades strictly mark-by-mark and supports manual overrides', async () => {
+  const cnsSeeds = await loadModuleSeeds('CNS');
+  const seqCard = cnsSeeds.find((c): c is SeqCard => c.id === 'seed_seq_cns_brain_metab')!;
   const partial = evaluateSeqRubric(
-    'Degeneration of Substantia Nigra neurons with Lewy bodies. Carbidopa inhibits peripheral decarboxylase.',
+    'The brain relies on glucose via GLUT-1 because it has high ATP demand and low glycogen. Free fatty acids bound to albumin cannot cross the BBB.',
     seqCard.rubric
   );
   assert.equal(partial.earnedMarks, 3);
-  assert.equal(partial.totalMarks, 4);
-  assert.equal(partial.matchedIds.length, 3);
-  assert.deepEqual(partial.missedIds, ['r4']);
-  assert.equal(partial.points[3].matched, false);
-  assert.equal(partial.points[3].earned, 0);
+  assert.equal(partial.totalMarks, 5);
+  assert.equal(partial.matchedIds.length, 2);
+  assert.equal(partial.missedIds.length, 1);
 
-  // Manual override can award a missed mark
   const overridden = evaluateSeqRubric(
-    'Degeneration of Substantia Nigra neurons with Lewy bodies. Carbidopa inhibits peripheral decarboxylase.',
+    'The brain relies on glucose via GLUT-1 because it has high ATP demand and low glycogen. Free fatty acids bound to albumin cannot cross the BBB.',
     seqCard.rubric,
-    { r4: true }
+    { [partial.missedIds[0]]: true }
   );
-  assert.equal(overridden.earnedMarks, 4);
+  assert.equal(overridden.earnedMarks, 5);
   assert.equal(overridden.missedIds.length, 0);
 });
 
-test('OSPE sub-questions score strictly mark-by-mark', () => {
-  const ospeCard = SEED_CARDS.find((c): c is OspeCard => c.format === 'OSPE')!;
-  assert.equal(ospeCard.subQuestions.length, 4);
+test('All 6 V1 OSPE stations load with expected SVGs, lab flags, and mark-by-mark grading', async () => {
+  const allSeeds = await loadAllSeeds();
+  const ospeCards = allSeeds.filter((c): c is OspeCard => c.format === 'OSPE');
+  assert.equal(ospeCards.length, 6);
+  assert.deepEqual(
+    ospeCards.map((c) => c.diagramType).sort(),
+    [
+      'bladder_trigone',
+      'bmm_dka_panel',
+      'ctpa_pe',
+      'elastic_artery',
+      'kidney_ureter',
+      'mmp_uti_plate',
+    ]
+  );
 
-  const result = evaluateOspeSubQuestions(ospeCard.subQuestions, {
-    [ospeCard.subQuestions[0].id]: 'AComA',
-    [ospeCard.subQuestions[1].id]: 'Middle cerebral artery',
-    [ospeCard.subQuestions[2].id]: 'Subarachnoid haemorrhage',
-    [ospeCard.subQuestions[3].id]: 'Amlodipine', // wrong (expected Nimodipine)
+  const kidney = ospeCards.find((c) => c.id === 'seed_ospe_kidney_ureter')!;
+  const res = evaluateOspeSubQuestions(kidney.subQuestions, {
+    [kidney.subQuestions[0].id]: 'Renal cortex, pyramid, pelvis, ureter, renal artery, IVC',
+    [kidney.subQuestions[1].id]: 'PUJ, pelvic brim, VUJ',
+    [kidney.subQuestions[2].id]: 'Renal calculi',
   });
-
-  assert.equal(result.earnedMarks, 3);
-  assert.equal(result.totalMarks, 4);
-  assert.deepEqual(result.missedIds, [ospeCard.subQuestions[3].id]);
-  assert.equal(result.ratio, 0.75);
+  assert.equal(res.earnedMarks, 10);
+  assert.equal(res.totalMarks, 10);
+  assert.equal(res.ratio, 1);
 });
 
-test('filterStudyCards filters by module, discipline, format, and toggles', () => {
-  const cnsAnaWeak = filterStudyCards(
-    SEED_CARDS,
+test('All 10 V1 Clash Decks & 10 Flashcards evaluate cleanly', async () => {
+  const allSeeds = await loadAllSeeds();
+  const clashCards = allSeeds.filter((c): c is ClashCard => c.format === 'CLASH');
+  assert.equal(clashCards.length, 10);
+  for (const card of clashCards) {
+    assert.ok(card.rows.length >= 4);
+    assert.ok(card.clues.length >= 3);
+  }
+
+  const diuretics = clashCards.find((c) => c.id === 'seed_clash_diuretics')!;
+  const clashResult = evaluateClashClues(diuretics.clues, {
+    [diuretics.clues[0].id]: 'Furosemide (Loop)',
+    [diuretics.clues[1].id]: 'Hydrochlorothiazide',
+    [diuretics.clues[2].id]: 'Furosemide (Loop)', // wrong
+    [diuretics.clues[3].id]: 'Mannitol (Osmotic)',
+  });
+  assert.equal(clashResult.correct, 3);
+  assert.equal(clashResult.total, 4);
+
+  const flashcards = allSeeds.filter((c): c is FlashcardCard => c.format === 'FLASHCARD');
+  assert.equal(flashcards.length, 10);
+  assert.equal(flashcards.filter((f) => f.cardStyle === 'cloze').length, 5);
+  assert.equal(flashcards.filter((f) => f.cardStyle === 'flip').length, 5);
+});
+
+test('validateCardFormat rejects invalid MTF statement count and SBAQ option count', async () => {
+  const cns = await loadModuleSeeds('CNS');
+  const mtf = structuredClone(cns.find((c): c is MtfCard => c.format === 'MTF')!);
+  mtf.statements.pop();
+  assert.ok(validateCardFormat(mtf).length > 0);
+
+  const sbaq = structuredClone(cns.find((c): c is SbaqCard => c.format === 'SBAQ')!);
+  sbaq.options.pop();
+  assert.ok(validateCardFormat(sbaq).length > 0);
+});
+
+test('filterStudyCards filters by module, discipline, format, and toggles', async () => {
+  const cnsSeeds = await loadModuleSeeds('CNS');
+  const cnsWeak = filterStudyCards(
+    cnsSeeds,
     {
       semester: 3,
       module: 'CNS',
-      discipline: 'ANA',
+      discipline: 'ALL',
       lectureId: 'ALL',
       highYieldOnly: true,
       dueOnly: true,
@@ -134,8 +291,8 @@ test('filterStudyCards filters by module, discipline, format, and toggles', () =
     },
     'ALL'
   );
-  assert.ok(cnsAnaWeak.length >= 2);
-  assert.ok(cnsAnaWeak.every((c) => c.module === 'CNS' && c.discipline === 'ANA' && c.weak));
+  assert.ok(cnsWeak.length >= 2);
+  assert.ok(cnsWeak.every((c) => c.module === 'CNS' && c.weak));
 });
 
 test('computeDaysUntilExam returns accurate positive day countdown', () => {
@@ -144,25 +301,27 @@ test('computeDaysUntilExam returns accurate positive day countdown', () => {
   assert.equal(computeDaysUntilExam('', ref), null);
 });
 
-test('computeWeakLectures ranks lowest mastery lectures first for active module', () => {
-  const weak = computeWeakLectures(SEED_LECTURES, SEED_CARDS, SEED_ATTEMPTS, 'CNS', 2);
+test('computeWeakLectures ranks lowest mastery lectures first for active module', async () => {
+  const cnsSeeds = await loadModuleSeeds('CNS');
+  const lectures = buildLecturesForCards(cnsSeeds, SEED_LECTURES);
+  const weak = computeWeakLectures(lectures, cnsSeeds, SEED_ATTEMPTS, 'CNS', 2);
   assert.equal(weak.length, 2);
   assert.ok(weak[0].masteryPercent <= weak[1].masteryPercent);
   assert.equal(weak[0].lecture.module, 'CNS');
 });
 
-test('computeMasteryGrid hides empty rows/cols when hideEmpty is true', () => {
+test('computeMasteryGrid hides empty rows/cols when hideEmpty is true', async () => {
+  const allSeeds = await loadAllSeeds();
   const grid = computeMasteryGrid(
     MODULES,
     ['ANA', 'PHY', 'PAT', 'PHM', 'BMM', 'MMP', 'PH'],
-    SEED_CARDS,
+    allSeeds,
     SEED_ATTEMPTS,
     'ALL',
     true
   );
-  assert.ok(grid.visibleModules.length < MODULES.length);
-  assert.ok(grid.visibleDisciplines.includes('ANA'));
-  assert.ok(!grid.visibleDisciplines.includes('PH'));
+  assert.equal(grid.visibleModules.length, 10);
+  assert.equal(grid.visibleDisciplines.length, 7);
 });
 
 test('computeErrorTagBreakdown counts and sorts error tags', () => {

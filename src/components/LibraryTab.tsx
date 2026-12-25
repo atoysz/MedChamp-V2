@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Copy,
   Download,
+  Flag,
   Folder,
   Lightbulb,
   Link2,
@@ -27,8 +28,12 @@ interface LibraryTabProps {
   activeModule: ModuleId;
   lectures: Lecture[];
   cards: StudyCard[];
+  seedModuleCounts?: Record<ModuleId, number>;
+  flaggedCardIds?: string[];
   cohortPacks: CohortPack[];
   clonedPackIds: string[];
+  onRequestModuleLoad?: (mod: ModuleId) => void;
+  onRequestAllModulesLoad?: () => void;
   onDrillCards: (title: string, cards: StudyCard[]) => void;
   onClonePack: (pack: CohortPack) => void;
 }
@@ -37,8 +42,12 @@ export default function LibraryTab({
   activeModule,
   lectures,
   cards,
+  seedModuleCounts,
+  flaggedCardIds = [],
   cohortPacks,
   clonedPackIds,
+  onRequestModuleLoad,
+  onRequestAllModulesLoad,
   onDrillCards,
   onClonePack,
 }: LibraryTabProps) {
@@ -86,6 +95,7 @@ export default function LibraryTab({
   const handleSelectModule = (modId: ModuleId) => {
     setSelectedModule(modId);
     setCheatSheetMode(false);
+    onRequestModuleLoad?.(modId);
     const firstLec = lectures.find((l) => l.module === modId);
     setSelectedLectureId(firstLec?.id ?? '');
   };
@@ -154,7 +164,13 @@ export default function LibraryTab({
               type="search"
               aria-label="Search library cards by title, module, or format"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchQuery(val);
+                if (val.trim().length > 0) {
+                  onRequestAllModulesLoad?.();
+                }
+              }}
               placeholder="Search cards across all modules (e.g. Wallenberg, PICA, Diuretics, OSPE)..."
               className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
             />
@@ -169,7 +185,11 @@ export default function LibraryTab({
               </div>
               <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[320px] lg:max-h-[520px] overflow-y-auto">
                 {MODULES.map((mod) => {
-                  const modCardCount = cards.filter((c) => c.module === mod.id).length;
+                  const loadedModCards = cards.filter((c) => c.module === mod.id);
+                  const modCardCount =
+                    loadedModCards.length > 0
+                      ? loadedModCards.length
+                      : seedModuleCounts?.[mod.id] ?? 0;
                   const active = selectedModule === mod.id;
                   return (
                     <button
@@ -388,6 +408,15 @@ export default function LibraryTab({
                                   )}
                                   {card.verification}
                                 </span>
+                                {flaggedCardIds.includes(card.id) && (
+                                  <span
+                                    title="Flagged for review"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold mc-pill-blush"
+                                  >
+                                    <Flag className="w-3 h-3 fill-current" />
+                                    Flagged
+                                  </span>
+                                )}
                               </div>
                               <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
                                 {card.title}

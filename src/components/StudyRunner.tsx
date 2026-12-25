@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   Bell,
+  BellOff,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -10,7 +12,9 @@ import {
   Clock,
   Eye,
   Flag,
+  HelpCircle,
   Lightbulb,
+  Pencil,
   RotateCcw,
   StickyNote,
   X,
@@ -23,12 +27,15 @@ import type {
 } from '../types/medchamp';
 import {
   calculateMtfScore,
+  evaluateClashClues,
   evaluateOspeSubQuestions,
   evaluateSeqRubric,
   parseClozeSegments,
   type MtfChoice,
 } from '../utils/studyLogic';
+import { playStationBell, playWarningChime } from '../utils/examAudio';
 import OspeDiagram from './OspeDiagram';
+import InlineCardEditor from './InlineCardEditor';
 
 interface StudyRunnerProps {
   session: ActiveSession;
@@ -42,6 +49,7 @@ interface StudyRunnerProps {
   }) => void;
   onToggleFlag: (cardId: string) => void;
   onSaveMnemonic: (cardId: string, note: string) => void;
+  onUpdateCard?: (updated: StudyCard) => void;
   onClose: () => void;
 }
 
@@ -59,6 +67,10 @@ function formatClock(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export default function StudyRunner({
   session,
   savedMnemonics,
@@ -66,23 +78,35 @@ export default function StudyRunner({
   onRecordAttempt,
   onToggleFlag,
   onSaveMnemonic,
+  onUpdateCard,
   onClose,
 }: StudyRunnerProps) {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [sessionScores, setSessionScores] = useState<number[]>([]);
+  const [editingOpen, setEditingOpen] = useState(false);
 
   // Per-format interactive states
+  const [mtfNegativeMarking, setMtfNegativeMarking] = useState(
+    session.mtfNegativeMarking
+  );
   const [mtfAnswers, setMtfAnswers] = useState<Record<string, MtfChoice>>({});
+  const [activeMtfIndex, setActiveMtfIndex] = useState(0);
+
   const [sbaqPick, setSbaqPick] = useState<string | null>(null);
   const [seqText, setSeqText] = useState('');
   const [seqOverrides, setSeqOverrides] = useState<Record<string, boolean>>({});
-  const [selectedPinId, setSelectedPinId] = useState<'A' | 'B' | 'C' | null>('A');
+  const [selectedPinId, setSelectedPinId] = useState<string | null>(null);
   const [ospeAnswers, setOspeAnswers] = useState<Record<string, string>>({});
   const [ospeOverrides, setOspeOverrides] = useState<Record<string, boolean>>({});
-  const [clashAnswers, setClashAnswers] = useState<Record<string, 'left' | 'right'>>({});
+
+  const [clashMode, setClashMode] = useState<'drill' | 'matrix'>('drill');
+  const [clashAnswers, setClashAnswers] = useState<Record<string, string>>({});
+  const [activeClashIndex, setActiveClashIndex] = useState(0);
+
   const [clozeRevealed, setClozeRevealed] = useState(false);
+  const [hintOpen, setHintOpen] = useState(false);
 
   // Bottom bar states
   const [confidence, setConfidence] = useState<ConfidenceLevel | null>(null);
@@ -91,11 +115,16 @@ export default function StudyRunner({
   const [mnemonicDraft, setMnemonicDraft] = useState('');
   const [mnemonicSavedToast, setMnemonicSavedToast] = useState(false);
 
-  // Timers
+  // Audio & Timer
+  const [audioEnabled, setAudioEnabled] = useState(
+    session.audioBell !== undefined ? session.audioBell : true
+  );
   const currentCard = session.cards[index];
   const initialCardTimer =
     currentCard?.format === 'OSPE'
-      ? (session.minutesPerStation ? session.minutesPerStation * 60 : currentCard.timeLimitSec)
+      ? session.minutesPerStation
+        ? session.minutesPerStation * 60
+        : currentCard.timeLimitSec
       : session.mode === 'mock-paper' && session.totalMinutes
         ? session.totalMinutes * 60
         : 180;
@@ -108,14 +137,22 @@ export default function StudyRunner({
     if (!currentCard) return;
     setRevealed(false);
     setMtfAnswers({});
+    setActiveMtfIndex(0);
     setSbaqPick(null);
     setSeqText('');
     setSeqOverrides({});
-    setSelectedPinId('A');
+    setSelectedPinId(
+      currentCard.format === 'OSPE' && currentCard.pins.length > 0
+        ? currentCard.pins[0].id
+        : null
+    );
     setOspeAnswers({});
     setOspeOverrides({});
+    setClashMode('drill');
     setClashAnswers({});
+    setActiveClashIndex(0);
     setClozeRevealed(false);
+    setHintOpen(false);
     setConfidence(null);
     setSelectedTags([]);
     setMnemonicDraft(savedMnemonics[currentCard.id] ?? '');
@@ -124,7 +161,9 @@ export default function StudyRunner({
 
     if (currentCard.format === 'OSPE') {
       setSecondsLeft(
-        session.minutesPerStation ? session.minutesPerStation * 60 : currentCard.timeLimitSec
+        session.minutesPerStation
+          ? session.minutesPerStation * 60
+          : currentCard.timeLimitSec
       );
     }
   }, [currentCard?.id, index]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -132,21 +171,30 @@ export default function StudyRunner({
   // Countdown tick for OSPE or Mock Paper
   const timerActive =
     !completed &&
-    (currentCard?.format === 'OSPE' || session.mode === 'mock-paper' || session.mode === 'ospe-sim');
+    !editingOpen &&
+    (currentCard?.format === 'OSPE' ||
+      session.mode === 'mock-paper' ||
+      session.mode === 'ospe-sim');
 
   useEffect(() => {
     if (!timerActive) return;
     const id = window.setInterval(() => {
       setSecondsLeft((prev) => {
+        if (prev === 31 && audioEnabled) {
+          playWarningChime();
+        }
         if (prev <= 1) {
-          setBellBanner(true);
+          if (prev === 1) {
+            setBellBanner(true);
+            if (audioEnabled) playStationBell();
+          }
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [timerActive, index]);
+  }, [timerActive, index, audioEnabled]);
 
   const isFlagged = currentCard ? flaggedCardIds.includes(currentCard.id) : false;
 
@@ -155,9 +203,9 @@ export default function StudyRunner({
     return calculateMtfScore(
       currentCard.statements,
       mtfAnswers,
-      session.mtfNegativeMarking
+      mtfNegativeMarking
     );
-  }, [currentCard, mtfAnswers, session.mtfNegativeMarking]);
+  }, [currentCard, mtfAnswers, mtfNegativeMarking]);
 
   const seqEval = useMemo(() => {
     if (!currentCard || currentCard.format !== 'SEQ') return null;
@@ -173,6 +221,11 @@ export default function StudyRunner({
     );
   }, [currentCard, ospeAnswers, ospeOverrides]);
 
+  const clashEval = useMemo(() => {
+    if (!currentCard || currentCard.format !== 'CLASH') return null;
+    return evaluateClashClues(currentCard.clues, clashAnswers);
+  }, [currentCard, clashAnswers]);
+
   const computeCurrentRatio = (): number => {
     if (!currentCard) return 0.7;
     if (currentCard.format === 'MTF' && mtfScore) return mtfScore.ratio;
@@ -183,13 +236,7 @@ export default function StudyRunner({
     if (currentCard.format === 'OSPE' && ospeEval && ospeEval.totalMarks > 0) {
       return ospeEval.ratio;
     }
-    if (currentCard.format === 'CLASH') {
-      const total = currentCard.clues.length;
-      const correct = currentCard.clues.filter(
-        (c) => clashAnswers[c.id] === c.answer
-      ).length;
-      return total > 0 ? correct / total : 0.75;
-    }
+    if (currentCard.format === 'CLASH' && clashEval) return clashEval.ratio;
     if (confidence === 'Solid') return 0.95;
     if (confidence === 'Shaky') return 0.6;
     if (confidence === 'Blanked') return 0.25;
@@ -223,12 +270,170 @@ export default function StudyRunner({
     }
   };
 
+  const handleReveal = () => {
+    if (!currentCard) return;
+    setRevealed(true);
+    if (currentCard.format === 'FLASHCARD') {
+      setClozeRevealed(true);
+    }
+  };
+
   const handleSaveMnemonicClick = () => {
     if (!currentCard) return;
     onSaveMnemonic(currentCard.id, mnemonicDraft.trim());
     setMnemonicSavedToast(true);
     window.setTimeout(() => setMnemonicSavedToast(false), 1800);
   };
+
+  // V1 Keyboard Shortcuts (Arrow keys, Space, Enter, 1, 2, 3, E, M, Escape)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isInput =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if (e.key === 'Escape') {
+        if (editingOpen) {
+          setEditingOpen(false);
+        } else {
+          onClose();
+        }
+        return;
+      }
+
+      if (isInput || editingOpen || completed || !currentCard) return;
+
+      const key = e.key;
+      const lower = key.toLowerCase();
+
+      if (key === ' ' || key === 'Enter') {
+        e.preventDefault();
+        if (!revealed) {
+          handleReveal();
+        } else if (key === 'Enter') {
+          handleCommitAndNext();
+        }
+        return;
+      }
+
+      if (key === 'ArrowRight') {
+        e.preventDefault();
+        if (revealed) {
+          handleCommitAndNext();
+        } else if (index + 1 < session.cards.length) {
+          setIndex((i) => i + 1);
+        }
+        return;
+      }
+
+      if (key === 'ArrowLeft') {
+        e.preventDefault();
+        if (index > 0) {
+          setIndex((i) => i - 1);
+        }
+        return;
+      }
+
+      if (lower === 'e' && onUpdateCard) {
+        e.preventDefault();
+        setEditingOpen(true);
+        return;
+      }
+
+      if (lower === 'm') {
+        e.preventDefault();
+        setMnemonicOpen((o) => !o);
+        return;
+      }
+
+      // Vertical navigation inside MTF or CLASH
+      if (key === 'ArrowDown' && !revealed) {
+        if (currentCard.format === 'MTF') {
+          e.preventDefault();
+          setActiveMtfIndex((i) => Math.min(currentCard.statements.length - 1, i + 1));
+        } else if (currentCard.format === 'CLASH' && clashMode === 'drill') {
+          e.preventDefault();
+          setActiveClashIndex((i) => Math.min(currentCard.clues.length - 1, i + 1));
+        }
+        return;
+      }
+
+      if (key === 'ArrowUp' && !revealed) {
+        if (currentCard.format === 'MTF') {
+          e.preventDefault();
+          setActiveMtfIndex((i) => Math.max(0, i - 1));
+        } else if (currentCard.format === 'CLASH' && clashMode === 'drill') {
+          e.preventDefault();
+          setActiveClashIndex((i) => Math.max(0, i - 1));
+        }
+        return;
+      }
+
+      // Post-reveal confidence rating: 1 = Blanked, 2 = Shaky, 3 = Solid
+      if (revealed && (key === '1' || key === '2' || key === '3')) {
+        e.preventDefault();
+        const picked: ConfidenceLevel =
+          key === '1' ? 'Blanked' : key === '2' ? 'Shaky' : 'Solid';
+        if (confidence === picked) {
+          handleCommitAndNext(picked);
+        } else {
+          setConfidence(picked);
+        }
+        return;
+      }
+
+      // Pre-reveal format-specific shortcuts
+      if (!revealed) {
+        if (currentCard.format === 'MTF') {
+          const stmt = currentCard.statements[activeMtfIndex];
+          if (!stmt) return;
+          if (key === '1' || lower === 't') {
+            e.preventDefault();
+            setMtfAnswers((prev) => ({ ...prev, [stmt.id]: 'true' }));
+          } else if (key === '2' || lower === 'f') {
+            e.preventDefault();
+            setMtfAnswers((prev) => ({ ...prev, [stmt.id]: 'false' }));
+          } else if (key === '3' || key === '0' || lower === 'x') {
+            e.preventDefault();
+            setMtfAnswers((prev) => ({ ...prev, [stmt.id]: 'abstain' }));
+          }
+        } else if (currentCard.format === 'SBAQ') {
+          const letterMap: Record<string, 'A' | 'B' | 'C' | 'D'> = {
+            '1': 'A',
+            '2': 'B',
+            '3': 'C',
+            '4': 'D',
+            a: 'A',
+            b: 'B',
+            c: 'C',
+            d: 'D',
+          };
+          const mapped = letterMap[lower];
+          if (mapped) {
+            e.preventDefault();
+            setSbaqPick(mapped);
+          }
+        } else if (currentCard.format === 'CLASH' && clashMode === 'drill') {
+          const num = Number(key);
+          if (num >= 1 && num <= currentCard.rows.length) {
+            const clue = currentCard.clues[activeClashIndex];
+            const row = currentCard.rows[num - 1];
+            if (clue && row) {
+              e.preventDefault();
+              setClashAnswers((prev) => ({ ...prev, [clue.id]: row.entity }));
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   const avgSessionPercent =
     sessionScores.length > 0
@@ -271,15 +476,19 @@ export default function StudyRunner({
             {!completed && currentCard && (
               <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] truncate tabular-nums">
                 Item {index + 1} of {session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
+                {currentCard.sourceTag ? ` · ${currentCard.sourceTag}` : ''}
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {timerActive && (
-            <div
-              className={`px-3 py-1.5 rounded-xl font-mono text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 border ${
+            <button
+              type="button"
+              onClick={() => setAudioEnabled((a) => !a)}
+              aria-label={audioEnabled ? 'Mute station bell' : 'Enable station bell'}
+              className={`px-3 py-1.5 rounded-xl font-mono text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 border cursor-pointer ${
                 secondsLeft <= 30
                   ? 'mc-pill-blush'
                   : 'bg-[#F5FAFF] text-[#13294B] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
@@ -287,8 +496,25 @@ export default function StudyRunner({
             >
               <Clock className="w-3.5 h-3.5" />
               <span>{formatClock(secondsLeft)}</span>
-              {session.audioBell && <Bell className="w-3.5 h-3.5 opacity-80" />}
-            </div>
+              {audioEnabled ? (
+                <Bell className="w-3.5 h-3.5 opacity-85" />
+              ) : (
+                <BellOff className="w-3.5 h-3.5 opacity-60" />
+              )}
+            </button>
+          )}
+
+          {!completed && currentCard && onUpdateCard && (
+            <button
+              type="button"
+              onClick={() => setEditingOpen(true)}
+              aria-label="Edit card inline (E)"
+              title="Edit card (E)"
+              className="min-h-[38px] px-2.5 rounded-xl flex items-center justify-center gap-1.5 border bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Edit</span>
+            </button>
           )}
 
           {!completed && currentCard && (
@@ -297,7 +523,7 @@ export default function StudyRunner({
               onClick={() => onToggleFlag(currentCard.id)}
               aria-label={isFlagged ? 'Remove flag' : 'Flag card for review'}
               aria-pressed={isFlagged}
-              className={`min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center border transition-colors cursor-pointer ${
+              className={`min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center border transition-colors cursor-pointer ${
                 isFlagged
                   ? 'mc-pill-blush'
                   : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
@@ -317,7 +543,10 @@ export default function StudyRunner({
             width: `${
               completed
                 ? 100
-                : Math.round(((index + (revealed ? 0.5 : 0)) / Math.max(1, session.cards.length)) * 100)
+                : Math.round(
+                    ((index + (revealed ? 0.5 : 0)) / Math.max(1, session.cards.length)) *
+                      100
+                  )
             }%`,
           }}
         />
@@ -416,29 +645,83 @@ export default function StudyRunner({
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D2E4F8] dark:border-[#26416B]">
                   <div className="text-xs font-medium text-[#4C688C] dark:text-[#96B2D6] flex flex-wrap items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-md border mc-pill-sky font-semibold">
-                      {currentCard.format}
+                      {currentCard.format === 'SEQ' && currentCard.kind
+                        ? currentCard.kind
+                        : currentCard.format}
                     </span>
                     <span>
                       · {currentCard.module} · {currentCard.discipline}
                       {currentCard.highYield ? ' · High-Yield' : ''}
                     </span>
+                    {savedMnemonics[currentCard.id] && (
+                      <button
+                        type="button"
+                        onClick={() => setMnemonicOpen((o) => !o)}
+                        className="px-2 py-0.5 rounded-md border mc-pill-peach font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <StickyNote className="w-3 h-3" />
+                        Mnemonic
+                      </button>
+                    )}
                   </div>
-                  <span
-                    className={`px-2 py-0.5 rounded-md border text-xs font-semibold ${
-                      currentCard.verification === 'Verified'
-                        ? 'mc-pill-sage'
-                        : 'mc-pill-lavender'
-                    }`}
-                  >
-                    {currentCard.verification}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {currentCard.format === 'MTF' && (
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={mtfNegativeMarking}
+                        disabled={revealed}
+                        onClick={() => setMtfNegativeMarking((v) => !v)}
+                        className={`px-2.5 py-0.5 rounded-md border text-xs font-semibold transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-default ${
+                          mtfNegativeMarking
+                            ? 'mc-pill-blush'
+                            : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                        }`}
+                      >
+                        +1 / −0.5: {mtfNegativeMarking ? 'ON' : 'OFF'}
+                      </button>
+                    )}
+                    <span
+                      className={`px-2 py-0.5 rounded-md border text-xs font-semibold ${
+                        currentCard.verification === 'Verified'
+                          ? 'mc-pill-sage'
+                          : 'mc-pill-lavender'
+                      }`}
+                    >
+                      {currentCard.verification}
+                    </span>
+                  </div>
                 </div>
+
+                {/* Inline Personal Mnemonic Peek (when toggled before reveal) */}
+                {!revealed && mnemonicOpen && (
+                  <div className="rounded-2xl mc-pill-peach border p-3.5 space-y-2">
+                    <span className="text-xs font-bold block">Personal Mnemonic Note</span>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <input
+                        type="text"
+                        aria-label="Personal mnemonic note"
+                        value={mnemonicDraft}
+                        onChange={(e) => setMnemonicDraft(e.target.value)}
+                        placeholder="Write a personal memory hook..."
+                        className="flex-1 h-9 px-3 rounded-xl text-xs bg-white/90 dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSaveMnemonicClick}
+                        className="h-9 px-3.5 rounded-xl mc-pill-sky border text-xs font-semibold cursor-pointer"
+                      >
+                        {mnemonicSavedToast ? 'Saved!' : 'Save'}
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 <h2 className="text-lg sm:text-xl font-bold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
                   {currentCard.title}
                 </h2>
 
-                {/* FORMAT 1: MTF */}
+                {/* FORMAT 1: MTF (Strictly 5 Statements A-E) */}
                 {currentCard.format === 'MTF' && (
                   <div className="space-y-4">
                     <p className="text-sm font-medium text-[#3C587A] dark:text-[#C2D6F2]">
@@ -452,10 +735,12 @@ export default function StudyRunner({
                           choice !== 'abstain' && (choice === 'true') === stmt.isTrue;
                         const isWrong =
                           choice !== 'abstain' && (choice === 'true') !== stmt.isTrue;
+                        const isFocused = !revealed && activeMtfIndex === sIdx;
 
                         return (
                           <div
                             key={stmt.id}
+                            onClick={() => setActiveMtfIndex(sIdx)}
                             className={`rounded-2xl p-4 border transition-colors ${
                               revealed
                                 ? isCorrect
@@ -463,27 +748,31 @@ export default function StudyRunner({
                                   : isWrong
                                     ? 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
                                     : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
-                                : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
+                                : isFocused
+                                  ? 'bg-[#F6FAFF] border-[#4F86E8] dark:bg-[#172A46] dark:border-[#82B8FF]'
+                                  : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                               <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
                                 <span className="font-mono text-xs text-[#5C799B] dark:text-[#96B2D6] mr-2">
-                                  {String.fromCharCode(65 + sIdx)}.
+                                  {stmt.label ?? String.fromCharCode(65 + sIdx)}.
                                 </span>
                                 {revealed && stmt.trapWord
-                                  ? stmt.text.split(new RegExp(`(${stmt.trapWord})`, 'gi')).map((part, pIdx) =>
-                                      part.toLowerCase() === stmt.trapWord?.toLowerCase() ? (
-                                        <mark
-                                          key={pIdx}
-                                          className="px-1.5 py-0.5 rounded mc-pill-blush border font-semibold"
-                                        >
-                                          {part}
-                                        </mark>
-                                      ) : (
-                                        <span key={pIdx}>{part}</span>
+                                  ? stmt.text
+                                      .split(new RegExp(`(${escapeRegExp(stmt.trapWord)})`, 'gi'))
+                                      .map((part, pIdx) =>
+                                        part.toLowerCase() === stmt.trapWord?.toLowerCase() ? (
+                                          <mark
+                                            key={pIdx}
+                                            className="px-1.5 py-0.5 rounded mc-pill-blush border font-semibold"
+                                          >
+                                            {part}
+                                          </mark>
+                                        ) : (
+                                          <span key={pIdx}>{part}</span>
+                                        )
                                       )
-                                    )
                                   : stmt.text}
                               </p>
 
@@ -516,6 +805,9 @@ export default function StudyRunner({
                             {revealed && (
                               <div className="mt-3 pt-2.5 border-t border-[#D2E4F8]/80 dark:border-[#26416B] flex flex-wrap items-center justify-between gap-2 text-xs">
                                 <p className="text-[#3C587A] dark:text-[#C2D6F2]">
+                                  <strong className="font-mono mr-1">
+                                    [{stmt.isTrue ? 'TRUE' : 'FALSE'}]
+                                  </strong>
                                   {stmt.rationale}
                                 </p>
                                 {stmt.trapWord && (
@@ -532,20 +824,33 @@ export default function StudyRunner({
                     </div>
 
                     {revealed && mtfScore && (
-                      <div className="rounded-2xl mc-pill-sky border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold tabular-nums">
+                      <div
+                        className={`rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold tabular-nums ${
+                          mtfScore.netScore < 0 ? 'mc-pill-blush' : 'mc-pill-sky'
+                        }`}
+                      >
                         <span>
-                          Net Score: <strong className="font-mono text-sm">{mtfScore.netScore} / {mtfScore.maxScore}</strong>
-                          {session.mtfNegativeMarking ? ' (+1 / -0.5 negative marking)' : ' (standard marking)'}
+                          Net Score:{' '}
+                          <strong className="font-mono text-sm">
+                            {mtfScore.netScore > 0 && mtfNegativeMarking
+                              ? `+${mtfScore.netScore}`
+                              : mtfScore.netScore}{' '}
+                            / {mtfScore.maxScore}
+                          </strong>
+                          {mtfNegativeMarking
+                            ? ' (+1 / −0.5 negative marking)'
+                            : ' (standard marking)'}
                         </span>
                         <span>
-                          {mtfScore.correct} correct · {mtfScore.wrong} wrong · {mtfScore.abstained} abstained
+                          {mtfScore.correct} correct · {mtfScore.wrong} wrong ·{' '}
+                          {mtfScore.abstained} abstained
                         </span>
                       </div>
                     )}
                   </div>
                 )}
 
-                {/* FORMAT 2: SBAQ */}
+                {/* FORMAT 2: SBAQ / BAQ (Strictly 4 Choices A-D) */}
                 {currentCard.format === 'SBAQ' && (
                   <div className="space-y-4">
                     <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
@@ -614,10 +919,10 @@ export default function StudyRunner({
                   </div>
                 )}
 
-                {/* FORMAT 3: SEQ / SAQ — Strict Mark-by-Mark Rubric Grading */}
+                {/* FORMAT 3: SEQ / SAQ / PBQ — V1 Keyword-Stemming Mark-by-Mark Rubric */}
                 {currentCard.format === 'SEQ' && seqEval && (
                   <div className="space-y-4">
-                    <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
+                    <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed whitespace-pre-line">
                       {currentCard.prompt}
                     </p>
 
@@ -626,7 +931,7 @@ export default function StudyRunner({
                         htmlFor="seq-answer-box"
                         className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
                       >
-                        Your structured written response (1 mark per rubric point)
+                        Your structured written response ({seqEval.totalMarks} marks total — medical synonym &amp; stem matching active)
                       </label>
                       <textarea
                         id="seq-answer-box"
@@ -637,6 +942,15 @@ export default function StudyRunner({
                         className="w-full p-4 rounded-2xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
                       />
                     </div>
+
+                    {revealed && (
+                      <div className="rounded-2xl mc-pill-sky border p-4 space-y-1.5">
+                        <div className="text-xs font-bold">Examiner Model Answer</div>
+                        <p className="text-xs sm:text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed whitespace-pre-line">
+                          {currentCard.modelAnswer}
+                        </p>
+                      </div>
+                    )}
 
                     {/* Mark-by-Mark Examiner Rubric */}
                     <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 space-y-3">
@@ -701,11 +1015,7 @@ export default function StudyRunner({
                                   </span>
                                   {revealed && (
                                     <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
-                                      {pt.matched
-                                        ? pt.matchedKeyword
-                                          ? `Matched keyword: “${pt.matchedKeyword}”`
-                                          : 'Marked earned via self-check'
-                                        : `Missed point · Expected terms: ${pt.expectedKeywords.slice(0, 3).join(', ')}`}
+                                      {pt.feedback}
                                     </span>
                                   )}
                                 </div>
@@ -750,72 +1060,84 @@ export default function StudyRunner({
                   </div>
                 )}
 
-                {/* FORMAT 4: OSPE — Current V2 Layout + Mark-by-Mark Sub-Questions */}
+                {/* FORMAT 4: OSPE — V2 Layout + V1 6 SVGs + Uploaded Images + Lab Flags */}
                 {currentCard.format === 'OSPE' && ospeEval && (
                   <div className="space-y-5">
                     <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
                       {currentCard.stationPrompt}
                     </p>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                    <div
+                      className={`grid grid-cols-1 ${
+                        currentCard.labRows.length > 0 ? 'lg:grid-cols-2' : ''
+                      } gap-4 items-start`}
+                    >
                       <OspeDiagram
                         diagramType={currentCard.diagramType}
+                        stationCaption={currentCard.stationCaption}
+                        imageUrl={currentCard.imageUrl}
                         pins={currentCard.pins}
                         selectedPinId={selectedPinId}
                         revealed={revealed}
                         onSelectPin={(id) => setSelectedPinId(id)}
                       />
 
-                      {/* Lab Panel Table with High/Low Flags */}
-                      <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden">
-                        <div className="px-4 py-2.5 border-b border-[#D2E4F8] dark:border-[#26416B] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
-                          {currentCard.labPanelTitle}
-                        </div>
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs">
-                            <thead>
-                              <tr className="border-b border-[#D2E4F8] dark:border-[#26416B] text-[#4C688C] dark:text-[#96B2D6]">
-                                <th className="px-3.5 py-2 font-medium">Test</th>
-                                <th className="px-3 py-2 font-medium text-right">Result</th>
-                                <th className="px-3 py-2 font-medium">Ref</th>
-                                <th className="px-3.5 py-2 font-medium text-right">Flag</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
-                              {currentCard.labRows.map((row) => (
-                                <tr key={row.parameter}>
-                                  <td className="px-3.5 py-2.5 font-medium text-[#13294B] dark:text-[#EDF4FF]">
-                                    {row.parameter}
-                                  </td>
-                                  <td className="px-3 py-2.5 font-mono text-right font-semibold text-[#13294B] dark:text-[#EDF4FF] tabular-nums whitespace-nowrap">
-                                    {row.value}
-                                  </td>
-                                  <td className="px-3 py-2.5 font-mono text-[#5C799B] dark:text-[#96B2D6] tabular-nums whitespace-nowrap">
-                                    {row.reference}
-                                  </td>
-                                  <td className="px-3.5 py-2.5 text-right font-semibold whitespace-nowrap">
-                                    {row.flag === 'High' && (
-                                      <span className="text-[#9C365C] dark:text-[#F9ADC7]">
-                                        ▲ High
-                                      </span>
-                                    )}
-                                    {row.flag === 'Low' && (
-                                      <span className="text-[#1D4ED8] dark:text-[#8CC2FF]">
-                                        ▼ Low
-                                      </span>
-                                    )}
-                                    {row.flag === 'Normal' && (
-                                      <span className="text-[#266042] dark:text-[#8BE2B6]">
-                                        Normal
-                                      </span>
-                                    )}
-                                  </td>
+                      {currentCard.labRows.length > 0 && (
+                        <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden">
+                          <div className="px-4 py-2.5 border-b border-[#D2E4F8] dark:border-[#26416B] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                            {currentCard.labPanelTitle || 'Station Investigation Panel'}
+                          </div>
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                              <thead>
+                                <tr className="border-b border-[#D2E4F8] dark:border-[#26416B] text-[#4C688C] dark:text-[#96B2D6]">
+                                  <th className="px-3.5 py-2 font-medium">Test</th>
+                                  <th className="px-3 py-2 font-medium text-right">Result</th>
+                                  <th className="px-3 py-2 font-medium">Ref</th>
+                                  <th className="px-3.5 py-2 font-medium text-right">Flag</th>
                                 </tr>
-                              ))}
-                            </tbody>
-                          </table>
+                              </thead>
+                              <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
+                                {currentCard.labRows.map((row) => (
+                                  <tr key={row.parameter}>
+                                    <td className="px-3.5 py-2.5 font-medium text-[#13294B] dark:text-[#EDF4FF]">
+                                      {row.parameter}
+                                    </td>
+                                    <td className="px-3 py-2.5 font-mono text-right font-semibold text-[#13294B] dark:text-[#EDF4FF] tabular-nums whitespace-nowrap">
+                                      {row.value}
+                                    </td>
+                                    <td className="px-3 py-2.5 font-mono text-[#5C799B] dark:text-[#96B2D6] tabular-nums whitespace-nowrap">
+                                      {row.reference ?? '—'}
+                                    </td>
+                                    <td className="px-3.5 py-2.5 text-right font-semibold whitespace-nowrap">
+                                      {row.flag === 'High' && (
+                                        <span className="text-[#9C365C] dark:text-[#F9ADC7]">
+                                          ▲ High
+                                        </span>
+                                      )}
+                                      {row.flag === 'Low' && (
+                                        <span className="text-[#1D4ED8] dark:text-[#8CC2FF]">
+                                          ▼ Low
+                                        </span>
+                                      )}
+                                      {row.flag === 'Pos' && (
+                                        <span className="text-[#5B3E9E] dark:text-[#CBB9FF]">
+                                          + Pos
+                                        </span>
+                                      )}
+                                      {row.flag === 'Normal' && (
+                                        <span className="text-[#266042] dark:text-[#8BE2B6]">
+                                          Normal
+                                        </span>
+                                      )}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     {/* OSPE Sub-Questions Scored Mark-by-Mark */}
@@ -842,9 +1164,11 @@ export default function StudyRunner({
                             key={item.id}
                             className={`rounded-xl p-3.5 border space-y-2 transition-colors ${
                               revealed
-                                ? item.matched
+                                ? item.status === 'earned'
                                   ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
-                                  : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
+                                  : item.status === 'partial'
+                                    ? 'bg-[#FFF7EB] border-[#F3D4A7] dark:bg-[#332512] dark:border-[#7C5924]'
+                                    : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
                                 : 'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B]'
                             }`}
                           >
@@ -861,17 +1185,21 @@ export default function StudyRunner({
                               <span
                                 className={`font-mono text-xs font-bold tabular-nums shrink-0 whitespace-nowrap ${
                                   revealed
-                                    ? item.matched
+                                    ? item.status === 'earned'
                                       ? 'text-[#266042] dark:text-[#8BE2B6]'
-                                      : 'text-[#9C365C] dark:text-[#F9ADC7]'
+                                      : item.status === 'partial'
+                                        ? 'text-[#8C521B] dark:text-[#F8C982]'
+                                        : 'text-[#9C365C] dark:text-[#F9ADC7]'
                                     : 'text-[#5C799B] dark:text-[#96B2D6]'
                                 }`}
                               >
                                 {revealed
-                                  ? item.matched
+                                  ? item.status === 'earned'
                                     ? `+${item.earned}/${item.marks} Earned`
-                                    : `0/${item.marks} Missed`
-                                  : `[${item.marks} mark]`}
+                                    : item.status === 'partial'
+                                      ? `+${item.earned}/${item.marks} Partial`
+                                      : `0/${item.marks} Missed`
+                                  : `[${item.marks} ${item.marks === 1 ? 'mark' : 'marks'}]`}
                               </span>
                             </div>
 
@@ -917,11 +1245,9 @@ export default function StudyRunner({
                       </div>
                     </div>
 
-                    {revealed && (
+                    {revealed && currentCard.pins.length > 0 && (
                       <div className="rounded-2xl mc-pill-sage border p-4 space-y-2">
-                        <div className="text-xs font-bold">
-                          Pinned Landmark Reference
-                        </div>
+                        <div className="text-xs font-bold">Pinned Landmark Reference</div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           {currentCard.pins.map((p) => (
                             <div
@@ -942,115 +1268,184 @@ export default function StudyRunner({
                   </div>
                 )}
 
-                {/* FORMAT 5: CLASH DECK */}
-                {currentCard.format === 'CLASH' && (
-                  <div className="space-y-5">
-                    {/* Side-by-Side Comparison Table */}
-                    <div className="rounded-2xl border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden">
-                      <table className="w-full text-left text-xs sm:text-sm">
-                        <thead>
-                          <tr className="bg-[#EAF3FE] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A]">
-                            <th className="px-4 py-2.5 font-semibold text-[#4C688C] dark:text-[#96B2D6]">
-                              Feature
-                            </th>
-                            <th className="px-4 py-2.5 font-bold text-[#1D4ED8] dark:text-[#8CC2FF]">
-                              {currentCard.leftTitle}
-                            </th>
-                            <th className="px-4 py-2.5 font-bold text-[#266042] dark:text-[#8BE2B6]">
-                              {currentCard.rightTitle}
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
-                          {currentCard.comparisonRows.map((row) => (
-                            <tr key={row.feature} className="bg-white/95 dark:bg-[#122138]">
-                              <td className="px-4 py-2.5 font-medium text-[#3C587A] dark:text-[#C2D6F2]">
-                                {row.feature}
-                              </td>
-                              <td className="px-4 py-2.5 text-[#13294B] dark:text-[#EDF4FF]">
-                                {row.left}
-                              </td>
-                              <td className="px-4 py-2.5 text-[#13294B] dark:text-[#EDF4FF]">
-                                {row.right}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    {/* Rapid-Fire Clue Matcher */}
-                    <div className="space-y-2.5">
-                      <p className="text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
-                        Rapid-Fire Clue Matcher — assign each clue to the right side:
-                      </p>
-                      {currentCard.clues.map((clue) => {
-                        const pick = clashAnswers[clue.id];
-                        const isCorrect = pick === clue.answer;
-                        return (
-                          <div
-                            key={clue.id}
-                            className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 space-y-2.5"
+                {/* FORMAT 5: CLASH DECK (V1 Exact Drill + Multi-Entity Matrix) */}
+                {currentCard.format === 'CLASH' && clashEval && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                        {currentCard.deckTitle} ({currentCard.rows.length} confusables)
+                      </span>
+                      {!revealed && (
+                        <div className="inline-flex p-0.5 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B]">
+                          <button
+                            type="button"
+                            onClick={() => setClashMode('drill')}
+                            className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                              clashMode === 'drill'
+                                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
+                                : 'text-[#4C688C] dark:text-[#96B2D6]'
+                            }`}
                           >
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                              <span className="text-sm text-[#13294B] dark:text-[#EDF4FF]">
-                                “{clue.clue}”
-                              </span>
-                              <div className="inline-flex gap-1.5 shrink-0">
-                                <button
-                                  type="button"
-                                  disabled={revealed}
-                                  onClick={() =>
-                                    setClashAnswers((p) => ({ ...p, [clue.id]: 'left' }))
-                                  }
-                                  className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                                    pick === 'left'
-                                      ? 'bg-[#4F86E8] text-white border-[#4F86E8]'
-                                      : 'bg-white dark:bg-[#122138] text-[#13294B] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
-                                  }`}
-                                >
-                                  {currentCard.leftTitle}
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={revealed}
-                                  onClick={() =>
-                                    setClashAnswers((p) => ({ ...p, [clue.id]: 'right' }))
-                                  }
-                                  className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                                    pick === 'right'
-                                      ? 'bg-[#266042] text-white border-[#266042] dark:bg-[#276650] dark:text-[#EDF4FF] dark:border-[#8BE2B6]'
-                                      : 'bg-white dark:bg-[#122138] text-[#13294B] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
-                                  }`}
-                                >
-                                  {currentCard.rightTitle}
-                                </button>
-                              </div>
-                            </div>
-
-                            {revealed && (
-                              <p
-                                className={`text-xs font-medium ${
-                                  isCorrect
-                                    ? 'text-[#266042] dark:text-[#8BE2B6]'
-                                    : 'text-[#9C365C] dark:text-[#F9ADC7]'
-                                }`}
-                              >
-                                {isCorrect ? '✓ Matched — ' : '✕ Key: '}
-                                {clue.answer === 'left'
-                                  ? currentCard.leftTitle
-                                  : currentCard.rightTitle}
-                                . {clue.explanation}
-                              </p>
-                            )}
-                          </div>
-                        );
-                      })}
+                            Clue Drill
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setClashMode('matrix')}
+                            className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                              clashMode === 'matrix'
+                                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
+                                : 'text-[#4C688C] dark:text-[#96B2D6]'
+                            }`}
+                          >
+                            Comparison Matrix
+                          </button>
+                        </div>
+                      )}
                     </div>
 
-                    {revealed && (
+                    {/* Clue Drill */}
+                    {(clashMode === 'drill' || revealed) && (
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                            Rapid-Fire Clue Matcher — match each clue to the right entity:
+                          </span>
+                          {revealed && (
+                            <span className="font-mono font-bold text-[#266042] dark:text-[#8BE2B6] tabular-nums">
+                              {clashEval.correct}/{clashEval.total} matched
+                            </span>
+                          )}
+                        </div>
+
+                        {currentCard.clues.map((clue, cIdx) => {
+                          const pick = clashAnswers[clue.id];
+                          const isCorrect = pick === clue.correctEntity;
+                          const isFocused = !revealed && activeClashIndex === cIdx;
+
+                          return (
+                            <div
+                              key={clue.id}
+                              onClick={() => setActiveClashIndex(cIdx)}
+                              className={`rounded-2xl p-3.5 space-y-2.5 border transition-colors ${
+                                revealed
+                                  ? isCorrect
+                                    ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
+                                    : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
+                                  : isFocused
+                                    ? 'bg-[#F6FAFF] border-[#4F86E8] dark:bg-[#172A46] dark:border-[#82B8FF]'
+                                    : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
+                              }`}
+                            >
+                              <p className="text-sm text-[#13294B] dark:text-[#EDF4FF]">
+                                <span className="font-mono text-xs text-[#5C799B] dark:text-[#96B2D6] mr-1.5">
+                                  {cIdx + 1}.
+                                </span>
+                                “{clue.prompt}”
+                              </p>
+
+                              <div className="flex flex-wrap gap-1.5">
+                                {currentCard.rows.map((row, rIdx) => {
+                                  const selected = pick === row.entity;
+                                  const isKey = row.entity === clue.correctEntity;
+                                  let btnClass =
+                                    'bg-white dark:bg-[#122138] text-[#13294B] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]';
+                                  if (!revealed && selected) {
+                                    btnClass = 'bg-[#4F86E8] text-white border-[#4F86E8]';
+                                  } else if (revealed && isKey) {
+                                    btnClass = 'mc-pill-sage font-bold';
+                                  } else if (revealed && selected && !isKey) {
+                                    btnClass = 'mc-pill-blush';
+                                  }
+                                  return (
+                                    <button
+                                      key={row.entity}
+                                      type="button"
+                                      disabled={revealed}
+                                      onClick={() =>
+                                        setClashAnswers((p) => ({
+                                          ...p,
+                                          [clue.id]: row.entity,
+                                        }))
+                                      }
+                                      className={`min-h-[34px] px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:cursor-default whitespace-nowrap ${btnClass}`}
+                                    >
+                                      {!revealed && (
+                                        <span className="font-mono opacity-60 mr-1">
+                                          {rIdx + 1}
+                                        </span>
+                                      )}
+                                      {row.entity}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+
+                              {revealed && (
+                                <p
+                                  className={`text-xs font-medium ${
+                                    isCorrect
+                                      ? 'text-[#266042] dark:text-[#8BE2B6]'
+                                      : 'text-[#9C365C] dark:text-[#F9ADC7]'
+                                  }`}
+                                >
+                                  {isCorrect ? '✓ Matched — ' : '✕ Key: '}
+                                  <strong>{clue.correctEntity}</strong>. {clue.explanation}
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Multi-Entity Side-by-Side Comparison Matrix (shown on toggle or after reveal) */}
+                    {(clashMode === 'matrix' || revealed) && (
+                      <div className="rounded-2xl border border-[#C7DDF6] dark:border-[#32548A] overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead>
+                            <tr className="bg-[#EAF3FE] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A]">
+                              <th className="px-3.5 py-2.5 font-bold text-[#1D4ED8] dark:text-[#8CC2FF]">
+                                Entity
+                              </th>
+                              {currentCard.columns.map((col) => (
+                                <th
+                                  key={col}
+                                  className="px-3.5 py-2.5 font-semibold text-[#4C688C] dark:text-[#96B2D6]"
+                                >
+                                  {col}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
+                            {currentCard.rows.map((row) => (
+                              <tr key={row.entity} className="bg-white/95 dark:bg-[#122138]">
+                                <td className="px-3.5 py-2.5 font-bold text-[#13294B] dark:text-[#EDF4FF] align-top">
+                                  <div>{row.entity}</div>
+                                  {row.confusableNote && (
+                                    <div className="text-[11px] font-normal text-[#5C799B] dark:text-[#96B2D6] mt-0.5">
+                                      {row.confusableNote}
+                                    </div>
+                                  )}
+                                </td>
+                                {currentCard.columns.map((col) => (
+                                  <td
+                                    key={col}
+                                    className="px-3.5 py-2.5 text-[#3C587A] dark:text-[#C2D6F2] align-top"
+                                  >
+                                    {row.columns[col] ?? '—'}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
+                    {revealed && currentCard.summaryTip && (
                       <div className="rounded-2xl mc-pill-lavender border px-4 py-3 text-xs">
-                        <strong>Memory Hook:</strong>{' '}
+                        <strong>High-Yield Hook:</strong>{' '}
                         <span className="text-[#13294B] dark:text-[#EDF4FF]">
                           {currentCard.summaryTip}
                         </span>
@@ -1062,42 +1457,75 @@ export default function StudyRunner({
                 {/* FORMAT 6: FLASHCARD (Flip & Cloze) */}
                 {currentCard.format === 'FLASHCARD' && (
                   <div className="space-y-4">
-                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
-                      {currentCard.frontPrompt}
-                    </p>
+                    {currentCard.cardStyle === 'cloze' && currentCard.clozeTemplate ? (
+                      <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg leading-relaxed text-[#13294B] dark:text-[#EDF4FF]">
+                        {parseClozeSegments(currentCard.clozeTemplate).map((seg, sIdx) =>
+                          seg.type === 'cloze' ? (
+                            <button
+                              key={sIdx}
+                              type="button"
+                              onClick={() => {
+                                setClozeRevealed(true);
+                                setRevealed(true);
+                              }}
+                              className={`mx-1 px-2.5 py-0.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
+                                clozeRevealed || revealed
+                                  ? 'mc-pill-sage'
+                                  : 'mc-pill-sky'
+                              }`}
+                            >
+                              {clozeRevealed || revealed ? seg.content : '[ · · · ]'}
+                            </button>
+                          ) : (
+                            <span key={sIdx}>{seg.content}</span>
+                          )
+                        )}
+                      </div>
+                    ) : (
+                      <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg font-medium leading-relaxed text-[#13294B] dark:text-[#EDF4FF]">
+                        {currentCard.frontPrompt}
+                      </div>
+                    )}
 
-                    <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg leading-relaxed text-[#13294B] dark:text-[#EDF4FF]">
-                      {parseClozeSegments(currentCard.clozeTemplate).map((seg, sIdx) =>
-                        seg.type === 'cloze' ? (
-                          <button
-                            key={sIdx}
-                            type="button"
-                            onClick={() => {
-                              setClozeRevealed(true);
-                              setRevealed(true);
-                            }}
-                            className={`mx-1 px-2.5 py-0.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
-                              clozeRevealed || revealed
-                                ? 'mc-pill-sage'
-                                : 'mc-pill-sky'
-                            }`}
-                          >
-                            {clozeRevealed || revealed ? seg.content : '[ · · · ]'}
-                          </button>
-                        ) : (
-                          <span key={sIdx}>{seg.content}</span>
-                        )
-                      )}
-                    </div>
+                    {!revealed && currentCard.hint && (
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setHintOpen((h) => !h)}
+                          className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <HelpCircle className="w-3.5 h-3.5" />
+                          {hintOpen ? 'Hide Hint' : 'Show Hint'}
+                        </button>
+                        {hintOpen && (
+                          <p className="mt-1.5 rounded-xl mc-pill-peach border px-3.5 py-2 text-xs">
+                            <strong>Hint:</strong> {currentCard.hint}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     {revealed && (
-                      <div className="rounded-2xl mc-pill-lavender border p-4 text-sm">
-                        <span className="block text-xs font-bold mb-1">
-                          Recall Note
-                        </span>
-                        <span className="text-[#13294B] dark:text-[#EDF4FF]">
-                          {currentCard.backExplanation}
-                        </span>
+                      <div className="space-y-3">
+                        <div className="rounded-2xl mc-pill-lavender border p-4 text-sm">
+                          <span className="block text-xs font-bold mb-1">
+                            Explanation
+                          </span>
+                          <span className="text-[#13294B] dark:text-[#EDF4FF] whitespace-pre-line">
+                            {currentCard.backExplanation}
+                          </span>
+                        </div>
+                        {currentCard.pearl && (
+                          <div className="rounded-2xl mc-pill-sage border p-4 text-xs sm:text-sm">
+                            <span className="font-bold inline-flex items-center gap-1.5 mb-1">
+                              <Lightbulb className="w-4 h-4" />
+                              Clinical Pearl
+                            </span>
+                            <p className="text-[#13294B] dark:text-[#EDF4FF]">
+                              {currentCard.pearl}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -1105,16 +1533,21 @@ export default function StudyRunner({
 
                 {/* Primary Reveal Trigger */}
                 {!revealed && (
-                  <div className="pt-2">
+                  <div className="pt-2 flex items-center gap-3">
+                    {index > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setIndex((i) => i - 1)}
+                        aria-label="Previous card"
+                        className="min-h-[48px] px-4 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3558] border border-[#C7DDF6] dark:border-[#32548A] text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center justify-center cursor-pointer"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => {
-                        setRevealed(true);
-                        if (currentCard.format === 'FLASHCARD') {
-                          setClozeRevealed(true);
-                        }
-                      }}
-                      className="mc-btn-primary w-full min-h-[48px] px-6 py-3 rounded-2xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      onClick={handleReveal}
+                      className="mc-btn-primary flex-1 min-h-[48px] px-6 py-3 rounded-2xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       <Eye className="w-4 h-4" />
                       {currentCard.format === 'FLASHCARD'
@@ -1136,7 +1569,7 @@ export default function StudyRunner({
                   {/* Confidence Rating */}
                   <div className="space-y-2">
                     <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
-                      Confidence Rating
+                      Confidence Rating (keys 1 / 2 / 3)
                     </span>
                     <div className="grid grid-cols-3 gap-2.5">
                       {(
@@ -1144,17 +1577,23 @@ export default function StudyRunner({
                           {
                             level: 'Blanked' as const,
                             hint: 'Re-queue soon',
-                            active: 'mc-pill-blush ring-1 ring-[#9C365C]/25 dark:ring-[#F9ADC7]/30',
+                            shortcut: '1',
+                            active:
+                              'mc-pill-blush ring-1 ring-[#9C365C]/25 dark:ring-[#F9ADC7]/30',
                           },
                           {
                             level: 'Shaky' as const,
                             hint: 'Review tomorrow',
-                            active: 'mc-pill-peach ring-1 ring-[#8C521B]/25 dark:ring-[#F8C982]/30',
+                            shortcut: '2',
+                            active:
+                              'mc-pill-peach ring-1 ring-[#8C521B]/25 dark:ring-[#F8C982]/30',
                           },
                           {
                             level: 'Solid' as const,
                             hint: 'Extend interval',
-                            active: 'mc-pill-sage ring-1 ring-[#266042]/25 dark:ring-[#8BE2B6]/30',
+                            shortcut: '3',
+                            active:
+                              'mc-pill-sage ring-1 ring-[#266042]/25 dark:ring-[#8BE2B6]/30',
                           },
                         ]
                       ).map((btn) => {
@@ -1171,7 +1610,12 @@ export default function StudyRunner({
                                 : 'bg-[#F6FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] hover:border-[#4F86E8]'
                             }`}
                           >
-                            <span className="block text-sm font-bold">{btn.level}</span>
+                            <span className="block text-sm font-bold">
+                              <span className="font-mono text-[11px] opacity-60 mr-1">
+                                [{btn.shortcut}]
+                              </span>
+                              {btn.level}
+                            </span>
                             <span className="block text-[11px] opacity-80">{btn.hint}</span>
                           </button>
                         );
@@ -1246,7 +1690,20 @@ export default function StudyRunner({
                   </div>
 
                   {/* Next Card CTA */}
-                  <div className="flex items-center justify-end pt-1">
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    {index > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => setIndex((i) => i - 1)}
+                        className="min-h-[44px] px-4 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3558] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        Prev
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+
                     <button
                       type="button"
                       onClick={() => handleCommitAndNext()}
@@ -1262,10 +1719,27 @@ export default function StudyRunner({
                   </div>
                 </section>
               )}
+
+              {/* Subtle Desktop Keyboard Shortcut Strip */}
+              <p className="hidden md:block text-center text-[11px] font-mono text-[#5C799B] dark:text-[#96B2D6]">
+                Shortcuts: Space/Enter reveal or next · ←/→ prev/next · ↑/↓ move row · 1/2/3 grade or pick · E edit · M mnemonic · Esc exit
+              </p>
             </div>
           )}
         </div>
       </main>
+
+      {/* Inline Card Editor Modal */}
+      {editingOpen && currentCard && onUpdateCard && (
+        <InlineCardEditor
+          card={currentCard}
+          onSave={(updated) => {
+            onUpdateCard(updated);
+            setEditingOpen(false);
+          }}
+          onClose={() => setEditingOpen(false)}
+        />
+      )}
     </div>
   );
 }

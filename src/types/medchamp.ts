@@ -14,6 +14,8 @@ export type DisciplineId = 'ANA' | 'PHY' | 'PAT' | 'PHM' | 'BMM' | 'MMP' | 'PH';
 
 export type SemesterId = 1 | 2 | 3 | 4;
 
+export type ModuleScope = 'ALL' | `SEM:${SemesterId}` | ModuleId;
+
 export type StudyFormat = 'MTF' | 'SBAQ' | 'SEQ' | 'OSPE' | 'CLASH' | 'FLASHCARD';
 
 export type TabId = 'home' | 'practice' | 'library' | 'create' | 'analytics';
@@ -30,14 +32,20 @@ export type ErrorTag =
 
 export interface ModuleInfo {
   id: ModuleId;
+  code: ModuleId;
   name: string;
+  shortName: string;
   semester: SemesterId;
   accentTone: 'blue' | 'mint' | 'rose';
+  color: string;
 }
 
 export interface DisciplineInfo {
   id: DisciplineId;
+  code: DisciplineId;
   name: string;
+  shortName: string;
+  accent: string;
 }
 
 export interface CheatSheetClashTable {
@@ -70,6 +78,10 @@ interface BaseCard {
   discipline: DisciplineId;
   semester: SemesterId;
   lectureId: string;
+  lectureTitle?: string;
+  sourceTag?: string;
+  highYieldCount?: number;
+  isSeed?: boolean;
   title: string;
   verification: VerificationStatus;
   highYield: boolean;
@@ -81,6 +93,7 @@ interface BaseCard {
 
 export interface MtfStatement {
   id: string;
+  label?: 'A' | 'B' | 'C' | 'D' | 'E';
   text: string;
   isTrue: boolean;
   trapWord?: string;
@@ -117,24 +130,37 @@ export interface SeqRubricItem {
 
 export interface SeqCard extends BaseCard {
   format: 'SEQ';
+  kind?: 'SEQ' | 'SAQ' | 'PBQ';
+  totalMarks?: number;
   prompt: string;
   modelAnswer: string;
   rubric: SeqRubricItem[];
 }
 
+export type OspeDiagramId =
+  | 'kidney_ureter'
+  | 'bladder_trigone'
+  | 'elastic_artery'
+  | 'mmp_uti_plate'
+  | 'bmm_dka_panel'
+  | 'ctpa_pe'
+  | 'cns-willis'
+  | 'cvs-coronary'
+  | 'custom-image';
+
 export interface OspePin {
-  id: 'A' | 'B' | 'C';
+  id: string;
   x: number;
   y: number;
   structure: string;
-  clinicalNote: string;
+  clinicalNote?: string;
 }
 
 export interface OspeLabRow {
   parameter: string;
   value: string;
-  reference: string;
-  flag: 'High' | 'Low' | 'Normal';
+  reference?: string;
+  flag: 'High' | 'Low' | 'Pos' | 'Normal';
 }
 
 export interface OspeSubQuestion {
@@ -148,43 +174,56 @@ export interface OspeSubQuestion {
 
 export interface OspeCard extends BaseCard {
   format: 'OSPE';
-  diagramType: 'cns-willis' | 'cvs-coronary';
+  diagramType: OspeDiagramId;
+  mediaKind?:
+    | 'gross_diagram'
+    | 'microscopy'
+    | 'mmp_culture'
+    | 'bmm_panel'
+    | 'radiology'
+    | 'uploaded_image';
+  stationCaption?: string;
+  imageUrl?: string;
+  totalMarks?: number;
   stationPrompt: string;
   timeLimitSec: number;
   pins: OspePin[];
-  labPanelTitle: string;
+  labPanelTitle?: string;
   labRows: OspeLabRow[];
   subQuestions: OspeSubQuestion[];
   stationAnswer: string;
 }
 
-export interface ClashComparisonRow {
-  feature: string;
-  left: string;
-  right: string;
+export interface ClashRow {
+  entity: string;
+  columns: Record<string, string>;
+  confusableNote?: string;
 }
 
 export interface ClashClue {
   id: string;
-  clue: string;
-  answer: 'left' | 'right';
+  prompt: string;
+  correctEntity: string;
   explanation: string;
 }
 
 export interface ClashCard extends BaseCard {
   format: 'CLASH';
-  leftTitle: string;
-  rightTitle: string;
-  summaryTip: string;
-  comparisonRows: ClashComparisonRow[];
+  deckTitle: string;
+  columns: string[];
+  rows: ClashRow[];
   clues: ClashClue[];
+  summaryTip?: string;
 }
 
 export interface FlashcardCard extends BaseCard {
   format: 'FLASHCARD';
+  cardStyle: 'flip' | 'cloze';
   frontPrompt: string;
-  clozeTemplate: string;
+  clozeTemplate?: string;
   backExplanation: string;
+  hint?: string;
+  pearl?: string;
 }
 
 export type StudyCard =

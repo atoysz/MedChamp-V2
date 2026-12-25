@@ -97,6 +97,7 @@ export default function CreateTab({
         highYield: true,
         due: true,
         weak: false,
+        cardStyle: 'cloze',
         frontPrompt: strictLectureOnly
           ? `Extracted strictly from ${uploadedFileName} (no external assumptions):`
           : `Extracted from ${uploadedFileName} with clinical correlation:`,
@@ -125,22 +126,22 @@ export default function CreateTab({
         pins: [
           {
             id: 'A',
-            x: 180,
-            y: 62,
+            x: 50,
+            y: 22,
             structure: 'Slide Pin A — Primary Landmark',
             clinicalNote: 'Converted via Slide-to-OSPE pin extractor; verify label before marking Verified.',
           },
           {
             id: 'B',
-            x: 266,
-            y: 122,
+            x: 74,
+            y: 44,
             structure: 'Slide Pin B — Vascular Supply',
             clinicalNote: 'Linked to clinical deficit note on slide 14.',
           },
           {
             id: 'C',
-            x: 180,
-            y: 222,
+            x: 50,
+            y: 79,
             structure: 'Slide Pin C — Posterior Landmark',
             clinicalNote: 'High-yield exam spotter from uploaded PDF.',
           },
@@ -227,6 +228,7 @@ export default function CreateTab({
           highYield: true,
           due: true,
           weak: false,
+          cardStyle: 'cloze',
           frontPrompt: front || line,
           clozeTemplate: `Answer: {{${back || 'Review note'}}}`,
           backExplanation: 'Created in Manual Bulk Flashcard Studio.',
@@ -364,17 +366,24 @@ export default function CreateTab({
         highYield: true,
         due: true,
         weak: false,
-        leftTitle: 'Condition / Drug A',
-        rightTitle: 'Condition / Drug B',
+        deckTitle: manualTitle.trim(),
+        columns: ['Key Differentiator'],
         summaryTip: manualAnswer.trim() || 'Contrast the hallmark differentiating feature.',
-        comparisonRows: [
-          { feature: 'Key Differentiator', left: manualBody.trim(), right: manualAnswer.trim() || 'Contrasting profile' },
+        rows: [
+          {
+            entity: 'Condition / Drug A',
+            columns: { 'Key Differentiator': manualBody.trim() },
+          },
+          {
+            entity: 'Condition / Drug B',
+            columns: { 'Key Differentiator': manualAnswer.trim() || 'Contrasting profile' },
+          },
         ],
         clues: [
           {
             id: `mc-${ts}-1`,
-            clue: manualBody.trim(),
-            answer: 'left',
+            prompt: manualBody.trim(),
+            correctEntity: 'Condition / Drug A',
             explanation: 'Matches Condition / Drug A.',
           },
         ],
@@ -396,9 +405,9 @@ export default function CreateTab({
         stationPrompt: manualBody.trim(),
         timeLimitSec: 180,
         pins: [
-          { id: 'A', x: 180, y: 62, structure: manualAnswer.trim() || 'Pinned Landmark A', clinicalNote: 'Custom OSPE pin.' },
-          { id: 'B', x: 266, y: 122, structure: 'Pinned Landmark B', clinicalNote: 'Custom OSPE pin.' },
-          { id: 'C', x: 180, y: 222, structure: 'Pinned Landmark C', clinicalNote: 'Custom OSPE pin.' },
+          { id: 'A', x: 50, y: 22, structure: manualAnswer.trim() || 'Pinned Landmark A', clinicalNote: 'Custom OSPE pin.' },
+          { id: 'B', x: 74, y: 44, structure: 'Pinned Landmark B', clinicalNote: 'Custom OSPE pin.' },
+          { id: 'C', x: 50, y: 79, structure: 'Pinned Landmark C', clinicalNote: 'Custom OSPE pin.' },
         ],
         labPanelTitle: 'Custom Station Panel',
         labRows: [{ parameter: 'Target Value', value: 'Abnormal', reference: 'Ref range', flag: 'High' }],
@@ -435,6 +444,7 @@ export default function CreateTab({
         highYield: true,
         due: true,
         weak: false,
+        cardStyle: 'cloze',
         frontPrompt: manualBody.trim(),
         clozeTemplate: manualAnswer.includes('{{')
           ? manualAnswer.trim()

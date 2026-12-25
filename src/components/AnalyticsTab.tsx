@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Flame, Play } from 'lucide-react';
 import { DISCIPLINES, MODULES } from '../data/seedData';
 import type {
@@ -19,6 +19,7 @@ interface AnalyticsTabProps {
   cards: StudyCard[];
   attempts: CardAttempt[];
   streakHistory: DayStreakEntry[];
+  onRequestAllModulesLoad?: () => void;
   onInstantDrill: (module: ModuleId, discipline: DisciplineId) => void;
 }
 
@@ -26,8 +27,12 @@ export default function AnalyticsTab({
   cards,
   attempts,
   streakHistory,
+  onRequestAllModulesLoad,
   onInstantDrill,
 }: AnalyticsTabProps) {
+  useEffect(() => {
+    onRequestAllModulesLoad?.();
+  }, [onRequestAllModulesLoad]);
   const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
   const [hideEmpty, setHideEmpty] = useState(false);
   const [selectedCell, setSelectedCell] = useState<HeatmapCell | null>(null);

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
@@ -16,11 +16,16 @@ import {
 } from 'lucide-react';
 import {
   SEED_ATTEMPTS,
-  SEED_CARDS,
   SEED_COHORT_PACKS,
   SEED_LECTURES,
   SEED_STREAK,
+  buildLecturesForCards,
 } from './data/seedData';
+import {
+  SEED_MODULE_COUNTS,
+  loadAllSeeds,
+  loadModuleSeeds,
+} from './data/seeds';
 import type {
   ActiveSession,
   AppSettings,
@@ -52,11 +57,14 @@ import CreateTab from './components/CreateTab';
 import AnalyticsTab from './components/AnalyticsTab';
 import StudyRunner from './components/StudyRunner';
 
-const STORAGE_KEY = 'medchamp_v2_state_v2';
+const STORAGE_KEY = 'medchamp_v2_state_v3';
+const LEGACY_STORAGE_KEY = 'medchamp_v2_state_v2';
 
 interface PersistedState {
   settings: AppSettings;
-  cards: StudyCard[];
+  customCards: StudyCard[];
+  editedCards: Record<string, StudyCard>;
+  cardStatusOverrides: Record<string, { due: boolean; weak: boolean }>;
   attempts: CardAttempt[];
   streak: DayStreakEntry[];
   clonedPackIds: string[];
@@ -90,12 +98,42 @@ function loadInitialState(): PersistedState {
             ? true
             : Boolean(parsed.settings?.hasCompletedOnboarding),
         },
-        cards: parsed.cards && parsed.cards.length > 0 ? parsed.cards : SEED_CARDS,
+        customCards: parsed.customCards ?? [],
+        editedCards: parsed.editedCards ?? {},
+        cardStatusOverrides: parsed.cardStatusOverrides ?? {},
         attempts: parsed.attempts ?? SEED_ATTEMPTS,
         streak: parsed.streak ?? SEED_STREAK,
         clonedPackIds: parsed.clonedPackIds ?? [],
         flaggedCardIds: parsed.flaggedCardIds ?? [],
         savedMnemonics: parsed.savedMnemonics ?? {},
+      };
+    }
+
+    // Migrate user preferences/notes from v2 if present
+    const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw) as {
+        settings?: AppSettings;
+        streak?: DayStreakEntry[];
+        flaggedCardIds?: string[];
+        savedMnemonics?: Record<string, string>;
+      };
+      return {
+        settings: {
+          ...DEFAULT_SETTINGS,
+          ...(legacy.settings ?? {}),
+          hasCompletedOnboarding: autostart
+            ? true
+            : Boolean(legacy.settings?.hasCompletedOnboarding),
+        },
+        customCards: [],
+        editedCards: {},
+        cardStatusOverrides: {},
+        attempts: SEED_ATTEMPTS,
+        streak: legacy.streak ?? SEED_STREAK,
+        clonedPackIds: [],
+        flaggedCardIds: legacy.flaggedCardIds ?? [],
+        savedMnemonics: legacy.savedMnemonics ?? {},
       };
     }
   } catch {
@@ -107,7 +145,9 @@ function loadInitialState(): PersistedState {
       ...DEFAULT_SETTINGS,
       hasCompletedOnboarding: autostart,
     },
-    cards: SEED_CARDS,
+    customCards: [],
+    editedCards: {},
+    cardStatusOverrides: {},
     attempts: SEED_ATTEMPTS,
     streak: SEED_STREAK,
     clonedPackIds: [],
@@ -128,7 +168,16 @@ export default function App() {
   const initial = useMemo(() => loadInitialState(), []);
 
   const [settings, setSettings] = useState<AppSettings>(initial.settings);
-  const [cards, setCards] = useState<StudyCard[]>(initial.cards);
+  const [loadedSeedModules, setLoadedSeedModules] = useState<
+    Partial<Record<ModuleId, StudyCard[]>>
+  >({});
+  const [customCards, setCustomCards] = useState<StudyCard[]>(initial.customCards);
+  const [editedCards, setEditedCards] = useState<Record<string, StudyCard>>(
+    initial.editedCards
+  );
+  const [cardStatusOverrides, setCardStatusOverrides] = useState<
+    Record<string, { due: boolean; weak: boolean }>
+  >(initial.cardStatusOverrides);
   const [attempts, setAttempts] = useState<CardAttempt[]>(initial.attempts);
   const [streak, setStreak] = useState<DayStreakEntry[]>(initial.streak);
   const [clonedPackIds, setClonedPackIds] = useState<string[]>(initial.clonedPackIds);
@@ -138,7 +187,9 @@ export default function App() {
   );
 
   const [activeTab, setActiveTab] = useState<TabId>('home');
-  const [createInitialStudio, setCreateInitialStudio] = useState<'pdf' | 'pyq' | 'manual' | null>(null);
+  const [createInitialStudio, setCreateInitialStudio] = useState<
+    'pdf' | 'pyq' | 'manual' | null
+  >(null);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(
     !initial.settings.hasCompletedOnboarding
   );
@@ -155,6 +206,48 @@ export default function App() {
     mtfNegativeMarking: false,
   });
 
+  const ensureModuleLoaded = useCallback(async (mod: ModuleId): Promise<StudyCard[]> => {
+    const loaded = await loadModuleSeeds(mod);
+    setLoadedSeedModules((prev) => (prev[mod] ? prev : { ...prev, [mod]: loaded }));
+    return loaded;
+  }, []);
+
+  const ensureAllModulesLoaded = useCallback(async (): Promise<StudyCard[]> => {
+    const all = await loadAllSeeds();
+    const grouped: Partial<Record<ModuleId, StudyCard[]>> = {};
+    for (const card of all) {
+      grouped[card.module] = grouped[card.module] ?? [];
+      grouped[card.module]!.push(card);
+    }
+    setLoadedSeedModules((prev) => ({ ...prev, ...grouped }));
+    return all;
+  }, []);
+
+  // Lazy-load only the active module on mount (or all if scopeAllModules is active)
+  useEffect(() => {
+    if (settings.scopeAllModules) {
+      void ensureAllModulesLoaded();
+    } else {
+      void ensureModuleLoaded(settings.activeModule);
+    }
+  }, [settings.activeModule, settings.scopeAllModules, ensureModuleLoaded, ensureAllModulesLoaded]);
+
+  // Merge loaded seed chunks + custom cards + inline edits + due/weak status overrides
+  const cards = useMemo<StudyCard[]>(() => {
+    const seedList = Object.values(loadedSeedModules).flat().filter(Boolean) as StudyCard[];
+    const merged = [...customCards, ...seedList];
+    return merged.map((c) => {
+      const base = editedCards[c.id] ?? c;
+      const status = cardStatusOverrides[base.id];
+      return status ? { ...base, due: status.due, weak: status.weak } : base;
+    });
+  }, [loadedSeedModules, customCards, editedCards, cardStatusOverrides]);
+
+  const lectures = useMemo(
+    () => buildLecturesForCards(cards, SEED_LECTURES),
+    [cards]
+  );
+
   // Sync dark OLED class on <html>
   useEffect(() => {
     const root = document.documentElement;
@@ -170,7 +263,9 @@ export default function App() {
     try {
       const payload: PersistedState = {
         settings,
-        cards,
+        customCards,
+        editedCards,
+        cardStatusOverrides,
         attempts,
         streak,
         clonedPackIds,
@@ -181,7 +276,17 @@ export default function App() {
     } catch {
       // Ignore storage quota errors
     }
-  }, [settings, cards, attempts, streak, clonedPackIds, flaggedCardIds, savedMnemonics]);
+  }, [
+    settings,
+    customCards,
+    editedCards,
+    cardStatusOverrides,
+    attempts,
+    streak,
+    clonedPackIds,
+    flaggedCardIds,
+    savedMnemonics,
+  ]);
 
   const toggleTheme = () => {
     setSettings((s) => ({
@@ -200,8 +305,8 @@ export default function App() {
   }, [cards, homeScopeModule]);
 
   const weakLectures = useMemo(
-    () => computeWeakLectures(SEED_LECTURES, cards, attempts, homeScopeModule, 2),
-    [cards, attempts, homeScopeModule]
+    () => computeWeakLectures(lectures, cards, attempts, homeScopeModule, 2),
+    [lectures, cards, attempts, homeScopeModule]
   );
 
   const daysUntilExam = useMemo(
@@ -212,8 +317,18 @@ export default function App() {
   const todayEntry = streak[streak.length - 1];
   const streakCount = streak.filter((d) => d.active).length;
 
+  const applyOverrides = useCallback(
+    (list: StudyCard[]) =>
+      list.map((c) => {
+        const base = editedCards[c.id] ?? c;
+        const status = cardStatusOverrides[base.id];
+        return status ? { ...base, due: status.due, weak: status.weak } : base;
+      }),
+    [editedCards, cardStatusOverrides]
+  );
+
   // Onboarding handler
-  const handleCompleteOnboarding = (config: {
+  const handleCompleteOnboarding = async (config: {
     module: ModuleId;
     examName: string;
     examDate: string;
@@ -230,32 +345,57 @@ export default function App() {
     setPracticeFilters((prev) => ({ ...prev, module: config.module, lectureId: 'ALL' }));
     setShowOnboarding(false);
 
+    const modSeeds = await ensureModuleLoaded(config.module);
     if (config.startWarmup) {
-      const modCards = cards.filter((c) => c.module === config.module);
+      const modCards = applyOverrides([
+        ...customCards.filter((c) => c.module === config.module),
+        ...modSeeds,
+      ]);
       const warmupCards =
         modCards.length >= 3
           ? modCards.slice(0, 3)
-          : [...modCards, ...cards.filter((c) => c.module !== config.module)].slice(0, 3);
-      setActiveSession({
-        title: `${config.module} 3-Card Warm-Up`,
-        mode: 'warmup',
-        cards: warmupCards,
-        mtfNegativeMarking: false,
-      });
+          : modCards.length > 0
+            ? modCards
+            : cards.slice(0, 3);
+      if (warmupCards.length > 0) {
+        setActiveSession({
+          title: `${config.module} 3-Card Warm-Up`,
+          mode: 'warmup',
+          cards: warmupCards,
+          mtfNegativeMarking: false,
+        });
+      }
     }
   };
 
   // Launch handlers
-  const handleStartPrimaryStudy = () => {
-    const pool =
-      dueCardsInScope.length > 0
-        ? dueCardsInScope
-        : cards.filter((c) => homeScopeModule === 'ALL' || c.module === homeScopeModule);
-    const chosen = pool.length > 0 ? pool : cards.slice(0, 5);
+  const handleStartPrimaryStudy = async () => {
+    if (settings.scopeAllModules) {
+      const all = applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]);
+      const pool = all.filter((c) => c.due);
+      const chosen = pool.length > 0 ? pool : all.slice(0, 5);
+      if (chosen.length === 0) return;
+      setActiveSession({
+        title: pool.length > 0 ? 'All Modules Due Queue' : '5-Min Quick Sprint',
+        mode: 'drill',
+        cards: chosen,
+        mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+      });
+      return;
+    }
+
+    const modSeeds = await ensureModuleLoaded(settings.activeModule);
+    const modPool = applyOverrides([
+      ...customCards.filter((c) => c.module === settings.activeModule),
+      ...modSeeds,
+    ]);
+    const duePool = modPool.filter((c) => c.due);
+    const chosen = duePool.length > 0 ? duePool : modPool.slice(0, 5);
+    if (chosen.length === 0) return;
     setActiveSession({
       title:
-        dueCardsInScope.length > 0
-          ? `${settings.scopeAllModules ? 'All Modules' : settings.activeModule} Due Queue`
+        duePool.length > 0
+          ? `${settings.activeModule} Due Queue`
           : '5-Min Quick Sprint',
       mode: 'drill',
       cards: chosen,
@@ -274,11 +414,21 @@ export default function App() {
     });
   };
 
-  const handleLaunchFormatDrill = (format: StudyFormat) => {
-    let matched = filterStudyCards(cards, practiceFilters, format);
+  const handleLaunchFormatDrill = async (format: StudyFormat) => {
+    const pool =
+      practiceFilters.module === 'ALL'
+        ? applyOverrides([...customCards, ...(await ensureAllModulesLoaded())])
+        : applyOverrides([
+            ...customCards.filter((c) => c.module === practiceFilters.module),
+            ...(await ensureModuleLoaded(practiceFilters.module)),
+          ]);
+
+    let matched = filterStudyCards(pool, practiceFilters, format);
     if (matched.length === 0) {
-      matched = cards.filter((c) => c.format === format);
+      const all = applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]);
+      matched = all.filter((c) => c.format === format);
     }
+    if (matched.length === 0) return;
     setActiveSession({
       title: `${format} Quick Drill`,
       mode: 'drill',
@@ -287,15 +437,27 @@ export default function App() {
     });
   };
 
-  const handleLaunchOspeSim = (config: OspeSimConfig) => {
-    const ospePool = cards.filter(
-      (c) =>
-        c.format === 'OSPE' && (config.module === 'ALL' || c.module === config.module)
-    );
-    const fallbackPool = ospePool.length > 0 ? ospePool : cards.filter((c) => c.format === 'OSPE');
+  const handleLaunchOspeSim = async (config: OspeSimConfig) => {
+    const pool =
+      config.module === 'ALL'
+        ? applyOverrides([...customCards, ...(await ensureAllModulesLoaded())])
+        : applyOverrides([
+            ...customCards.filter((c) => c.module === config.module),
+            ...(await ensureModuleLoaded(config.module)),
+          ]);
+
+    const ospePool = pool.filter((c) => c.format === 'OSPE');
+    const fallbackPool =
+      ospePool.length > 0
+        ? ospePool
+        : applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]).filter(
+            (c) => c.format === 'OSPE'
+          );
+    if (fallbackPool.length === 0) return;
+
     const circuitCards: StudyCard[] = [];
-    for (let i = 0; i < Math.min(config.stationCount, Math.max(fallbackPool.length, 2)); i++) {
-      circuitCards.push(fallbackPool[i % fallbackPool.length]);
+    for (let i = 0; i < Math.min(config.stationCount, fallbackPool.length); i++) {
+      circuitCards.push(fallbackPool[i]);
     }
     setActiveSession({
       title: `OSPE Bell Circuit (${circuitCards.length} Stations)`,
@@ -308,17 +470,26 @@ export default function App() {
     });
   };
 
-  const handleLaunchMockPaper = (config: MockPaperConfig) => {
-    let pool = cards.filter((c) => {
+  const handleLaunchMockPaper = async (config: MockPaperConfig) => {
+    const base =
+      config.module === 'ALL'
+        ? applyOverrides([...customCards, ...(await ensureAllModulesLoaded())])
+        : applyOverrides([
+            ...customCards.filter((c) => c.module === config.module),
+            ...(await ensureModuleLoaded(config.module)),
+          ]);
+
+    let pool = base.filter((c) => {
       if (config.module !== 'ALL' && c.module !== config.module) return false;
       if (config.format !== 'MIXED' && c.format !== config.format) return false;
       return true;
     });
     if (pool.length === 0) {
-      pool = cards.slice(0, Math.min(config.questionCount, cards.length));
+      pool = base.slice(0, Math.min(config.questionCount, base.length));
     } else {
       pool = pool.slice(0, config.questionCount);
     }
+    if (pool.length === 0) return;
     setActiveSession({
       title: `Mock Paper (${config.format})`,
       mode: 'mock-paper',
@@ -329,8 +500,16 @@ export default function App() {
     });
   };
 
-  const handleInstantDrillFromAnalytics = (module: ModuleId, discipline: DisciplineId) => {
-    const matched = cards.filter(
+  const handleInstantDrillFromAnalytics = async (
+    module: ModuleId,
+    discipline: DisciplineId
+  ) => {
+    const modSeeds = await ensureModuleLoaded(module);
+    const pool = applyOverrides([
+      ...customCards.filter((c) => c.module === module),
+      ...modSeeds,
+    ]);
+    const matched = pool.filter(
       (c) => c.module === module && c.discipline === discipline
     );
     if (matched.length === 0) return;
@@ -362,18 +541,13 @@ export default function App() {
 
     setAttempts((prev) => [...prev, newAttempt]);
 
-    // Update due / weak flags based on confidence
-    setCards((prev) =>
-      prev.map((c) =>
-        c.id === payload.card.id
-          ? {
-              ...c,
-              due: payload.confidence === 'Blanked',
-              weak: payload.confidence !== 'Solid',
-            }
-          : c
-      )
-    );
+    setCardStatusOverrides((prev) => ({
+      ...prev,
+      [payload.card.id]: {
+        due: payload.confidence === 'Blanked',
+        weak: payload.confidence !== 'Solid',
+      },
+    }));
 
     // Increment today's reviewed count in 7-day streak
     setStreak((prev) =>
@@ -395,10 +569,25 @@ export default function App() {
     setSavedMnemonics((prev) => ({ ...prev, [cardId]: note }));
   };
 
+  const handleUpdateCard = (updated: StudyCard) => {
+    setEditedCards((prev) => ({ ...prev, [updated.id]: updated }));
+    setCustomCards((prev) =>
+      prev.map((c) => (c.id === updated.id ? updated : c))
+    );
+    setActiveSession((prev) =>
+      prev
+        ? {
+            ...prev,
+            cards: prev.cards.map((c) => (c.id === updated.id ? updated : c)),
+          }
+        : null
+    );
+  };
+
   const handleClonePack = (pack: CohortPack) => {
     if (clonedPackIds.includes(pack.id)) return;
     setClonedPackIds((prev) => [...prev, pack.id]);
-    setCards((prev) => {
+    setCustomCards((prev) => {
       const existingIds = new Set(prev.map((c) => c.id));
       const additions = pack.sampleCards.filter((sc) => !existingIds.has(sc.id));
       return [...additions, ...prev];
@@ -406,7 +595,7 @@ export default function App() {
   };
 
   const handleAddCards = (newCards: StudyCard[]) => {
-    setCards((prev) => [...newCards, ...prev]);
+    setCustomCards((prev) => [...newCards, ...prev]);
   };
 
   const handleChangeActiveModule = (mod: ModuleId) => {
@@ -419,6 +608,7 @@ export default function App() {
         : prev.examName,
     }));
     setPracticeFilters((prev) => ({ ...prev, module: mod, lectureId: 'ALL' }));
+    void ensureModuleLoaded(mod);
   };
 
   return (
@@ -584,22 +774,28 @@ export default function App() {
           {activeTab === 'practice' && (
             <PracticeTab
               cards={cards}
-              lectures={SEED_LECTURES}
+              lectures={lectures}
               filters={practiceFilters}
               onChangeFilters={setPracticeFilters}
-              onLaunchFormatDrill={handleLaunchFormatDrill}
-              onLaunchOspeSim={handleLaunchOspeSim}
-              onLaunchMockPaper={handleLaunchMockPaper}
+              onRequestModuleLoad={(mod) => void ensureModuleLoaded(mod)}
+              onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
+              onLaunchFormatDrill={(fmt) => void handleLaunchFormatDrill(fmt)}
+              onLaunchOspeSim={(cfg) => void handleLaunchOspeSim(cfg)}
+              onLaunchMockPaper={(cfg) => void handleLaunchMockPaper(cfg)}
             />
           )}
 
           {activeTab === 'library' && (
             <LibraryTab
               activeModule={settings.activeModule}
-              lectures={SEED_LECTURES}
+              lectures={lectures}
               cards={cards}
+              seedModuleCounts={SEED_MODULE_COUNTS}
+              flaggedCardIds={flaggedCardIds}
               cohortPacks={SEED_COHORT_PACKS}
               clonedPackIds={clonedPackIds}
+              onRequestModuleLoad={(mod) => void ensureModuleLoaded(mod)}
+              onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
               onDrillCards={(title, deck) =>
                 setActiveSession({
                   title,
@@ -615,7 +811,7 @@ export default function App() {
           {activeTab === 'create' && (
             <CreateTab
               activeModule={settings.activeModule}
-              lectures={SEED_LECTURES}
+              lectures={lectures}
               initialStudio={createInitialStudio}
               onAddCards={(newCards) => handleAddCards(newCards)}
             />
@@ -626,7 +822,10 @@ export default function App() {
               cards={cards}
               attempts={attempts}
               streakHistory={streak}
-              onInstantDrill={handleInstantDrillFromAnalytics}
+              onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
+              onInstantDrill={(mod, disc) =>
+                void handleInstantDrillFromAnalytics(mod, disc)
+              }
             />
           )}
         </main>
@@ -677,7 +876,7 @@ export default function App() {
           initialModule={settings.activeModule}
           initialExamName={settings.examName}
           initialExamDate={settings.examDate}
-          onComplete={handleCompleteOnboarding}
+          onComplete={(cfg) => void handleCompleteOnboarding(cfg)}
           onDismiss={
             settings.hasCompletedOnboarding
               ? () => setShowOnboarding(false)
@@ -695,6 +894,7 @@ export default function App() {
           onRecordAttempt={handleRecordAttempt}
           onToggleFlag={handleToggleFlag}
           onSaveMnemonic={handleSaveMnemonic}
+          onUpdateCard={handleUpdateCard}
           onClose={() => setActiveSession(null)}
         />
       )}
