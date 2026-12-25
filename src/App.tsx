@@ -26,6 +26,7 @@ import {
   loadAllSeeds,
   loadModuleSeeds,
 } from './data/seeds';
+import { MODULE_MAP, makeLectureId } from './data/taxonomy';
 import type {
   ActiveSession,
   AppSettings,
@@ -43,7 +44,9 @@ import type {
   StudyCard,
   StudyFormat,
   TabId,
+  VerificationStatus,
 } from './types/medchamp';
+import { resolvePackFromSearch } from './utils/cohortPacks';
 import {
   computeDaysUntilExam,
   computeWeakLectures,
@@ -56,6 +59,7 @@ import LibraryTab from './components/LibraryTab';
 import CreateTab from './components/CreateTab';
 import AnalyticsTab from './components/AnalyticsTab';
 import StudyRunner from './components/StudyRunner';
+import ExamSimulatorRunner from './components/ExamSimulatorRunner';
 
 const STORAGE_KEY = 'medchamp_v2_state_v3';
 const LEGACY_STORAGE_KEY = 'medchamp_v2_state_v2';
@@ -64,10 +68,12 @@ interface PersistedState {
   settings: AppSettings;
   customCards: StudyCard[];
   editedCards: Record<string, StudyCard>;
+  deletedCardIds: string[];
   cardStatusOverrides: Record<string, { due: boolean; weak: boolean }>;
   attempts: CardAttempt[];
   streak: DayStreakEntry[];
   clonedPackIds: string[];
+  customCohortPacks: CohortPack[];
   flaggedCardIds: string[];
   savedMnemonics: Record<string, string>;
 }
@@ -100,10 +106,12 @@ function loadInitialState(): PersistedState {
         },
         customCards: parsed.customCards ?? [],
         editedCards: parsed.editedCards ?? {},
+        deletedCardIds: parsed.deletedCardIds ?? [],
         cardStatusOverrides: parsed.cardStatusOverrides ?? {},
         attempts: parsed.attempts ?? SEED_ATTEMPTS,
         streak: parsed.streak ?? SEED_STREAK,
         clonedPackIds: parsed.clonedPackIds ?? [],
+        customCohortPacks: parsed.customCohortPacks ?? [],
         flaggedCardIds: parsed.flaggedCardIds ?? [],
         savedMnemonics: parsed.savedMnemonics ?? {},
       };
@@ -128,10 +136,12 @@ function loadInitialState(): PersistedState {
         },
         customCards: [],
         editedCards: {},
+        deletedCardIds: [],
         cardStatusOverrides: {},
         attempts: SEED_ATTEMPTS,
         streak: legacy.streak ?? SEED_STREAK,
         clonedPackIds: [],
+        customCohortPacks: [],
         flaggedCardIds: legacy.flaggedCardIds ?? [],
         savedMnemonics: legacy.savedMnemonics ?? {},
       };
@@ -147,10 +157,12 @@ function loadInitialState(): PersistedState {
     },
     customCards: [],
     editedCards: {},
+    deletedCardIds: [],
     cardStatusOverrides: {},
     attempts: SEED_ATTEMPTS,
     streak: SEED_STREAK,
     clonedPackIds: [],
+    customCohortPacks: [],
     flaggedCardIds: [],
     savedMnemonics: {},
   };
@@ -175,18 +187,35 @@ export default function App() {
   const [editedCards, setEditedCards] = useState<Record<string, StudyCard>>(
     initial.editedCards
   );
+  const [deletedCardIds, setDeletedCardIds] = useState<string[]>(
+    initial.deletedCardIds
+  );
   const [cardStatusOverrides, setCardStatusOverrides] = useState<
     Record<string, { due: boolean; weak: boolean }>
   >(initial.cardStatusOverrides);
   const [attempts, setAttempts] = useState<CardAttempt[]>(initial.attempts);
   const [streak, setStreak] = useState<DayStreakEntry[]>(initial.streak);
   const [clonedPackIds, setClonedPackIds] = useState<string[]>(initial.clonedPackIds);
+  const [customCohortPacks, setCustomCohortPacks] = useState<CohortPack[]>(
+    initial.customCohortPacks
+  );
+  const [incomingSharedPack, setIncomingSharedPack] = useState<CohortPack | null>(
+    () => {
+      if (typeof window === 'undefined') return null;
+      return resolvePackFromSearch(window.location.search, [
+        ...SEED_COHORT_PACKS,
+        ...initial.customCohortPacks,
+      ]);
+    }
+  );
   const [flaggedCardIds, setFlaggedCardIds] = useState<string[]>(initial.flaggedCardIds);
   const [savedMnemonics, setSavedMnemonics] = useState<Record<string, string>>(
     initial.savedMnemonics
   );
 
-  const [activeTab, setActiveTab] = useState<TabId>('home');
+  const [activeTab, setActiveTab] = useState<TabId>(() =>
+    incomingSharedPack ? 'library' : 'home'
+  );
   const [createInitialStudio, setCreateInitialStudio] = useState<
     'pdf' | 'pyq' | 'manual' | null
   >(null);
@@ -234,14 +263,15 @@ export default function App() {
 
   // Merge loaded seed chunks + custom cards + inline edits + due/weak status overrides
   const cards = useMemo<StudyCard[]>(() => {
+    const deletedSet = new Set(deletedCardIds);
     const seedList = Object.values(loadedSeedModules).flat().filter(Boolean) as StudyCard[];
-    const merged = [...customCards, ...seedList];
+    const merged = [...customCards, ...seedList].filter((c) => !deletedSet.has(c.id));
     return merged.map((c) => {
       const base = editedCards[c.id] ?? c;
       const status = cardStatusOverrides[base.id];
       return status ? { ...base, due: status.due, weak: status.weak } : base;
     });
-  }, [loadedSeedModules, customCards, editedCards, cardStatusOverrides]);
+  }, [loadedSeedModules, customCards, editedCards, deletedCardIds, cardStatusOverrides]);
 
   const lectures = useMemo(
     () => buildLecturesForCards(cards, SEED_LECTURES),
@@ -265,10 +295,12 @@ export default function App() {
         settings,
         customCards,
         editedCards,
+        deletedCardIds,
         cardStatusOverrides,
         attempts,
         streak,
         clonedPackIds,
+        customCohortPacks,
         flaggedCardIds,
         savedMnemonics,
       };
@@ -280,10 +312,12 @@ export default function App() {
     settings,
     customCards,
     editedCards,
+    deletedCardIds,
     cardStatusOverrides,
     attempts,
     streak,
     clonedPackIds,
+    customCohortPacks,
     flaggedCardIds,
     savedMnemonics,
   ]);
@@ -318,13 +352,17 @@ export default function App() {
   const streakCount = streak.filter((d) => d.active).length;
 
   const applyOverrides = useCallback(
-    (list: StudyCard[]) =>
-      list.map((c) => {
-        const base = editedCards[c.id] ?? c;
-        const status = cardStatusOverrides[base.id];
-        return status ? { ...base, due: status.due, weak: status.weak } : base;
-      }),
-    [editedCards, cardStatusOverrides]
+    (list: StudyCard[]) => {
+      const deletedSet = new Set(deletedCardIds);
+      return list
+        .filter((c) => !deletedSet.has(c.id))
+        .map((c) => {
+          const base = editedCards[c.id] ?? c;
+          const status = cardStatusOverrides[base.id];
+          return status ? { ...base, due: status.due, weak: status.weak } : base;
+        });
+    },
+    [editedCards, deletedCardIds, cardStatusOverrides]
   );
 
   // Onboarding handler
@@ -497,6 +535,7 @@ export default function App() {
       mtfNegativeMarking: config.negativeMarking,
       totalMinutes: config.totalMinutes,
       passMarkPercent: config.passMarkPercent,
+      audioBell: config.audioBell,
     });
   };
 
@@ -596,6 +635,89 @@ export default function App() {
 
   const handleAddCards = (newCards: StudyCard[]) => {
     setCustomCards((prev) => [...newCards, ...prev]);
+  };
+
+  const handleBulkMoveCards = (
+    cardIds: string[],
+    target: { module: ModuleId; discipline: DisciplineId; lectureTitle: string }
+  ) => {
+    const idSet = new Set(cardIds);
+    const semester = MODULE_MAP[target.module].semester;
+    const lectureId = makeLectureId(target.module, target.lectureTitle);
+    const patch = (card: StudyCard): StudyCard => ({
+      ...card,
+      module: target.module,
+      discipline: target.discipline,
+      semester,
+      lectureId,
+      lectureTitle: target.lectureTitle,
+    });
+
+    setCustomCards((prev) =>
+      prev.map((c) => (idSet.has(c.id) ? patch(c) : c))
+    );
+    setEditedCards((prev) => {
+      const next = { ...prev };
+      for (const c of cards) {
+        if (idSet.has(c.id)) {
+          next[c.id] = patch(c);
+        }
+      }
+      return next;
+    });
+  };
+
+  const handleBulkDeleteCards = (cardIds: string[]) => {
+    const idSet = new Set(cardIds);
+    setCustomCards((prev) => prev.filter((c) => !idSet.has(c.id)));
+    setDeletedCardIds((prev) => Array.from(new Set([...prev, ...cardIds])));
+  };
+
+  const handleBulkVerifyCards = (
+    cardIds: string[],
+    status: VerificationStatus
+  ) => {
+    const idSet = new Set(cardIds);
+    setCustomCards((prev) =>
+      prev.map((c) => (idSet.has(c.id) ? { ...c, verification: status } : c))
+    );
+    setEditedCards((prev) => {
+      const next = { ...prev };
+      for (const c of cards) {
+        if (idSet.has(c.id)) {
+          next[c.id] = { ...c, verification: status };
+        }
+      }
+      return next;
+    });
+  };
+
+  const handleRestoreDeletedSeeds = () => {
+    setDeletedCardIds([]);
+  };
+
+  const handleImportBackupCards = (importedCards: StudyCard[]) => {
+    const existingIds = new Set(cards.map((c) => c.id));
+    const fresh = importedCards.filter((c) => !existingIds.has(c.id));
+    if (fresh.length > 0) {
+      setCustomCards((prev) => [...fresh, ...prev]);
+    }
+  };
+
+  const handlePublishCohortPack = (pack: CohortPack) => {
+    setCustomCohortPacks((prev) => [
+      pack,
+      ...prev.filter((p) => p.id !== pack.id),
+    ]);
+  };
+
+  const handleDismissIncomingPack = () => {
+    setIncomingSharedPack(null);
+    if (typeof window !== 'undefined' && window.location.search.includes('pack=')) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('pack');
+      window.history.replaceState({}, '', url.toString());
+    }
   };
 
   const handleChangeActiveModule = (mod: ModuleId) => {
@@ -792,8 +914,13 @@ export default function App() {
               cards={cards}
               seedModuleCounts={SEED_MODULE_COUNTS}
               flaggedCardIds={flaggedCardIds}
-              cohortPacks={SEED_COHORT_PACKS}
+              cohortPacks={[...customCohortPacks, ...SEED_COHORT_PACKS]}
               clonedPackIds={clonedPackIds}
+              deletedSeedCount={deletedCardIds.length}
+              incomingSharedPack={incomingSharedPack}
+              onDismissIncomingPack={handleDismissIncomingPack}
+              onPreviewSharedPack={(pack) => setIncomingSharedPack(pack)}
+              onPublishCohortPack={handlePublishCohortPack}
               onRequestModuleLoad={(mod) => void ensureModuleLoaded(mod)}
               onRequestAllModulesLoad={() => void ensureAllModulesLoaded()}
               onDrillCards={(title, deck) =>
@@ -804,6 +931,12 @@ export default function App() {
                   mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
                 })
               }
+              onUpdateCard={handleUpdateCard}
+              onBulkMoveCards={handleBulkMoveCards}
+              onBulkDeleteCards={handleBulkDeleteCards}
+              onBulkVerifyCards={handleBulkVerifyCards}
+              onRestoreDeletedSeeds={handleRestoreDeletedSeeds}
+              onImportBackupCards={handleImportBackupCards}
               onClonePack={handleClonePack}
             />
           )}
@@ -885,19 +1018,29 @@ export default function App() {
         />
       )}
 
-      {/* Interactive Study Runner Overlay */}
-      {activeSession && (
-        <StudyRunner
-          session={activeSession}
-          savedMnemonics={savedMnemonics}
-          flaggedCardIds={flaggedCardIds}
-          onRecordAttempt={handleRecordAttempt}
-          onToggleFlag={handleToggleFlag}
-          onSaveMnemonic={handleSaveMnemonic}
-          onUpdateCard={handleUpdateCard}
-          onClose={() => setActiveSession(null)}
-        />
-      )}
+      {/* Interactive Study Runner or Timed Exam Simulator Overlay */}
+      {activeSession &&
+        (activeSession.mode === 'ospe-sim' ||
+        activeSession.mode === 'mock-paper' ? (
+          <ExamSimulatorRunner
+            session={activeSession}
+            flaggedCardIds={flaggedCardIds}
+            onRecordAttempt={handleRecordAttempt}
+            onToggleFlag={handleToggleFlag}
+            onClose={() => setActiveSession(null)}
+          />
+        ) : (
+          <StudyRunner
+            session={activeSession}
+            savedMnemonics={savedMnemonics}
+            flaggedCardIds={flaggedCardIds}
+            onRecordAttempt={handleRecordAttempt}
+            onToggleFlag={handleToggleFlag}
+            onSaveMnemonic={handleSaveMnemonic}
+            onUpdateCard={handleUpdateCard}
+            onClose={() => setActiveSession(null)}
+          />
+        ))}
     </div>
   );
 }

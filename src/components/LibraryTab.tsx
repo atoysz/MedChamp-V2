@@ -4,25 +4,43 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Copy,
   Download,
   Flag,
   Folder,
+  FolderInput,
   Lightbulb,
   Link2,
+  Pencil,
   Play,
+  RotateCcw,
   Search,
+  Share2,
   Sparkles,
+  Trash2,
+  Upload,
   Users,
+  X,
 } from 'lucide-react';
-import { MODULES } from '../data/seedData';
+import { DISCIPLINES, MODULES } from '../data/seedData';
 import type {
   CohortPack,
+  DisciplineId,
   Lecture,
   ModuleId,
   StudyCard,
+  StudyFormat,
+  VerificationStatus,
 } from '../types/medchamp';
+import { buildCohortPackShareUrl } from '../utils/cohortPacks';
+import {
+  downloadJsonFile,
+  exportLibraryBackupJson,
+  parseLibraryBackupJson,
+} from '../utils/libraryBackup';
+import InlineCardEditor from './InlineCardEditor';
 
 interface LibraryTabProps {
   activeModule: ModuleId;
@@ -32,9 +50,23 @@ interface LibraryTabProps {
   flaggedCardIds?: string[];
   cohortPacks: CohortPack[];
   clonedPackIds: string[];
+  deletedSeedCount?: number;
+  incomingSharedPack?: CohortPack | null;
+  onDismissIncomingPack?: () => void;
+  onPreviewSharedPack?: (pack: CohortPack) => void;
+  onPublishCohortPack?: (pack: CohortPack) => void;
   onRequestModuleLoad?: (mod: ModuleId) => void;
   onRequestAllModulesLoad?: () => void;
   onDrillCards: (title: string, cards: StudyCard[]) => void;
+  onUpdateCard?: (updated: StudyCard) => void;
+  onBulkMoveCards?: (
+    cardIds: string[],
+    target: { module: ModuleId; discipline: DisciplineId; lectureTitle: string }
+  ) => void;
+  onBulkDeleteCards?: (cardIds: string[]) => void;
+  onBulkVerifyCards?: (cardIds: string[], status: VerificationStatus) => void;
+  onRestoreDeletedSeeds?: () => void;
+  onImportBackupCards?: (cards: StudyCard[]) => void;
   onClonePack: (pack: CohortPack) => void;
 }
 
@@ -46,9 +78,20 @@ export default function LibraryTab({
   flaggedCardIds = [],
   cohortPacks,
   clonedPackIds,
+  deletedSeedCount = 0,
+  incomingSharedPack = null,
+  onDismissIncomingPack,
+  onPreviewSharedPack,
+  onPublishCohortPack,
   onRequestModuleLoad,
   onRequestAllModulesLoad,
   onDrillCards,
+  onUpdateCard,
+  onBulkMoveCards,
+  onBulkDeleteCards,
+  onBulkVerifyCards,
+  onRestoreDeletedSeeds,
+  onImportBackupCards,
   onClonePack,
 }: LibraryTabProps) {
   const [subTab, setSubTab] = useState<'folders' | 'cohort'>('folders');
@@ -58,10 +101,31 @@ export default function LibraryTab({
     return first?.id ?? lectures[0]?.id ?? '';
   });
   const [searchQuery, setSearchQuery] = useState('');
+  const [verificationFilter, setVerificationFilter] = useState<
+    'ALL' | VerificationStatus
+  >('ALL');
+  const [formatFilter, setFormatFilter] = useState<'ALL' | StudyFormat>('ALL');
   const [cheatSheetMode, setCheatSheetMode] = useState(false);
 
-  // Shareable link preview state
+  // Bulk selection & actions
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [moveOpen, setMoveOpen] = useState(false);
+  const [moveModule, setMoveModule] = useState<ModuleId>(activeModule);
+  const [moveDiscipline, setMoveDiscipline] = useState<DisciplineId>('ANA');
+  const [moveLectureTitle, setMoveLectureTitle] = useState('');
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
+  // Inline editor & status banner
+  const [editingCard, setEditingCard] = useState<StudyCard | null>(null);
+  const [libraryBanner, setLibraryBanner] = useState<string | null>(null);
+
+  // Batch Deck Hub state
+  const [hubSearch, setHubSearch] = useState('');
+  const [hubModuleFilter, setHubModuleFilter] = useState<ModuleId | 'ALL'>('ALL');
   const [previewPackId, setPreviewPackId] = useState<string | null>(null);
+  const [expandedCardsPackId, setExpandedCardsPackId] = useState<string | null>(
+    null
+  );
   const [copiedPackId, setCopiedPackId] = useState<string | null>(null);
 
   const moduleLectures = useMemo(
@@ -79,30 +143,128 @@ export default function LibraryTab({
 
   const lectureCards = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (q) {
-      return cards.filter(
-        (c) =>
-          c.title.toLowerCase().includes(q) ||
-          c.module.toLowerCase().includes(q) ||
-          c.discipline.toLowerCase().includes(q) ||
-          c.format.toLowerCase().includes(q)
+    const base = q
+      ? cards.filter(
+          (c) =>
+            c.title.toLowerCase().includes(q) ||
+            c.module.toLowerCase().includes(q) ||
+            c.discipline.toLowerCase().includes(q) ||
+            c.format.toLowerCase().includes(q)
+        )
+      : selectedLecture
+        ? cards.filter((c) => c.lectureId === selectedLecture.id)
+        : [];
+
+    return base.filter((c) => {
+      if (
+        verificationFilter !== 'ALL' &&
+        c.verification !== verificationFilter
+      ) {
+        return false;
+      }
+      if (formatFilter !== 'ALL' && c.format !== formatFilter) return false;
+      return true;
+    });
+  }, [cards, searchQuery, selectedLecture, verificationFilter, formatFilter]);
+
+  const filteredCohortPacks = useMemo(() => {
+    const q = hubSearch.trim().toLowerCase();
+    return cohortPacks.filter((p) => {
+      if (hubModuleFilter !== 'ALL' && p.module !== hubModuleFilter) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.authorBatch.toLowerCase().includes(q) ||
+        p.module.toLowerCase().includes(q)
       );
-    }
-    if (!selectedLecture) return [];
-    return cards.filter((c) => c.lectureId === selectedLecture.id);
-  }, [cards, searchQuery, selectedLecture]);
+    });
+  }, [cohortPacks, hubSearch, hubModuleFilter]);
 
   const handleSelectModule = (modId: ModuleId) => {
     setSelectedModule(modId);
     setCheatSheetMode(false);
+    setSelectedIds([]);
     onRequestModuleLoad?.(modId);
     const firstLec = lectures.find((l) => l.module === modId);
     setSelectedLectureId(firstLec?.id ?? '');
   };
 
-  const handleCopyShareLink = (pack: CohortPack) => {
+  const toggleSelectId = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSelectAllVisible = () => {
+    const visibleIds = lectureCards.map((c) => c.id);
+    const allSelected =
+      visibleIds.length > 0 &&
+      visibleIds.every((id) => selectedIds.includes(id));
+    if (allSelected) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(visibleIds);
+    }
+  };
+
+  const handleExportBackup = () => {
+    const json = exportLibraryBackupJson(cards);
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    downloadJsonFile(`medchamp-v2-backup-${dateStamp}.json`, json);
+    setLibraryBanner(
+      `Exported ${cards.length} loaded cards to JSON backup.`
+    );
+  };
+
+  const handleImportBackupFile = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !onImportBackupCards) return;
+    const raw = await file.text();
+    const res = parseLibraryBackupJson(raw);
+    if (res.cards.length > 0) {
+      onImportBackupCards(res.cards);
+      setLibraryBanner(
+        `Imported ${res.cards.length} card(s) from ${file.name}${
+          res.skippedCount > 0 ? ` (${res.skippedCount} skipped)` : ''
+        }.`
+      );
+    } else {
+      setLibraryBanner(res.errors[0] || 'No valid cards found in JSON backup.');
+    }
+  };
+
+  const handleShareLecturePack = () => {
+    if (!selectedLecture || lectureCards.length === 0) return;
+    const pack: CohortPack = {
+      id: `custom-${selectedLecture.id}-${Date.now().toString(36)}`,
+      title: `${selectedLecture.module}: ${selectedLecture.title}`,
+      authorBatch: 'My Shared Lecture Pack',
+      module: selectedLecture.module,
+      cardCount: lectureCards.length,
+      verifiedBy: 'Peer-Shared Deck',
+      shareUrl: '',
+      description: `Shared ${lectureCards.length} cards from ${selectedLecture.title}.`,
+      sampleCards: lectureCards.slice(0, 15),
+    };
+    const shareUrl = buildCohortPackShareUrl(pack);
+    const finalPack: CohortPack = { ...pack, shareUrl };
+    onPublishCohortPack?.(finalPack);
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(pack.shareUrl).catch(() => {});
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+    setLibraryBanner(
+      `Published "${selectedLecture.title}" to Batch Deck Hub and copied ?pack= share link!`
+    );
+  };
+
+  const handleCopyShareLink = (pack: CohortPack) => {
+    const url = buildCohortPackShareUrl(pack);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).catch(() => {});
     }
     setCopiedPackId(pack.id);
     window.setTimeout(() => setCopiedPackId(null), 2000);
@@ -117,7 +279,7 @@ export default function LibraryTab({
             Library
           </h1>
           <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
-            Browse lecture decks, switch into Pre-Exam Cheat Sheets, or clone verified batch packs.
+            Browse lecture decks, bulk manage cards, read Pre-Exam Cheat Sheets, or clone Cohort Packs.
           </p>
         </div>
 
@@ -155,25 +317,164 @@ export default function LibraryTab({
         </div>
       </div>
 
+      {/* Incoming ?pack= Shared Cohort Pack Banner */}
+      {incomingSharedPack && (
+        <div className="rounded-3xl mc-hero-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full mc-pill-sky">
+                Shared ?pack= Link
+              </span>
+              <span className="text-[#4C688C] dark:text-[#96B2D6]">
+                {incomingSharedPack.module} · {incomingSharedPack.authorBatch}
+              </span>
+            </div>
+            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+              {incomingSharedPack.title} ({incomingSharedPack.sampleCards.length} cards)
+            </h2>
+            <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+              {incomingSharedPack.description}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                onClonePack(incomingSharedPack);
+                setLibraryBanner(
+                  `Cloned "${incomingSharedPack.title}" into your Library!`
+                );
+                onDismissIncomingPack?.();
+              }}
+              className="min-h-[40px] px-4 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Clone Pack
+            </button>
+            <button
+              type="button"
+              onClick={() => onDismissIncomingPack?.()}
+              aria-label="Dismiss shared pack banner"
+              className="min-h-[40px] min-w-[40px] rounded-xl bg-white/80 dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {libraryBanner && (
+        <div
+          role="status"
+          className="rounded-2xl mc-pill-sage px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-2"
+        >
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            {libraryBanner}
+          </span>
+          <button
+            type="button"
+            onClick={() => setLibraryBanner(null)}
+            className="p-1 cursor-pointer"
+            aria-label="Dismiss message"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {subTab === 'folders' ? (
         <div className="space-y-4">
-          {/* Search Bar */}
-          <div className="relative">
-            <Search className="w-4 h-4 text-[#5C799B] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              aria-label="Search library cards by title, module, or format"
-              value={searchQuery}
-              onChange={(e) => {
-                const val = e.target.value;
-                setSearchQuery(val);
-                if (val.trim().length > 0) {
-                  onRequestAllModulesLoad?.();
+          {/* Search + Backup + Filter Toolbar */}
+          <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#5C799B] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                aria-label="Search library cards by title, module, or format"
+                value={searchQuery}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  if (val.trim().length > 0) {
+                    onRequestAllModulesLoad?.();
+                  }
+                }}
+                placeholder="Search cards across all modules (e.g. Wallenberg, PICA, Diuretics, OSPE)..."
+                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Verification Filter */}
+              <div className="inline-flex p-0.5 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B]">
+                {(['ALL', 'Verified', 'AI Draft'] as const).map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setVerificationFilter(status)}
+                    className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                      verificationFilter === status
+                        ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
+                        : 'text-[#4C688C] dark:text-[#96B2D6]'
+                    }`}
+                  >
+                    {status === 'ALL' ? 'All' : status}
+                  </button>
+                ))}
+              </div>
+
+              <select
+                aria-label="Filter by format"
+                value={formatFilter}
+                onChange={(e) =>
+                  setFormatFilter(e.target.value as 'ALL' | StudyFormat)
                 }
-              }}
-              placeholder="Search cards across all modules (e.g. Wallenberg, PICA, Diuretics, OSPE)..."
-              className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
-            />
+                className="h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
+              >
+                <option value="ALL">All Formats</option>
+                <option value="MTF">MTF</option>
+                <option value="SBAQ">SBAQ</option>
+                <option value="SEQ">SEQ</option>
+                <option value="OSPE">OSPE</option>
+                <option value="CLASH">CLASH</option>
+                <option value="FLASHCARD">FLASHCARD</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                className="h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 text-[#4F86E8]" />
+                Export JSON
+              </button>
+
+              <label className="h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer">
+                <Upload className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6]" />
+                Import JSON
+                <input
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={(e) => void handleImportBackupFile(e)}
+                  className="sr-only"
+                />
+              </label>
+
+              {deletedSeedCount > 0 && onRestoreDeletedSeeds && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onRestoreDeletedSeeds();
+                    setLibraryBanner('Restored deleted seed cards.');
+                  }}
+                  className="h-9 px-3 rounded-xl mc-pill-peach text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Restore ({deletedSeedCount})
+                </button>
+              )}
+            </div>
           </div>
 
           {/* 3-Column Folder Browser: Module -> Lecture -> Cards/CheatSheet */}
@@ -183,7 +484,7 @@ export default function LibraryTab({
               <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
                 Modules
               </div>
-              <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[320px] lg:max-h-[520px] overflow-y-auto">
+              <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[320px] lg:max-h-[540px] overflow-y-auto">
                 {MODULES.map((mod) => {
                   const loadedModCards = cards.filter((c) => c.module === mod.id);
                   const modCardCount =
@@ -204,7 +505,9 @@ export default function LibraryTab({
                     >
                       <span className="inline-flex items-center gap-2.5 min-w-0">
                         <Folder className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
-                        <span className="text-sm font-semibold truncate">{mod.id}</span>
+                        <span className="text-sm font-semibold truncate">
+                          {mod.id}
+                        </span>
                       </span>
                       <span className="text-xs font-mono tabular-nums opacity-80">
                         {modCardCount}
@@ -219,12 +522,16 @@ export default function LibraryTab({
             <div className="lg:col-span-4 rounded-2xl mc-card overflow-hidden">
               <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
                 <span>{selectedModule} Lectures</span>
-                <span className="font-mono tabular-nums">{moduleLectures.length}</span>
+                <span className="font-mono tabular-nums">
+                  {moduleLectures.length}
+                </span>
               </div>
               {moduleLectures.length > 0 ? (
-                <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60">
+                <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[540px] overflow-y-auto">
                   {moduleLectures.map((lec) => {
-                    const count = cards.filter((c) => c.lectureId === lec.id).length;
+                    const count = cards.filter(
+                      (c) => c.lectureId === lec.id
+                    ).length;
                     const active = selectedLecture?.id === lec.id;
                     return (
                       <button
@@ -233,6 +540,7 @@ export default function LibraryTab({
                         onClick={() => {
                           setSelectedLectureId(lec.id);
                           setSearchQuery('');
+                          setSelectedIds([]);
                         }}
                         className={`w-full text-left px-4 py-3.5 transition-colors flex items-start justify-between gap-3 cursor-pointer ${
                           active
@@ -271,7 +579,7 @@ export default function LibraryTab({
             {/* Column 3: Cards List OR Pre-Exam Cheat Sheet */}
             <div className="lg:col-span-5 rounded-2xl mc-card overflow-hidden">
               <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex flex-wrap items-center justify-between gap-2">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] block truncate">
                     {searchQuery.trim()
                       ? `Search Results (${lectureCards.length})`
@@ -282,64 +590,95 @@ export default function LibraryTab({
                 </div>
 
                 {selectedLecture && !searchQuery.trim() && (
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={cheatSheetMode}
-                    onClick={() => setCheatSheetMode((v) => !v)}
-                    className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap cursor-pointer ${
-                      cheatSheetMode
-                        ? 'mc-btn-primary border-transparent'
-                        : 'bg-white text-[#13294B] border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
-                    }`}
-                  >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    Pre-Exam Cheat Sheet
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {lectureCards.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleShareLecturePack}
+                        title="Share lecture as ?pack= link"
+                        className="min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-semibold bg-white text-[#13294B] border border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A] inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Share2 className="w-3.5 h-3.5 text-[#4F86E8]" />
+                        <span className="hidden sm:inline">Share</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={cheatSheetMode}
+                      onClick={() => setCheatSheetMode((v) => !v)}
+                      className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap cursor-pointer ${
+                        cheatSheetMode
+                          ? 'mc-btn-primary border-transparent'
+                          : 'bg-white text-[#13294B] border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
+                      }`}
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      Pre-Exam Cheat Sheet
+                    </button>
+                  </div>
                 )}
               </div>
 
               {cheatSheetMode && selectedLecture && !searchQuery.trim() ? (
                 /* Fast Read-Only Pre-Exam Cheat Sheet View */
                 <div className="p-5 space-y-5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+                    <span>Read-Only Rapid Pre-Exam Summary</span>
+                    <span className="px-2 py-0.5 rounded-full mc-pill-sky">
+                      {selectedLecture.code}
+                    </span>
+                  </div>
+
                   <div className="space-y-2.5">
                     <h3 className="text-xs font-bold text-[#266042] dark:text-[#8BE2B6] inline-flex items-center gap-1.5">
                       <Lightbulb className="w-4 h-4" />
                       Clinical Pearls
                     </h3>
-                    <ul className="space-y-2">
-                      {selectedLecture.cheatSheet.clinicalPearls.map((pearl, i) => (
-                        <li
-                          key={i}
-                          className="rounded-xl mc-pill-sage p-3 text-xs sm:text-sm text-[#16263D] dark:text-[#EDF4FF] leading-relaxed"
-                        >
-                          {pearl}
-                        </li>
-                      ))}
-                    </ul>
+                    {selectedLecture.cheatSheet.clinicalPearls.length > 0 ? (
+                      <ul className="space-y-2">
+                        {selectedLecture.cheatSheet.clinicalPearls.map(
+                          (pearl, i) => (
+                            <li
+                              key={i}
+                              className="rounded-xl mc-pill-sage p-3 text-xs sm:text-sm text-[#16263D] dark:text-[#EDF4FF] leading-relaxed"
+                            >
+                              {pearl}
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-[#5C799B]">
+                        No pearls extracted yet.
+                      </p>
+                    )}
                   </div>
 
-                  <div className="space-y-2.5">
-                    <h3 className="text-xs font-bold text-[#9C365C] dark:text-[#F9ADC7] inline-flex items-center gap-1.5">
-                      <AlertTriangle className="w-4 h-4" />
-                      High-Risk Trap Words
-                    </h3>
-                    <div className="space-y-2">
-                      {selectedLecture.cheatSheet.trapWords.map((tw, i) => (
-                        <div
-                          key={i}
-                          className="rounded-xl mc-pill-blush p-3 text-xs space-y-0.5"
-                        >
-                          <span className="font-bold text-[#9C365C] dark:text-[#F9ADC7] block">
-                            “{tw.term}”
-                          </span>
-                          <span className="text-[#3C587A] dark:text-[#EDF4FF] leading-relaxed block">
-                            {tw.warning}
-                          </span>
-                        </div>
-                      ))}
+                  {selectedLecture.cheatSheet.trapWords.length > 0 && (
+                    <div className="space-y-2.5">
+                      <h3 className="text-xs font-bold text-[#9C365C] dark:text-[#F9ADC7] inline-flex items-center gap-1.5">
+                        <AlertTriangle className="w-4 h-4" />
+                        High-Risk Trap Words
+                      </h3>
+                      <div className="space-y-2">
+                        {selectedLecture.cheatSheet.trapWords.map((tw, i) => (
+                          <div
+                            key={i}
+                            className="rounded-xl mc-pill-blush p-3 text-xs space-y-0.5"
+                          >
+                            <span className="font-bold text-[#9C365C] dark:text-[#F9ADC7] block">
+                              “{tw.term}”
+                            </span>
+                            <span className="text-[#3C587A] dark:text-[#EDF4FF] leading-relaxed block">
+                              {tw.warning}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {selectedLecture.cheatSheet.clashTables.map((table) => (
                     <div key={table.title} className="space-y-2">
@@ -350,9 +689,15 @@ export default function LibraryTab({
                         <table className="w-full text-left text-xs">
                           <thead>
                             <tr className="bg-[#F5FAFF] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A]">
-                              <th className="px-3 py-2 text-[#4C688C] dark:text-[#96B2D6]">Feature</th>
-                              <th className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">{table.leftHeader}</th>
-                              <th className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">{table.rightHeader}</th>
+                              <th className="px-3 py-2 text-[#4C688C] dark:text-[#96B2D6]">
+                                Feature
+                              </th>
+                              <th className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">
+                                {table.leftHeader}
+                              </th>
+                              <th className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">
+                                {table.rightHeader}
+                              </th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]">
@@ -376,61 +721,268 @@ export default function LibraryTab({
                   ))}
                 </div>
               ) : (
-                /* Cards List */
+                /* Cards List + Bulk Selection */
                 <div>
                   {lectureCards.length > 0 ? (
                     <>
-                      <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60">
+                      {/* Bulk Select Header */}
+                      <div className="px-4 py-2 border-b border-[#EAF3FE] dark:border-[#26416B] bg-[#F9FCFF] dark:bg-[#0E1B30]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <label className="inline-flex items-center gap-2 font-semibold text-[#3C587A] dark:text-[#C2D6F2] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={
+                              lectureCards.length > 0 &&
+                              lectureCards.every((c) =>
+                                selectedIds.includes(c.id)
+                              )
+                            }
+                            onChange={toggleSelectAllVisible}
+                            className="rounded border-[#C7DDF6]"
+                          />
+                          <span>
+                            {selectedIds.length > 0
+                              ? `${selectedIds.length} selected`
+                              : `Select all (${lectureCards.length})`}
+                          </span>
+                        </label>
+
+                        {selectedIds.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMoveModule(selectedModule);
+                                setMoveLectureTitle(
+                                  selectedLecture?.title ?? ''
+                                );
+                                setMoveOpen((v) => !v);
+                                setConfirmDeleteOpen(false);
+                              }}
+                              className="px-2.5 py-1 rounded-lg mc-pill-sky font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <FolderInput className="w-3 h-3" />
+                              Move
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onBulkVerifyCards?.(selectedIds, 'Verified');
+                                setLibraryBanner(
+                                  `Marked ${selectedIds.length} card(s) Verified.`
+                                );
+                                setSelectedIds([]);
+                              }}
+                              className="px-2.5 py-1 rounded-lg mc-pill-sage font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <Check className="w-3 h-3" />
+                              Verify
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setConfirmDeleteOpen((v) => !v);
+                                setMoveOpen(false);
+                              }}
+                              className="px-2.5 py-1 rounded-lg mc-pill-blush font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                              Delete
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Inline Bulk Move Bar */}
+                      {moveOpen && selectedIds.length > 0 && (
+                        <div className="p-3.5 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#EEF6FF] dark:bg-[#132847] space-y-2 text-xs">
+                          <div className="font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                            Move {selectedIds.length} selected card(s) to:
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <select
+                              value={moveModule}
+                              onChange={(e) =>
+                                setMoveModule(e.target.value as ModuleId)
+                              }
+                              className="h-8 px-2 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                            >
+                              {MODULES.map((m) => (
+                                <option key={m.id} value={m.id}>
+                                  {m.id}
+                                </option>
+                              ))}
+                            </select>
+                            <select
+                              value={moveDiscipline}
+                              onChange={(e) =>
+                                setMoveDiscipline(
+                                  e.target.value as DisciplineId
+                                )
+                              }
+                              className="h-8 px-2 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                            >
+                              {DISCIPLINES.map((d) => (
+                                <option key={d.id} value={d.id}>
+                                  {d.id}
+                                </option>
+                              ))}
+                            </select>
+                            <input
+                              type="text"
+                              value={moveLectureTitle}
+                              onChange={(e) =>
+                                setMoveLectureTitle(e.target.value)
+                              }
+                              placeholder="Target lecture title"
+                              className="h-8 px-2.5 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                            />
+                          </div>
+                          <div className="flex justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setMoveOpen(false)}
+                              className="px-3 py-1 rounded-lg bg-white dark:bg-[#122138] cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onBulkMoveCards?.(selectedIds, {
+                                  module: moveModule,
+                                  discipline: moveDiscipline,
+                                  lectureTitle:
+                                    moveLectureTitle.trim() ||
+                                    `${moveModule} Lecture`,
+                                });
+                                setLibraryBanner(
+                                  `Moved ${selectedIds.length} card(s) to ${moveModule}.`
+                                );
+                                setSelectedIds([]);
+                                setMoveOpen(false);
+                              }}
+                              className="px-3 py-1 rounded-lg mc-btn-primary font-semibold cursor-pointer"
+                            >
+                              Confirm Move
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Inline Bulk Delete Confirm */}
+                      {confirmDeleteOpen && selectedIds.length > 0 && (
+                        <div className="p-3 border-b border-[#F4C6D7] dark:border-[#6F3551] bg-[#FFF2F6] dark:bg-[#2D1826] flex items-center justify-between gap-2 text-xs">
+                          <span className="font-semibold text-[#9C365C] dark:text-[#F9ADC7]">
+                            Delete {selectedIds.length} selected card(s)?
+                          </span>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteOpen(false)}
+                              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#122138] cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onBulkDeleteCards?.(selectedIds);
+                                setLibraryBanner(
+                                  `Deleted ${selectedIds.length} card(s).`
+                                );
+                                setSelectedIds([]);
+                                setConfirmDeleteOpen(false);
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-[#9C365C] text-white font-semibold cursor-pointer"
+                            >
+                              Confirm Delete
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[440px] overflow-y-auto">
                         {lectureCards.map((card) => (
                           <div
                             key={card.id}
                             className="p-4 flex items-start justify-between gap-3 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 transition-colors"
                           >
-                            <div className="min-w-0 space-y-1">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
-                                  {card.format}
-                                </span>
-                                <span className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
-                                  · {card.module} · {card.discipline}
-                                </span>
-                                <span
-                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                                    card.verification === 'Verified'
-                                      ? 'mc-pill-sage'
-                                      : 'mc-pill-lavender'
-                                  }`}
-                                >
-                                  {card.verification === 'Verified' ? (
-                                    <CheckCircle2 className="w-3 h-3" />
-                                  ) : (
-                                    <Sparkles className="w-3 h-3" />
-                                  )}
-                                  {card.verification}
-                                </span>
-                                {flaggedCardIds.includes(card.id) && (
-                                  <span
-                                    title="Flagged for review"
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold mc-pill-blush"
-                                  >
-                                    <Flag className="w-3 h-3 fill-current" />
-                                    Flagged
+                            <div className="flex items-start gap-2.5 min-w-0">
+                              <input
+                                type="checkbox"
+                                aria-label={`Select ${card.title}`}
+                                checked={selectedIds.includes(card.id)}
+                                onChange={() => toggleSelectId(card.id)}
+                                className="mt-1 rounded border-[#C7DDF6] shrink-0"
+                              />
+                              <div className="min-w-0 space-y-1">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                                    {card.format}
                                   </span>
-                                )}
+                                  <span className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+                                    · {card.module} · {card.discipline}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    title="Click to toggle Verified / AI Draft"
+                                    onClick={() =>
+                                      onBulkVerifyCards?.(
+                                        [card.id],
+                                        card.verification === 'Verified'
+                                          ? 'AI Draft'
+                                          : 'Verified'
+                                      )
+                                    }
+                                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer ${
+                                      card.verification === 'Verified'
+                                        ? 'mc-pill-sage'
+                                        : 'mc-pill-lavender'
+                                    }`}
+                                  >
+                                    {card.verification === 'Verified' ? (
+                                      <CheckCircle2 className="w-3 h-3" />
+                                    ) : (
+                                      <Sparkles className="w-3 h-3" />
+                                    )}
+                                    {card.verification}
+                                  </button>
+                                  {flaggedCardIds.includes(card.id) && (
+                                    <span
+                                      title="Flagged for review"
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold mc-pill-blush"
+                                    >
+                                      <Flag className="w-3 h-3 fill-current" />
+                                      Flagged
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                                  {card.title}
+                                </p>
                               </div>
-                              <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
-                                {card.title}
-                              </p>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => onDrillCards(card.title, [card])}
-                              aria-label={`Study ${card.title}`}
-                              className="min-h-[38px] px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-xs font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
-                            >
-                              <Play className="w-3 h-3 fill-current" />
-                              Study
-                            </button>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {onUpdateCard && (
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingCard(card)}
+                                  aria-label={`Edit ${card.title}`}
+                                  className="min-h-[36px] min-w-[36px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] cursor-pointer"
+                                >
+                                  <Pencil className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => onDrillCards(card.title, [card])}
+                                aria-label={`Study ${card.title}`}
+                                className="min-h-[36px] px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                              >
+                                <Play className="w-3 h-3 fill-current" />
+                                Study
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -461,108 +1013,201 @@ export default function LibraryTab({
           </div>
         </div>
       ) : (
-        /* Sub-Tab: Cohort Packs & Batch Hub */
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {cohortPacks.map((pack) => {
-            const isCloned = clonedPackIds.includes(pack.id);
-            const isPreviewOpen = previewPackId === pack.id;
-            const isCopied = copiedPackId === pack.id;
+        /* Sub-Tab: Cohort Packs & Browsable Batch Deck Hub */
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#5C799B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={hubSearch}
+                onChange={(e) => setHubSearch(e.target.value)}
+                placeholder="Search batch decks by topic, module, or batch..."
+                className="w-full h-10 pl-10 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF]"
+              />
+            </div>
 
-            return (
-              <article
-                key={pack.id}
-                className="rounded-3xl mc-card p-6 flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full mc-pill-sky font-semibold">
-                      {pack.module} · {pack.authorBatch}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full mc-pill-sage font-semibold">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Verified
-                    </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(['ALL', 'CNS', 'CVS', 'MSK', 'URS'] as const).map((mod) => (
+                <button
+                  key={mod}
+                  type="button"
+                  onClick={() => setHubModuleFilter(mod)}
+                  className={`min-h-[34px] px-3 rounded-xl text-xs font-semibold border cursor-pointer ${
+                    hubModuleFilter === mod
+                      ? 'mc-btn-primary border-transparent'
+                      : 'mc-card text-[#3C587A] dark:text-[#C2D6F2]'
+                  }`}
+                >
+                  {mod === 'ALL' ? 'All Blocks' : mod}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredCohortPacks.map((pack) => {
+              const isCloned = clonedPackIds.includes(pack.id);
+              const isPreviewOpen = previewPackId === pack.id;
+              const isCardsOpen = expandedCardsPackId === pack.id;
+              const isCopied = copiedPackId === pack.id;
+              const shareUrl = buildCohortPackShareUrl(pack);
+
+              return (
+                <article
+                  key={pack.id}
+                  className="rounded-3xl mc-card p-6 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full mc-pill-sky font-semibold">
+                        {pack.module} · {pack.authorBatch}
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full mc-pill-sage font-semibold">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Verified
+                      </span>
+                    </div>
+
+                    <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                      {pack.title}
+                    </h2>
+
+                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
+                      {pack.description}
+                    </p>
+
+                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] flex items-center justify-between gap-2 pt-1">
+                      <span className="inline-flex items-center gap-2">
+                        <Users className="w-3.5 h-3.5 shrink-0" />
+                        Vetted by {pack.verifiedBy} ·{' '}
+                        <span className="font-mono tabular-nums">
+                          {pack.sampleCards.length}
+                        </span>{' '}
+                        cards
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedCardsPackId(isCardsOpen ? null : pack.id)
+                        }
+                        className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        Preview Cards
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform ${
+                            isCardsOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {isCardsOpen && (
+                      <div className="rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-3 space-y-1.5">
+                        {pack.sampleCards.map((sc) => (
+                          <div
+                            key={sc.id}
+                            className="text-xs flex items-center justify-between gap-2"
+                          >
+                            <span className="truncate font-medium">
+                              {sc.title}
+                            </span>
+                            <span className="font-mono text-[11px] text-[#1D4ED8] dark:text-[#82B8FF] shrink-0">
+                              {sc.format}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
-                    {pack.title}
-                  </h2>
+                  {isPreviewOpen && (
+                    <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-center justify-between gap-2">
+                      <code className="text-xs font-mono text-[#13294B] dark:text-[#EDF4FF] truncate">
+                        {shareUrl}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyShareLink(pack)}
+                        className="min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6]" />
+                            Copied
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            Copy ?pack=
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
 
-                  <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
-                    {pack.description}
-                  </p>
-
-                  <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] flex items-center gap-2 pt-1">
-                    <Users className="w-3.5 h-3.5 shrink-0" />
-                    <span>
-                      Vetted by {pack.verifiedBy} ·{' '}
-                      <span className="font-mono tabular-nums">{pack.cardCount}</span> high-yield cards
-                    </span>
-                  </div>
-                </div>
-
-                {isPreviewOpen && (
-                  <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-center justify-between gap-2">
-                    <code className="text-xs font-mono text-[#13294B] dark:text-[#EDF4FF] truncate">
-                      {pack.shareUrl}
-                    </code>
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
                     <button
                       type="button"
-                      onClick={() => handleCopyShareLink(pack)}
-                      className="min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                      disabled={isCloned}
+                      onClick={() => onClonePack(pack)}
+                      className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:cursor-default ${
+                        isCloned ? 'mc-pill-sage' : 'mc-btn-primary'
+                      }`}
                     >
-                      {isCopied ? (
+                      {isCloned ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6]" />
-                          Copied
+                          <Check className="w-3.5 h-3.5" />
+                          Cloned
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Copy Link
+                          <Download className="w-3.5 h-3.5" />
+                          Clone to Library
                         </>
                       )}
                     </button>
-                  </div>
-                )}
 
-                <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
-                  <button
-                    type="button"
-                    disabled={isCloned}
-                    onClick={() => onClonePack(pack)}
-                    className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:cursor-default ${
-                      isCloned ? 'mc-pill-sage' : 'mc-btn-primary'
-                    }`}
-                  >
-                    {isCloned ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        Cloned to My Library
-                      </>
-                    ) : (
-                      <>
-                        <Download className="w-3.5 h-3.5" />
-                        Clone to My Library
-                      </>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPreviewPackId(isPreviewOpen ? null : pack.id)
+                      }
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Link2 className="w-3.5 h-3.5" />
+                      {isPreviewOpen ? 'Hide ?pack=' : 'Shareable ?pack='}
+                    </button>
+
+                    {onPreviewSharedPack && (
+                      <button
+                        type="button"
+                        onClick={() => onPreviewSharedPack(pack)}
+                        className="min-h-[40px] px-3 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer"
+                      >
+                        Test ?pack= Banner
+                      </button>
                     )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setPreviewPackId(isPreviewOpen ? null : pack.id)
-                    }
-                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Link2 className="w-3.5 h-3.5" />
-                    {isPreviewOpen ? 'Hide Share Link' : 'Shareable Link'}
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
+      )}
+
+      {/* Inline Card Editor Modal */}
+      {editingCard && onUpdateCard && (
+        <InlineCardEditor
+          card={editingCard}
+          onSave={(updated) => {
+            onUpdateCard(updated);
+            setEditingCard(null);
+            setLibraryBanner(`Updated "${updated.title}".`);
+          }}
+          onClose={() => setEditingCard(null)}
+        />
       )}
     </div>
   );

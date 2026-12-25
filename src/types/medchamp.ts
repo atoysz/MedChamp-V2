@@ -272,6 +272,7 @@ export interface MockPaperConfig {
   totalMinutes: number;
   passMarkPercent: number;
   negativeMarking: boolean;
+  audioBell?: boolean;
 }
 
 export interface CohortPack {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Bell,
+  BellOff,
   BookOpenCheck,
   CheckSquare,
   ChevronDown,
@@ -13,6 +14,7 @@ import {
   Play,
   SlidersHorizontal,
   Stethoscope,
+  Volume2,
 } from 'lucide-react';
 import { DISCIPLINES, MODULES } from '../data/seedData';
 import type {
@@ -26,6 +28,7 @@ import type {
   StudyCard,
   StudyFormat,
 } from '../types/medchamp';
+import { playStationBell, playWarningChime } from '../utils/examAudio';
 import { filterStudyCards } from '../utils/studyLogic';
 
 interface PracticeTabProps {
@@ -121,7 +124,25 @@ export default function PracticeTab({
     totalMinutes: 20,
     passMarkPercent: 60,
     negativeMarking: filters.mtfNegativeMarking,
+    audioBell: true,
   });
+
+  const availableOspeCount = cards.filter(
+    (c) =>
+      c.format === 'OSPE' &&
+      (ospeConfig.module === 'ALL' || c.module === ospeConfig.module)
+  ).length;
+
+  const availableMockCount = cards.filter(
+    (c) =>
+      (mockConfig.module === 'ALL' || c.module === mockConfig.module) &&
+      (mockConfig.format === 'MIXED' || c.format === mockConfig.format)
+  ).length;
+
+  const handleTestAudio = () => {
+    playWarningChime();
+    window.setTimeout(() => playStationBell(), 650);
+  };
 
   const matchingLectures = lectures.filter((l) => {
     if (filters.module !== 'ALL' && l.module !== filters.module) return false;
@@ -531,7 +552,7 @@ export default function PracticeTab({
                     }
                     className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                   >
-                    {[2, 3, 5, 7].map((m) => (
+                    {[1, 2, 3, 5, 7].map((m) => (
                       <option key={m} value={m}>
                         {m} min / station
                       </option>
@@ -586,7 +607,7 @@ export default function PracticeTab({
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     role="switch"
@@ -600,13 +621,26 @@ export default function PracticeTab({
                         : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
                     }`}
                   >
-                    <Bell className="w-4 h-4" />
-                    Audio Bell Indicator: {ospeConfig.audioBell ? 'Enabled' : 'Muted'}
+                    {ospeConfig.audioBell ? (
+                      <Bell className="w-4 h-4" />
+                    ) : (
+                      <BellOff className="w-4 h-4" />
+                    )}
+                    Audio Bell: {ospeConfig.audioBell ? 'Enabled' : 'Muted'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleTestAudio}
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    Test Chime &amp; Bell
                   </button>
 
                   <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
-                    Total circuit: {ospeConfig.stationCount * ospeConfig.minutesPerStation} mins · Pass {ospeConfig.passMarkPercent}%
+                    Total circuit: {ospeConfig.stationCount * ospeConfig.minutesPerStation} mins · Pass {ospeConfig.passMarkPercent}% · {availableOspeCount} OSPE stations loaded
                   </span>
                 </div>
 
@@ -616,7 +650,7 @@ export default function PracticeTab({
                   className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  Launch OSPE Bell Preview
+                  Start OSPE Bell Circuit
                 </button>
               </div>
             </div>
@@ -736,22 +770,52 @@ export default function PracticeTab({
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={mockConfig.negativeMarking}
-                  onClick={() =>
-                    setMockConfig({ ...mockConfig, negativeMarking: !mockConfig.negativeMarking })
-                  }
-                  className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer self-start ${
-                    mockConfig.negativeMarking
-                      ? 'mc-pill-blush'
-                      : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
-                  }`}
-                >
-                  <BookOpenCheck className="w-4 h-4" />
-                  MTF Negative Marking (+1 / -0.5): {mockConfig.negativeMarking ? 'ON' : 'OFF'}
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={mockConfig.negativeMarking}
+                    onClick={() =>
+                      setMockConfig({ ...mockConfig, negativeMarking: !mockConfig.negativeMarking })
+                    }
+                    className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                      mockConfig.negativeMarking
+                        ? 'mc-pill-blush'
+                        : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                    }`}
+                  >
+                    <BookOpenCheck className="w-4 h-4" />
+                    MTF Negative Marking (+1 / −0.5): {mockConfig.negativeMarking ? 'ON' : 'OFF'}
+                  </button>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={mockConfig.audioBell !== false}
+                    onClick={() =>
+                      setMockConfig({
+                        ...mockConfig,
+                        audioBell: mockConfig.audioBell === false,
+                      })
+                    }
+                    className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                      mockConfig.audioBell !== false
+                        ? 'mc-pill-sage'
+                        : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                    }`}
+                  >
+                    {mockConfig.audioBell !== false ? (
+                      <Bell className="w-3.5 h-3.5" />
+                    ) : (
+                      <BellOff className="w-3.5 h-3.5" />
+                    )}
+                    Bell: {mockConfig.audioBell !== false ? 'ON' : 'Muted'}
+                  </button>
+
+                  <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+                    {availableMockCount} matching items loaded
+                  </span>
+                </div>
 
                 <button
                   type="button"
@@ -759,7 +823,7 @@ export default function PracticeTab({
                   className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  Launch Mock Paper Preview
+                  Start Mock Paper
                 </button>
               </div>
             </div>

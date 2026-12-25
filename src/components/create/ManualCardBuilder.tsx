@@ -1,0 +1,1002 @@
+import { useMemo, useState } from 'react';
+import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { DISCIPLINES, MODULES } from '../../data/seedData';
+import { MODULE_MAP, makeLectureId } from '../../data/taxonomy';
+import type {
+  ClashRow,
+  DisciplineId,
+  Lecture,
+  ModuleId,
+  MtfStatement,
+  SbaqOption,
+  SeqRubricItem,
+  StudyCard,
+  StudyFormat,
+  VerificationStatus,
+} from '../../types/medchamp';
+import { validateCardFormat } from '../../utils/studyLogic';
+import SlideToOspeBuilder from './SlideToOspeBuilder';
+
+interface ManualCardBuilderProps {
+  activeModule: ModuleId;
+  lectures: Lecture[];
+  onAddCards: (cards: StudyCard[], feedbackLabel: string) => void;
+  onClose: () => void;
+}
+
+export default function ManualCardBuilder({
+  activeModule,
+  lectures,
+  onAddCards,
+  onClose,
+}: ManualCardBuilderProps) {
+  const [format, setFormat] = useState<StudyFormat>('MTF');
+  const [module, setModule] = useState<ModuleId>(activeModule);
+  const [discipline, setDiscipline] = useState<DisciplineId>('ANA');
+  const [lectureTitle, setLectureTitle] = useState(() => {
+    const first = lectures.find((l) => l.module === activeModule);
+    return first?.title ?? `${activeModule} Custom Lecture`;
+  });
+  const [verification, setVerification] =
+    useState<VerificationStatus>('Verified');
+  const [highYield, setHighYield] = useState(true);
+  const [title, setTitle] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  // MTF (strictly 5 statements A-E)
+  const [mtfStem, setMtfStem] = useState('');
+  const [mtfStatements, setMtfStatements] = useState<MtfStatement[]>([
+    { id: 'm-a', label: 'A', text: '', isTrue: true, rationale: '' },
+    { id: 'm-b', label: 'B', text: '', isTrue: false, rationale: '' },
+    { id: 'm-c', label: 'C', text: '', isTrue: true, rationale: '' },
+    { id: 'm-d', label: 'D', text: '', isTrue: false, rationale: '' },
+    { id: 'm-e', label: 'E', text: '', isTrue: true, rationale: '' },
+  ]);
+
+  // SBAQ (strictly 4 choices A-D)
+  const [sbaqVignette, setSbaqVignette] = useState('');
+  const [sbaqQuestion, setSbaqQuestion] = useState(
+    'What is the single best answer?'
+  );
+  const [sbaqCorrect, setSbaqCorrect] = useState<'A' | 'B' | 'C' | 'D'>('A');
+  const [sbaqOptions, setSbaqOptions] = useState<SbaqOption[]>([
+    { letter: 'A', text: '', rationale: '' },
+    { letter: 'B', text: '', rationale: '' },
+    { letter: 'C', text: '', rationale: '' },
+    { letter: 'D', text: '', rationale: '' },
+  ]);
+  const [sbaqPearl, setSbaqPearl] = useState('');
+
+  // SEQ / SAQ / PBQ
+  const [seqKind, setSeqKind] = useState<'SEQ' | 'SAQ' | 'PBQ'>('SEQ');
+  const [seqPrompt, setSeqPrompt] = useState('');
+  const [seqModelAnswer, setSeqModelAnswer] = useState('');
+  const [seqRubric, setSeqRubric] = useState<SeqRubricItem[]>([
+    { id: 'sr-1', label: 'Key mechanism / structure', marks: 2, keywords: ['mechanism'] },
+    { id: 'sr-2', label: 'Clinical correlation', marks: 2, keywords: ['clinical'] },
+  ]);
+
+  // CLASH
+  const [clashColsText, setClashColsText] = useState('Mechanism, Key Clue');
+  const [clashEntities, setClashEntities] = useState<
+    { entity: string; col1: string; col2: string; note: string }[]
+  >([
+    { entity: 'Condition A', col1: '', col2: '', note: '' },
+    { entity: 'Condition B', col1: '', col2: '', note: '' },
+  ]);
+  const [clashClues, setClashClues] = useState<
+    { prompt: string; correctIdx: number; explanation: string }[]
+  >([{ prompt: '', correctIdx: 0, explanation: '' }]);
+  const [clashTip, setClashTip] = useState('');
+
+  // FLASHCARD (Single + Bulk)
+  const [bulkMode, setBulkMode] = useState(false);
+  const [bulkText, setBulkText] = useState('');
+  const [fcStyle, setFcStyle] = useState<'flip' | 'cloze'>('cloze');
+  const [fcFront, setFcFront] = useState('');
+  const [fcBack, setFcBack] = useState('');
+  const [fcHint, setFcHint] = useState('');
+  const [fcPearl, setFcPearl] = useState('');
+
+  const moduleLectures = useMemo(
+    () => lectures.filter((l) => l.module === module),
+    [lectures, module]
+  );
+
+  const parsedBulkCount = useMemo(() => {
+    if (!bulkText.trim()) return 0;
+    return bulkText
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean).length;
+  }, [bulkText]);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    const ts = Date.now();
+    const semester = MODULE_MAP[module].semester;
+    const lecId = makeLectureId(module, lectureTitle || `${module} Custom`);
+
+    if (format === 'FLASHCARD' && bulkMode) {
+      const lines = bulkText
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+      if (lines.length === 0) {
+        setError('Enter at least one line for bulk flashcards.');
+        return;
+      }
+      const bulkCards: StudyCard[] = lines.map((line, i) => {
+        if (line.includes('{{') && line.includes('}}')) {
+          return {
+            id: `manual-bulk-${ts}-${i}`,
+            format: 'FLASHCARD',
+            module,
+            discipline,
+            semester,
+            lectureId: lecId,
+            lectureTitle,
+            title: line.replace(/\{\{|\}\}/g, '').slice(0, 68),
+            verification,
+            highYield,
+            due: true,
+            weak: false,
+            cardStyle: 'cloze',
+            frontPrompt: line.replace(/\{\{([^}]+)\}\}/g, '_____'),
+            clozeTemplate: line,
+            backExplanation: 'Created in Bulk Flashcard Studio.',
+          };
+        }
+        const sep = line.includes('::')
+          ? '::'
+          : line.includes('|')
+            ? '|'
+            : line.includes('\t')
+              ? '\t'
+              : '::';
+        const [front, ...rest] = line.split(sep);
+        const back = rest.join(sep).trim() || 'Review lecture note';
+        return {
+          id: `manual-bulk-${ts}-${i}`,
+          format: 'FLASHCARD',
+          module,
+          discipline,
+          semester,
+          lectureId: lecId,
+          lectureTitle,
+          title: (front?.trim() || `Bulk Card ${i + 1}`).slice(0, 68),
+          verification,
+          highYield,
+          due: true,
+          weak: false,
+          cardStyle: 'flip',
+          frontPrompt: front?.trim() || line,
+          backExplanation: back,
+        };
+      });
+      onAddCards(bulkCards, `Created ${bulkCards.length} flashcards`);
+      setBulkText('');
+      return;
+    }
+
+    let card: StudyCard;
+    const base = {
+      module,
+      discipline,
+      semester,
+      lectureId: lecId,
+      lectureTitle,
+      sourceTag: 'Manual Author',
+      title: title.trim(),
+      verification,
+      highYield,
+      due: true,
+      weak: false,
+    };
+
+    if (format === 'MTF') {
+      card = {
+        ...base,
+        id: `manual-mtf-${ts}`,
+        format: 'MTF',
+        stem: mtfStem.trim() || title.trim(),
+        statements: mtfStatements.map((s, i) => ({
+          ...s,
+          id: `ms-${ts}-${i}`,
+          label: String.fromCharCode(65 + i) as 'A' | 'B' | 'C' | 'D' | 'E',
+          rationale: s.rationale.trim() || (s.isTrue ? 'True.' : 'False.'),
+        })),
+      };
+    } else if (format === 'SBAQ') {
+      card = {
+        ...base,
+        id: `manual-sbaq-${ts}`,
+        format: 'SBAQ',
+        vignette: sbaqVignette.trim(),
+        question: sbaqQuestion.trim() || 'What is the single best answer?',
+        options: sbaqOptions.map((o) => ({
+          ...o,
+          rationale: o.rationale.trim() || 'Review rationale.',
+        })),
+        correctLetter: sbaqCorrect,
+        clinicalPearl: sbaqPearl.trim() || 'Key differentiating clue.',
+      };
+    } else if (format === 'SEQ') {
+      card = {
+        ...base,
+        id: `manual-seq-${ts}`,
+        format: 'SEQ',
+        kind: seqKind,
+        totalMarks: seqRubric.reduce((sum, r) => sum + r.marks, 0),
+        prompt: seqPrompt.trim(),
+        modelAnswer: seqModelAnswer.trim() || 'Review model answer.',
+        rubric: seqRubric,
+      };
+    } else if (format === 'CLASH') {
+      const cols = clashColsText
+        .split(',')
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const c1 = cols[0] || 'Mechanism';
+      const c2 = cols[1] || 'Key Clue';
+      const rows: ClashRow[] = clashEntities.map((e) => ({
+        entity: e.entity.trim() || 'Entity',
+        columns: {
+          [c1]: e.col1.trim() || '—',
+          ...(cols.length > 1 ? { [c2]: e.col2.trim() || '—' } : {}),
+        },
+        confusableNote: e.note.trim() || undefined,
+      }));
+      card = {
+        ...base,
+        id: `manual-clash-${ts}`,
+        format: 'CLASH',
+        deckTitle: title.trim() || 'Compare & Clash',
+        columns: cols.length > 1 ? [c1, c2] : [c1],
+        rows,
+        clues: clashClues.map((c, idx) => ({
+          id: `mc-${ts}-${idx}`,
+          prompt: c.prompt.trim(),
+          correctEntity: rows[c.correctIdx]?.entity ?? rows[0].entity,
+          explanation: c.explanation.trim() || 'Matches key differentiating feature.',
+        })),
+        summaryTip: clashTip.trim() || undefined,
+      };
+    } else {
+      card = {
+        ...base,
+        id: `manual-fc-${ts}`,
+        format: 'FLASHCARD',
+        cardStyle: fcStyle,
+        frontPrompt: fcFront.trim(),
+        clozeTemplate: fcStyle === 'cloze' ? fcFront.trim() : undefined,
+        backExplanation: fcBack.trim() || 'Review explanation.',
+        hint: fcHint.trim() || undefined,
+        pearl: fcPearl.trim() || undefined,
+      };
+    }
+
+    const errs = validateCardFormat(card);
+    if (errs.length > 0) {
+      setError(errs[0]);
+      return;
+    }
+    onAddCards([card], `Saved ${format} card "${card.title}"`);
+    setTitle('');
+  };
+
+  return (
+    <section className="rounded-3xl mc-card p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            Manual Card Builder
+          </h3>
+          <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+            All 6 MBBS formats supported with strict A–E MTF, A–D SBAQ, and mark-by-mark rubrics.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-xs font-semibold text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Close panel
+        </button>
+      </div>
+
+      {/* Format Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          className="flex flex-wrap gap-1.5"
+          role="radiogroup"
+          aria-label="Select card format"
+        >
+          {(
+            ['MTF', 'SBAQ', 'SEQ', 'OSPE', 'CLASH', 'FLASHCARD'] as StudyFormat[]
+          ).map((fmt) => (
+            <button
+              key={fmt}
+              type="button"
+              role="radio"
+              aria-checked={format === fmt}
+              onClick={() => {
+                setFormat(fmt);
+                setError(null);
+              }}
+              className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                format === fmt
+                  ? 'mc-btn-primary border-transparent'
+                  : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+              }`}
+            >
+              {fmt}
+            </button>
+          ))}
+        </div>
+
+        {format === 'FLASHCARD' && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={bulkMode}
+            onClick={() => setBulkMode((v) => !v)}
+            className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border cursor-pointer ${
+              bulkMode
+                ? 'mc-pill-sage'
+                : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+            }`}
+          >
+            Bulk Flashcards: {bulkMode ? 'ON' : 'OFF'}
+          </button>
+        )}
+      </div>
+
+      {/* Shared Metadata */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+            Module
+          </label>
+          <select
+            value={module}
+            onChange={(e) => setModule(e.target.value as ModuleId)}
+            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+          >
+            {MODULES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.id} — {m.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+            Discipline
+          </label>
+          <select
+            value={discipline}
+            onChange={(e) => setDiscipline(e.target.value as DisciplineId)}
+            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+          >
+            {DISCIPLINES.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.id} — {d.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+            Lecture Folder
+          </label>
+          <input
+            list="manual-lecture-list"
+            value={lectureTitle}
+            onChange={(e) => setLectureTitle(e.target.value)}
+            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+          />
+          <datalist id="manual-lecture-list">
+            {moduleLectures.map((l) => (
+              <option key={l.id} value={l.title} />
+            ))}
+          </datalist>
+        </div>
+
+        <div className="flex items-end gap-2">
+          <select
+            value={verification}
+            onChange={(e) =>
+              setVerification(e.target.value as VerificationStatus)
+            }
+            aria-label="Verification status"
+            className="h-10 px-3 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+          >
+            <option value="Verified">Verified</option>
+            <option value="AI Draft">AI Draft</option>
+          </select>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={highYield}
+            onClick={() => setHighYield((v) => !v)}
+            className={`h-10 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${
+              highYield
+                ? 'mc-pill-peach'
+                : 'bg-[#F6FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
+            }`}
+          >
+            HY: {highYield ? 'ON' : 'OFF'}
+          </button>
+        </div>
+      </div>
+
+      {format === 'OSPE' ? (
+        <SlideToOspeBuilder
+          module={module}
+          discipline={discipline}
+          lectureTitle={lectureTitle}
+          allowBuiltInDiagrams
+          onSaveOspe={(ospeCard) =>
+            onAddCards([ospeCard], `Saved OSPE station "${ospeCard.title}"`)
+          }
+        />
+      ) : (
+        <form onSubmit={handleSave} className="space-y-4">
+          {!(format === 'FLASHCARD' && bulkMode) && (
+            <div>
+              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                Card Title
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder={`e.g. ${module} High-Yield ${format} Concept`}
+                className="w-full h-10 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+            </div>
+          )}
+
+          {/* 1. MTF (Strictly 5 Statements A-E) */}
+          {format === 'MTF' && (
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                  MTF Stem
+                </label>
+                <input
+                  type="text"
+                  value={mtfStem}
+                  onChange={(e) => setMtfStem(e.target.value)}
+                  placeholder="e.g. Regarding the Circle of Willis:"
+                  className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                />
+              </div>
+              <div className="space-y-2">
+                {mtfStatements.map((stmt, idx) => (
+                  <div
+                    key={stmt.id}
+                    className="rounded-xl p-3 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+                        Statement {stmt.label}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = [...mtfStatements];
+                          next[idx] = { ...stmt, isTrue: !stmt.isTrue };
+                          setMtfStatements(next);
+                        }}
+                        className={`px-3 py-1 rounded-lg text-xs font-bold border cursor-pointer ${
+                          stmt.isTrue ? 'mc-pill-sage' : 'mc-pill-blush'
+                        }`}
+                      >
+                        {stmt.isTrue ? 'TRUE' : 'FALSE'}
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={stmt.text}
+                      onChange={(e) => {
+                        const next = [...mtfStatements];
+                        next[idx] = { ...stmt, text: e.target.value };
+                        setMtfStatements(next);
+                      }}
+                      placeholder={`Statement ${stmt.label} text`}
+                      className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={stmt.trapWord ?? ''}
+                        onChange={(e) => {
+                          const next = [...mtfStatements];
+                          next[idx] = {
+                            ...stmt,
+                            trapWord: e.target.value || undefined,
+                          };
+                          setMtfStatements(next);
+                        }}
+                        placeholder="Trap word (optional)"
+                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      />
+                      <input
+                        type="text"
+                        value={stmt.rationale}
+                        onChange={(e) => {
+                          const next = [...mtfStatements];
+                          next[idx] = { ...stmt, rationale: e.target.value };
+                          setMtfStatements(next);
+                        }}
+                        placeholder="1-line rationale"
+                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 2. SBAQ (Strictly 4 Choices A-D) */}
+          {format === 'SBAQ' && (
+            <div className="space-y-3">
+              <textarea
+                rows={3}
+                value={sbaqVignette}
+                onChange={(e) => setSbaqVignette(e.target.value)}
+                placeholder="Clinical vignette..."
+                className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+              <input
+                type="text"
+                value={sbaqQuestion}
+                onChange={(e) => setSbaqQuestion(e.target.value)}
+                placeholder="Lead-in question"
+                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+              <div className="space-y-2">
+                {sbaqOptions.map((opt, idx) => (
+                  <div
+                    key={opt.letter}
+                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSbaqCorrect(opt.letter)}
+                        className={`px-2.5 py-1 rounded-lg font-mono text-xs font-bold border cursor-pointer ${
+                          sbaqCorrect === opt.letter
+                            ? 'mc-pill-sage'
+                            : 'bg-white dark:bg-[#122138] border-[#C7DDF6] dark:border-[#32548A]'
+                        }`}
+                      >
+                        {opt.letter} {sbaqCorrect === opt.letter ? '✓' : ''}
+                      </button>
+                      <input
+                        type="text"
+                        value={opt.text}
+                        onChange={(e) => {
+                          const next = [...sbaqOptions];
+                          next[idx] = { ...opt, text: e.target.value };
+                          setSbaqOptions(next);
+                        }}
+                        placeholder={`Option ${opt.letter} text`}
+                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      />
+                    </div>
+                    <input
+                      type="text"
+                      value={opt.rationale}
+                      onChange={(e) => {
+                        const next = [...sbaqOptions];
+                        next[idx] = { ...opt, rationale: e.target.value };
+                        setSbaqOptions(next);
+                      }}
+                      placeholder={`Rationale for ${opt.letter}`}
+                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                  </div>
+                ))}
+              </div>
+              <input
+                type="text"
+                value={sbaqPearl}
+                onChange={(e) => setSbaqPearl(e.target.value)}
+                placeholder="Clinical Pearl"
+                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+            </div>
+          )}
+
+          {/* 3. SEQ / SAQ / PBQ */}
+          {format === 'SEQ' && (
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                {(['SEQ', 'SAQ', 'PBQ'] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setSeqKind(k)}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                      seqKind === k
+                        ? 'mc-pill-lavender'
+                        : 'bg-[#F5FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
+                    }`}
+                  >
+                    {k}
+                  </button>
+                ))}
+              </div>
+              <textarea
+                rows={3}
+                value={seqPrompt}
+                onChange={(e) => setSeqPrompt(e.target.value)}
+                placeholder="Question prompt..."
+                className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+              <textarea
+                rows={2}
+                value={seqModelAnswer}
+                onChange={(e) => setSeqModelAnswer(e.target.value)}
+                placeholder="Model answer..."
+                className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold">
+                    Mark-by-Mark Rubric ({seqRubric.reduce((s, r) => s + r.marks, 0)} marks)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSeqRubric((prev) => [
+                        ...prev,
+                        {
+                          id: `sr-${Date.now()}`,
+                          label: 'New rubric point',
+                          marks: 1,
+                          keywords: ['keyword'],
+                        },
+                      ])
+                    }
+                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Point
+                  </button>
+                </div>
+                {seqRubric.map((pt, idx) => (
+                  <div
+                    key={pt.id}
+                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={pt.label}
+                        onChange={(e) => {
+                          const next = [...seqRubric];
+                          next[idx] = { ...pt, label: e.target.value };
+                          setSeqRubric(next);
+                        }}
+                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      />
+                      <input
+                        type="number"
+                        min={1}
+                        max={10}
+                        value={pt.marks}
+                        onChange={(e) => {
+                          const next = [...seqRubric];
+                          next[idx] = {
+                            ...pt,
+                            marks: Math.max(1, Number(e.target.value) || 1),
+                          };
+                          setSeqRubric(next);
+                        }}
+                        className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      />
+                      {seqRubric.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSeqRubric(seqRubric.filter((_, i) => i !== idx))
+                          }
+                          className="p-1 text-[#9C365C] dark:text-[#F9ADC7] cursor-pointer"
+                          aria-label="Remove rubric point"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      type="text"
+                      value={pt.keywords.join(', ')}
+                      onChange={(e) => {
+                        const next = [...seqRubric];
+                        next[idx] = {
+                          ...pt,
+                          keywords: e.target.value
+                            .split(',')
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        };
+                        setSeqRubric(next);
+                      }}
+                      placeholder="Keywords (comma-separated)"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 4. CLASH */}
+          {format === 'CLASH' && (
+            <div className="space-y-3">
+              <input
+                type="text"
+                value={clashColsText}
+                onChange={(e) => setClashColsText(e.target.value)}
+                placeholder="Comparison columns (comma-separated, e.g. Mechanism, Key Clue)"
+                className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold">
+                    Confusable Entities ({clashEntities.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setClashEntities((prev) => [
+                        ...prev,
+                        {
+                          entity: `Condition ${String.fromCharCode(65 + prev.length)}`,
+                          col1: '',
+                          col2: '',
+                          note: '',
+                        },
+                      ])
+                    }
+                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Entity
+                  </button>
+                </div>
+                {clashEntities.map((ent, idx) => (
+                  <div
+                    key={idx}
+                    className="grid grid-cols-1 sm:grid-cols-4 gap-2 rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B]"
+                  >
+                    <input
+                      type="text"
+                      value={ent.entity}
+                      onChange={(e) => {
+                        const next = [...clashEntities];
+                        next[idx] = { ...ent, entity: e.target.value };
+                        setClashEntities(next);
+                      }}
+                      placeholder="Entity name"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                    <input
+                      type="text"
+                      value={ent.col1}
+                      onChange={(e) => {
+                        const next = [...clashEntities];
+                        next[idx] = { ...ent, col1: e.target.value };
+                        setClashEntities(next);
+                      }}
+                      placeholder="Column 1 value"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                    <input
+                      type="text"
+                      value={ent.col2}
+                      onChange={(e) => {
+                        const next = [...clashEntities];
+                        next[idx] = { ...ent, col2: e.target.value };
+                        setClashEntities(next);
+                      }}
+                      placeholder="Column 2 value"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                    <input
+                      type="text"
+                      value={ent.note}
+                      onChange={(e) => {
+                        const next = [...clashEntities];
+                        next[idx] = { ...ent, note: e.target.value };
+                        setClashEntities(next);
+                      }}
+                      placeholder="Confusable note"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold">Rapid-Fire Clues</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setClashClues((prev) => [
+                        ...prev,
+                        { prompt: '', correctIdx: 0, explanation: '' },
+                      ])
+                    }
+                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Clue
+                  </button>
+                </div>
+                {clashClues.map((cl, idx) => (
+                  <div
+                    key={idx}
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B]"
+                  >
+                    <input
+                      type="text"
+                      value={cl.prompt}
+                      onChange={(e) => {
+                        const next = [...clashClues];
+                        next[idx] = { ...cl, prompt: e.target.value };
+                        setClashClues(next);
+                      }}
+                      placeholder="Clue prompt"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                    <select
+                      value={cl.correctIdx}
+                      onChange={(e) => {
+                        const next = [...clashClues];
+                        next[idx] = {
+                          ...cl,
+                          correctIdx: Number(e.target.value),
+                        };
+                        setClashClues(next);
+                      }}
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    >
+                      {clashEntities.map((ent, eIdx) => (
+                        <option key={eIdx} value={eIdx}>
+                          {ent.entity || `Entity ${eIdx + 1}`}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      value={cl.explanation}
+                      onChange={(e) => {
+                        const next = [...clashClues];
+                        next[idx] = { ...cl, explanation: e.target.value };
+                        setClashClues(next);
+                      }}
+                      placeholder="Explanation"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                    />
+                  </div>
+                ))}
+              </div>
+              <input
+                type="text"
+                value={clashTip}
+                onChange={(e) => setClashTip(e.target.value)}
+                placeholder="High-yield summary tip (optional)"
+                className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              />
+            </div>
+          )}
+
+          {/* 5. FLASHCARD (Single & Bulk) */}
+          {format === 'FLASHCARD' &&
+            (bulkMode ? (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#3C587A] dark:text-[#C2D6F2]">
+                    One card per line: <code>Front :: Back</code>,{' '}
+                    <code>Front | Back</code>, or <code>{'Sentence with {{cloze}}'}</code>
+                  </span>
+                  <span className="font-mono font-bold text-[#266042] dark:text-[#8BE2B6] tabular-nums">
+                    {parsedBulkCount} cards ready
+                  </span>
+                </div>
+                <textarea
+                  rows={6}
+                  value={bulkText}
+                  onChange={(e) => setBulkText(e.target.value)}
+                  placeholder={
+                    'Foramen rotundum transmits? :: CN V2 (Maxillary nerve)\nLoop diuretics inhibit {{NKCC2}} in the thick ascending limb.'
+                  }
+                  className="w-full p-3.5 rounded-2xl text-sm font-mono bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                />
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="flex gap-2">
+                  {(['cloze', 'flip'] as const).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => setFcStyle(st)}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer capitalize ${
+                        fcStyle === st
+                          ? 'mc-pill-sky'
+                          : 'bg-[#F5FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
+                      }`}
+                    >
+                      {st === 'cloze' ? 'Cloze ({{blank}})' : 'Flip Card'}
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  rows={3}
+                  value={fcFront}
+                  onChange={(e) => setFcFront(e.target.value)}
+                  placeholder={
+                    fcStyle === 'cloze'
+                      ? 'e.g. CN V2 exits via {{Foramen Rotundum}}.'
+                      : 'Front question prompt...'
+                  }
+                  className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                />
+                <textarea
+                  rows={2}
+                  value={fcBack}
+                  onChange={(e) => setFcBack(e.target.value)}
+                  placeholder="Back explanation..."
+                  className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={fcHint}
+                    onChange={(e) => setFcHint(e.target.value)}
+                    placeholder="Hint (optional)"
+                    className="h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  />
+                  <input
+                    type="text"
+                    value={fcPearl}
+                    onChange={(e) => setFcPearl(e.target.value)}
+                    placeholder="Clinical Pearl (optional)"
+                    className="h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  />
+                </div>
+              </div>
+            ))}
+
+          {error && (
+            <p
+              role="alert"
+              className="text-xs font-semibold text-[#9C365C] dark:text-[#F9ADC7]"
+            >
+              {error}
+            </p>
+          )}
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="min-h-[44px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold cursor-pointer"
+            >
+              {format === 'FLASHCARD' && bulkMode
+                ? `Create ${parsedBulkCount || ''} Bulk Flashcards`
+                : `Save ${format} Card`}
+            </button>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}
