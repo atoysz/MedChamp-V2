@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Install dependencies (including devDependencies for Vite build)
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install --legacy-peer-deps
 
 # Copy application source (_v1_ref/ excluded by .dockerignore)
 COPY index.html tsconfig.json vite.config.ts ./
