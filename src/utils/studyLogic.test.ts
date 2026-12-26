@@ -57,27 +57,32 @@ test('V1 Taxonomy parity: 4 semesters, 10 modules, 7 disciplines', () => {
   assert.deepEqual(SEMESTERS[3].modules, ['REPRO', 'ENDOCRINE', 'ICD']);
 });
 
-test('Built-in MSK seed bank loads 300 curated UiTM MBBS cards with 0 validation or duplicate errors', async () => {
-  assert.equal(TOTAL_SEED_COUNT, 300);
+test('Built-in MSK + GIT seed bank loads 550 curated UiTM MBBS cards with 0 validation or duplicate errors', async () => {
+  assert.equal(TOTAL_SEED_COUNT, 550);
   assert.equal(SEED_MODULE_COUNTS.MSK, 300);
+  assert.equal(SEED_MODULE_COUNTS.GIT, 250);
   const mskCards = await loadModuleSeeds('MSK');
+  const gitCards = await loadModuleSeeds('GIT');
+  const allSeeds = await loadAllSeeds();
   assert.equal(mskCards.length, 300);
-  assert.equal((await loadAllSeeds()).length, 300);
+  assert.equal(gitCards.length, 250);
+  assert.equal(allSeeds.length, 550);
   assert.equal(SEED_LECTURES.length, 0);
   assert.equal(SEED_COHORT_PACKS.length, 0);
 
-  const uniqueIds = new Set(mskCards.map((c) => c.id));
-  assert.equal(uniqueIds.size, 300);
-  assert.equal(findPossibleDuplicateCardIds(mskCards).size, 0);
+  const uniqueIds = new Set(allSeeds.map((c) => c.id));
+  assert.equal(uniqueIds.size, 550);
+  assert.equal(findPossibleDuplicateCardIds(allSeeds).size, 0);
 
-  const mtfCards = mskCards.filter((c) => c.format === 'MTF');
-  const sbaqCards = mskCards.filter((c) => c.format === 'SBAQ');
-  const seqCards = mskCards.filter((c) => c.format === 'SEQ');
-  assert.equal(mtfCards.length, 60);
-  assert.equal(sbaqCards.length, 180);
-  assert.equal(seqCards.length, 60);
+  assert.equal(mskCards.filter((c) => c.format === 'MTF').length, 60);
+  assert.equal(mskCards.filter((c) => c.format === 'SBAQ').length, 180);
+  assert.equal(mskCards.filter((c) => c.format === 'SEQ').length, 60);
 
-  for (const card of mskCards) {
+  assert.equal(gitCards.filter((c) => c.format === 'MTF').length, 50);
+  assert.equal(gitCards.filter((c) => c.format === 'SBAQ').length, 150);
+  assert.equal(gitCards.filter((c) => c.format === 'SEQ').length, 50);
+
+  for (const card of allSeeds) {
     assert.deepEqual(validateCardFormat(card), [], `Invalid card: ${card.id}`);
   }
 });

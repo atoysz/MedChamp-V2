@@ -1,15 +1,16 @@
 import type { ModuleId, StudyCard } from '../../types/medchamp';
 
-// Built-in seed bank: 300 curated UiTM MBBS MSK questions imported from 12 Google Docs
-// (ANA L1–L12: 125, PAT L1–L7: 75, BMM L1–L3: 50, MMP L4–L8: 50).
+// Built-in seed bank:
+// - MSK (Sem 1): 300 curated UiTM MBBS cards (12 docs: ANA L1–L12, PAT L1–L7, BMM L1–L3, MMP L4–L8)
+// - GIT (Sem 3): 250 curated UiTM MBBS cards (10 docs: ANA/Histo LEC 1–6, PHY LEC 1–6, PHM LEC 1–6, PH LEC 1–3)
 export const SEED_MODULE_COUNTS: Record<ModuleId, number> = {
   MSK: 300,
+  GIT: 250,
   CVS: 0,
   URS: 0,
   CNS: 0,
   RESPI: 0,
   ICD: 0,
-  GIT: 0,
   HNL: 0,
   REPRO: 0,
   ENDOCRINE: 0,
@@ -24,12 +25,12 @@ const moduleSeedCache = new Map<ModuleId, StudyCard[]>();
 const inFlightLoads = new Map<ModuleId, Promise<StudyCard[]>>();
 
 export function getCachedModuleSeeds(moduleId: ModuleId): StudyCard[] | null {
-  if (moduleId !== 'MSK') return [];
+  if (moduleId !== 'MSK' && moduleId !== 'GIT') return [];
   return moduleSeedCache.get(moduleId) ?? null;
 }
 
 export async function loadModuleSeeds(moduleId: ModuleId): Promise<StudyCard[]> {
-  if (moduleId !== 'MSK') return [];
+  if (moduleId !== 'MSK' && moduleId !== 'GIT') return [];
 
   const cached = moduleSeedCache.get(moduleId);
   if (cached) return cached;
@@ -38,8 +39,14 @@ export async function loadModuleSeeds(moduleId: ModuleId): Promise<StudyCard[]> 
   if (existing) return existing;
 
   const promise = (async () => {
-    const mod = await import('./msk');
-    const loaded = mod.default;
+    let loaded: StudyCard[];
+    if (moduleId === 'MSK') {
+      const mod = await import('./msk');
+      loaded = mod.default;
+    } else {
+      const mod = await import('./git');
+      loaded = mod.default;
+    }
     moduleSeedCache.set(moduleId, loaded);
     inFlightLoads.delete(moduleId);
     return loaded;
