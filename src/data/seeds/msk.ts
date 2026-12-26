@@ -1,7 +1,7 @@
 import type { StudyCard } from '../../types/medchamp';
 
 // Built-in MSK seed bank imported from 8 UiTM MBBS Google Docs (ANA L1–L12, BMM L1–L3, MMP L4–L5).
-// Total: 200 curated questions (MTF A–E, SBAQ A–D, SEQ/PBQ mark-by-mark rubrics).
+// Total: 200 curated questions (40 MTF A–E, 120 SBAQ A–D evenly balanced, 40 SEQ/PBQ mark-by-mark rubrics).
 const MSK_SEEDS: StudyCard[] = [
   {
     "id": "msk_ana_l1_3_mtf_1",
@@ -298,17 +298,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 19-year-old university footballer falls directly onto his outstretched right hand during a match in Shah Alam. He arrives at the emergency department supporting his right arm, with focal tenderness and a palpable step deformity over the collarbone. Radiographs confirm an indirect fracture of the clavicle.",
     "question": "The MOST common site for this fracture is:",
-    "correctLetter": "B",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Sternal end of clavicle",
-        "rationale": "The sternal end is enlarged and strongly stabilised by the sternoclavicular, interclavicular, and costoclavicular ligaments, making fracture uncommon there."
+        "text": "Junction of medial ⅔ and lateral ⅓",
+        "rationale": "The clavicle is the most commonly fractured bone in the body, and indirect forces from a fall on an outstretched hand most frequently fracture it at the junction between its medial ⅔ (convex forward) and lateral ⅓ (concave forward)."
       },
       {
         "letter": "B",
-        "text": "Junction of medial ⅔ and lateral ⅓",
-        "rationale": "The clavicle is the most commonly fractured bone in the body, and indirect forces from a fall on an outstretched hand most frequently fracture it at the junction between its medial ⅔ (convex forward) and lateral ⅓ (concave forward)."
+        "text": "Sternal end of clavicle",
+        "rationale": "The sternal end is enlarged and strongly stabilised by the sternoclavicular, interclavicular, and costoclavicular ligaments, making fracture uncommon there."
       },
       {
         "letter": "C",
@@ -340,27 +340,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 47-year-old woman undergoes axillary lymph node clearance for right-sided breast carcinoma. Two weeks postoperatively, she notices difficulty raising her arm overhead and marked posterior protrusion (\"winging\") of the medial border of her right scapula whenever she pushes her hands against a wall.",
     "question": "The MOST likely nerve injured during surgery is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Long thoracic nerve",
-        "rationale": "The long thoracic nerve descends along the medial wall of the axilla to supply serratus anterior (which protracts and holds the medial scapular border against the thoracic wall); injury causes winged scapula."
-      },
-      {
-        "letter": "B",
-        "text": "Spinal accessory nerve",
-        "rationale": "Spinal accessory nerve (CN XI) injury paralyses trapezius, causing a dropped shoulder rather than classic serratus anterior winging."
-      },
-      {
-        "letter": "C",
         "text": "Thoracodorsal nerve",
         "rationale": "Thoracodorsal nerve innervates latissimus dorsi (adduction, extension, medial rotation of humerus), not serratus anterior."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Long thoracic nerve",
+        "rationale": "The long thoracic nerve descends along the medial wall of the axilla to supply serratus anterior (which protracts and holds the medial scapular border against the thoracic wall); injury causes winged scapula."
+      },
+      {
+        "letter": "C",
         "text": "Dorsal scapular nerve",
         "rationale": "Dorsal scapular nerve innervates levator scapulae and rhomboid major/minor."
+      },
+      {
+        "letter": "D",
+        "text": "Spinal accessory nerve",
+        "rationale": "Spinal accessory nerve (CN XI) injury paralyses trapezius, causing a dropped shoulder rather than classic serratus anterior winging."
       }
     ],
     "clinicalPearl": "Winged scapula = Serratus anterior paralysis = Long thoracic nerve injury (vulnerable on the medial wall of the axilla)."
@@ -382,12 +382,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 32-year-old man undergoes an excisional lymph node biopsy in the posterior triangle of his right neck. Following the procedure, his right shoulder visibly droops lower than the left (\"dropped shoulder\") and he has marked weakness when attempting to elevate or retract his right scapula.",
     "question": "The MOST likely nerve injured is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Spinal accessory nerve",
-        "rationale": "The spinal accessory nerve (CN XI) supplies the trapezius muscle (upper fibres elevate, middle fibres retract, lower fibres depress the scapula); paralysis causes a dropped shoulder."
+        "text": "Lower subscapular nerve",
+        "rationale": "Lower subscapular nerve supplies subscapularis (with upper subscapular) and teres major."
       },
       {
         "letter": "B",
@@ -396,13 +396,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Suprascapular nerve",
-        "rationale": "Suprascapular nerve supplies supraspinatus (initiates abduction) and infraspinatus (lateral rotation)."
+        "text": "Spinal accessory nerve",
+        "rationale": "The spinal accessory nerve (CN XI) supplies the trapezius muscle (upper fibres elevate, middle fibres retract, lower fibres depress the scapula); paralysis causes a dropped shoulder."
       },
       {
         "letter": "D",
-        "text": "Lower subscapular nerve",
-        "rationale": "Lower subscapular nerve supplies subscapularis (with upper subscapular) and teres major."
+        "text": "Suprascapular nerve",
+        "rationale": "Suprascapular nerve supplies supraspinatus (initiates abduction) and infraspinatus (lateral rotation)."
       }
     ],
     "clinicalPearl": "Dropped shoulder = Trapezius paralysis = Spinal accessory nerve (CN XI) injury."
@@ -424,27 +424,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During upper limb anatomy dissection, a Year 2 MBBS student traces the three muscles inserting into the intertubercular (bicipital) groove of the proximal humerus. Having identified pectoralis major on the lateral lip and teres major on the medial lip, she isolates the broad back muscle tendon inserting directly into the floor of the groove.",
     "question": "The MOST likely muscle inserting into the floor of the intertubercular groove is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Latissimus dorsi",
-        "rationale": "Using the mnemonic \"A Lady Between Two Majors\", Latissimus dorsi (\"Lady\") inserts into the floor of the intertubercular groove between Pectoralis major (lateral lip) and Teres major (medial lip)."
-      },
-      {
-        "letter": "B",
         "text": "Subscapularis",
         "rationale": "Subscapularis inserts into the lesser tubercle of the humerus."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Supraspinatus",
         "rationale": "Supraspinatus inserts into the superior facet of the greater tubercle of the humerus."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Coracobrachialis",
         "rationale": "Coracobrachialis inserts into the anterior/medial shaft of the humerus, below the groove."
+      },
+      {
+        "letter": "D",
+        "text": "Latissimus dorsi",
+        "rationale": "Using the mnemonic \"A Lady Between Two Majors\", Latissimus dorsi (\"Lady\") inserts into the floor of the intertubercular groove between Pectoralis major (lateral lip) and Teres major (medial lip)."
       }
     ],
     "clinicalPearl": "Intertubercular groove (\"Lady Between Two Majors\"): Lateral lip = Pectoralis major, Floor = Latissimus dorsi, Medial lip = Teres major."
@@ -466,12 +466,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During reconstructive axillary surgery, the surgeon identifies pectoralis minor as the key surgical landmark dividing the axillary artery into three parts. Distal to the lateral border of pectoralis minor (third part), the surgeon protects a large branch that travels posteriorly through the quadrangular space to encircle the surgical neck of the humerus.",
     "question": "The MOST likely arterial branch identified is:",
-    "correctLetter": "D",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Superior thoracic artery",
-        "rationale": "The superior thoracic artery is the sole branch of the 1st part of the axillary artery (above pectoralis minor)."
+        "text": "Posterior circumflex humeral artery",
+        "rationale": "The 3rd part of the axillary artery (below/lateral to pectoralis minor) gives 3 branches: subscapular, anterior circumflex humeral, and posterior circumflex humeral arteries (the latter traversing the quadrangular space around the surgical neck)."
       },
       {
         "letter": "B",
@@ -485,8 +485,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Posterior circumflex humeral artery",
-        "rationale": "The 3rd part of the axillary artery (below/lateral to pectoralis minor) gives 3 branches: subscapular, anterior circumflex humeral, and posterior circumflex humeral arteries (the latter traversing the quadrangular space around the surgical neck)."
+        "text": "Superior thoracic artery",
+        "rationale": "The superior thoracic artery is the sole branch of the 1st part of the axillary artery (above pectoralis minor)."
       }
     ],
     "clinicalPearl": "Axillary artery branches (\"Screw The Lawyer Save A Patient\"): 1st part = 1 (Superior thoracic); 2nd part = 2 (Thoraco-acromial, Lateral thoracic); 3rd part = 3 (Subscapular, Ant & Post circumflex humeral)."
@@ -508,27 +508,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 66-year-old woman slips on a wet floor and lands heavily on her left shoulder. Radiographs demonstrate a displaced fracture of the surgical neck of the humerus, and clinical testing reveals weakness of arm abduction (deltoid) and lateral rotation (teres minor).",
     "question": "The MOST likely nerve injured at this fracture site is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Musculocutaneous nerve",
+        "rationale": "The musculocutaneous nerve pierces coracobrachialis anteriorly and is not directly wrapped around the surgical neck."
+      },
+      {
+        "letter": "B",
         "text": "Axillary nerve",
         "rationale": "The axillary nerve curves directly around the surgical neck of the humerus (accompanied by the posterior circumflex humeral artery) to supply deltoid and teres minor."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Radial nerve",
         "rationale": "The radial nerve runs in the spiral (radial) groove of the humeral midshaft, accompanied by the profunda brachii artery."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Ulnar nerve",
         "rationale": "The ulnar nerve passes posteriorly behind the medial epicondyle of the distal humerus."
-      },
-      {
-        "letter": "D",
-        "text": "Musculocutaneous nerve",
-        "rationale": "The musculocutaneous nerve pierces coracobrachialis anteriorly and is not directly wrapped around the surgical neck."
       }
     ],
     "clinicalPearl": "Three classic humeral fracture-nerve pairs: Surgical neck → Axillary nerve; Midshaft spiral groove → Radial nerve; Medial epicondyle → Ulnar nerve."
@@ -550,7 +550,7 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 25-year-old motorcyclist sustains a displaced midshaft fracture of his right humerus across the spiral (radial) groove in a road traffic accident. On examination in Hospital Al-Sultan Abdullah, he exhibits a classic \"wrist drop\" with inability to extend his wrist and fingers, accompanied by significant deep arterial bleeding in the posterior arm.",
     "question": "The MOST likely neurovascular structures injured together in the spiral groove are:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
@@ -559,13 +559,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Radial nerve and profunda brachii artery",
-        "rationale": "The radial nerve and profunda brachii artery run together through the lower triangular space into the spiral (radial) groove of the humerus; radial nerve injury paralyses the posterior forearm extensors, producing wrist drop."
+        "text": "Ulnar nerve and superior ulnar collateral artery",
+        "rationale": "The ulnar nerve and superior ulnar collateral vessels pass behind the medial epicondyle at the elbow."
       },
       {
         "letter": "C",
-        "text": "Ulnar nerve and superior ulnar collateral artery",
-        "rationale": "The ulnar nerve and superior ulnar collateral vessels pass behind the medial epicondyle at the elbow."
+        "text": "Radial nerve and profunda brachii artery",
+        "rationale": "The radial nerve and profunda brachii artery run together through the lower triangular space into the spiral (radial) groove of the humerus; radial nerve injury paralyses the posterior forearm extensors, producing wrist drop."
       },
       {
         "letter": "D",
@@ -592,27 +592,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 14-year-old boy falls onto his elbow and fractures the medial epicondyle of the humerus. He subsequently reports tingling and numbness over his little finger and the medial half of his ring finger, along with weakness when trying to spread or bring his fingers together.",
     "question": "The MOST likely nerve injured posterior to the medial epicondyle is:",
-    "correctLetter": "C",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Median nerve",
-        "rationale": "The median nerve lies anteriorly in the medial cubital fossa and supplies the lateral 3½ fingers, not posterior to the medial epicondyle."
-      },
-      {
-        "letter": "B",
         "text": "Radial nerve",
         "rationale": "The radial nerve passes laterally in front of the lateral epicondyle after leaving the spiral groove."
       },
       {
+        "letter": "B",
+        "text": "Musculocutaneous nerve",
+        "rationale": "The musculocutaneous nerve terminates as the lateral cutaneous nerve of the forearm and does not supply intrinsic hand muscles or pass behind the medial epicondyle."
+      },
+      {
         "letter": "C",
-        "text": "Ulnar nerve",
-        "rationale": "The ulnar nerve passes directly behind the medial epicondyle (accompanied by superior ulnar collateral vessels) and supplies 15 intrinsic hand muscles (including all interossei) and sensation to the medial 1½ fingers."
+        "text": "Median nerve",
+        "rationale": "The median nerve lies anteriorly in the medial cubital fossa and supplies the lateral 3½ fingers, not posterior to the medial epicondyle."
       },
       {
         "letter": "D",
-        "text": "Musculocutaneous nerve",
-        "rationale": "The musculocutaneous nerve terminates as the lateral cutaneous nerve of the forearm and does not supply intrinsic hand muscles or pass behind the medial epicondyle."
+        "text": "Ulnar nerve",
+        "rationale": "The ulnar nerve passes directly behind the medial epicondyle (accompanied by superior ulnar collateral vessels) and supplies 15 intrinsic hand muscles (including all interossei) and sensation to the medial 1½ fingers."
       }
     ],
     "clinicalPearl": "The ulnar nerve travels directly behind the medial epicondyle—injury impairs interossei (finger abduction/adduction) and sensation to the medial 1½ digits."
@@ -643,18 +643,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Axillary vein",
+        "rationale": "The axillary vein lies proximally in the axilla from the lower border of teres major to the 1st rib."
+      },
+      {
+        "letter": "C",
         "text": "Brachial venae comitantes",
         "rationale": "Brachial venae comitantes are deep paired veins accompanying the brachial artery within the cubital fossa, not superficial venepuncture veins."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Profunda brachii vein",
         "rationale": "Profunda brachii vessels lie deep in the posterior compartment/spiral groove of the arm."
-      },
-      {
-        "letter": "D",
-        "text": "Axillary vein",
-        "rationale": "The axillary vein lies proximally in the axilla from the lower border of teres major to the 1st rib."
       }
     ],
     "clinicalPearl": "The median cubital vein in the roof of the cubital fossa links the cephalic and basilic veins and is cushioned from the brachial artery by the bicipital aponeurosis."
@@ -676,17 +676,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Before performing an arterial blood gas (ABG) puncture of the radial artery at the wrist (palpated between brachioradialis laterally and flexor carpi radialis medially), a house officer asks the patient to clench his fist while occluding both radial and ulnar arteries until the palm blanches. She then releases pressure on the ulnar artery while keeping the radial artery occluded to confirm prompt palmar flushing.",
     "question": "The MOST accurate name for this clinical test is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Allen's test",
-        "rationale": "Allen's test assesses collateral arterial blood flow to the hand (via the palmar arches) by occluding both radial and ulnar arteries and releasing the ulnar artery to verify patency before radial arterial puncture (ABG)."
+        "text": "Phalen's test",
+        "rationale": "Phalen's test is a wrist-flexion provocative manoeuvre for carpal tunnel syndrome, not palmar arterial patency."
       },
       {
         "letter": "B",
-        "text": "Phalen's test",
-        "rationale": "Phalen's test is a wrist-flexion provocative manoeuvre for carpal tunnel syndrome, not palmar arterial patency."
+        "text": "Allen's test",
+        "rationale": "Allen's test assesses collateral arterial blood flow to the hand (via the palmar arches) by occluding both radial and ulnar arteries and releasing the ulnar artery to verify patency before radial arterial puncture (ABG)."
       },
       {
         "letter": "C",
@@ -718,27 +718,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "While writing notes during a ward round, a student holds her pen with her metacarpophalangeal (MCP) joints flexed and her proximal and distal interphalangeal (IP) joints simultaneously extended (\"handwriting position\"). These small intrinsic muscles arise directly from the tendons of flexor digitorum profundus and insert into the lateral slips of the extensor expansions.",
     "question": "The MOST likely intrinsic muscles producing this combined movement are:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Lumbricals",
-        "rationale": "The 4 lumbricals arise from the FDP tendons and insert into the extensor expansion to flex the MCP joints and extend the IP joints (\"handwriting position\"); the 1st & 2nd are supplied by the median nerve and 3rd & 4th by the ulnar nerve."
-      },
-      {
-        "letter": "B",
-        "text": "Palmar interossei",
-        "rationale": "Palmar interossei adduct the fingers toward the 3rd finger (PAD), rather than being the primary origin from FDP tendons driving the classic lumbrical handwriting action."
-      },
-      {
-        "letter": "C",
         "text": "Hypothenar muscles",
         "rationale": "Hypothenar muscles (ADM, FDM, ODM) move the little finger only."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Thenar muscles",
         "rationale": "Thenar muscles (APB, FPB, OP, adductor pollicis) act on the thumb only."
+      },
+      {
+        "letter": "C",
+        "text": "Lumbricals",
+        "rationale": "The 4 lumbricals arise from the FDP tendons and insert into the extensor expansion to flex the MCP joints and extend the IP joints (\"handwriting position\"); the 1st & 2nd are supplied by the median nerve and 3rd & 4th by the ulnar nerve."
+      },
+      {
+        "letter": "D",
+        "text": "Palmar interossei",
+        "rationale": "Palmar interossei adduct the fingers toward the 3rd finger (PAD), rather than being the primary origin from FDP tendons driving the classic lumbrical handwriting action."
       }
     ],
     "clinicalPearl": "Lumbricals arise from FDP tendons and flex MCP + extend IP joints (\"handwriting position\"): lateral 2 = Median nerve, medial 2 = Ulnar nerve."
@@ -760,12 +760,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 44-year-old typist presents with gradual-onset nocturnal pain, pins-and-needles over the palmar surface of her thumb, index, middle, and lateral half of her ring fingers, and weak grip strength due to carpal tunnel syndrome. On sensory testing, however, skin sensation over the central palm remains completely normal.",
     "question": "The MOST likely anatomical explanation for preserved central palmar sensation is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Palmar cutaneous branch passes superficially",
-        "rationale": "The palmar cutaneous branch of the median nerve arises in the forearm and passes SUPERFICIAL to the flexor retinaculum (outside the carpal tunnel), sparing central palmar sensation when the main median nerve is compressed inside the tunnel."
+        "text": "Median nerve carries only motor fibres",
+        "rationale": "The main median nerve in the carpal tunnel carries both motor fibres (to 5 intrinsic muscles) and digital sensory fibres (to the lateral 3½ digits)."
       },
       {
         "letter": "B",
@@ -779,8 +779,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Median nerve carries only motor fibres",
-        "rationale": "The main median nerve in the carpal tunnel carries both motor fibres (to 5 intrinsic muscles) and digital sensory fibres (to the lateral 3½ digits)."
+        "text": "Palmar cutaneous branch passes superficially",
+        "rationale": "The palmar cutaneous branch of the median nerve arises in the forearm and passes SUPERFICIAL to the flexor retinaculum (outside the carpal tunnel), sparing central palmar sensation when the main median nerve is compressed inside the tunnel."
       }
     ],
     "clinicalPearl": "In carpal tunnel syndrome, central palm sensation is spared because the palmar cutaneous branch of the median nerve travels superficial to the flexor retinaculum."
@@ -844,27 +844,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During surgical exploration of the palm, a hand surgeon reflects the triangular palmar aponeurosis to expose the superficial palmar arterial arch immediately deep to it. This arch supplies the proper palmar digital artery to the 5th digit and common palmar digital arteries to digits 2, 3, and 4.",
     "question": "The MOST accurate arterial formation of the superficial palmar arch is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Ulnar artery and superficial radial branch",
-        "rationale": "The superficial palmar arch lies deep to the palmar aponeurosis and is formed mainly by the superficial division of the ulnar artery completed laterally by the superficial palmar branch of the radial artery (SBRA)."
-      },
-      {
-        "letter": "B",
-        "text": "Radial artery and deep ulnar branch",
-        "rationale": "The radial artery + deep palmar branch of the ulnar artery (DBUA) form the DEEP palmar arch (lying in front of the metacarpal bones)."
-      },
-      {
-        "letter": "C",
         "text": "Brachial artery and common interosseous artery",
         "rationale": "The brachial artery bifurcates at the neck of the radius; the common interosseous artery arises from the ulnar artery in the forearm, not the superficial palmar arch."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Ulnar artery and superficial radial branch",
+        "rationale": "The superficial palmar arch lies deep to the palmar aponeurosis and is formed mainly by the superficial division of the ulnar artery completed laterally by the superficial palmar branch of the radial artery (SBRA)."
+      },
+      {
+        "letter": "C",
         "text": "Profunda brachii and radial recurrent artery",
         "rationale": "Profunda brachii and radial recurrent arteries supply the arm and elbow anastomosis, not the palmar arches."
+      },
+      {
+        "letter": "D",
+        "text": "Radial artery and deep ulnar branch",
+        "rationale": "The radial artery + deep palmar branch of the ulnar artery (DBUA) form the DEEP palmar arch (lying in front of the metacarpal bones)."
       }
     ],
     "clinicalPearl": "Superficial palmar arch = Ulnar artery + Superficial branch of Radial artery; Deep palmar arch = Radial artery + Deep branch of Ulnar artery."
@@ -886,12 +886,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 21-year-old skateboarder falls onto an outstretched hand and presents with pain and localised swelling in the posterolateral depression at the base of his extended thumb (anatomical snuff box). Tenderness is elicited over the bony floor of the snuff box, and the emergency physician worries about vascular compromise of the main artery crossing its floor.",
     "question": "The MOST likely fractured bone and artery at risk in the anatomical snuff box are:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Scaphoid and radial artery",
-        "rationale": "The floor of the anatomical snuff box is formed by the styloid process of the radius, scaphoid, and trapezium, and its key vascular content is the radial artery; scaphoid fracture causes snuff box pain/swelling and risks affecting the radial artery."
+        "text": "Hamate and ulnar artery",
+        "rationale": "The hook of the hamate and ulnar artery are located on the medial palmar wrist."
       },
       {
         "letter": "B",
@@ -900,13 +900,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Lunate and median nerve",
-        "rationale": "The lunate lies centrally in the proximal carpal row and its dislocation compresses the median nerve in the carpal tunnel, not the snuff box."
+        "text": "Scaphoid and radial artery",
+        "rationale": "The floor of the anatomical snuff box is formed by the styloid process of the radius, scaphoid, and trapezium, and its key vascular content is the radial artery; scaphoid fracture causes snuff box pain/swelling and risks affecting the radial artery."
       },
       {
         "letter": "D",
-        "text": "Hamate and ulnar artery",
-        "rationale": "The hook of the hamate and ulnar artery are located on the medial palmar wrist."
+        "text": "Lunate and median nerve",
+        "rationale": "The lunate lies centrally in the proximal carpal row and its dislocation compresses the median nerve in the carpal tunnel, not the snuff box."
       }
     ],
     "clinicalPearl": "Anatomical snuff box tenderness after a fall on an outstretched hand = suspect Scaphoid fracture, with the Radial artery crossing directly over its floor."
@@ -1834,27 +1834,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 21-year-old rugby player takes a severe direct blow to the lateral shoulder while blocking an opponent. Physical examination reveals a prominent step deformity over the top of the shoulder where the acromion is pushed downward below the lateral end of the clavicle (\"shoulder separation\").",
     "question": "The MOST likely ligaments torn in a complete acromioclavicular joint dislocation are:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Acromioclavicular and coracoclavicular ligaments",
-        "rationale": "Severe impact pushes the scapula/acromion below the lateral clavicle (AC dislocation / shoulder separation), tearing the acromioclavicular ligament and the coracoclavicular ligament (conoid and trapezoid parts)."
-      },
-      {
-        "letter": "B",
         "text": "Sternoclavicular and interclavicular ligaments",
         "rationale": "Sternoclavicular and interclavicular ligaments stabilise the medial sternoclavicular joint at the manubrium."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Transverse humeral and glenohumeral ligaments",
         "rationale": "Transverse humeral and glenohumeral ligaments stabilise the shoulder (glenohumeral) joint and biceps tendon."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Radial and ulnar collateral ligaments",
         "rationale": "Radial and ulnar collateral ligaments stabilise the elbow and wrist joints."
+      },
+      {
+        "letter": "D",
+        "text": "Acromioclavicular and coracoclavicular ligaments",
+        "rationale": "Severe impact pushes the scapula/acromion below the lateral clavicle (AC dislocation / shoulder separation), tearing the acromioclavicular ligament and the coracoclavicular ligament (conoid and trapezoid parts)."
       }
     ],
     "clinicalPearl": "\"Shoulder separation\" = Acromioclavicular (AC) joint dislocation with tearing of the AC and coracoclavicular ligaments."
@@ -1876,12 +1876,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During a musculoskeletal clinical skills OSCE, a Year 2 student examines full 180° shoulder abduction in three distinct functional arcs: 0–15° initiation, 15°–90° humeral elevation, and 90°–180° overhead elevation via upward scapular rotation.",
     "question": "The MOST accurate muscle pair responsible for rotating the scapula during abduction from 90° to 180° is:",
-    "correctLetter": "C",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Supraspinatus and infraspinatus",
-        "rationale": "Supraspinatus initiates abduction from 0–15° only, while infraspinatus laterally rotates the arm."
+        "text": "Trapezius and serratus anterior",
+        "rationale": "Full overhead abduction from 90° to 180° is achieved by upward rotation of the scapula through the combined action of trapezius and serratus anterior."
       },
       {
         "letter": "B",
@@ -1890,13 +1890,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Trapezius and serratus anterior",
-        "rationale": "Full overhead abduction from 90° to 180° is achieved by upward rotation of the scapula through the combined action of trapezius and serratus anterior."
+        "text": "Pectoralis major and latissimus dorsi",
+        "rationale": "Pectoralis major and latissimus dorsi (with teres major) are the main ADductors and medial rotators of the shoulder."
       },
       {
         "letter": "D",
-        "text": "Pectoralis major and latissimus dorsi",
-        "rationale": "Pectoralis major and latissimus dorsi (with teres major) are the main ADductors and medial rotators of the shoulder."
+        "text": "Supraspinatus and infraspinatus",
+        "rationale": "Supraspinatus initiates abduction from 0–15° only, while infraspinatus laterally rotates the arm."
       }
     ],
     "clinicalPearl": "Shoulder abduction breakdown: 0–15° = Supraspinatus; 15°–90° = Middle deltoid; 90°–180° = Trapezius + Serratus anterior (scapular rotation)."
@@ -1918,27 +1918,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 23-year-old basketball player falls onto an abducted arm and suffers an inferior dislocation of the glenohumeral joint through the least supported inferior aspect of the capsule directly above the quadrangular space. Emergency assessment checks for neurovascular compromise before reduction.",
     "question": "The MOST likely neurovascular structures injured by this inferior shoulder dislocation are:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Musculocutaneous nerve and brachial artery",
+        "rationale": "The musculocutaneous nerve pierces coracobrachialis anteriorly and is not situated in the inferior quadrangular space."
+      },
+      {
+        "letter": "B",
         "text": "Axillary nerve and posterior circumflex humeral artery",
         "rationale": "The inferior aspect of the shoulder joint capsule is the least supported part and directly overlies the quadrangular space; inferior dislocation risks injuring the axillary nerve and posterior circumflex humeral artery."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Radial nerve and profunda brachii artery",
         "rationale": "The radial nerve and profunda brachii artery traverse the lower triangular space and spiral groove of the humeral midshaft."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Ulnar nerve and superior ulnar collateral artery",
         "rationale": "The ulnar nerve and superior ulnar collateral artery lie distally behind the medial epicondyle."
-      },
-      {
-        "letter": "D",
-        "text": "Musculocutaneous nerve and brachial artery",
-        "rationale": "The musculocutaneous nerve pierces coracobrachialis anteriorly and is not situated in the inferior quadrangular space."
       }
     ],
     "clinicalPearl": "Inferior shoulder dislocation breaks through the weakest inferior capsule directly onto the quadrangular space → Axillary nerve + Posterior circumflex humeral artery."
@@ -1960,22 +1960,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 56-year-old woman presents to the orthopaedic outpatient clinic with a 4-month history of dull shoulder ache and progressive stiffness restricting both active and passive abduction, flexion, and rotation. Arthroscopic evaluation shows a markedly thickened, inflamed, and contracted glenohumeral joint capsule without bony fracture or dislocation.",
     "question": "The MOST likely diagnosis is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Adhesive capsulitis",
-        "rationale": "Frozen shoulder (adhesive capsulitis) is characterised by thickening and inflammation of the glenohumeral joint capsule leading to painful, restricted shoulder mobility."
-      },
-      {
-        "letter": "B",
         "text": "Acromioclavicular separation",
         "rationale": "AC separation involves displacement of the acromion below the lateral clavicle after trauma, not diffuse capsular thickening."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Inferior shoulder dislocation",
         "rationale": "Inferior dislocation is an acute traumatic displacement of the humeral head out of the glenoid cavity."
+      },
+      {
+        "letter": "C",
+        "text": "Adhesive capsulitis",
+        "rationale": "Frozen shoulder (adhesive capsulitis) is characterised by thickening and inflammation of the glenohumeral joint capsule leading to painful, restricted shoulder mobility."
       },
       {
         "letter": "D",
@@ -2002,27 +2002,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During forearm supination and pronation at the superior radio-ulnar synovial pivot joint, the circumference of the radial head rotates smoothly within a stable osseo-fibrous ring. This ring is formed by the radial notch of the ulna together with a strong curved ligament spanning ¾ of a circle around the radial head.",
     "question": "The MOST likely ligament forming this ring is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Annular ligament",
-        "rationale": "The annular ligament forms ¾ of a circle and attaches to the margins of the radial notch of the ulna, creating an osseo-fibrous ring around the radial head (reinforced laterally by the radial collateral ligament)."
-      },
-      {
-        "letter": "B",
-        "text": "Quadrate ligament",
-        "rationale": "The quadrate ligament is a thin quadrangular band running from the lower border of the radial notch to the neck of the radius to close the joint inferiorly."
-      },
-      {
-        "letter": "C",
         "text": "Ulnar collateral ligament",
         "rationale": "The ulnar collateral ligament lies on the medial aspect of the elbow joint (crossed by the ulnar nerve)."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Oblique cord",
         "rationale": "The oblique cord lies near the upper border of the interosseous membrane, not encircling the radial head."
+      },
+      {
+        "letter": "C",
+        "text": "Quadrate ligament",
+        "rationale": "The quadrate ligament is a thin quadrangular band running from the lower border of the radial notch to the neck of the radius to close the joint inferiorly."
+      },
+      {
+        "letter": "D",
+        "text": "Annular ligament",
+        "rationale": "The annular ligament forms ¾ of a circle and attaches to the margins of the radial notch of the ulna, creating an osseo-fibrous ring around the radial head (reinforced laterally by the radial collateral ligament)."
       }
     ],
     "clinicalPearl": "Annular ligament (¾ circle) + Radial notch of ulna = osseo-fibrous pivot ring holding the radial head during pronation and supination."
@@ -2044,27 +2044,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A medical student inspects an anteroposterior radiograph of the wrist and notes that the distal end of the radius and the triangular fibrocartilage articular disc articulate with the scaphoid, lunate, and triquetrum, while the head of the ulna is excluded from the wrist joint. This joint permits flexion, extension, abduction, and adduction.",
     "question": "The MOST accurate classification of the radiocarpal (wrist) joint is:",
-    "correctLetter": "C",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Synovial hinge joint",
-        "rationale": "Synovial hinge joints (e.g., elbow, interphalangeal joints) allow flexion and extension in one plane only."
-      },
-      {
-        "letter": "B",
-        "text": "Synovial pivot joint",
-        "rationale": "Synovial pivot joints (e.g., superior and inferior radio-ulnar joints) allow uniaxial rotation (pronation/supination)."
-      },
-      {
-        "letter": "C",
         "text": "Synovial ellipsoidal joint",
         "rationale": "The radiocarpal (wrist) joint—and midcarpal joint—are synovial ellipsoidal joints permitting biaxial flexion, extension, abduction, and adduction (with the ulna excluded by the articular disc)."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Synovial saddle joint",
         "rationale": "Synovial saddle joints include the 1st carpometacarpal (thumb) joint and modified saddle sternoclavicular joint."
+      },
+      {
+        "letter": "C",
+        "text": "Synovial hinge joint",
+        "rationale": "Synovial hinge joints (e.g., elbow, interphalangeal joints) allow flexion and extension in one plane only."
+      },
+      {
+        "letter": "D",
+        "text": "Synovial pivot joint",
+        "rationale": "Synovial pivot joints (e.g., superior and inferior radio-ulnar joints) allow uniaxial rotation (pronation/supination)."
       }
     ],
     "clinicalPearl": "Radiocarpal (wrist) joint = Synovial ellipsoidal joint; the ulna does NOT participate in it because of the triangular articular disc."
@@ -2086,17 +2086,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A patient's ability to oppose the thumb across the palm to touch the tip of the little finger depends on wide-ranging motion at the articulation between the trapezium and the base of the first metacarpal bone. Unlike the plane gliding carpometacarpal joints of the medial four fingers, this thumb joint allows flexion, extension, abduction, adduction, and opposition.",
     "question": "The MOST accurate classification of the thumb carpometacarpal joint is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Synovial saddle joint",
-        "rationale": "The carpometacarpal (CMC) joint of the thumb (trapezium + base of 1st metacarpal) is a synovial saddle joint permitting flexion, extension, abduction, adduction, and opposition."
+        "text": "Synovial plane joint",
+        "rationale": "Synovial plane joints are found at the medial 4 CMC joints, intercarpal joints, and acromioclavicular joint (gliding only)."
       },
       {
         "letter": "B",
-        "text": "Synovial plane joint",
-        "rationale": "Synovial plane joints are found at the medial 4 CMC joints, intercarpal joints, and acromioclavicular joint (gliding only)."
+        "text": "Synovial saddle joint",
+        "rationale": "The carpometacarpal (CMC) joint of the thumb (trapezium + base of 1st metacarpal) is a synovial saddle joint permitting flexion, extension, abduction, adduction, and opposition."
       },
       {
         "letter": "C",
@@ -2128,27 +2128,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Following a difficult vaginal delivery complicated by shoulder dystocia with undue traction separating the head from the shoulder, a newborn holds his right upper limb adducted and medially rotated, with the elbow extended, forearm pronated, and wrist flexed (\"waiter's tip\" position). Sensory testing suggests diminished response over the lateral arm and forearm.",
     "question": "The MOST likely spinal nerve roots injured in this infant are:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "C5 and C6 roots",
-        "rationale": "Erb-Duchenne palsy is an upper trunk (C5, C6) injury at Erb's point affecting suprascapular, axillary, musculocutaneous, subscapular, and C5–C6 radial fibres, producing the classic \"waiter's tip\" posture."
-      },
-      {
-        "letter": "B",
-        "text": "C7 root alone",
-        "rationale": "Isolated C7 (middle trunk) injury does not produce the classic C5–C6 waiter's tip palsy."
-      },
-      {
-        "letter": "C",
         "text": "C8 and T1 roots",
         "rationale": "C8 and T1 (lower trunk) injury causes Klumpke-Dejerine palsy with true claw hand and intrinsic hand wasting, not waiter's tip."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "T1 and T2 roots",
         "rationale": "T2 contributes only to a postfixed plexus and does not cause Erb-Duchenne palsy."
+      },
+      {
+        "letter": "C",
+        "text": "C5 and C6 roots",
+        "rationale": "Erb-Duchenne palsy is an upper trunk (C5, C6) injury at Erb's point affecting suprascapular, axillary, musculocutaneous, subscapular, and C5–C6 radial fibres, producing the classic \"waiter's tip\" posture."
+      },
+      {
+        "letter": "D",
+        "text": "C7 root alone",
+        "rationale": "Isolated C7 (middle trunk) injury does not produce the classic C5–C6 waiter's tip palsy."
       }
     ],
     "clinicalPearl": "Erb-Duchenne palsy = Upper trunk (C5, C6) traction injury → \"Waiter's tip\" (adducted, medially rotated, extended, pronated, wrist flexed)."
@@ -2170,27 +2170,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 34-year-old construction worker slips from scaffolding and catches an overhead iron bar with his right hand, causing sudden violent hyperabduction of the arm. Weeks later, he exhibits a true claw hand (extended MCP joints, flexed IP joints), inability to oppose the thumb, marked atrophy of both thenar and hypothenar eminences, and sensory loss along the medial arm, medial forearm, and palm.",
     "question": "The MOST likely brachial plexus structure injured is:",
-    "correctLetter": "C",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
+        "text": "Lateral cord (C5–C7)",
+        "rationale": "Lateral cord supplies musculocutaneous and lateral root of median nerve, sparing ulnar-innervated hypothenar and interosseous muscles."
+      },
+      {
+        "letter": "B",
         "text": "Upper trunk (C5, C6)",
         "rationale": "Upper trunk (C5, C6) injury causes Erb-Duchenne palsy (\"waiter's tip\") with proximal shoulder/elbow weakness rather than intrinsic hand paralysis and true claw hand."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Middle trunk (C7)",
         "rationale": "Middle trunk (C7) injury does not produce complete paralysis of all 20 C8–T1 intrinsic hand muscles."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Lower trunk (C8, T1)",
         "rationale": "Klumpke-Dejerine palsy is a lower trunk (C8, T1) injury caused by undue abduction of the arm, paralysing all 20 intrinsic hand muscles (true claw hand + thenar & hypothenar atrophy) with medial arm/forearm and palmar sensory loss."
-      },
-      {
-        "letter": "D",
-        "text": "Lateral cord (C5–C7)",
-        "rationale": "Lateral cord supplies musculocutaneous and lateral root of median nerve, sparing ulnar-innervated hypothenar and interosseous muscles."
       }
     ],
     "clinicalPearl": "Klumpke-Dejerine palsy = Lower trunk (C8, T1) hyperabduction injury → True claw hand (all 20 intrinsic muscles) + thenar & hypothenar wasting."
@@ -2212,22 +2212,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 51-year-old woman with longstanding severe carpal tunnel syndrome develops pronounced flattening of her thenar eminence, leaving her thumb adducted, extended, and unable to oppose (\"ape hand\" deformity). Sensation is lost over the palmar and distal dorsal tips of the lateral 3½ fingers, but sensation over the lateral ⅔ of the palm and flexion of the forearm/digits (FDS, FPL, lateral FDP) remain intact.",
     "question": "The MOST likely level of median nerve injury is:",
-    "correctLetter": "C",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
+        "text": "At the wrist",
+        "rationale": "Wrist-level median nerve compression (carpal tunnel) affects only the 5 distal median intrinsic muscles (APB, FPB, OP, lateral 2 lumbricals → ape hand) and digital sensation to the lateral 3½ digits, while sparing forearm flexors and the superficial palmar cutaneous branch (lateral ⅔ palm)."
+      },
+      {
+        "letter": "B",
         "text": "At the axilla",
         "rationale": "Axillary median nerve injury would paralyse all forearm median flexors (producing a benediction hand) and cause lateral ⅔ palmar sensory loss."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "At the elbow",
         "rationale": "Elbow-level median nerve injury paralyses FDS, lateral FDP, and FPL (\"benediction hand\") and knocks out the palmar cutaneous branch (lateral ⅔ palm)."
-      },
-      {
-        "letter": "C",
-        "text": "At the wrist",
-        "rationale": "Wrist-level median nerve compression (carpal tunnel) affects only the 5 distal median intrinsic muscles (APB, FPB, OP, lateral 2 lumbricals → ape hand) and digital sensation to the lateral 3½ digits, while sparing forearm flexors and the superficial palmar cutaneous branch (lateral ⅔ palm)."
       },
       {
         "letter": "D",
@@ -2254,27 +2254,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 29-year-old man suffers a deep stab wound across the anterior elbow damaging a major nerve medial to the brachial artery in the cubital fossa. When instructed to clench a tight fist, his ring and little fingers flex normally, but his thumb, index, and middle fingers remain extended (\"benediction hand\" / pointing finger), accompanied by numbness over the lateral ⅔ of the palm and lateral 3½ fingers.",
     "question": "The MOST likely nerve injured at the elbow is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Median nerve",
-        "rationale": "Proximal median nerve injury at the elbow paralyses ALL median forearm flexors (PT, FCR, PL, FDS, FPL, lateral half of FDP, PQ) and the 5 median hand muscles → inability to flex digits 1–3 when making a fist (\"benediction hand\") plus loss of lateral ⅔ palmar and lateral 3½ digital sensation."
-      },
-      {
-        "letter": "B",
-        "text": "Ulnar nerve",
-        "rationale": "Ulnar nerve injury at the elbow affects the medial 2 digits (4th & 5th) and medial ⅓ of palm, not the index/middle fingers."
-      },
-      {
-        "letter": "C",
         "text": "Radial nerve",
         "rationale": "Radial nerve injury produces wrist drop (extensor paralysis), not loss of index/middle finger flexion."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Median nerve",
+        "rationale": "Proximal median nerve injury at the elbow paralyses ALL median forearm flexors (PT, FCR, PL, FDS, FPL, lateral half of FDP, PQ) and the 5 median hand muscles → inability to flex digits 1–3 when making a fist (\"benediction hand\") plus loss of lateral ⅔ palmar and lateral 3½ digital sensation."
+      },
+      {
+        "letter": "C",
         "text": "Musculocutaneous nerve",
         "rationale": "Musculocutaneous nerve injury weakens elbow flexion/supination and causes lateral forearm sensory loss without hand paralysis."
+      },
+      {
+        "letter": "D",
+        "text": "Ulnar nerve",
+        "rationale": "Ulnar nerve injury at the elbow affects the medial 2 digits (4th & 5th) and medial ⅓ of palm, not the index/middle fingers."
       }
     ],
     "clinicalPearl": "Median nerve at ELBOW = \"Benediction hand\" (pointing finger when making a fist) + loss of lateral ⅔ palmar sensation."
@@ -2296,12 +2296,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Two adult patients sustain complete ulnar nerve lacerations: Patient A at the wrist and Patient B behind the medial epicondyle at the elbow. During follow-up, Patient A displays a much MORE pronounced clawing of the 4th and 5th fingers (hyperextended MCP joints, tightly flexed IP joints) than Patient B, whose 4th and 5th fingers appear noticeably straighter (\"ulnar paradox\").",
     "question": "The MOST likely anatomical reason for the LESS prominent claw deformity in the elbow lesion is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Paralysis of medial flexor digitorum profundus",
-        "rationale": "In a distal wrist ulnar lesion, the medial half of FDP (digits 4 & 5) remains intact and strongly flexes the IP/DIP joints while paralysed medial lumbricals allow MCP hyperextension → prominent claw. In a proximal elbow lesion, the medial half of FDP is ALSO paralysed → no IPJ flexion → straighter digits (less claw deformity = Ulnar Paradox)."
+        "text": "Intact flexor carpi ulnaris contraction",
+        "rationale": "Flexor carpi ulnaris is paralysed in an elbow lesion (not intact) and does not flex the finger IP joints."
       },
       {
         "letter": "B",
@@ -2310,13 +2310,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Sparing of palmar and dorsal interossei",
-        "rationale": "Both wrist and elbow ulnar nerve lesions paralyse all palmar and dorsal interossei."
+        "text": "Paralysis of medial flexor digitorum profundus",
+        "rationale": "In a distal wrist ulnar lesion, the medial half of FDP (digits 4 & 5) remains intact and strongly flexes the IP/DIP joints while paralysed medial lumbricals allow MCP hyperextension → prominent claw. In a proximal elbow lesion, the medial half of FDP is ALSO paralysed → no IPJ flexion → straighter digits (less claw deformity = Ulnar Paradox)."
       },
       {
         "letter": "D",
-        "text": "Intact flexor carpi ulnaris contraction",
-        "rationale": "Flexor carpi ulnaris is paralysed in an elbow lesion (not intact) and does not flex the finger IP joints."
+        "text": "Sparing of palmar and dorsal interossei",
+        "rationale": "Both wrist and elbow ulnar nerve lesions paralyse all palmar and dorsal interossei."
       }
     ],
     "clinicalPearl": "Ulnar Paradox = Proximal (elbow) ulnar lesion looks LESS clawed than distal (wrist) lesion because medial FDP is also paralysed, removing IP joint flexion."
@@ -2338,27 +2338,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 40-year-old man falls asleep intoxicated with his right armpit hanging heavily over the back of a wooden chair (\"Saturday night palsy\").",
     "question": "The next morning, he cannot extend his right elbow against gravity and has a complete wrist drop with inability to extend his fingers, plus numbness over the posterior arm, posterior forearm, and dorsal base of the thumb. The MOST likely anatomical level of radial nerve compression is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "In the axilla",
-        "rationale": "Radial nerve injury in the axilla (Saturday night palsy or improper crutch use) is proximal to the branches supplying the triceps heads, paralysing ALL extensors of both the elbow and the wrist, with sensory loss across the posterior arm, posterior forearm, and dorsal thumb/hand."
-      },
-      {
-        "letter": "B",
         "text": "In the radial groove",
         "rationale": "Injury in the midshaft radial (spiral) groove causes wrist drop, but elbow extension is typically spared/may not be affected because proximal triceps branches arise above the groove."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "At the lateral epicondyle",
         "rationale": "Injury at the lateral epicondyle/deep branch spares triceps elbow extension and posterior arm sensation."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "At the anatomical snuff box",
         "rationale": "Injury at the anatomical snuff box affects only the superficial sensory branch of the radial nerve (no wrist drop or triceps weakness)."
+      },
+      {
+        "letter": "D",
+        "text": "In the axilla",
+        "rationale": "Radial nerve injury in the axilla (Saturday night palsy or improper crutch use) is proximal to the branches supplying the triceps heads, paralysing ALL extensors of both the elbow and the wrist, with sensory loss across the posterior arm, posterior forearm, and dorsal thumb/hand."
       }
     ],
     "clinicalPearl": "Radial nerve in AXILLA (Saturday night / crutch palsy) = ALL elbow + wrist extensors paralysed; in SPIRAL GROOVE = wrist drop with elbow extension spared."
@@ -2389,18 +2389,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Suprascapular nerve",
-        "rationale": "Suprascapular nerve injury weakens 0–15° abduction (supraspinatus) and lateral rotation (infraspinatus) without deltoid flattening or regimental badge numbness."
-      },
-      {
-        "letter": "C",
         "text": "Radial nerve",
         "rationale": "Radial nerve injury produces wrist drop and posterior arm/forearm/dorsal hand sensory loss, not deltoid paralysis."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Musculocutaneous nerve",
         "rationale": "Musculocutaneous nerve injury impairs elbow flexion/supination and lateral forearm sensation."
+      },
+      {
+        "letter": "D",
+        "text": "Suprascapular nerve",
+        "rationale": "Suprascapular nerve injury weakens 0–15° abduction (supraspinatus) and lateral rotation (infraspinatus) without deltoid flattening or regimental badge numbness."
       }
     ],
     "clinicalPearl": "Axillary nerve palsy (inferior dislocation, surgical neck #, IM injection error) = Flat shoulder + loss of 15°–90° abduction + \"regimental badge\" numbness."
@@ -2426,8 +2426,8 @@ const MSK_SEEDS: StudyCard[] = [
     "options": [
       {
         "letter": "A",
-        "text": "C5 and C6 only",
-        "rationale": "C5 and C6 form the upper trunk (suprascapular and axillary nerves), missing the C7 contribution to the long thoracic nerve."
+        "text": "C7, C8, and T1",
+        "rationale": "The long thoracic nerve does not receive C8 or T1 roots."
       },
       {
         "letter": "B",
@@ -2436,13 +2436,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "C8 and T1 only",
-        "rationale": "C8 and T1 form the lower trunk and ulnar nerve, not the long thoracic nerve."
+        "text": "C5 and C6 only",
+        "rationale": "C5 and C6 form the upper trunk (suprascapular and axillary nerves), missing the C7 contribution to the long thoracic nerve."
       },
       {
         "letter": "D",
-        "text": "C7, C8, and T1",
-        "rationale": "The long thoracic nerve does not receive C8 or T1 roots."
+        "text": "C8 and T1 only",
+        "rationale": "C8 and T1 form the lower trunk and ulnar nerve, not the long thoracic nerve."
       }
     ],
     "clinicalPearl": "Long thoracic nerve (roots C5, C6, C7) → Serratus anterior → injured in radical mastectomy/chest tube insertion → Winged scapula."
@@ -3300,7 +3300,7 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During pelvic cadaveric dissection, a medical student traces the pudendal nerve and internal pudendal vessels as they exit the pelvis via the greater sciatic foramen, curve around the ischial spine and sacrospinous ligament, and re-enter the perineum alongside the tendon of obturator internus and its nerve.",
     "question": "The MOST likely opening transmitting the obturator internus tendon and pudendal neurovascular bundle is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
@@ -3309,13 +3309,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Lesser sciatic foramen",
-        "rationale": "The lesser sciatic foramen (bounded by the sacrotuberous and sacrospinous ligaments below the ischial spine) transmits the tendon of obturator internus, nerve to obturator internus, pudendal nerve, and internal pudendal artery and vein."
+        "text": "Obturator foramen",
+        "rationale": "The obturator foramen is covered by the obturator membrane and transmits the obturator nerve and vessels to the medial thigh."
       },
       {
         "letter": "C",
-        "text": "Obturator foramen",
-        "rationale": "The obturator foramen is covered by the obturator membrane and transmits the obturator nerve and vessels to the medial thigh."
+        "text": "Lesser sciatic foramen",
+        "rationale": "The lesser sciatic foramen (bounded by the sacrotuberous and sacrospinous ligaments below the ischial spine) transmits the tendon of obturator internus, nerve to obturator internus, pudendal nerve, and internal pudendal artery and vein."
       },
       {
         "letter": "D",
@@ -3342,27 +3342,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 42-year-old patient receives a misplaced intramuscular injection into the superomedial gluteal region rather than the safe superolateral quadrant. On follow-up, he exhibits marked weakness in hip abduction and his pelvis drops toward the contralateral side whenever he lifts the opposite foot off the ground.",
     "question": "The MOST likely nerve injured supplying gluteus medius and gluteus minimus is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Superior gluteal nerve",
-        "rationale": "The superior gluteal nerve (L4, L5, S1) innervates gluteus medius, gluteus minimus, and tensor fasciae latae; gluteus medius and minimus abduct the hip and keep the pelvis level when the opposite limb is elevated."
-      },
-      {
-        "letter": "B",
-        "text": "Inferior gluteal nerve",
-        "rationale": "The inferior gluteal nerve (L5, S1, S2) supplies gluteus maximus (hip extension from seated position), not gluteus medius/minimus."
-      },
-      {
-        "letter": "C",
         "text": "Pudendal nerve",
         "rationale": "The pudendal nerve supplies the perineum, not the gluteal abductors."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Obturator nerve",
         "rationale": "The obturator nerve supplies the medial thigh adductors."
+      },
+      {
+        "letter": "C",
+        "text": "Inferior gluteal nerve",
+        "rationale": "The inferior gluteal nerve (L5, S1, S2) supplies gluteus maximus (hip extension from seated position), not gluteus medius/minimus."
+      },
+      {
+        "letter": "D",
+        "text": "Superior gluteal nerve",
+        "rationale": "The superior gluteal nerve (L4, L5, S1) innervates gluteus medius, gluteus minimus, and tensor fasciae latae; gluteus medius and minimus abduct the hip and keep the pelvis level when the opposite limb is elevated."
       }
     ],
     "clinicalPearl": "Superior gluteal nerve (L4–S1) → Gluteus medius, minimus & TFL → keeps the pelvis level during single-leg stance."
@@ -3393,18 +3393,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Iliopsoas and femoral nerve",
+        "rationale": "Iliopsoas is the prime hip FLEXOR, not extensor."
+      },
+      {
+        "letter": "C",
         "text": "Gluteus medius and superior gluteal nerve",
         "rationale": "Gluteus medius and the superior gluteal nerve control hip abduction and pelvic levelling, which are normal here."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Piriformis and sciatic nerve",
         "rationale": "Piriformis (S1, S2) laterally rotates the extended hip and stabilises the femoral head, not primary power extension from sitting."
-      },
-      {
-        "letter": "D",
-        "text": "Iliopsoas and femoral nerve",
-        "rationale": "Iliopsoas is the prime hip FLEXOR, not extensor."
       }
     ],
     "clinicalPearl": "Difficulty rising from a chair / climbing stairs = Gluteus maximus weakness = Inferior gluteal nerve (L5, S1, S2)."
@@ -3426,17 +3426,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 17-year-old sprinter feels a sudden sharp groin pull during an explosive block start. A hip radiograph reveals an avulsion fracture of the small posteromedial bony prominence at the junction of the femoral neck and shaft (lesser trochanter).",
     "question": "The MOST likely hip flexor muscle inserting into the lesser trochanter is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Iliopsoas",
-        "rationale": "The lesser trochanter on the posteromedial proximal femur is the insertion site of the iliopsoas muscle (psoas major + iliacus), the chief flexor of the hip joint."
+        "text": "Gluteus medius",
+        "rationale": "Gluteus medius inserts into the lateral surface of the GREATER trochanter."
       },
       {
         "letter": "B",
-        "text": "Gluteus medius",
-        "rationale": "Gluteus medius inserts into the lateral surface of the GREATER trochanter."
+        "text": "Iliopsoas",
+        "rationale": "The lesser trochanter on the posteromedial proximal femur is the insertion site of the iliopsoas muscle (psoas major + iliacus), the chief flexor of the hip joint."
       },
       {
         "letter": "C",
@@ -3468,27 +3468,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 30-year-old patient suffers a penetrating injury in the posterior thigh that selectively damages the common fibular division of the sciatic nerve while completely sparing the tibial division.",
     "question": "The MOST likely posterior thigh (hamstring) muscle paralysed by this isolated common fibular division injury is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Long head of biceps femoris",
-        "rationale": "The long head of biceps femoris (arising from the ischial tuberosity) is innervated by the tibial division of the sciatic nerve."
-      },
-      {
-        "letter": "B",
-        "text": "Short head of biceps femoris",
-        "rationale": "The short head of biceps femoris (arising from the linea aspera and lateral supracondylar line) is the ONLY posterior thigh muscle innervated by the common fibular division of the sciatic nerve (L5, S1, S2)."
-      },
-      {
-        "letter": "C",
         "text": "Semitendinosus",
         "rationale": "Semitendinosus is innervated by the tibial division of the sciatic nerve."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Semimembranosus",
         "rationale": "Semimembranosus is innervated by the tibial division of the sciatic nerve."
+      },
+      {
+        "letter": "C",
+        "text": "Short head of biceps femoris",
+        "rationale": "The short head of biceps femoris (arising from the linea aspera and lateral supracondylar line) is the ONLY posterior thigh muscle innervated by the common fibular division of the sciatic nerve (L5, S1, S2)."
+      },
+      {
+        "letter": "D",
+        "text": "Long head of biceps femoris",
+        "rationale": "The long head of biceps femoris (arising from the ischial tuberosity) is innervated by the tibial division of the sciatic nerve."
       }
     ],
     "clinicalPearl": "Every posterior thigh hamstring muscle is innervated by the tibial division of the sciatic nerve EXCEPT the short head of biceps femoris (common fibular division)."
@@ -3510,27 +3510,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During an anatomy spotter exam, a pin is placed on the large medial-compartment thigh muscle whose posterior \"hamstring part\" originates from the ischial tuberosity, inserts onto the adductor tubercle of the femur, and acts to extend the hip joint. Unlike its anterior adductor part, this hamstring part is not supplied by the obturator nerve.",
     "question": "The MOST likely nerve supplying the hamstring part of adductor magnus is:",
-    "correctLetter": "C",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
+        "text": "Common fibular nerve",
+        "rationale": "The common fibular nerve supplies the short head of biceps femoris, not adductor magnus."
+      },
+      {
+        "letter": "B",
         "text": "Obturator nerve",
         "rationale": "The obturator nerve (L2, L3, L4) supplies the adductor part of adductor magnus (and adductor longus, brevis, gracilis, obturator externus), not its hamstring part."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Femoral nerve",
         "rationale": "The femoral nerve supplies the anterior compartment of the thigh (quadriceps, sartorius, iliacus, pectineus)."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Tibial division of sciatic nerve",
         "rationale": "The hamstring part of adductor magnus (ischial tuberosity → adductor tubercle) is supplied by the tibial part of the sciatic nerve (L4) and extends the hip."
-      },
-      {
-        "letter": "D",
-        "text": "Common fibular nerve",
-        "rationale": "The common fibular nerve supplies the short head of biceps femoris, not adductor magnus."
       }
     ],
     "clinicalPearl": "Adductor magnus has dual innervation: Adductor part = Obturator nerve; Hamstring part (to adductor tubercle) = Tibial division of sciatic nerve."
@@ -3594,27 +3594,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 60-year-old woman presents to the surgical clinic with an irreducible, tender swelling in the superomedial thigh just inferior to the inguinal ligament and medial to the femoral vein pulsation. Surgical exploration confirms a loop of intestine protruding from the abdomen through the femoral ring into the medial compartment of the femoral sheath.",
     "question": "The MOST likely anatomical passage containing this hernia is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Femoral canal",
-        "rationale": "A femoral hernia protrudes through the femoral ring (upper opening) into the femoral canal—the medial compartment of the femoral sheath normally containing only loose fat and lymph nodes."
-      },
-      {
-        "letter": "B",
-        "text": "Lateral sheath compartment",
-        "rationale": "The lateral compartment is occupied tightly by the femoral artery and femoral branch of the genitofemoral nerve."
-      },
-      {
-        "letter": "C",
         "text": "Intermediate sheath compartment",
         "rationale": "The intermediate compartment is occupied by the femoral vein."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Femoral canal",
+        "rationale": "A femoral hernia protrudes through the femoral ring (upper opening) into the femoral canal—the medial compartment of the femoral sheath normally containing only loose fat and lymph nodes."
+      },
+      {
+        "letter": "C",
         "text": "Obturator foramen",
         "rationale": "Herniation through the obturator foramen is an obturator hernia, not a femoral hernia within the femoral sheath."
+      },
+      {
+        "letter": "D",
+        "text": "Lateral sheath compartment",
+        "rationale": "The lateral compartment is occupied tightly by the femoral artery and femoral branch of the genitofemoral nerve."
       }
     ],
     "clinicalPearl": "A femoral hernia enters through the femoral ring into the medial compartment of the femoral sheath (the femoral canal), medial to the femoral vein."
@@ -3636,12 +3636,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 24-year-old footballer suffers direct trauma to the anterolateral leg compressing the nerve that supplies tibialis anterior, extensor hallucis longus, extensor digitorum longus, and fibularis tertius. On examination, he is unable to dorsiflex his ankle or extend his great and lateral four toes, while ankle plantarflexion remains strong.",
     "question": "The MOST likely nerve injured is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Deep fibular nerve",
-        "rationale": "The deep fibular nerve (L4, L5, S1) innervates all four muscles of the anterior compartment of the leg (TA, EHL, EDL, fibularis tertius), whose primary action is ankle dorsiflexion (and toe extension)."
+        "text": "Obturator nerve",
+        "rationale": "The obturator nerve supplies the medial compartment of the thigh, not the leg."
       },
       {
         "letter": "B",
@@ -3650,13 +3650,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Tibial nerve",
-        "rationale": "The tibial nerve supplies both the superficial and deep posterior compartments responsible for plantarflexion and toe flexion."
+        "text": "Deep fibular nerve",
+        "rationale": "The deep fibular nerve (L4, L5, S1) innervates all four muscles of the anterior compartment of the leg (TA, EHL, EDL, fibularis tertius), whose primary action is ankle dorsiflexion (and toe extension)."
       },
       {
         "letter": "D",
-        "text": "Obturator nerve",
-        "rationale": "The obturator nerve supplies the medial compartment of the thigh, not the leg."
+        "text": "Tibial nerve",
+        "rationale": "The tibial nerve supplies both the superficial and deep posterior compartments responsible for plantarflexion and toe flexion."
       }
     ],
     "clinicalPearl": "Anterior leg compartment = Dorsiflexion = Deep fibular nerve; Lateral compartment = Eversion = Superficial fibular nerve; Posterior compartments = Plantarflexion = Tibial nerve."
@@ -3678,7 +3678,7 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Following a lateral fibular shaft injury, a 31-year-old man develops weakness in everting his right foot due to paralysis of fibularis longus and fibularis brevis, while ankle dorsiflexion (tibialis anterior) and plantarflexion (gastrocnemius/soleus) remain completely intact.",
     "question": "The MOST likely nerve injured is:",
-    "correctLetter": "B",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
@@ -3687,18 +3687,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Superficial fibular nerve",
-        "rationale": "The superficial fibular nerve (L5, S1, S2) innervates the lateral compartment muscles (fibularis longus and fibularis brevis), which evert the foot and weakly plantarflex the ankle (with fibularis longus supporting the transverse arch)."
-      },
-      {
-        "letter": "C",
         "text": "Tibial nerve",
         "rationale": "The tibial nerve supplies the posterior plantarflexor compartments, which are intact."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Femoral nerve",
         "rationale": "The femoral nerve supplies the anterior thigh, not the lateral leg."
+      },
+      {
+        "letter": "D",
+        "text": "Superficial fibular nerve",
+        "rationale": "The superficial fibular nerve (L5, S1, S2) innervates the lateral compartment muscles (fibularis longus and fibularis brevis), which evert the foot and weakly plantarflex the ankle (with fibularis longus supporting the transverse arch)."
       }
     ],
     "clinicalPearl": "Loss of foot eversion with preserved dorsiflexion and plantarflexion points to the Superficial fibular nerve (lateral compartment)."
@@ -3729,18 +3729,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Plantaris",
-        "rationale": "Plantaris lies in the superficial posterior compartment and weakly assists gastrocnemius in ankle plantarflexion."
-      },
-      {
-        "letter": "C",
         "text": "Soleus",
         "rationale": "Soleus plantarflexes the ankle independent of knee position and steadies the leg on the foot without crossing the knee joint."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Tibialis posterior",
         "rationale": "Tibialis posterior plantarflexes the ankle and inverts the foot without unlocking the knee."
+      },
+      {
+        "letter": "D",
+        "text": "Plantaris",
+        "rationale": "Plantaris lies in the superficial posterior compartment and weakly assists gastrocnemius in ankle plantarflexion."
       }
     ],
     "clinicalPearl": "Popliteus (in the floor of the popliteal fossa) is the \"key that unlocks the knee\" by rotating the femur 5° on the fixed tibia."
@@ -3762,27 +3762,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 68-year-old man presents with a throbbing, pulsatile swelling behind his right knee inside the diamond-shaped popliteal fossa (bounded superolaterally by biceps femoris and inferomedially by the medial head of gastrocnemius). Duplex ultrasonography measures the popliteal artery diameter at 19 mm (normal <15 mm).",
     "question": "The MOST likely clinical diagnosis is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Deep venous thrombosis",
+        "rationale": "Deep venous thrombosis occludes the popliteal vein rather than dilating the popliteal artery to ≥15 mm."
+      },
+      {
+        "letter": "B",
         "text": "Popliteal artery aneurysm",
         "rationale": "A popliteal artery diameter ≥15 mm defines a popliteal artery aneurysm, classically presenting as a pulsatile mass within the popliteal fossa."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Baker's popliteal cyst",
         "rationale": "A Baker's (popliteal) cyst is a non-pulsatile synovial fluid collection behind the knee, not an arterial dilation ≥15 mm."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Femoral canal hernia",
         "rationale": "A femoral hernia occurs anteriorly in the superomedial thigh below the inguinal ligament, not behind the knee."
-      },
-      {
-        "letter": "D",
-        "text": "Deep venous thrombosis",
-        "rationale": "Deep venous thrombosis occludes the popliteal vein rather than dilating the popliteal artery to ≥15 mm."
       }
     ],
     "clinicalPearl": "Normal popliteal artery diameter is <15 mm; a diameter ≥15 mm confirms a popliteal artery aneurysm."
@@ -3804,22 +3804,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 57-year-old woman with chronic knee osteoarthritis notices a smooth, fluctuant, non-pulsatile swelling behind her right knee that feels tighter when the knee is fully extended. Ultrasound confirms a well-defined pocket of synovial fluid bulging posteriorly into the popliteal fossa with a normal-calibre (<15 mm) popliteal artery.",
     "question": "The MOST likely diagnosis is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Baker's cyst",
-        "rationale": "A Baker's (popliteal) cyst is a benign synovial fluid-filled swelling arising from the posterior knee joint capsule into the popliteal fossa."
-      },
-      {
-        "letter": "B",
         "text": "Popliteal artery aneurysm",
         "rationale": "A popliteal artery aneurysm is pulsatile and demonstrates an arterial diameter ≥15 mm on ultrasound."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Popliteus muscle tear",
         "rationale": "A popliteus muscle tear does not present as a discrete synovial fluid-filled cyst."
+      },
+      {
+        "letter": "C",
+        "text": "Baker's cyst",
+        "rationale": "A Baker's (popliteal) cyst is a benign synovial fluid-filled swelling arising from the posterior knee joint capsule into the popliteal fossa."
       },
       {
         "letter": "D",
@@ -3846,27 +3846,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 20-year-old military recruit with flat feet (low arch) complains of medial midfoot fatigue and poor shock absorption during long marches. The medial longitudinal arch is the highest and most significant arch of the foot, stabilised dynamically by tendons of tibialis anterior, tibialis posterior, and fibularis longus around a central bony keystone.",
     "question": "The MOST likely bony keystone of the medial longitudinal arch is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Talar head",
-        "rationale": "The talar head acts as the keystone at the summit of the medial longitudinal arch (formed by calcaneus, talus, navicular, 3 cuneiforms, and 1st–3rd metatarsals)."
-      },
-      {
-        "letter": "B",
-        "text": "Cuboid bone",
-        "rationale": "The cuboid bone forms part of the lower lateral longitudinal arch (calcaneus, cuboid, 4th–5th metatarsals), not the medial arch keystone."
-      },
-      {
-        "letter": "C",
         "text": "Fifth metatarsal base",
         "rationale": "The 5th metatarsal belongs to the lateral longitudinal arch and receives fibularis brevis/tertius."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Calcaneal tuberosity",
         "rationale": "The calcaneus forms the posterior pillar of both longitudinal arches rather than the central keystone."
+      },
+      {
+        "letter": "C",
+        "text": "Cuboid bone",
+        "rationale": "The cuboid bone forms part of the lower lateral longitudinal arch (calcaneus, cuboid, 4th–5th metatarsals), not the medial arch keystone."
+      },
+      {
+        "letter": "D",
+        "text": "Talar head",
+        "rationale": "The talar head acts as the keystone at the summit of the medial longitudinal arch (formed by calcaneus, talus, navicular, 3 cuneiforms, and 1st–3rd metatarsals)."
       }
     ],
     "clinicalPearl": "Medial longitudinal arch keystone = Talar head, dynamically slung by tibialis posterior, tibialis anterior, and fibularis longus."
@@ -3897,18 +3897,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Tibia, fibula, and talus",
+        "rationale": "Tibia, fibula, and talus form the ankle (talocrural) joint, not the lateral longitudinal arch of the foot."
+      },
+      {
+        "letter": "C",
         "text": "Calcaneus, talus, navicular, and 3 cuneiforms",
         "rationale": "Calcaneus, talus, navicular, 3 cuneiforms (and 1st–3rd metatarsals) form the MEDIAL longitudinal arch."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Heads of all five metatarsals",
         "rationale": "The heads of the metatarsals form the anterior transverse arch."
-      },
-      {
-        "letter": "D",
-        "text": "Tibia, fibula, and talus",
-        "rationale": "Tibia, fibula, and talus form the ankle (talocrural) joint, not the lateral longitudinal arch of the foot."
       }
     ],
     "clinicalPearl": "Medial longitudinal arch = Calcaneus, Talus, Navicular, 3 Cuneiforms, Metatarsals 1–3; Lateral longitudinal arch = Calcaneus, Cuboid, Metatarsals 4–5."
@@ -4817,17 +4817,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 24-year-old gymnast lands awkwardly in forced hip hyperextension during a vault routine. An orthopedic resident reviews the major extracapsular ligaments stabilizing the hip joint and notes the strongest ligament attaches proximally to the anterior inferior iliac spine and distally to the intertrochanteric line.",
     "question": "The MOST likely ligament described is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Iliofemoral ligament",
-        "rationale": "The iliofemoral ligament is inverted Y-shaped, attaches from the anterior inferior iliac spine to the intertrochanteric line, and is the strongest ligament stabilizing the hip joint."
+        "text": "Pubofemoral ligament",
+        "rationale": "The pubofemoral ligament is triangular and extends from the iliopubic eminence and obturator crest to blend with the capsule."
       },
       {
         "letter": "B",
-        "text": "Pubofemoral ligament",
-        "rationale": "The pubofemoral ligament is triangular and extends from the iliopubic eminence and obturator crest to blend with the capsule."
+        "text": "Iliofemoral ligament",
+        "rationale": "The iliofemoral ligament is inverted Y-shaped, attaches from the anterior inferior iliac spine to the intertrochanteric line, and is the strongest ligament stabilizing the hip joint."
       },
       {
         "letter": "C",
@@ -4859,27 +4859,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 76-year-old woman sustains a displaced intracapsular fracture of the femoral neck after a fall at home. The orthopedic team explains that disruption of the retinacular vessels places the femoral head at risk of ischemia, leaving only the small artery traveling within the ligamentum teres capitis femoris.",
     "question": "The MOST likely parent vessel giving rise to this artery is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Posterior branch of obturator artery",
-        "rationale": "The posterior branch of the obturator artery gives rise to the artery of the ligamentum teres capitis femoris."
-      },
-      {
-        "letter": "B",
-        "text": "Lateral femoral circumflex artery",
-        "rationale": "The lateral femoral circumflex artery contributes to the periarticular anastomosis around the hip joint, not the artery of the ligamentum teres."
-      },
-      {
-        "letter": "C",
         "text": "Superior gluteal artery",
         "rationale": "The superior gluteal artery participates in the periarticular hip anastomosis but does not supply the ligamentum teres."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Inferior gluteal artery",
         "rationale": "The inferior gluteal artery contributes to the periarticular anastomosis around the hip joint, not the artery of the ligamentum teres."
+      },
+      {
+        "letter": "C",
+        "text": "Posterior branch of obturator artery",
+        "rationale": "The posterior branch of the obturator artery gives rise to the artery of the ligamentum teres capitis femoris."
+      },
+      {
+        "letter": "D",
+        "text": "Lateral femoral circumflex artery",
+        "rationale": "The lateral femoral circumflex artery contributes to the periarticular anastomosis around the hip joint, not the artery of the ligamentum teres."
       }
     ],
     "clinicalPearl": "While medial/lateral femoral circumflex and gluteal arteries form the hip periarticular anastomosis, the artery of the ligamentum teres specifically arises from the posterior branch of the obturator artery."
@@ -4901,12 +4901,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 29-year-old basketball player develops posterolateral knee pain after a twisting injury. On examination, he can fully extend and lock his knee using his quadriceps femoris, but experiences sharp pain when initiating flexion from full extension because the femur cannot smoothly rotate laterally to unlock the joint.",
     "question": "The MOST likely muscle impaired in this patient is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Popliteus muscle",
-        "rationale": "Unlocking of the fully extended knee joint (associated with lateral rotation of the femur to initiate flexion) is brought about by the popliteus muscle."
+        "text": "Tensor fasciae latae muscle",
+        "rationale": "Tensor fasciae latae assists quadriceps femoris in knee extension."
       },
       {
         "letter": "B",
@@ -4920,8 +4920,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Tensor fasciae latae muscle",
-        "rationale": "Tensor fasciae latae assists quadriceps femoris in knee extension."
+        "text": "Popliteus muscle",
+        "rationale": "Unlocking of the fully extended knee joint (associated with lateral rotation of the femur to initiate flexion) is brought about by the popliteus muscle."
       }
     ],
     "clinicalPearl": "Quadriceps femoris locks the knee in full extension (medial rotation of femur), whereas popliteus unlocks the knee to begin flexion (lateral rotation of femur)."
@@ -4985,27 +4985,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 21-year-old football player sustains a forceful eversion injury to his right ankle during a tackle. Examination reveals marked tenderness and swelling directly inferior to the medial malleolus, where the thickened medial aspect of the ankle capsule blends with a broad fan-shaped collateral ligament.",
     "question": "The MOST likely ligament injured in this patient is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Deltoid ligament",
-        "rationale": "The deltoid (medial collateral) ligament stabilizes the medial aspect of the ankle joint and blends with the thickened medial capsule."
-      },
-      {
-        "letter": "B",
-        "text": "Anterior talofibular ligament",
-        "rationale": "The anterior talofibular ligament (ATFL) is one of the lateral ligaments of the ankle joint."
-      },
-      {
-        "letter": "C",
         "text": "Posterior talofibular ligament",
         "rationale": "The posterior talofibular ligament (PTFL) reinforces the lateral side of the ankle joint."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Deltoid ligament",
+        "rationale": "The deltoid (medial collateral) ligament stabilizes the medial aspect of the ankle joint and blends with the thickened medial capsule."
+      },
+      {
+        "letter": "C",
         "text": "Calcaneofibular ligament",
         "rationale": "The calcaneofibular ligament (CFL) is a lateral stabilizing ligament of the ankle joint."
+      },
+      {
+        "letter": "D",
+        "text": "Anterior talofibular ligament",
+        "rationale": "The anterior talofibular ligament (ATFL) is one of the lateral ligaments of the ankle joint."
       }
     ],
     "clinicalPearl": "The ankle capsule is thin anteriorly and posteriorly, but thickened medially by the deltoid ligament and laterally by the ATFL, PTFL, and CFL."
@@ -5027,12 +5027,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 35-year-old hiker walks along a steep, uneven rocky trail that requires continuous side-to-side adaptation of the sole of the foot without losing ankle stability. A physiotherapy lecturer explains that true inversion and eversion of the foot occur primarily at a plane synovial joint formed between the talus and calcaneus.",
     "question": "The MOST likely joint responsible for these movements is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Talocalcaneal (subtalar) joint",
-        "rationale": "The talocalcaneal (subtalar) joint is a plane synovial joint between the talus and calcaneus that allows inversion and eversion of the foot."
+        "text": "Interphalangeal joint",
+        "rationale": "Interphalangeal joints are hinge-type (ginglymus) joints of the toes allowing flexion and extension."
       },
       {
         "letter": "B",
@@ -5041,13 +5041,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Tarsometatarsal joint",
-        "rationale": "Tarsometatarsal joints are plane synovial joints that strengthen the transverse arch rather than serving as the primary site of inversion/eversion."
+        "text": "Talocalcaneal (subtalar) joint",
+        "rationale": "The talocalcaneal (subtalar) joint is a plane synovial joint between the talus and calcaneus that allows inversion and eversion of the foot."
       },
       {
         "letter": "D",
-        "text": "Interphalangeal joint",
-        "rationale": "Interphalangeal joints are hinge-type (ginglymus) joints of the toes allowing flexion and extension."
+        "text": "Tarsometatarsal joint",
+        "rationale": "Tarsometatarsal joints are plane synovial joints that strengthen the transverse arch rather than serving as the primary site of inversion/eversion."
       }
     ],
     "clinicalPearl": "Dorsiflexion/plantarflexion occur at the tibiotalar (ankle) mortise, whereas inversion and eversion occur at the subtalar (talocalcaneal) joint."
@@ -5069,27 +5069,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "An 80-year-old man slips in the bathroom and presents with severe hip pain and inability to bear weight. Plain radiographs demonstrate a fracture line running across the upper femur below the femoral neck and above the shaft, specifically spanning between the greater trochanter and the lesser trochanter.",
     "question": "The MOST likely anatomical region fractured is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Intertrochanteric area",
-        "rationale": "The intertrochanteric area lies below the femoral neck and above the femoral shaft and is marked by the greater and lesser trochanters."
-      },
-      {
-        "letter": "B",
         "text": "Subtrochanteric area",
         "rationale": "The subtrochanteric area is the upper part of the femoral shaft located below the greater and lesser trochanters."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Femoral head",
         "rationale": "The femoral head is the spherical ball of the femur sitting inside the acetabular socket."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Acetabular fossa",
         "rationale": "The acetabular fossa is part of the hip bone socket rather than the upper femur."
+      },
+      {
+        "letter": "D",
+        "text": "Intertrochanteric area",
+        "rationale": "The intertrochanteric area lies below the femoral neck and above the femoral shaft and is marked by the greater and lesser trochanters."
       }
     ],
     "clinicalPearl": "Hip fractures/dislocations affect key upper femoral regions—femoral head, femoral neck, intertrochanteric area (between trochanters), and subtrochanteric area (below trochanters)—and risk surrounding ligaments, labrum, muscles, nerves, and blood vessels."
@@ -5120,18 +5120,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Obturator nerve",
-        "rationale": "Obturator nerve injury causes thigh adductor weakness and sensory loss over only a small area on the medial thigh."
-      },
-      {
-        "letter": "C",
         "text": "Sciatic nerve",
         "rationale": "Sciatic nerve injury causes hamstring weakness, foot drop, loss of plantarflexion/dorsiflexion/eversion, and sensory loss over the posterior/lateral leg and foot (sparing the saphenous medial leg territory)."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Tibial nerve",
         "rationale": "Tibial nerve injury causes loss of ankle plantarflexion and numbness over the sole of the foot."
+      },
+      {
+        "letter": "D",
+        "text": "Obturator nerve",
+        "rationale": "Obturator nerve injury causes thigh adductor weakness and sensory loss over only a small area on the medial thigh."
       }
     ],
     "clinicalPearl": "Loss of quadriceps femoris knee extension paired with anterior thigh and medial leg/foot (saphenous) numbness is the classic signature of a femoral nerve (L2–L4) lesion. # SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
@@ -5153,27 +5153,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 54-year-old woman undergoes pelvic surgery and subsequently notices difficulty pulling her left thigh inward when getting into a car. Neurological examination reveals marked weakness of thigh adduction—although the hamstring part of adductor magnus remains spared—alongside sensory loss limited to a small patch on the medial side of the thigh.",
     "question": "The MOST likely nerve injured in this patient is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Pudendal nerve",
+        "rationale": "Pudendal nerve injury causes motor and sensory loss in the perineum rather than the medial thigh."
+      },
+      {
+        "letter": "B",
         "text": "Obturator nerve",
         "rationale": "Obturator nerve (L2–L4) injury causes motor loss of the thigh adductors (except the hamstring part of adductor magnus, supplied by the sciatic/tibial nerve) and sensory loss over a small area on the medial side of the thigh."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Femoral nerve",
         "rationale": "Femoral nerve injury causes quadriceps femoris weakness and sensory loss over the anterior thigh and medial leg up to the ball of the big toe."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Superior gluteal nerve",
         "rationale": "Superior gluteal nerve injury causes weakness of gluteus medius, gluteus minimus, and tensor fasciae latae with no sensory loss."
-      },
-      {
-        "letter": "D",
-        "text": "Pudendal nerve",
-        "rationale": "Pudendal nerve injury causes motor and sensory loss in the perineum rather than the medial thigh."
       }
     ],
     "clinicalPearl": "Obturator nerve palsy weakens thigh adduction (sparing the hamstring part of adductor magnus) and causes numbness over a small medial thigh patch."
@@ -5195,22 +5195,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 32-year-old man receives an improperly placed intramuscular gluteal injection and immediately develops radiating pain down the back of his thigh, hamstring weakness, paralysis of all ankle and foot muscles, and sensory loss below the knee. During a clinical skills debrief, the lecturer asks students where intramuscular gluteal injections should be administered to avoid injuring the sciatic nerve.",
     "question": "The MOST appropriate site for intramuscular gluteal injection is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Upper lateral quadrant",
-        "rationale": "The upper lateral quadrant of the gluteal region (into the gluteus medius) is the safe area for intramuscular injection because it avoids the sciatic nerve."
-      },
-      {
-        "letter": "B",
         "text": "Lower medial quadrant",
         "rationale": "The lower medial quadrant lies close to the sciatic nerve and gluteal neurovascular structures, placing the sciatic nerve at high risk of injury."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Upper medial quadrant",
         "rationale": "The upper medial quadrant risks injuring superior gluteal structures and lies closer to the greater sciatic foramen."
+      },
+      {
+        "letter": "C",
+        "text": "Upper lateral quadrant",
+        "rationale": "The upper lateral quadrant of the gluteal region (into the gluteus medius) is the safe area for intramuscular injection because it avoids the sciatic nerve."
       },
       {
         "letter": "D",
@@ -5237,27 +5237,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 26-year-old motorcyclist sustains a fracture of the neck of the right fibula after a side-impact collision. On examination, his right toes drag on the floor during the swing phase of gait due to inability to dorsiflex the ankle, foot eversion is weak, and sensation is lost over the lateral leg and dorsum of the foot.",
     "question": "The MOST likely nerve injured in this patient is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Common peroneal nerve",
-        "rationale": "The common peroneal (fibular) nerve winds around the neck of the fibula; injury causes foot drop (loss of dorsiflexion and toe extension via deep peroneal), weak foot eversion (via superficial peroneal), and numbness over the lateral leg and dorsum of the foot."
-      },
-      {
-        "letter": "B",
-        "text": "Tibial nerve",
-        "rationale": "Tibial nerve injury causes loss of ankle plantarflexion (inability to stand on tiptoes) and numbness over the sole of the foot."
-      },
-      {
-        "letter": "C",
         "text": "Femoral nerve",
         "rationale": "Femoral nerve injury causes quadriceps femoris weakness and anterior thigh/medial leg numbness without foot drop."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Deep peroneal nerve",
         "rationale": "Isolated deep peroneal nerve injury causes foot drop with sensory loss restricted to the 1st interdigital cleft, preserving foot eversion (superficial peroneal)."
+      },
+      {
+        "letter": "C",
+        "text": "Tibial nerve",
+        "rationale": "Tibial nerve injury causes loss of ankle plantarflexion (inability to stand on tiptoes) and numbness over the sole of the foot."
+      },
+      {
+        "letter": "D",
+        "text": "Common peroneal nerve",
+        "rationale": "The common peroneal (fibular) nerve winds around the neck of the fibula; injury causes foot drop (loss of dorsiflexion and toe extension via deep peroneal), weak foot eversion (via superficial peroneal), and numbness over the lateral leg and dorsum of the foot."
       }
     ],
     "clinicalPearl": "Fibular neck fracture damages the common peroneal nerve, combining deep (foot drop) and superficial (weak eversion + dorsal foot numbness) deficits."
@@ -5288,18 +5288,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Saphenous nerve",
+        "rationale": "The saphenous nerve is purely sensory to the medial side of the leg and medial border of the foot up to the ball of the big toe."
+      },
+      {
+        "letter": "C",
         "text": "Superficial peroneal nerve",
         "rationale": "The superficial peroneal nerve supplies the lateral compartment evertors (peroneus longus and brevis) and most of the dorsum of the foot."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Tibial nerve",
         "rationale": "The tibial nerve supplies posterior leg plantarflexors and the skin of the sole of the foot."
-      },
-      {
-        "letter": "D",
-        "text": "Saphenous nerve",
-        "rationale": "The saphenous nerve is purely sensory to the medial side of the leg and medial border of the foot up to the ball of the big toe."
       }
     ],
     "clinicalPearl": "Foot drop + preserved eversion + numbness strictly in the 1st web space (between 1st and 2nd toes) localizes the lesion to the deep peroneal nerve."
@@ -5321,17 +5321,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 41-year-old construction worker suffers a displaced fracture of the posterior tibia. Following initial stabilization, he cannot plantarflex his ankle or stand on his tiptoes, and he has complete loss of sensation over the sole of his foot, placing him at future risk of developing trophic ulcers.",
     "question": "The MOST likely nerve injured in this patient is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Tibial nerve",
-        "rationale": "Tibial nerve (L4–S3) injury—such as from a tibia fracture—causes paralysis of ankle plantarflexors (inability to stand on tiptoes) and intrinsic sole muscles, plus sensory loss over the skin of the sole (predisposing to trophic ulcers)."
+        "text": "Common peroneal nerve",
+        "rationale": "Common peroneal nerve injury produces foot drop, weak eversion, and dorsal foot numbness rather than loss of plantarflexion."
       },
       {
         "letter": "B",
-        "text": "Common peroneal nerve",
-        "rationale": "Common peroneal nerve injury produces foot drop, weak eversion, and dorsal foot numbness rather than loss of plantarflexion."
+        "text": "Tibial nerve",
+        "rationale": "Tibial nerve (L4–S3) injury—such as from a tibia fracture—causes paralysis of ankle plantarflexors (inability to stand on tiptoes) and intrinsic sole muscles, plus sensory loss over the skin of the sole (predisposing to trophic ulcers)."
       },
       {
         "letter": "C",
@@ -5363,27 +5363,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 45-year-old man presents with low back pain radiating into his right leg following heavy lifting. On neurological examination to assess for a spinal nerve root lesion, pinprick sensation is sharply reduced over the dorsum of the foot at the third metatarsophalangeal joint, whereas sensation over the medial malleolus and lateral heel is completely normal.",
     "question": "The MOST likely spinal nerve root affected is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "L5 spinal nerve root",
-        "rationale": "The clinical sensory testing site for the L5 dermatome is the dorsum of the foot at the third metatarsophalangeal joint."
-      },
-      {
-        "letter": "B",
-        "text": "L4 spinal nerve root",
-        "rationale": "The L4 dermatome is tested over the medial malleolus, which is normal in this patient."
-      },
-      {
-        "letter": "C",
         "text": "S1 spinal nerve root",
         "rationale": "The S1 dermatome is tested over the lateral heel (calcaneus), which is preserved here."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "L3 spinal nerve root",
         "rationale": "The L3 dermatome is tested over the medial femoral condyle above the knee."
+      },
+      {
+        "letter": "C",
+        "text": "L5 spinal nerve root",
+        "rationale": "The clinical sensory testing site for the L5 dermatome is the dorsum of the foot at the third metatarsophalangeal joint."
+      },
+      {
+        "letter": "D",
+        "text": "L4 spinal nerve root",
+        "rationale": "The L4 dermatome is tested over the medial malleolus, which is normal in this patient."
       }
     ],
     "clinicalPearl": "High-yield lower limb dermatome landmarks: L3 = medial femoral condyle, L4 = medial malleolus, L5 = dorsum of foot at 3rd MTP joint, S1 = lateral heel (calcaneus)."
@@ -5405,12 +5405,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 22-year-old trauma patient arrives in the emergency department in hypovolemic shock with collapsed peripheral veins, making routine intravenous cannulation impossible. The emergency physician decides to perform an emergency venous cut-down using the preferred superficial vein of the lower limb.",
     "question": "The MOST reliable anatomical landmark to surgically expose this vein at the ankle is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Anterior to the medial malleolus",
-        "rationale": "The great (long) saphenous vein is the preferred vein for emergency venous cut-down and consistently ascends anteriorly to the medial malleolus at the ankle."
+        "text": "Anterior to the lateral malleolus",
+        "rationale": "Neither the great nor the small saphenous vein runs anterior to the lateral malleolus."
       },
       {
         "letter": "B",
@@ -5424,8 +5424,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Anterior to the lateral malleolus",
-        "rationale": "Neither the great nor the small saphenous vein runs anterior to the lateral malleolus."
+        "text": "Anterior to the medial malleolus",
+        "rationale": "The great (long) saphenous vein is the preferred vein for emergency venous cut-down and consistently ascends anteriorly to the medial malleolus at the ankle."
       }
     ],
     "clinicalPearl": "For emergency venous cut-down in shock or collapsed veins, incise immediately anterior to the medial malleolus to reliably locate the great saphenous vein. ---"
@@ -5919,27 +5919,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 42-year-old warehouse worker develops acute low back pain radiating down his leg after lifting a heavy crate. Lumbar MRI confirms a posterolateral prolapsed intervertebral disc (PID) at the L4–L5 level protruding through the thin posterior annulus fibrosus.",
     "question": "The MOST likely spinal nerve root compressed by this herniation is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "L5 spinal nerve root",
-        "rationale": "Posterolateral lumbar disc herniation compresses the traversing nerve root below the disc level; thus an L4–L5 disc protrusion compresses the L5 spinal nerve root."
-      },
-      {
-        "letter": "B",
-        "text": "L4 spinal nerve root",
-        "rationale": "The L4 spinal nerve exits above the L4–L5 disc and is spared in a typical posterolateral herniation."
-      },
-      {
-        "letter": "C",
         "text": "L3 spinal nerve root",
         "rationale": "The L3 nerve root exits one level higher (L3–L4) and is unaffected by an L4–L5 disc prolapse."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "L5 spinal nerve root",
+        "rationale": "Posterolateral lumbar disc herniation compresses the traversing nerve root below the disc level; thus an L4–L5 disc protrusion compresses the L5 spinal nerve root."
+      },
+      {
+        "letter": "C",
         "text": "S1 spinal nerve root",
         "rationale": "The S1 spinal nerve root is typically compressed by an L5–S1 posterolateral disc herniation."
+      },
+      {
+        "letter": "D",
+        "text": "L4 spinal nerve root",
+        "rationale": "The L4 spinal nerve exits above the L4–L5 disc and is spared in a typical posterolateral herniation."
       }
     ],
     "clinicalPearl": "In posterolateral lumbar PID, always match the lower vertebra: L4–L5 compresses L5, and L5–S1 compresses S1."
@@ -5961,12 +5961,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 28-year-old passenger sustains a sudden forced hyperextension injury of the cervical spine during a rear-end motor vehicle accident. An anatomy lecturer notes that only one major longitudinal ligament running along the vertebral bodies directly resists hyperextension of the vertebral column.",
     "question": "The MOST likely ligament stretched in this injury is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Anterior longitudinal ligament",
-        "rationale": "The anterior longitudinal ligament (ALL) is a strong, broad band along the anterior vertebral bodies from sacrum to C1 and is the ONLY spinal ligament that limits hyperextension."
+        "text": "Supraspinous ligament",
+        "rationale": "The supraspinous ligament connects the tips of adjacent spinous processes and limits excessive flexion."
       },
       {
         "letter": "B",
@@ -5975,13 +5975,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Ligamentum flavum",
-        "rationale": "Ligamenta flava connect adjacent laminae and assist return to upright posture (resisting flexion)."
+        "text": "Anterior longitudinal ligament",
+        "rationale": "The anterior longitudinal ligament (ALL) is a strong, broad band along the anterior vertebral bodies from sacrum to C1 and is the ONLY spinal ligament that limits hyperextension."
       },
       {
         "letter": "D",
-        "text": "Supraspinous ligament",
-        "rationale": "The supraspinous ligament connects the tips of adjacent spinous processes and limits excessive flexion."
+        "text": "Ligamentum flavum",
+        "rationale": "Ligamenta flava connect adjacent laminae and assist return to upright posture (resisting flexion)."
       }
     ],
     "clinicalPearl": "ALL is the only spinal ligament preventing hyperextension; PLL, ligamentum flavum, interspinous, and supraspinous ligaments all resist flexion."
@@ -6003,27 +6003,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "An anesthetist prepares to perform a caudal epidural block on a pediatric patient by locating the inverted U-shaped sacral hiatus at the lower end of the posterior sacrum. To confirm needle entry, the anesthetist palpates two prominent bony landmarks flanking the hiatus that represent remnants of the inferior articular processes of S5.",
     "question": "The MOST likely surface landmarks being palpated are:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Sacral cornua",
-        "rationale": "The sacral cornua are remnants of the inferior articular processes of S5 and serve as the key surface landmarks for locating the sacral hiatus during a caudal epidural block."
-      },
-      {
-        "letter": "B",
         "text": "Lateral sacral crests",
         "rationale": "Lateral sacral crests represent fused transverse processes on the dorsal surface of the sacrum."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Sacral promontory",
         "rationale": "The sacral promontory is the anterior projecting margin of the S1 vertebral body inside the pelvis."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Auricular surfaces",
         "rationale": "Auricular surfaces are ear-shaped upper lateral surfaces articulating with the ilium at the sacroiliac joints."
+      },
+      {
+        "letter": "D",
+        "text": "Sacral cornua",
+        "rationale": "The sacral cornua are remnants of the inferior articular processes of S5 and serve as the key surface landmarks for locating the sacral hiatus during a caudal epidural block."
       }
     ],
     "clinicalPearl": "Palpate the sacral cornua (S5 inferior articular process remnants) to locate the inverted U-shaped sacral hiatus for a caudal epidural block."
@@ -6054,18 +6054,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Iliocostalis",
-        "rationale": "Iliocostalis forms the lateral column of the erector spinae."
-      },
-      {
-        "letter": "C",
         "text": "Spinalis",
         "rationale": "Spinalis forms the medial column of the erector spinae."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Multifidus",
         "rationale": "Multifidus belongs to the deep layer of intrinsic back muscles (with semispinalis and rotatores) lying deep to erector spinae."
+      },
+      {
+        "letter": "D",
+        "text": "Iliocostalis",
+        "rationale": "Iliocostalis forms the lateral column of the erector spinae."
       }
     ],
     "clinicalPearl": "Remember erector spinae columns lateral-to-medial with \"I Love Standing\" (Iliocostalis, Longissimus, Spinalis)."
@@ -6087,27 +6087,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 19-year-old boy presents with a deep scalp wound that becomes severely infected. Within 48 hours, he develops high fever and neurological signs from intracranial spread of infection via valveless emissary veins communicating with the dural venous sinuses.",
     "question": "The MOST likely scalp layer in which this infection accumulated and spread is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Pericranium",
+        "rationale": "Pericranium (5th layer) is the external periosteum tightly bound to the skull at suture lines."
+      },
+      {
+        "letter": "B",
         "text": "Loose areolar tissue",
         "rationale": "The spongy loose areolar tissue (4th layer of SCALP) forms a potential space containing valveless emissary veins that connect scalp veins to intracranial venous sinuses, earning it the name \"dangerous area of the scalp.\""
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Dense connective tissue",
         "rationale": "Dense connective tissue (2nd layer) contains firmly adherent arteries causing profuse bleeding, but is not the loose potential space housing emissary vein spread."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Epicranial aponeurosis",
         "rationale": "Epicranial aponeurosis (3rd layer) is a strong tendinous sheet connecting frontalis and occipitalis."
-      },
-      {
-        "letter": "D",
-        "text": "Pericranium",
-        "rationale": "Pericranium (5th layer) is the external periosteum tightly bound to the skull at suture lines."
       }
     ],
     "clinicalPearl": "The 4th layer of SCALP (Loose areolar tissue) is the \"dangerous area of the scalp\" because pus or blood spreads freely and valveless emissary veins communicate with intracranial venous sinuses."
@@ -6129,22 +6129,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 38-year-old woman wakes up with acute right-sided Bell palsy due to facial nerve (CN VII) dysfunction. In addition to a smooth forehead and drooping mouth corner, she complains that chewed food repeatedly collects and gets stuck in her right cheek vestibule during meals.",
     "question": "The MOST likely paralyzed muscle responsible for food trapping in the cheek is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Buccinator",
-        "rationale": "Buccinator compresses the cheek against the teeth to keep food between the teeth during chewing; its paralysis in Bell palsy causes food to accumulate in the cheek vestibule."
-      },
-      {
-        "letter": "B",
         "text": "Orbicularis oris",
         "rationale": "Orbicularis oris seals the lips; its paralysis causes drooling, inability to whistle, and difficulty pronouncing \"B/P/M\" sounds."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Zygomaticus major",
         "rationale": "Zygomaticus major elevates the corner of the mouth for smiling; its paralysis causes facial drooping and pulling of the mouth toward the healthy side."
+      },
+      {
+        "letter": "C",
+        "text": "Buccinator",
+        "rationale": "Buccinator compresses the cheek against the teeth to keep food between the teeth during chewing; its paralysis in Bell palsy causes food to accumulate in the cheek vestibule."
       },
       {
         "letter": "D",
@@ -6171,27 +6171,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 47-year-old man presents with temporomandibular joint dysfunction and weakness in opening his mouth widely. An oral surgeon explains that while three of the four muscles of mastication close (elevate) the jaw, only one muscle of mastication actively depresses and protrudes the mandible during bilateral contraction.",
     "question": "The MOST likely muscle described is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Lateral pterygoid",
-        "rationale": "The lateral pterygoid (origin: lateral surface of lateral pterygoid plate; insertion: neck of mandible and TMJ) is the sole muscle of mastication that depresses and protrudes the mandible bilaterally."
-      },
-      {
-        "letter": "B",
-        "text": "Medial pterygoid",
-        "rationale": "Medial pterygoid elevates the mandible and assists side-to-side movement."
-      },
-      {
-        "letter": "C",
         "text": "Temporalis",
         "rationale": "Temporalis elevates and retracts the mandible."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Masseter",
         "rationale": "Masseter elevates and retracts the mandible to occlude the teeth."
+      },
+      {
+        "letter": "C",
+        "text": "Medial pterygoid",
+        "rationale": "Medial pterygoid elevates the mandible and assists side-to-side movement."
+      },
+      {
+        "letter": "D",
+        "text": "Lateral pterygoid",
+        "rationale": "The lateral pterygoid (origin: lateral surface of lateral pterygoid plate; insertion: neck of mandible and TMJ) is the sole muscle of mastication that depresses and protrudes the mandible bilaterally."
       }
     ],
     "clinicalPearl": "All muscles of mastication are supplied by CN V3 and elevate the jaw EXCEPT lateral pterygoid, which depresses and protrudes the jaw. # SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
@@ -6222,18 +6222,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Anterior border of temporalis",
+        "rationale": "The superficial temporal artery—not the facial artery—is palpated in front of the auricle over the temporal region."
+      },
+      {
+        "letter": "C",
         "text": "Posterior border of masseter",
         "rationale": "The facial artery hooks around the mandible anterior—not posterior—to the masseter."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Superior border of buccinator",
         "rationale": "The facial artery ascends tortuously across the face toward the medial angle of the eye, but its pulse point is at the inferior mandibular border anterior to masseter."
-      },
-      {
-        "letter": "D",
-        "text": "Anterior border of temporalis",
-        "rationale": "The superficial temporal artery—not the facial artery—is palpated in front of the auricle over the temporal region."
       }
     ],
     "clinicalPearl": "Palpate the facial pulse at the inferior border of the mandible directly anterior to the masseter muscle."
@@ -6255,17 +6255,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 23-year-old man squeezes a painful pustule on the side of his nose within the \"danger area of the face.\" Three days later, he develops severe headache, periorbital edema, fever, and cranial nerve palsies diagnosed as cavernous sinus thrombosis.",
     "question": "The MOST direct valveless venous communication carrying infection from the facial vein into the cavernous sinus is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Superior ophthalmic vein",
-        "rationale": "The valveless facial vein communicates directly with the cavernous sinus via the superior ophthalmic vein (and also communicates with the pterygoid venous plexus via the deep facial vein)."
+        "text": "External jugular vein",
+        "rationale": "The external jugular vein is formed by the posterior division of the retromandibular vein and posterior auricular vein and drains into the subclavian vein."
       },
       {
         "letter": "B",
-        "text": "External jugular vein",
-        "rationale": "The external jugular vein is formed by the posterior division of the retromandibular vein and posterior auricular vein and drains into the subclavian vein."
+        "text": "Superior ophthalmic vein",
+        "rationale": "The valveless facial vein communicates directly with the cavernous sinus via the superior ophthalmic vein (and also communicates with the pterygoid venous plexus via the deep facial vein)."
       },
       {
         "letter": "C",
@@ -6297,27 +6297,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 51-year-old diabetic man develops a deep neck abscess located between the investing layer of deep cervical fascia and the visceral part of the pretracheal layer surrounding the trachea and esophagus. The surgical team warns that unlike infections superficial to the muscular pretracheal layer (which stop at the sternal manubrium), this abscess can track downward unimpeded.",
     "question": "The MOST likely region this infection may spread into inferiorly is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Thoracic cavity",
-        "rationale": "Because the visceral part of the pretracheal layer extends inferiorly from the hyoid bone into the thorax to blend with the fibrous pericardium, infections between the investing layer and visceral pretracheal fascia can spread directly into the thoracic cavity (mediastinum)."
-      },
-      {
-        "letter": "B",
-        "text": "Axillary sheath",
-        "rationale": "The prevertebral fascia—not the pretracheal fascia—continues laterally as the axillary sheath."
-      },
-      {
-        "letter": "C",
         "text": "Posterior cranial fossa",
         "rationale": "While the carotid sheath communicates superiorly with the cranial cavity, pretracheal visceral infections track inferiorly into the thorax."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Submental triangle",
         "rationale": "The submental triangle lies superiorly beneath the chin between the anterior bellies of digastric, above the hyoid bone."
+      },
+      {
+        "letter": "C",
+        "text": "Thoracic cavity",
+        "rationale": "Because the visceral part of the pretracheal layer extends inferiorly from the hyoid bone into the thorax to blend with the fibrous pericardium, infections between the investing layer and visceral pretracheal fascia can spread directly into the thoracic cavity (mediastinum)."
+      },
+      {
+        "letter": "D",
+        "text": "Axillary sheath",
+        "rationale": "The prevertebral fascia—not the pretracheal fascia—continues laterally as the axillary sheath."
       }
     ],
     "clinicalPearl": "Neck infection between investing and muscular pretracheal fascia is contained by the manubrium; infection involving the visceral pretracheal layer can descend into the thoracic cavity."
@@ -6339,12 +6339,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 34-year-old woman presents for cranial nerve examination following a right-sided neck procedure. When asked to turn her chin toward the left against resistance, the examiner notes weakness and absence of a visible, palpable strap-like muscle bulge along the right anterolateral neck.",
     "question": "The MOST likely muscle and nerve impaired in this patient are:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Right sternocleidomastoid and spinal accessory nerve (CN XI)",
-        "rationale": "Unilateral contraction of the right sternocleidomastoid (innervated by CN XI) produces ipsilateral lateral flexion (right ear toward right shoulder) and contralateral rotation of the head (chin rotates toward the left)."
+        "text": "Right trapezius and cervical plexus (C2–C3)",
+        "rationale": "Trapezius (CN XI) is tested by shrugging the shoulders against resistance."
       },
       {
         "letter": "B",
@@ -6358,8 +6358,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Right trapezius and cervical plexus (C2–C3)",
-        "rationale": "Trapezius (CN XI) is tested by shrugging the shoulders against resistance."
+        "text": "Right sternocleidomastoid and spinal accessory nerve (CN XI)",
+        "rationale": "Unilateral contraction of the right sternocleidomastoid (innervated by CN XI) produces ipsilateral lateral flexion (right ear toward right shoulder) and contralateral rotation of the head (chin rotates toward the left)."
       }
     ],
     "clinicalPearl": "Test the right SCM (CN XI) by having the patient turn their chin to the LEFT against resistance."
@@ -6423,27 +6423,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 29-year-old man undergoes an excisional lymph node biopsy in the upper subdivision of the posterior triangle of the neck (occipital triangle), bounded by the posterior border of SCM, anterior border of trapezius, and inferior belly of omohyoid. Postoperatively, he cannot shrug his ipsilateral shoulder against resistance.",
     "question": "The MOST likely nerve injured during the biopsy is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Spinal accessory nerve (CN XI)",
-        "rationale": "The spinal accessory nerve (CN XI) courses superficially across the occipital triangle of the posterior triangle to supply trapezius; injury causes inability to shrug the shoulder against resistance."
-      },
-      {
-        "letter": "B",
-        "text": "Vagus nerve (CN X)",
-        "rationale": "The vagus nerve (CN X) runs deep inside the carotid sheath within the anterior (carotid) triangle."
-      },
-      {
-        "letter": "C",
         "text": "Hypoglossal nerve (CN XII)",
         "rationale": "The hypoglossal nerve (CN XII) runs in the submandibular (digastric) triangle of the anterior neck."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Spinal accessory nerve (CN XI)",
+        "rationale": "The spinal accessory nerve (CN XI) courses superficially across the occipital triangle of the posterior triangle to supply trapezius; injury causes inability to shrug the shoulder against resistance."
+      },
+      {
+        "letter": "C",
         "text": "Great auricular nerve (C2–C3)",
         "rationale": "The great auricular nerve (C2–C3) is purely cutaneous (emerging at the nerve point of the neck) and does not innervate trapezius."
+      },
+      {
+        "letter": "D",
+        "text": "Vagus nerve (CN X)",
+        "rationale": "The vagus nerve (CN X) runs deep inside the carotid sheath within the anterior (carotid) triangle."
       }
     ],
     "clinicalPearl": "The spinal accessory nerve (CN XI) lies superficially in the occipital triangle and is vulnerable during posterior triangle lymph node biopsy, causing impaired shoulder shrug."
@@ -6465,12 +6465,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During a surgical anatomy tutorial on the root of the neck, the lecturer explains how the anterior scalene muscle divides the subclavian artery into three anatomical parts. The students are asked to identify the single arterial trunk that arises from the second part of the subclavian artery directly posterior to the anterior scalene muscle.",
     "question": "The MOST likely branch arising from this part is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Costocervical trunk",
-        "rationale": "The 2nd part of the subclavian artery lies posterior to scalenus anterior and gives off the costocervical trunk."
+        "text": "Internal thoracic artery",
+        "rationale": "The internal thoracic artery arises from the 1st part of the subclavian artery (medial to scalenus anterior)."
       },
       {
         "letter": "B",
@@ -6479,13 +6479,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Thyrocervical trunk",
-        "rationale": "The thyrocervical trunk arises from the 1st part of the subclavian artery (medial to scalenus anterior)."
+        "text": "Costocervical trunk",
+        "rationale": "The 2nd part of the subclavian artery lies posterior to scalenus anterior and gives off the costocervical trunk."
       },
       {
         "letter": "D",
-        "text": "Internal thoracic artery",
-        "rationale": "The internal thoracic artery arises from the 1st part of the subclavian artery (medial to scalenus anterior)."
+        "text": "Thyrocervical trunk",
+        "rationale": "The thyrocervical trunk arises from the 1st part of the subclavian artery (medial to scalenus anterior)."
       }
     ],
     "clinicalPearl": "Subclavian artery branches relative to scalenus anterior: 1st part (medial) = Vertebral, Thyrocervical, Internal thoracic; 2nd part (posterior) = Costocervical trunk; 3rd part (lateral) = usually no branches. ---"
@@ -6935,27 +6935,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During skeletal muscle contraction, action potentials trigger sarcoplasmic reticulum Ca²⁺ release to bind troponin and expose actin active sites. Following cross-bridge formation and the myosin power stroke that releases ADP, a fresh ATP molecule binds directly to the myosin head.",
     "question": "The MOST direct immediate effect of ATP binding to the myosin head is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Release of actin from myosin",
-        "rationale": "Binding of an ATP molecule to the myosin head directly causes dissociation/release of actin from myosin; subsequent ATP hydrolysis to ADP + Pi returns the myosin head to its resting cocked position."
-      },
-      {
-        "letter": "B",
         "text": "Exposure of actin active sites",
         "rationale": "Exposure of active sites on actin is triggered by Ca²⁺ binding to troponin, not ATP binding."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Release of Ca²⁺ from SR",
         "rationale": "Ca²⁺ release from the sarcoplasmic reticulum is triggered by the arriving action potential."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Sliding of actin over myosin",
         "rationale": "Sliding of actin past myosin (power stroke) uses energy previously stored in the myosin head and releases ADP."
+      },
+      {
+        "letter": "D",
+        "text": "Release of actin from myosin",
+        "rationale": "Binding of an ATP molecule to the myosin head directly causes dissociation/release of actin from myosin; subsequent ATP hydrolysis to ADP + Pi returns the myosin head to its resting cocked position."
       }
     ],
     "clinicalPearl": "ATP binding detaches myosin from actin; ATP hydrolysis recocks the myosin head for the next cross-bridge cycle."
@@ -6986,18 +6986,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Lactate dehydrogenase",
-        "rationale": "Lactate dehydrogenase converts pyruvate to lactate during anaerobic glycolysis, which dominates after 10 seconds up to 1 minute."
-      },
-      {
-        "letter": "C",
         "text": "Pyruvate dehydrogenase",
         "rationale": "Pyruvate dehydrogenase converts pyruvate to acetyl-CoA for aerobic TCA cycle metabolism."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Citrate synthase",
         "rationale": "Citrate synthase is an irreversible mitochondrial enzyme of the aerobic TCA cycle."
+      },
+      {
+        "letter": "D",
+        "text": "Lactate dehydrogenase",
+        "rationale": "Lactate dehydrogenase converts pyruvate to lactate during anaerobic glycolysis, which dominates after 10 seconds up to 1 minute."
       }
     ],
     "clinicalPearl": "Muscular ATP lasts <5 seconds; Creatine phosphokinase + Creatine phosphate power all-out bursts for 5–10 seconds."
@@ -7019,27 +7019,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A competitive Malaysian weightlifter asks his team doctor about taking oral creatine monohydrate supplements to improve repeated short-burst lifts. He hopes the supplement will also reduce his body fat percentage and improve his 10 km aerobic running time.",
     "question": "The MOST accurate physiological benefit of creatine monohydrate supplementation is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Eliminating dehydration and cramp risk",
+        "rationale": "Potential side effects of creatine monohydrate actually include dehydration, muscle cramps/pulls/strains, and liver/kidney stress."
+      },
+      {
+        "letter": "B",
         "text": "Increasing intracellular creatine phosphate stores",
         "rationale": "Creatine monohydrate increases intracellular CP stores, boosts anaerobic capacity, decreases lactic acid accumulation, delays muscular fatigue, and increases muscle water retention."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Directly increasing aerobic endurance capacity",
         "rationale": "Creatine monohydrate does NOT increase aerobic capacity."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Directly decreasing body fat percentage",
         "rationale": "Creatine monohydrate does NOT decrease body fat %, increase muscle mass directly, or make you inherently stronger/faster."
-      },
-      {
-        "letter": "D",
-        "text": "Eliminating dehydration and cramp risk",
-        "rationale": "Potential side effects of creatine monohydrate actually include dehydration, muscle cramps/pulls/strains, and liver/kidney stress."
       }
     ],
     "clinicalPearl": "Creatine monohydrate boosts intracellular CP and anaerobic capacity (delaying fatigue), but does NOT improve aerobic capacity or cut body fat."
@@ -7061,22 +7061,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During an intense 400-metre sprint lasting 50 seconds, skeletal muscle rapidly oxidises glucose via anaerobic glycolysis in the cytoplasm because oxygen supply cannot keep pace with ATP demand. Although two NADH molecules are produced in the payoff phase, they cannot enter the mitochondrial electron transport chain.",
     "question": "The MOST accurate net ATP yield per molecule of glucose during anaerobic glycolysis is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "2 ATP",
-        "rationale": "Anaerobic glycolysis consumes 2 ATP in the preparatory phase and generates 4 ATP in the payoff phase, yielding a net of 2 ATP per 6-carbon glucose molecule (NADH is not converted to ATP due to lack of O₂)."
-      },
-      {
-        "letter": "B",
         "text": "4 ATP",
         "rationale": "4 ATP is the gross production in the payoff phase before subtracting the 2 ATP invested in the preparatory phase."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "32 ATP",
         "rationale": "32 ATP is the equivalent total yield of complete AEROBIC glycolysis (glycolysis + TCA cycle + ETC)."
+      },
+      {
+        "letter": "C",
+        "text": "2 ATP",
+        "rationale": "Anaerobic glycolysis consumes 2 ATP in the preparatory phase and generates 4 ATP in the payoff phase, yielding a net of 2 ATP per 6-carbon glucose molecule (NADH is not converted to ATP due to lack of O₂)."
       },
       {
         "letter": "D",
@@ -7103,27 +7103,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 21-year-old student performing maximal-effort cycling for 45 seconds develops severe burning thigh pain, local muscle irritation, and progressive spasm as cellular and blood pH fall. Oxygen delivery is insufficient for the TCA cycle and electron transport chain to process accumulated pyruvate.",
     "question": "The MOST likely enzyme converting pyruvate into the metabolite responsible for this acidosis is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Lactate dehydrogenase",
-        "rationale": "In anaerobic glycolysis, lactate dehydrogenase reduces pyruvate to lactate (lactic acid) while oxidising NADH + H⁺ to NAD⁺; lactate accumulation irritates local muscle and lowers cellular/blood pH, causing pain, spasm, and fatigue."
-      },
-      {
-        "letter": "B",
-        "text": "Phosphofructokinase",
-        "rationale": "Phosphofructokinase phosphorylates fructose 6-phosphate to fructose 1,6-bisphosphate in the preparatory phase of glycolysis."
-      },
-      {
-        "letter": "C",
         "text": "Pyruvate kinase",
         "rationale": "Pyruvate kinase catalyses the final ATP-generating step converting phosphoenolpyruvate to pyruvate, not pyruvate to lactate."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Aldolase",
         "rationale": "Aldolase cleaves fructose 1,6-bisphosphate into glyceraldehyde 3-phosphate and dihydroxyacetone phosphate."
+      },
+      {
+        "letter": "C",
+        "text": "Phosphofructokinase",
+        "rationale": "Phosphofructokinase phosphorylates fructose 6-phosphate to fructose 1,6-bisphosphate in the preparatory phase of glycolysis."
+      },
+      {
+        "letter": "D",
+        "text": "Lactate dehydrogenase",
+        "rationale": "In anaerobic glycolysis, lactate dehydrogenase reduces pyruvate to lactate (lactic acid) while oxidising NADH + H⁺ to NAD⁺; lactate accumulation irritates local muscle and lowers cellular/blood pH, causing pain, spasm, and fatigue."
       }
     ],
     "clinicalPearl": "Lactate dehydrogenase converts pyruvate → lactate (regenerating NAD⁺), lowering muscle pH and driving fatigue during anaerobic bursts."
@@ -7154,18 +7154,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Zero change in lactate threshold",
+        "rationale": "Endurance training significantly shifts the blood lactate threshold upward to a higher % VO₂ max."
+      },
+      {
+        "letter": "C",
         "text": "Increase by 20 to 30%",
         "rationale": "Training decreases rather than increases lactate formation at a given workload."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Complete suppression of glycolysis",
         "rationale": "Glycolysis remains active during exercise and is never completely suppressed by training."
-      },
-      {
-        "letter": "D",
-        "text": "Zero change in lactate threshold",
-        "rationale": "Endurance training significantly shifts the blood lactate threshold upward to a higher % VO₂ max."
       }
     ],
     "clinicalPearl": "Endurance training increases lactate tolerance and cuts lactate formation by 20–30% at any given workload."
@@ -7187,17 +7187,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Immediately after completing an exhaustive 60-second sprint, a runner rests while blood lactate accumulated from anaerobic glycolysis is cleared from working skeletal muscle. This lactate enters the bloodstream, travels to a visceral organ where it is converted back into glucose via gluconeogenesis, and is secreted back into systemic circulation to refuel muscle.",
     "question": "The MOST likely organ completing this Cori cycle conversion is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Liver",
-        "rationale": "In the Cori cycle, muscle lactate is transported via blood to the liver and converted back to glucose via gluconeogenesis, which is then released into circulation for muscle or other tissues."
+        "text": "Kidney",
+        "rationale": "While the kidney synthesises creatine from arginine and glycine, the Cori cycle classically routes muscle lactate to the liver."
       },
       {
         "letter": "B",
-        "text": "Kidney",
-        "rationale": "While the kidney synthesises creatine from arginine and glycine, the Cori cycle classically routes muscle lactate to the liver."
+        "text": "Liver",
+        "rationale": "In the Cori cycle, muscle lactate is transported via blood to the liver and converted back to glucose via gluconeogenesis, which is then released into circulation for muscle or other tissues."
       },
       {
         "letter": "C",
@@ -7233,13 +7233,13 @@ const MSK_SEEDS: StudyCard[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Cytoplasm of muscle fibre",
-        "rationale": "Glycolysis occurs in the cytoplasm, not the electron transport chain."
+        "text": "Outer mitochondrial membrane",
+        "rationale": "The outer mitochondrial membrane encloses the organelle and transports fatty acyl-carnitine, but does not house ETC Complexes I–IV."
       },
       {
         "letter": "B",
-        "text": "Outer mitochondrial membrane",
-        "rationale": "The outer mitochondrial membrane encloses the organelle and transports fatty acyl-carnitine, but does not house ETC Complexes I–IV."
+        "text": "Sarcoplasmic reticulum lumen",
+        "rationale": "The sarcoplasmic reticulum stores and releases Ca²⁺ for excitation-contraction coupling, not oxidative phosphorylation."
       },
       {
         "letter": "C",
@@ -7248,8 +7248,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Sarcoplasmic reticulum lumen",
-        "rationale": "The sarcoplasmic reticulum stores and releases Ca²⁺ for excitation-contraction coupling, not oxidative phosphorylation."
+        "text": "Cytoplasm of muscle fibre",
+        "rationale": "Glycolysis occurs in the cytoplasm, not the electron transport chain."
       }
     ],
     "clinicalPearl": "Glycolysis = cytoplasm; TCA cycle & β-oxidation = mitochondrial matrix; Electron Transport Chain = inner mitochondrial membrane (cristae)."
@@ -7271,27 +7271,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Two hours into a marathon, an athlete's slow-twitch skeletal muscles depend heavily on plasma free fatty acids transported into mitochondria via carnitine. Mitochondrial β-oxidation sequentially cleaves fatty acyl groups into two-carbon acetyl-CoA units that feed the TCA cycle and electron transport chain—a slower pathway than glycolysis, but one with massive energy output.",
     "question": "The MOST accurate ATP yield from complete oxidation of one molecule of lauric acid is:",
-    "correctLetter": "C",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
+        "text": "200 ATP",
+        "rationale": "200 ATP overestimates the yield of lauric acid oxidation."
+      },
+      {
+        "letter": "B",
         "text": "2 ATP",
         "rationale": "2 ATP is the net yield of anaerobic glycolysis per glucose molecule."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "32 ATP",
         "rationale": "32 ATP is the yield of complete aerobic oxidation of one glucose molecule."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "95 ATP",
         "rationale": "Fatty acid β-oxidation is slower but yields far more ATP than carbohydrate metabolism; specifically, complete oxidation of one molecule of lauric acid produces 95 ATP."
-      },
-      {
-        "letter": "D",
-        "text": "200 ATP",
-        "rationale": "200 ATP overestimates the yield of lauric acid oxidation."
       }
     ],
     "clinicalPearl": "Fatty acid β-oxidation occurs strictly aerobically inside mitochondria, yielding high ATP (e.g., 95 ATP from lauric acid) to sustain prolonged endurance exercise."
@@ -7313,17 +7313,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A skeletal muscle biopsy from a national 100-metre sprinter reveals ~80% large-diameter muscle fibres with sparse blood vessels and low oxidative capacity. These fibres respond rapidly to neural stimulation, contain myosin heads that hydrolyse ATP rapidly, and draw fuel predominantly from muscle glycogen via anaerobic glycolysis and the creatine phosphate system.",
     "question": "The MOST likely muscle fibre type predominating in this athlete is:",
-    "correctLetter": "B",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Type I slow-twitch fibres",
-        "rationale": "Type I slow-twitch (high-oxidative) fibres have smaller diameter, abundant mitochondria, rich blood vessels, and predominate (~80%) in marathon runners."
+        "text": "Type II fast-twitch fibres",
+        "rationale": "Type II fast-twitch (low-oxidative) fibres have larger diameter, fewer capillaries, fast myosin ATPase activity, and rely on muscle glycogen via ATP-CP and anaerobic glycolysis (~80% in sprinters)."
       },
       {
         "letter": "B",
-        "text": "Type II fast-twitch fibres",
-        "rationale": "Type II fast-twitch (low-oxidative) fibres have larger diameter, fewer capillaries, fast myosin ATPase activity, and rely on muscle glycogen via ATP-CP and anaerobic glycolysis (~80% in sprinters)."
+        "text": "Type I slow-twitch fibres",
+        "rationale": "Type I slow-twitch (high-oxidative) fibres have smaller diameter, abundant mitochondria, rich blood vessels, and predominate (~80%) in marathon runners."
       },
       {
         "letter": "C",
@@ -7359,8 +7359,8 @@ const MSK_SEEDS: StudyCard[] = [
     "options": [
       {
         "letter": "A",
-        "text": "ATP-creatine phosphate system",
-        "rationale": "The ATP-CP system dominates high-intensity, short-term exercise during the first 0–10 seconds only."
+        "text": "Fatty acid β-oxidation",
+        "rationale": "Fatty acid β-oxidation is a slow aerobic pathway that becomes prominent during prolonged exercise (>10 minutes to hours)."
       },
       {
         "letter": "B",
@@ -7369,13 +7369,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Fatty acid β-oxidation",
-        "rationale": "Fatty acid β-oxidation is a slow aerobic pathway that becomes prominent during prolonged exercise (>10 minutes to hours)."
+        "text": "Amino acid oxidation",
+        "rationale": "Amino acid oxidation provides only a small contribution during prolonged exercise, fasting, or starvation."
       },
       {
         "letter": "D",
-        "text": "Amino acid oxidation",
-        "rationale": "Amino acid oxidation provides only a small contribution during prolonged exercise, fasting, or starvation."
+        "text": "ATP-creatine phosphate system",
+        "rationale": "The ATP-CP system dominates high-intensity, short-term exercise during the first 0–10 seconds only."
       }
     ],
     "clinicalPearl": "Intensity-duration rule: 0–10 s = ATP-CP; 10–60 s = Anaerobic glycolysis; >60 s / >10 min = Aerobic (oxidative) metabolism."
@@ -7397,27 +7397,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Ninety minutes into a marathon in Kuala Lumpur, a runner's intramuscular glycogen reserves drop substantially, and working slow-twitch muscles shift progressively from carbohydrate oxidation toward plasma free fatty acids. These free fatty acids and glycerol are liberated by increased lipolysis of triacylglycerol stored in adipose tissue.",
     "question": "The MOST likely hormone rising in the blood to stimulate this adipose lipolysis during prolonged exercise is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
+        "text": "Parathyroid hormone",
+        "rationale": "Parathyroid hormone regulates calcium/phosphate metabolism, not exercise fuel mobilisation."
+      },
+      {
+        "letter": "B",
         "text": "Insulin",
         "rationale": "Insulin is an anabolic resting hormone that inhibits lipolysis and promotes fatty acid uptake into adipose tissue."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Adrenalin",
         "rationale": "During prolonged exercise, rising blood levels of adrenalin (alongside glucagon and cortisol) stimulate lipolysis of adipose triacylglycerol into glycerol and free fatty acids to sustain aerobic ATP production."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Calcitonin",
         "rationale": "Calcitonin regulates serum calcium homeostasis, not adipose lipolysis during exercise."
-      },
-      {
-        "letter": "D",
-        "text": "Parathyroid hormone",
-        "rationale": "Parathyroid hormone regulates calcium/phosphate metabolism, not exercise fuel mobilisation."
       }
     ],
     "clinicalPearl": "As prolonged exercise continues, rising adrenalin drives adipose lipolysis so muscle shifts from glycogen toward free fatty acids."
@@ -7439,27 +7439,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Following a 1-hour training session, an athlete rests and consumes a balanced carbohydrate-and-protein meal. Rising blood glucose stimulates pancreatic secretion of an anabolic hormone that restores depleted muscle and liver glycogen while halting fat breakdown.",
     "question": "The MOST accurate combined metabolic action of insulin during rest is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Stimulating glycogenesis and inhibiting lipolysis",
-        "rationale": "During rest, insulin facilitates glucose transport into most cells, stimulates glycogenesis, inhibits glycogenolysis, increases adipose fatty acid uptake, inhibits lipolysis, and promotes amino acid uptake and protein synthesis."
-      },
-      {
-        "letter": "B",
         "text": "Stimulating glycogenolysis and promoting lipolysis",
         "rationale": "Stimulating hepatic glycogenolysis and promoting lipolysis are catabolic actions of glucagon during exercise, not insulin."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Inhibiting glucose transport and promoting catabolism",
         "rationale": "Insulin facilitates (rather than inhibits) cellular glucose transport and promotes anabolism."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Promoting hepatic protein catabolism and gluconeogenesis",
         "rationale": "Promoting hepatic protein catabolism is an action of glucagon during exercise; insulin stimulates protein synthesis."
+      },
+      {
+        "letter": "D",
+        "text": "Stimulating glycogenesis and inhibiting lipolysis",
+        "rationale": "During rest, insulin facilitates glucose transport into most cells, stimulates glycogenesis, inhibits glycogenolysis, increases adipose fatty acid uptake, inhibits lipolysis, and promotes amino acid uptake and protein synthesis."
       }
     ],
     "clinicalPearl": "Exercise = catabolic hormones (Glucagon, Adrenalin, Cortisol); Rest = anabolic hormone (Insulin: ↑ glycogenesis, ↑ protein synthesis, ↓ lipolysis)."
@@ -7481,27 +7481,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "An endurance runner competes in a 2-hour race under hot and humid midday conditions in Selangor. Whereas moderate prolonged exercise (>10 minutes) in cool conditions normally maintains a stable steady-state oxygen uptake, serial cardiopulmonary measurements during this hot, humid race reveal a different physiological response.",
     "question": "The MOST likely oxygen uptake pattern observed in this runner is:",
-    "correctLetter": "B",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Stable steady-state oxygen uptake",
-        "rationale": "Steady-state oxygen uptake is generally maintained during moderate prolonged exercise (>10 min) in temperate conditions, not in hot/humid heat stress or high intensity."
-      },
-      {
-        "letter": "B",
         "text": "Upward drift in oxygen uptake",
         "rationale": "During prolonged exercise in a hot/humid environment or at high intensity, steady state is NOT achieved, and there is an upward drift in oxygen uptake over time."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Immediate drop to resting VO₂",
         "rationale": "Oxygen uptake does not drop to resting VO₂ while continuing prolonged running."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Complete switch to ATP-CP system",
         "rationale": "The ATP-CP system lasts only 5–10 seconds and cannot sustain a 2-hour race."
+      },
+      {
+        "letter": "D",
+        "text": "Stable steady-state oxygen uptake",
+        "rationale": "Steady-state oxygen uptake is generally maintained during moderate prolonged exercise (>10 min) in temperate conditions, not in hot/humid heat stress or high intensity."
       }
     ],
     "clinicalPearl": "Prolonged exercise (>10 min) normally reaches steady-state O₂ uptake, but hot/humid conditions or high intensity prevent steady state and cause an upward drift in O₂ uptake."
@@ -7523,27 +7523,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A medical student who jogs moderately 4 times per week notices far fewer colds than when he was sedentary. However, when he abruptly ramps up to heavy, exhaustive marathon training, he suffers three consecutive upper respiratory tract infections (URTIs) within two months. Based on the J-shaped exercise-immunity relationship, the MOST accurate impact of heavy exertion on URTI risk compared with a sedentary baseline is:",
     "question": "Select the SINGLE best answer.",
-    "correctLetter": "C",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Reduced by 40 to 50%",
-        "rationale": "A 40–50% reduction in URTI risk is the protective benefit of MODERATE regular exercise, not heavy exertion."
+        "text": "Reduced to near-zero risk",
+        "rationale": "Heavy exertion depresses immunity rather than eliminating infection risk."
       },
       {
         "letter": "B",
-        "text": "Unchanged from sedentary baseline",
-        "rationale": "Heavy exertion significantly elevates URTI risk above the sedentary baseline."
-      },
-      {
-        "letter": "C",
         "text": "Elevated 2 to 6 fold",
         "rationale": "Moderate exercise enhances immunity (40–50% ↓ URTI risk), whereas excessive/heavy exertion acts as a stressor that depresses immunity and elevates URTI risk 2–6 fold above normal sedentary risk."
       },
       {
+        "letter": "C",
+        "text": "Reduced by 40 to 50%",
+        "rationale": "A 40–50% reduction in URTI risk is the protective benefit of MODERATE regular exercise, not heavy exertion."
+      },
+      {
         "letter": "D",
-        "text": "Reduced to near-zero risk",
-        "rationale": "Heavy exertion depresses immunity rather than eliminating infection risk."
+        "text": "Unchanged from sedentary baseline",
+        "rationale": "Heavy exertion significantly elevates URTI risk above the sedentary baseline."
       }
     ],
     "clinicalPearl": "Exercise immunity follows a J-shaped curve: Moderate exercise lowers URTI risk by 40–50%, whereas heavy exertion depresses immunity and raises URTI risk 2–6 fold."
@@ -8454,22 +8454,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During physiological bone remodelling, a multinucleated osteoclast attaches via αvβ3 integrin receptors to form a sealed resorptive microenvironment (Howship's lacuna) at pH 4.5. After H⁺ ions dissolve hydroxyapatite crystals, the osteoclast secretes a major proteolytic enzyme to break down Type I collagen and non-collagenous matrix proteins.",
     "question": "The MOST likely proteolytic enzyme responsible for degrading bone Type I collagen is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Cathepsin K",
-        "rationale": "Cathepsin K is the key proteolytic enzyme secreted by osteoclasts into Howship's lacuna to dissolve Type I collagen and non-collagenous bone matrix proteins (alongside MMPs)."
-      },
-      {
-        "letter": "B",
         "text": "Alkaline phosphatase",
         "rationale": "Alkaline phosphatase is an enzyme associated with osteoblasts and bone mineralisation, not osteoclastic collagen breakdown."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Carbonic anhydrase II",
         "rationale": "Carbonic anhydrase II generates H⁺ and HCO₃⁻ from CO₂ + H₂O inside osteoclasts to acidify the lacuna, rather than directly proteolysing collagen."
+      },
+      {
+        "letter": "C",
+        "text": "Cathepsin K",
+        "rationale": "Cathepsin K is the key proteolytic enzyme secreted by osteoclasts into Howship's lacuna to dissolve Type I collagen and non-collagenous bone matrix proteins (alongside MMPs)."
       },
       {
         "letter": "D",
@@ -8496,27 +8496,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During the five-step bone remodelling cycle, mature osteocytes coordinate the transition between bone resorption and bone formation. When osteoblasts begin secreting new osteoid during the Formation phase, osteocytes downregulate a key inhibitory protein; once repair is complete during the Termination phase, osteocytes re-express this protein to halt further bone formation.",
     "question": "The MOST likely signalling protein secreted by osteocytes is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Sclerostin",
-        "rationale": "Osteocytes secrete sclerostin (and RANKL); reducing sclerostin expression allows osteoblasts to form new bone during the Formation phase, and re-expressing sclerostin halts bone formation during the Termination phase."
-      },
-      {
-        "letter": "B",
-        "text": "Osteoprotegerin",
-        "rationale": "Osteoprotegerin (OPG) is secreted by osteoblasts to inhibit RANKL-mediated osteoclastogenesis, not to terminate osteoblastic bone formation."
-      },
-      {
-        "letter": "C",
         "text": "Osteonectin",
         "rationale": "Osteonectin is a calcium-binding non-collagenous matrix protein, not the osteocyte termination signal."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Calcitonin",
         "rationale": "Calcitonin is a thyroid hormone that inhibits osteoclast resorption and lowers serum calcium."
+      },
+      {
+        "letter": "C",
+        "text": "Osteoprotegerin",
+        "rationale": "Osteoprotegerin (OPG) is secreted by osteoblasts to inhibit RANKL-mediated osteoclastogenesis, not to terminate osteoblastic bone formation."
+      },
+      {
+        "letter": "D",
+        "text": "Sclerostin",
+        "rationale": "Osteocytes secrete sclerostin (and RANKL); reducing sclerostin expression allows osteoblasts to form new bone during the Formation phase, and re-expressing sclerostin halts bone formation during the Termination phase."
       }
     ],
     "clinicalPearl": "In bone remodelling, osteocyte sclerostin acts as the brake on bone formation—downregulated during Formation, upregulated at Termination."
@@ -8538,27 +8538,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 48-year-old woman develops hypocalcaemia following neck surgery, triggering a sharp rise in circulating parathyroid hormone (PTH) to restore serum calcium levels. Although osteoclasts actively resorb bone to release calcium and phosphate into the bloodstream, osteoclasts themselves lack surface PTH receptors.",
     "question": "The MOST accurate mechanism by which PTH activates osteoclasts is:",
-    "correctLetter": "B",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Binding directly to osteoclast RANK",
-        "rationale": "Osteoclasts have no PTH receptors, and PTH does not bind directly to RANK."
-      },
-      {
-        "letter": "B",
         "text": "Increasing osteoblast RANKL and decreasing OPG",
         "rationale": "PTH binds receptors on osteoblasts and osteocytes, increasing RANKL production and decreasing OPG (decoy/competitive inhibitor) expression; RANKL then binds RANK on osteoclast precursors to drive mature osteoclast activation."
       },
       {
+        "letter": "B",
+        "text": "Inhibiting renal calcitriol synthesis",
+        "rationale": "PTH stimulates (rather than inhibits) renal conversion of vitamin D to active calcitriol, which further increases osteoblast RANKL expression."
+      },
+      {
         "letter": "C",
-        "text": "Increasing osteoblast OPG and decreasing RANKL",
-        "rationale": "Increasing OPG and decreasing RANKL would suppress osteoclastogenesis, the opposite of PTH's action."
+        "text": "Binding directly to osteoclast RANK",
+        "rationale": "Osteoclasts have no PTH receptors, and PTH does not bind directly to RANK."
       },
       {
         "letter": "D",
-        "text": "Inhibiting renal calcitriol synthesis",
-        "rationale": "PTH stimulates (rather than inhibits) renal conversion of vitamin D to active calcitriol, which further increases osteoblast RANKL expression."
+        "text": "Increasing osteoblast OPG and decreasing RANKL",
+        "rationale": "Increasing OPG and decreasing RANKL would suppress osteoclastogenesis, the opposite of PTH's action."
       }
     ],
     "clinicalPearl": "Osteoclasts lack PTH receptors—PTH drives bone resorption indirectly by tipping the osteoblast RANKL/OPG ratio upward."
@@ -8580,17 +8580,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Calcium and phosphate metabolism are tightly co-regulated by a hormonal axis involving parathyroid hormone (PTH), vitamin D, and a bone-derived phosphaturic factor. In osteoblasts, vitamin D stimulates the activity of this factor, which then acts on the kidneys to promote urinary excretion of phosphate and regulate body phosphate reservoirs.",
     "question": "The MOST likely factor promoting renal phosphate excretion is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Fibroblast growth factor",
-        "rationale": "Phosphate transporters are regulated by PTH, fibroblast growth factor (FGF), and vitamin D; vitamin D stimulates FGF activity in osteoblasts, and FGF promotes renal excretion of phosphate."
+        "text": "Growth hormone",
+        "rationale": "Growth hormone stimulates bone formation and induces IGF-1 production rather than acting as the phosphaturic regulator."
       },
       {
         "letter": "B",
-        "text": "Growth hormone",
-        "rationale": "Growth hormone stimulates bone formation and induces IGF-1 production rather than acting as the phosphaturic regulator."
+        "text": "Fibroblast growth factor",
+        "rationale": "Phosphate transporters are regulated by PTH, fibroblast growth factor (FGF), and vitamin D; vitamin D stimulates FGF activity in osteoblasts, and FGF promotes renal excretion of phosphate."
       },
       {
         "letter": "C",
@@ -8622,27 +8622,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 64-year-old postmenopausal woman from Shah Alam sustains a vertebral compression fracture after lifting a light grocery bag. Bone densitometry confirms osteoporosis, characterised by low bone mass and deterioration of bone microarchitecture. Loss of ovarian estrogen accelerates bone loss after menopause.",
     "question": "The MOST likely molecular mechanism driving accelerated bone resorption in estrogen deficiency is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Increased RANKL and decreased OPG",
-        "rationale": "Normally sex steroids inhibit bone resorption by inducing osteoclast apoptosis and preventing osteoblast/osteocyte apoptosis; estrogen deficiency upregulates osteoclast progenitors by increasing RANKL expression and decreasing OPG."
-      },
-      {
-        "letter": "B",
-        "text": "Defective Type I collagen cross-linking",
-        "rationale": "Defective Type I collagen synthesis is the cause of osteogenesis imperfecta, not postmenopausal osteoporosis."
-      },
-      {
-        "letter": "C",
         "text": "Impaired renal hydroxylation of vitamin D",
         "rationale": "Impaired vitamin D activation leads to hypocalcaemia and mineralisation defects (rickets/osteomalacia), whereas osteoporosis is primarily a loss of both bone mineral and matrix mass."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Reduced osteocyte sclerostin production",
         "rationale": "Reduced sclerostin would promote bone formation rather than accelerated resorption."
+      },
+      {
+        "letter": "C",
+        "text": "Increased RANKL and decreased OPG",
+        "rationale": "Normally sex steroids inhibit bone resorption by inducing osteoclast apoptosis and preventing osteoblast/osteocyte apoptosis; estrogen deficiency upregulates osteoclast progenitors by increasing RANKL expression and decreasing OPG."
+      },
+      {
+        "letter": "D",
+        "text": "Defective Type I collagen cross-linking",
+        "rationale": "Defective Type I collagen synthesis is the cause of osteogenesis imperfecta, not postmenopausal osteoporosis."
       }
     ],
     "clinicalPearl": "Postmenopausal estrogen loss accelerates osteoporosis by ↑ RANKL and ↓ OPG, boosting pre-osteoclast recruitment and bone resorption."
@@ -8664,12 +8664,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 3-year-old boy with poor dietary intake and minimal sunlight exposure is brought to the paediatric clinic for stunted growth and progressive bowing of both legs. Physical examination reveals a prominent large forehead, odd-shaped ribs, and widened wrists and ankles. Serum studies show hypocalcaemia, hypophosphataemia, and secondary hyperparathyroidism.",
     "question": "The MOST likely diagnosis is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Rickets",
-        "rationale": "Rickets is a childhood bone mineralisation disorder occurring before epiphyseal growth plate closure—most commonly from vitamin D deficiency—producing hypocalcaemia, secondary hyperparathyroidism, weak deformed bones, bow-legs, widened wrists/ankles, and frontal bossing."
+        "text": "Osteogenesis imperfecta",
+        "rationale": "Osteogenesis imperfecta is a hereditary Type I collagen defect presenting with brittle fractures, blue sclerae, and hearing loss rather than vitamin D-deficiency rickets."
       },
       {
         "letter": "B",
@@ -8683,8 +8683,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Osteogenesis imperfecta",
-        "rationale": "Osteogenesis imperfecta is a hereditary Type I collagen defect presenting with brittle fractures, blue sclerae, and hearing loss rather than vitamin D-deficiency rickets."
+        "text": "Rickets",
+        "rationale": "Rickets is a childhood bone mineralisation disorder occurring before epiphyseal growth plate closure—most commonly from vitamin D deficiency—producing hypocalcaemia, secondary hyperparathyroidism, weak deformed bones, bow-legs, widened wrists/ankles, and frontal bossing."
       }
     ],
     "clinicalPearl": "Vitamin D deficiency causes defective matrix mineralisation—presenting as Rickets before epiphyseal closure (bow-legs, wide wrists) and Osteomalacia after closure."
@@ -8748,27 +8748,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Several residents from a community drinking untreated well water with chronically high fluoride concentrations develop yellowish-brown mottled, brittle teeth along with progressive joint stiffness, bone pain, ligament calcification, and osteosclerosis. Excess fluoride alters the crystal lattice of bone and dental enamel.",
     "question": "The MOST likely mineral formed when fluoride replaces hydroxyl ions (OH⁻) in hydroxyapatite is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Calcium fluorapatite",
-        "rationale": "Fluoride substitutes for the hydroxyl ion (OH⁻) of hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂, forming calcium fluorapatite, Ca₁₀(PO₄)₆F₂; while optimal levels prevent caries, chronic excess causes dental fluorosis (yellow-brown mottling/enamel deformation) and crippling skeletal fluorosis (osteosclerosis, ligament calcification, kidney stones)."
-      },
-      {
-        "letter": "B",
-        "text": "Octacalcium phosphate",
-        "rationale": "Octacalcium phosphate (Ca₈H₂(PO₄)₆·5H₂O) is a minor normal bone salt that does not contain fluoride."
-      },
-      {
-        "letter": "C",
         "text": "Calcium carbonate",
         "rationale": "Calcium carbonate (CaCO₃) is a normal minor inorganic bone salt unrelated to fluoride substitution."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "Calcium fluorapatite",
+        "rationale": "Fluoride substitutes for the hydroxyl ion (OH⁻) of hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂, forming calcium fluorapatite, Ca₁₀(PO₄)₆F₂; while optimal levels prevent caries, chronic excess causes dental fluorosis (yellow-brown mottling/enamel deformation) and crippling skeletal fluorosis (osteosclerosis, ligament calcification, kidney stones)."
+      },
+      {
+        "letter": "C",
         "text": "Tricalcium citrate",
         "rationale": "Tricalcium citrate is not a primary bone mineral formed by fluoride substitution."
+      },
+      {
+        "letter": "D",
+        "text": "Octacalcium phosphate",
+        "rationale": "Octacalcium phosphate (Ca₈H₂(PO₄)₆·5H₂O) is a minor normal bone salt that does not contain fluoride."
       }
     ],
     "clinicalPearl": "Fluoride replaces OH⁻ in hydroxyapatite to form calcium fluorapatite—protective in small amounts, but causing dental mottling and skeletal fluorosis in chronic excess."
@@ -8790,12 +8790,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Biochemical analysis of normal knee synovial fluid identifies a high-molecular-weight glycosaminoglycan composed of repeating D-glucuronic acid and N-acetyl-D-glucosamine units. Unlike all other glycosaminoglycans, it contains no sulphate groups and is not covalently attached to a core protein, functioning as a joint lubricant, shock absorber, and facilitator of cell migration during wound healing.",
     "question": "The MOST likely glycosaminoglycan is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Hyaluronic acid",
-        "rationale": "Hyaluronic acid (hyaluronan) is the only non-sulphated GAG and the only GAG not covalently attached to protein; it is abundant in synovial fluid, vitreous humour, umbilical cord, loose connective tissue, and cartilage, acting as a lubricant, shock absorber, and proteoglycan aggregate backbone."
+        "text": "Dermatan sulphate",
+        "rationale": "Dermatan sulphate is sulphated, found mainly in skin, blood vessels, and heart valves, and contains N-acetylgalactosamine."
       },
       {
         "letter": "B",
@@ -8804,13 +8804,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Keratan sulphate",
-        "rationale": "Keratan sulphate is sulphated and contains galactose + N-acetylglucosamine (no uronic acid)."
+        "text": "Hyaluronic acid",
+        "rationale": "Hyaluronic acid (hyaluronan) is the only non-sulphated GAG and the only GAG not covalently attached to protein; it is abundant in synovial fluid, vitreous humour, umbilical cord, loose connective tissue, and cartilage, acting as a lubricant, shock absorber, and proteoglycan aggregate backbone."
       },
       {
         "letter": "D",
-        "text": "Dermatan sulphate",
-        "rationale": "Dermatan sulphate is sulphated, found mainly in skin, blood vessels, and heart valves, and contains N-acetylgalactosamine."
+        "text": "Keratan sulphate",
+        "rationale": "Keratan sulphate is sulphated and contains galactose + N-acetylglucosamine (no uronic acid)."
       }
     ],
     "clinicalPearl": "Hyaluronic acid is the sole non-sulphated GAG and the only GAG not covalently bound to a core protein."
@@ -8832,27 +8832,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "An ophthalmology research study examines the extracellular matrix of the human cornea responsible for maintaining optical clarity. Biochemical assay reveals a sulphated glycosaminoglycan uniquely lacking an acidic uronic acid residue, instead composed of repeating D-galactose and N-acetyl-D-glucosamine disaccharide units.",
     "question": "The MOST likely glycosaminoglycan identified is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Keratan sulphate I",
-        "rationale": "Keratan sulphate is the only GAG without uronic acid (containing galactose + N-acetylglucosamine); Keratan sulphate I (KS I) is located in the cornea where it maintains corneal transparency (whereas KS II occurs in loose connective tissue/cartilage)."
-      },
-      {
-        "letter": "B",
         "text": "Heparan sulphate",
         "rationale": "Heparan sulphate contains uronic acid (iduronic/glucuronic acid) and glucosamine, found in basement membranes and cell surfaces."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Dermatan sulphate",
         "rationale": "Dermatan sulphate contains uronic acid and N-acetylgalactosamine, found predominantly in skin, blood vessels, and heart valves."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Hyaluronic acid",
         "rationale": "Hyaluronic acid is non-sulphated and contains glucuronic acid + N-acetylglucosamine."
+      },
+      {
+        "letter": "D",
+        "text": "Keratan sulphate I",
+        "rationale": "Keratan sulphate is the only GAG without uronic acid (containing galactose + N-acetylglucosamine); Keratan sulphate I (KS I) is located in the cornea where it maintains corneal transparency (whereas KS II occurs in loose connective tissue/cartilage)."
       }
     ],
     "clinicalPearl": "Keratan sulphate = NO uronic acid (uses Galactose instead); KS I maintains corneal transparency."
@@ -8883,18 +8883,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Perlecan",
-        "rationale": "Perlecan is a heparan sulphate proteoglycan located in basal laminae providing structural and filtering functions."
-      },
-      {
-        "letter": "C",
         "text": "Decorin",
         "rationale": "Decorin carries a single chondroitin/dermatan sulphate chain and binds Type I collagen fibrils and TGF-β in connective tissues."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Syndecan-1",
         "rationale": "Syndecan-1 is an integral membrane proteoglycan on epithelial cell surfaces involved in cell adhesion and binding FGF/growth factors."
+      },
+      {
+        "letter": "D",
+        "text": "Perlecan",
+        "rationale": "Perlecan is a heparan sulphate proteoglycan located in basal laminae providing structural and filtering functions."
       }
     ],
     "clinicalPearl": "Aggrecan (CS + KS chains) + Hyaluronic acid backbone + Link proteins = cartilage's hydrated shock-absorbing proteoglycan aggregate."
@@ -8916,27 +8916,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 14-month-old boy presents with coarse facial features, a low nasal bridge, thick large tongue, hirsutism, umbilical hernia, joint stiffness, claw hand deformity, corneal clouding, and developmental delay. Urine screening shows elevated partially degraded heparan sulphate and dermatan sulphate oligosaccharides, and early bone marrow transplantation before 18 months is recommended to prevent early coronary artery ischaemia and death.",
     "question": "The MOST likely deficient lysosomal enzyme is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
+        "text": "Arylsulphatase B",
+        "rationale": "Arylsulphatase B (N-acetylgalactosamine 4-sulphatase) deficiency causes Maroteaux-Lamy syndrome (MPS VI), which accumulates dermatan sulphate (and chondroitin sulphate) rather than heparan sulphate."
+      },
+      {
+        "letter": "B",
         "text": "Alpha-L-iduronidase",
         "rationale": "Hurler syndrome (MPS I H) is an autosomal recessive deficiency of α-L-iduronidase causing accumulation of heparan sulphate and dermatan sulphate, presenting with coarse facies, corneal clouding, claw hand, umbilical hernia, deafness, mental retardation, and coronary deposition; treatable by bone marrow transplantation preferably before age 18 months."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Iduronate sulphatase",
         "rationale": "Iduronate sulphatase deficiency causes Hunter syndrome (MPS II), which is X-linked recessive and lacks corneal clouding."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Beta-glucuronidase",
         "rationale": "β-glucuronidase deficiency causes Sly syndrome (MPS VII)."
-      },
-      {
-        "letter": "D",
-        "text": "Arylsulphatase B",
-        "rationale": "Arylsulphatase B (N-acetylgalactosamine 4-sulphatase) deficiency causes Maroteaux-Lamy syndrome (MPS VI), which accumulates dermatan sulphate (and chondroitin sulphate) rather than heparan sulphate."
       }
     ],
     "clinicalPearl": "Hurler (MPS I) = α-L-iduronidase deficiency + corneal clouding + autosomal recessive; treat early with bone marrow transplant (<18 months)."
@@ -8958,7 +8958,7 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 6-year-old boy with a history of recurrent ear infections, chronic rhinorrhoea, and enlarged tonsils and adenoids (removed at age 5) is evaluated for mild coarse facial features, joint stiffness, and developmental delay. Urine GAG analysis reveals accumulation of dermatan sulphate and heparan sulphate, ophthalmological examination confirms complete absence of corneal clouding, and family history suggests X-linked recessive inheritance.",
     "question": "The MOST likely diagnosis is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
@@ -8967,13 +8967,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
-        "text": "Hunter syndrome",
-        "rationale": "Hunter syndrome (MPS II, iduronate sulphatase / sulpho-iduronide sulphatase deficiency) is uniquely X-linked recessive among the MPS disorders, accumulates dermatan and heparan sulphate, and classically has NO corneal clouding."
+        "text": "Sanfilippo syndrome",
+        "rationale": "Sanfilippo syndrome (MPS III, types A–D) accumulates heparan sulphate alone and causes severe progressive nervous system/behavioural deterioration usually fatal before age 20."
       },
       {
         "letter": "C",
-        "text": "Sanfilippo syndrome",
-        "rationale": "Sanfilippo syndrome (MPS III, types A–D) accumulates heparan sulphate alone and causes severe progressive nervous system/behavioural deterioration usually fatal before age 20."
+        "text": "Hunter syndrome",
+        "rationale": "Hunter syndrome (MPS II, iduronate sulphatase / sulpho-iduronide sulphatase deficiency) is uniquely X-linked recessive among the MPS disorders, accumulates dermatan and heparan sulphate, and classically has NO corneal clouding."
       },
       {
         "letter": "D",
@@ -9000,27 +9000,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 2-year-old child presents with coarse dysmorphic facial features, skeletal abnormalities, restricted joint movement, and severe psychomotor impairment resembling both mucopolysaccharidoses and sphingolipidoses. Laboratory evaluation demonstrates an absence of multiple acid hydrolases inside the patient's lysosomes, yet paradoxically markedly elevated levels of these exact lysosomal enzymes in the patient's plasma and urine.",
     "question": "The MOST likely underlying biochemical defect is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Impaired mannose 6-phosphate targeting",
-        "rationale": "In I-cell disease (mucolipidosis), synthesis of lysosomal enzymes is normal, but failure to phosphorylate mannosyl residues to mannose 6-phosphate in the Golgi prevents binding to mannose 6-phosphate receptors; enzymes are misrouted out of the cell into plasma/urine instead of lysosomes."
-      },
-      {
-        "letter": "B",
-        "text": "Failure of rough ER translation",
-        "rationale": "Rough ER protein synthesis is intact, as proven by the high amounts of lysosomal enzymes circulating in plasma and urine."
-      },
-      {
-        "letter": "C",
         "text": "Deficiency of alpha-mannosidase",
         "rationale": "α-mannosidase deficiency causes α-mannosidosis (an oligosaccharidosis with immune deficiency and mannose-rich urinary oligosaccharides), not generalised misrouting of all lysosomal acid hydrolases into plasma."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Absence of dolichol pyrophosphate",
         "rationale": "Absence of dolichol pyrophosphate would block N-linked oligosaccharide synthesis itself rather than selectively impairing lysosomal mannose 6-phosphate targeting."
+      },
+      {
+        "letter": "C",
+        "text": "Failure of rough ER translation",
+        "rationale": "Rough ER protein synthesis is intact, as proven by the high amounts of lysosomal enzymes circulating in plasma and urine."
+      },
+      {
+        "letter": "D",
+        "text": "Impaired mannose 6-phosphate targeting",
+        "rationale": "In I-cell disease (mucolipidosis), synthesis of lysosomal enzymes is normal, but failure to phosphorylate mannosyl residues to mannose 6-phosphate in the Golgi prevents binding to mannose 6-phosphate receptors; enzymes are misrouted out of the cell into plasma/urine instead of lysosomes."
       }
     ],
     "clinicalPearl": "I-cell disease = intact enzyme synthesis + failed Golgi mannose 6-phosphate targeting → empty lysosomes + high plasma/urine acid hydrolases."
@@ -9051,18 +9051,18 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "B",
+        "text": "Aggrecans",
+        "rationale": "Aggrecan is a cartilage proteoglycan (not a salivary mucin glycoprotein)."
+      },
+      {
+        "letter": "C",
         "text": "Fibronectins",
         "rationale": "Fibronectins are disulphide-linked two-chain ECM/plasma glycoproteins that bridge cells to ECM, align the cytoskeleton, bind fibrin in clotting, and guide immune cells in wound healing."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Laminins",
         "rationale": "Laminins are cross-shaped three-chain basal lamina glycoproteins that bind Type IV collagen and cell-surface receptors."
-      },
-      {
-        "letter": "D",
-        "text": "Aggrecans",
-        "rationale": "Aggrecan is a cartilage proteoglycan (not a salivary mucin glycoprotein)."
       }
     ],
     "clinicalPearl": "Mucins carry dense O-linked glycans ending in anionic sialate, providing epithelial lubrication, acid protection, and decoy binding against bacterial adhesins."
@@ -10025,17 +10025,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A Year 2 MBBS student programs a thermocycler for a standard 30-cycle PCR assay to amplify a 1.2 kb target gene from human genomic DNA. The first step of each cycle heats the reaction tubes to 94–96°C for 15 seconds before cooling to ~60°C.",
     "question": "The MOST likely purpose of this 94–96°C step is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Denaturation of template DNA",
-        "rationale": "Heating to 94–96°C breaks hydrogen bonds between complementary base pairs, separating double-stranded template DNA into single strands (denaturation)."
+        "text": "Annealing of oligonucleotide primers",
+        "rationale": "Primer annealing occurs at a lower temperature (37–65°C, typically ~60°C for 1 min)."
       },
       {
         "letter": "B",
-        "text": "Annealing of oligonucleotide primers",
-        "rationale": "Primer annealing occurs at a lower temperature (37–65°C, typically ~60°C for 1 min)."
+        "text": "Denaturation of template DNA",
+        "rationale": "Heating to 94–96°C breaks hydrogen bonds between complementary base pairs, separating double-stranded template DNA into single strands (denaturation)."
       },
       {
         "letter": "C",
@@ -10067,27 +10067,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "During a molecular medicine practical at UiTM Sungai Buloh, a student prepares a 25 µL PCR cocktail containing sterile water, dNTPs, forward and reverse primers, Taq DNA polymerase, and genomic DNA template, but inadvertently omits the 10× PCR buffer containing MgCl₂. After 35 cycles, gel electrophoresis shows no amplified band despite intact template DNA.",
     "question": "The MOST likely function of magnesium ions (Mg²⁺) in this reaction is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Building block for new DNA",
-        "rationale": "Deoxynucleotide triphosphates (dNTPs: dATP, dTTP, dGTP, dCTP) serve as the nucleotide building blocks for new DNA strands."
-      },
-      {
-        "letter": "B",
-        "text": "Cofactor for Taq polymerase",
-        "rationale": "Divalent cations (Mg²⁺ or Mn²⁺) in the PCR buffer (final 1.5 mM MgCl₂) act as essential cofactors for Taq DNA polymerase while the buffer maintains optimal pH (8.3) and ionic strength."
-      },
-      {
-        "letter": "C",
         "text": "Primer binding sequence template",
         "rationale": "The extracted DNA template provides the target sequence to which primers anneal."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Fluorescent DNA intercalating dye",
         "rationale": "Ethidium bromide, SYBR Green, and Fast Blast are fluorescent intercalating dyes used for post-electrophoresis visualisation, not Mg²⁺."
+      },
+      {
+        "letter": "C",
+        "text": "Cofactor for Taq polymerase",
+        "rationale": "Divalent cations (Mg²⁺ or Mn²⁺) in the PCR buffer (final 1.5 mM MgCl₂) act as essential cofactors for Taq DNA polymerase while the buffer maintains optimal pH (8.3) and ionic strength."
+      },
+      {
+        "letter": "D",
+        "text": "Building block for new DNA",
+        "rationale": "Deoxynucleotide triphosphates (dNTPs: dATP, dTTP, dGTP, dCTP) serve as the nucleotide building blocks for new DNA strands."
       }
     ],
     "clinicalPearl": "Without divalent cation cofactors (Mg²⁺/Mn²⁺) from the PCR buffer, Taq DNA polymerase is catalytically inactive."
@@ -10109,17 +10109,17 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A hospital molecular laboratory runs a conventional PCR assay to confirm dengue infection in a febrile patient from Shah Alam. Agarose gel visualisation under UV light shows an expected target band in the positive control lane, the patient sample lane, and the negative control (no template) lane.",
     "question": "The MOST likely explanation for the band in the negative control lane is:",
-    "correctLetter": "B",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Presence of PCR inhibitors",
-        "rationale": "PCR inhibitors (e.g., EDTA, phenol, detergents) suppress amplification and cause false-negative results, not a band in a no-template control."
+        "text": "Suboptimal extension temperature",
+        "rationale": "Suboptimal extension temperature reduces yield or causes failed amplification rather than generating a target band without template."
       },
       {
         "letter": "B",
-        "text": "Cross-contamination of reaction mixture",
-        "rationale": "A negative control contains all reagents except DNA template and must show no band; any band present indicates cross-contamination of the reagents or workspace with foreign DNA or amplicons."
+        "text": "Presence of PCR inhibitors",
+        "rationale": "PCR inhibitors (e.g., EDTA, phenol, detergents) suppress amplification and cause false-negative results, not a band in a no-template control."
       },
       {
         "letter": "C",
@@ -10128,8 +10128,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Suboptimal extension temperature",
-        "rationale": "Suboptimal extension temperature reduces yield or causes failed amplification rather than generating a target band without template."
+        "text": "Cross-contamination of reaction mixture",
+        "rationale": "A negative control contains all reagents except DNA template and must show no band; any band present indicates cross-contamination of the reagents or workspace with foreign DNA or amplicons."
       }
     ],
     "clinicalPearl": "A band in the negative (no-template) control invalidates the PCR run due to cross-contamination."
@@ -10193,27 +10193,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "Following multiplex PCR, a sample containing two amplified DNA products measuring 250 bp and 700 bp is mixed with loading dye and loaded into an agarose gel submerged in TBE buffer. Electric current is applied, and the gel is later stained with ethidium bromide and viewed on a UV transilluminator.",
     "question": "The MOST accurate description of how these two PCR products migrate is:",
-    "correctLetter": "A",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "250 bp migrates faster toward anode",
-        "rationale": "DNA carries a uniform negative charge from its phosphate backbone and migrates toward the positive anode (+ve); smaller fragments (250 bp) move through gel pores faster than larger fragments (700 bp)."
-      },
-      {
-        "letter": "B",
-        "text": "700 bp migrates faster toward anode",
-        "rationale": "Larger DNA fragments (700 bp) experience greater resistance in the gel matrix and migrate slower, staying closer to the wells."
-      },
-      {
-        "letter": "C",
         "text": "250 bp migrates faster toward cathode",
         "rationale": "Negatively charged DNA is repelled by the negative cathode (−ve) and moves toward the anode (+ve)."
       },
       {
-        "letter": "D",
+        "letter": "B",
+        "text": "250 bp migrates faster toward anode",
+        "rationale": "DNA carries a uniform negative charge from its phosphate backbone and migrates toward the positive anode (+ve); smaller fragments (250 bp) move through gel pores faster than larger fragments (700 bp)."
+      },
+      {
+        "letter": "C",
         "text": "700 bp migrates faster toward cathode",
         "rationale": "Larger fragments migrate slower and move toward the anode (+ve), not the cathode (−ve)."
+      },
+      {
+        "letter": "D",
+        "text": "700 bp migrates faster toward anode",
+        "rationale": "Larger DNA fragments (700 bp) experience greater resistance in the gel matrix and migrate slower, staying closer to the wells."
       }
     ],
     "clinicalPearl": "DNA runs \"to the red\" (positively charged anode), with shorter base-pair fragments travelling farthest and fastest."
@@ -10235,27 +10235,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A clinical genetics researcher needs to separate two closely sized PCR fragments measuring 180 bp and 195 bp for mutation screening. Routine 1.5% agarose gel electrophoresis cannot clearly resolve the two bands because of its relatively low resolving power for very small fragments (<500 bp).",
     "question": "The BEST gel medium to separate these DNA fragments is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
+        "text": "TAE buffer alone",
+        "rationale": "TAE (Tris, acetic acid, EDTA) is an electrophoresis running buffer that conducts current and maintains pH, not a separation gel matrix."
+      },
+      {
+        "letter": "B",
         "text": "Agarose gel",
         "rationale": "Agarose gels separate a wide size range (~200–50,000 bp) but have relatively low resolving power for small fragments <500 bp."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "Polyacrylamide gel",
         "rationale": "Polyacrylamide gel has smaller pore sizes and higher resolving power, making it the preferred matrix for separating DNA fragments smaller than ~500 bp."
       },
       {
-        "letter": "C",
+        "letter": "D",
         "text": "Nitrocellulose membrane",
         "rationale": "Nitrocellulose/nylon membranes are used for blotting transfer (e.g., Southern blot), not electrophoretic size separation."
-      },
-      {
-        "letter": "D",
-        "text": "TAE buffer alone",
-        "rationale": "TAE (Tris, acetic acid, EDTA) is an electrophoresis running buffer that conducts current and maintains pH, not a separation gel matrix."
       }
     ],
     "clinicalPearl": "Use agarose gel for wide-range separation (200–50,000 bp) and polyacrylamide gel for high-resolution separation of small fragments (<500 bp)."
@@ -10277,7 +10277,7 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 32-year-old woman presents with acute fever and respiratory symptoms suspected to be caused by an RNA virus. Because conventional Taq DNA polymerase cannot use RNA directly as a template for DNA amplification, the microbiology laboratory first incubates the extracted viral RNA with reverse transcriptase, primers, and dNTPs to generate complementary DNA (cDNA) before cycling.",
     "question": "The BEST term for this PCR method is:",
-    "correctLetter": "C",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
@@ -10291,13 +10291,13 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "C",
-        "text": "Reverse transcription PCR",
-        "rationale": "Reverse transcription PCR (RT-PCR) converts RNA into cDNA using the viral enzyme reverse transcriptase (forming an RNA-DNA hybrid, degrading RNA, then performing standard PCR)."
+        "text": "Single cell PCR",
+        "rationale": "Single cell PCR amplifies total DNA from a single isolated cell to study cell-specific disease mechanisms."
       },
       {
         "letter": "D",
-        "text": "Single cell PCR",
-        "rationale": "Single cell PCR amplifies total DNA from a single isolated cell to study cell-specific disease mechanisms."
+        "text": "Reverse transcription PCR",
+        "rationale": "Reverse transcription PCR (RT-PCR) converts RNA into cDNA using the viral enzyme reverse transcriptase (forming an RNA-DNA hybrid, degrading RNA, then performing standard PCR)."
       }
     ],
     "clinicalPearl": "Whenever the starting nucleic acid is RNA, Reverse Transcription PCR (RT-PCR) is required to synthesise cDNA first."
@@ -10319,27 +10319,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A diagnostic laboratory is attempting to detect trace amounts of an infectious pathogen's DNA in a cerebrospinal fluid sample, where conventional single-round PCR produces weak yield and multiple nonspecific background bands. To markedly improve both sensitivity and specificity, the lab performs a first PCR round using an external (outer) primer pair, then transfers the first amplicon into a second PCR round using an internal (inner) primer pair targeting a sequence within the first product.",
     "question": "The MOST likely PCR variant being used is:",
-    "correctLetter": "B",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Multiplex PCR",
-        "rationale": "Multiplex PCR uses multiple primer pairs simultaneously in a single reaction tube to amplify several different targets at once, not two sequential outer-then-inner rounds."
-      },
-      {
-        "letter": "B",
         "text": "Nested PCR",
         "rationale": "Nested PCR uses two sets of primer pairs across two sequential rounds (first outer primers, then inner primers amplifying within the first amplicon) to maximise sensitivity and specificity."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Real-time PCR",
         "rationale": "Real-time PCR (qPCR) quantifies DNA accumulation cycle-by-cycle using fluorescent dyes or probes."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Allele-specific PCR",
         "rationale": "Allele-specific PCR differentiates wild-type and mutant alleles at a specific SNP/point mutation site."
+      },
+      {
+        "letter": "D",
+        "text": "Multiplex PCR",
+        "rationale": "Multiplex PCR uses multiple primer pairs simultaneously in a single reaction tube to amplify several different targets at once, not two sequential outer-then-inner rounds."
       }
     ],
     "clinicalPearl": "Nested PCR = two sequential rounds (outer primers → inner primers) to boost both sensitivity and specificity."
@@ -10361,27 +10361,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "An infectious disease specialist monitors treatment response in a patient living with Human Immunodeficiency Virus (HIV) by requesting quantitative measurement of circulating HIV gene copies. The molecular laboratory uses target-specific TaqMan fluorogenic probes to monitor fluorescent signal accumulation cycle-by-cycle during the exponential phase, requiring no post-PCR agarose gel electrophoresis.",
     "question": "The BEST term for this PCR method is:",
-    "correctLetter": "C",
+    "correctLetter": "B",
     "options": [
       {
         "letter": "A",
-        "text": "Conventional endpoint PCR",
-        "rationale": "Conventional endpoint PCR only provides qualitative/semi-quantitative detection at the end of cycling and requires agarose gel electrophoresis."
+        "text": "Allele-specific PCR",
+        "rationale": "Allele-specific PCR qualitatively genotypes point mutations or SNPs using wild-type and mutant primers."
       },
       {
         "letter": "B",
-        "text": "Nested PCR",
-        "rationale": "Nested PCR performs two sequential rounds of amplification to increase sensitivity and specificity, not real-time fluorescence quantification."
-      },
-      {
-        "letter": "C",
         "text": "Real-time quantitative PCR",
         "rationale": "Real-time PCR (qPCR) amplifies and simultaneously quantifies target DNA in real time during the exponential phase using fluorescent reporters (TaqMan fluorogenic probes or SYBR Green I dye), eliminating the need for agarose gels."
       },
       {
+        "letter": "C",
+        "text": "Conventional endpoint PCR",
+        "rationale": "Conventional endpoint PCR only provides qualitative/semi-quantitative detection at the end of cycling and requires agarose gel electrophoresis."
+      },
+      {
         "letter": "D",
-        "text": "Allele-specific PCR",
-        "rationale": "Allele-specific PCR qualitatively genotypes point mutations or SNPs using wild-type and mutant primers."
+        "text": "Nested PCR",
+        "rationale": "Nested PCR performs two sequential rounds of amplification to increase sensitivity and specificity, not real-time fluorescence quantification."
       }
     ],
     "clinicalPearl": "Real-time PCR (qPCR) measures fluorescence during the exponential phase (via TaqMan probes or SYBR Green I) for precise quantification with no agarose gel required."
@@ -10403,22 +10403,22 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A clinical genetics unit screens a family with an autosomal recessive point mutation by running a single PCR assay containing both wild-type allele-specific primers and mutant allele-specific primers alongside outer primers. Gel banding patterns clearly distinguish homozygous wild-type, heterozygous carrier, and homozygous mutant individuals directly from genomic DNA.",
     "question": "The MOST likely PCR method employed is:",
-    "correctLetter": "A",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Allele-specific PCR",
-        "rationale": "Allele-specific PCR uses primers that selectively recognise either the wild-type (normal) or mutant allele, enabling direct detection of point mutations and effective SNP genotyping."
-      },
-      {
-        "letter": "B",
         "text": "Single cell PCR",
         "rationale": "Single cell PCR amplifies total DNA from a single isolated cell rather than specifically genotyping wild-type versus mutant alleles."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Reverse transcription PCR",
         "rationale": "Reverse transcription PCR converts RNA into cDNA using reverse transcriptase prior to amplification."
+      },
+      {
+        "letter": "C",
+        "text": "Allele-specific PCR",
+        "rationale": "Allele-specific PCR uses primers that selectively recognise either the wild-type (normal) or mutant allele, enabling direct detection of point mutations and effective SNP genotyping."
       },
       {
         "letter": "D",
@@ -10445,27 +10445,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A biomedical researcher prepares a recombinant plasmid by digesting both a target human gene fragment and plasmid vector pBR322 with the restriction endonuclease EcoRI. EcoRI recognises the palindromic sequence 5′-GAATTC-3′ and makes staggered cuts between G and A on opposite strands, leaving short overhanging single-stranded termini that base-pair easily before T4 DNA ligase seals the nicks.",
     "question": "The MOST accurate term for these overhanging termini is:",
-    "correctLetter": "B",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Blunt ends",
-        "rationale": "Blunt ends are flush, non-overhanging cuts produced by straight-cutting restriction enzymes such as BalI (TGG|CCA), not staggered cuts by EcoRI."
-      },
-      {
-        "letter": "B",
-        "text": "Sticky ends",
-        "rationale": "Staggered cleavage of a palindromic recognition site by restriction enzymes such as EcoRI or PstI produces complementary single-stranded overhangs known as sticky ends."
-      },
-      {
-        "letter": "C",
         "text": "Poly-A tails",
         "rationale": "Poly-A tails are stretches of adenine nucleotides at the 3′ end of mature eukaryotic mRNA (targeted by oligo-dT during cDNA synthesis), not restriction enzyme cuts."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Promoter sites",
         "rationale": "Promoter sites are regulatory DNA sequences that initiate transcription, not restriction cleavage termini."
+      },
+      {
+        "letter": "C",
+        "text": "Blunt ends",
+        "rationale": "Blunt ends are flush, non-overhanging cuts produced by straight-cutting restriction enzymes such as BalI (TGG|CCA), not staggered cuts by EcoRI."
+      },
+      {
+        "letter": "D",
+        "text": "Sticky ends",
+        "rationale": "Staggered cleavage of a palindromic recognition site by restriction enzymes such as EcoRI or PstI produces complementary single-stranded overhangs known as sticky ends."
       }
     ],
     "clinicalPearl": "Restriction endonucleases cut palindromic sites to yield either staggered sticky ends (EcoRI, PstI) or flush blunt ends (BalI)."
@@ -10487,27 +10487,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A molecular biologist wishes to clone the expressed coding sequence of a human hormone from mature single-stranded mRNA extracted from endocrine cells. The mRNA is incubated with oligo-dT primer, reverse transcriptase, and dNTPs to synthesise the first strand, treated with alkali to hydrolyse the mRNA, converted into a second strand by DNA polymerase, digested with S1 nuclease, and fitted with synthetic EcoRI linkers prior to vector ligation.",
     "question": "The MOST likely nucleic acid molecule generated for cloning is:",
-    "correctLetter": "B",
+    "correctLetter": "A",
     "options": [
       {
         "letter": "A",
-        "text": "Genomic DNA library",
-        "rationale": "A genomic DNA library is constructed directly from total cellular genomic DNA cut by restriction enzymes, not from mature mRNA via reverse transcriptase."
-      },
-      {
-        "letter": "B",
         "text": "Double-stranded cDNA",
         "rationale": "Cloning RNA requires converting single-stranded mature mRNA in vitro into double-stranded complementary DNA (cDNA) using oligo-dT, reverse transcriptase, alkali hydrolysis, DNA polymerase, S1 nuclease, and EcoRI linkers."
       },
       {
+        "letter": "B",
+        "text": "Chromosomal DNA ladder",
+        "rationale": "A DNA ladder is a standard size-reference marker used in gel electrophoresis."
+      },
+      {
         "letter": "C",
-        "text": "Dideoxynucleotide chain",
-        "rationale": "Dideoxynucleotide chains are terminated DNA strands produced during Sanger sequencing, not molecules cloned from mRNA."
+        "text": "Genomic DNA library",
+        "rationale": "A genomic DNA library is constructed directly from total cellular genomic DNA cut by restriction enzymes, not from mature mRNA via reverse transcriptase."
       },
       {
         "letter": "D",
-        "text": "Chromosomal DNA ladder",
-        "rationale": "A DNA ladder is a standard size-reference marker used in gel electrophoresis."
+        "text": "Dideoxynucleotide chain",
+        "rationale": "Dideoxynucleotide chains are terminated DNA strands produced during Sanger sequencing, not molecules cloned from mRNA."
       }
     ],
     "clinicalPearl": "To clone RNA, mature mRNA must first be converted in vitro into double-stranded cDNA using reverse transcriptase and DNA polymerase."
@@ -10571,27 +10571,27 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "A 24-year-old patient undergoes targeted automated Sanger sequencing for a suspected monogenic disorder. Inspection of the laser-read fluorescence chromatogram at nucleotide position 110 reveals two overlapping coloured peaks of equal height representing both T and C, while the printed sequence flags that position as \"N\" compared with the wild-type T allele.",
     "question": "The MOST likely genotype of the patient at this locus is:",
-    "correctLetter": "B",
+    "correctLetter": "C",
     "options": [
       {
         "letter": "A",
-        "text": "Homozygous wild-type allele",
-        "rationale": "A homozygous wild-type locus displays a single clean peak corresponding only to the normal base (T)."
-      },
-      {
-        "letter": "B",
-        "text": "Heterozygous point mutation",
-        "rationale": "Two overlapping fluorescence peaks (T and C, denoted as \"N\") at the same nucleotide position indicate the presence of one wild-type allele and one mutant allele, confirming a heterozygous point mutation."
-      },
-      {
-        "letter": "C",
         "text": "Homozygous point mutation",
         "rationale": "A homozygous point mutation displays a single clean peak representing only the mutant base (e.g., C alone) with no wild-type peak."
       },
       {
-        "letter": "D",
+        "letter": "B",
         "text": "Complete gene deletion",
         "rationale": "A complete gene deletion would fail to amplify the deleted locus rather than producing two overlapping base peaks."
+      },
+      {
+        "letter": "C",
+        "text": "Heterozygous point mutation",
+        "rationale": "Two overlapping fluorescence peaks (T and C, denoted as \"N\") at the same nucleotide position indicate the presence of one wild-type allele and one mutant allele, confirming a heterozygous point mutation."
+      },
+      {
+        "letter": "D",
+        "text": "Homozygous wild-type allele",
+        "rationale": "A homozygous wild-type locus displays a single clean peak corresponding only to the normal base (T)."
       }
     ],
     "clinicalPearl": "Two overlapping peaks (\"N\") at one base position on an automated Sanger chromatogram signify a heterozygous point mutation."
@@ -10613,12 +10613,12 @@ const MSK_SEEDS: StudyCard[] = [
     "weak": false,
     "vignette": "To manufacture recombinant human insulin commercially, separate plasmid vectors carrying the genes encoding insulin Chain A and Chain B (each fused to β-galactosidase) are transformed into Escherichia coli host cells. After transformation, the mixture contains untransformed bacteria, bacteria with self-ligated vectors, and bacteria carrying the recombinant plasmids.",
     "question": "The MOST likely method used first to eliminate untransformed bacteria that lack any plasmid is:",
-    "correctLetter": "A",
+    "correctLetter": "D",
     "options": [
       {
         "letter": "A",
-        "text": "Culture on antibiotic agar plate",
-        "rationale": "Plasmid vectors carry a selectable marker (typically an antibiotic resistance gene); plating transformed E. coli on agar containing the corresponding antibiotic kills bacteria without a plasmid while allowing plasmid-bearing colonies to grow."
+        "text": "Staining with SYBR Green dye",
+        "rationale": "SYBR Green dye is used for DNA visualisation in agarose gels or real-time PCR, not for selecting transformed E. coli colonies."
       },
       {
         "letter": "B",
@@ -10632,8 +10632,8 @@ const MSK_SEEDS: StudyCard[] = [
       },
       {
         "letter": "D",
-        "text": "Staining with SYBR Green dye",
-        "rationale": "SYBR Green dye is used for DNA visualisation in agarose gels or real-time PCR, not for selecting transformed E. coli colonies."
+        "text": "Culture on antibiotic agar plate",
+        "rationale": "Plasmid vectors carry a selectable marker (typically an antibiotic resistance gene); plating transformed E. coli on agar containing the corresponding antibiotic kills bacteria without a plasmid while allowing plasmid-bearing colonies to grow."
       }
     ],
     "clinicalPearl": "Antibiotic resistance genes on plasmid vectors enable straightforward selection of transformed bacterial colonies on antibiotic agar plates."
