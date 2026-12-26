@@ -1,7 +1,7 @@
 import type { StudyCard } from '../../types/medchamp';
 
-// Built-in MSK seed bank imported from 8 UiTM MBBS Google Docs (ANA L1–L12, BMM L1–L3, MMP L4–L5).
-// Total: 200 curated questions (40 MTF A–E, 120 SBAQ A–D evenly balanced, 40 SEQ/PBQ mark-by-mark rubrics).
+// Built-in MSK seed bank imported from 12 UiTM MBBS Google Docs (ANA L1–L12, BMM L1–L3, MMP L4–L8, PAT L1–L7).
+// Total: 300 curated questions (60 MTF A–E, 180 SBAQ A–D evenly balanced, 60 SEQ/PBQ mark-by-mark rubrics).
 const MSK_SEEDS: StudyCard[] = [
   {
     "id": "msk_ana_l1_3_mtf_1",
@@ -11309,6 +11309,6041 @@ const MSK_SEEDS: StudyCard[] = [
           "genetically",
           "engineered",
           "carry"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "Genetic Mutations & Molecular Detection Techniques (L6)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding gene mutations and molecular detection methods:",
+    "statements": [
+      {
+        "id": "msk_mmp_l6_8_mtf_1_a",
+        "label": "A",
+        "text": "A transition point mutation replaces a purine with a pyrimidine, whereas a transversion replaces a purine with another purine.",
+        "isTrue": false,
+        "trapWord": "transition ... purine with a pyrimidine",
+        "rationale": ", \"transversion ... purine with another purine\". The definitions are reversed: transition replaces the same group (purine → purine), whereas transversion replaces different groups (purine → pyrimidine)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_1_b",
+        "label": "B",
+        "text": "Silent (synonymous) mutations do not alter the amino acid sequence but can still be pathogenic by affecting transcription, splicing, or mRNA transport.",
+        "isTrue": true,
+        "rationale": "Silent mutations can still cause genetic disease (e.g., cystic fibrosis, β-thalassaemia, Tay-Sachs, PKU) by disrupting transcription, splicing, mRNA transport, or translation."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_1_c",
+        "label": "C",
+        "text": "Multiplex ligation-dependent probe amplification (MLPA) is a screening method used to detect copy number variations and whole-exon deletions or duplications (≥1 kb).",
+        "isTrue": true,
+        "rationale": "MLPA screens up to 40 targets at low cost for known and unknown CNVs and whole-exon deletions/duplications (~1 kb or larger)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_1_d",
+        "label": "D",
+        "text": "Allele-specific PCR (AS-PCR / ARMS) requires no prior knowledge of the DNA sequence and is primarily used to discover unknown novel mutations.",
+        "isTrue": false,
+        "trapWord": "no prior knowledge",
+        "rationale": ", \"unknown novel mutations\". AS-PCR (ARMS) requires prior knowledge of the DNA sequence and detects known SNPs/point mutations (e.g., cystic fibrosis, familial breast cancer)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_1_e",
+        "label": "E",
+        "text": "Unlike Sanger sequencing which sequences a single DNA fragment at a time, next-generation sequencing (NGS) is massively parallel and sequences millions of fragments simultaneously.",
+        "isTrue": true,
+        "rationale": "Both Sanger and NGS use fluorescently labelled nucleotides, but NGS performs massively parallel high-throughput sequencing of millions of fragments simultaneously."
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "Molecular Diagnosis of Monogenic Disorders (L6)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding monogenic disorders and their molecular basis:",
+    "statements": [
+      {
+        "id": "msk_mmp_l6_8_mtf_2_a",
+        "label": "A",
+        "text": "Sickle cell anaemia is an autosomal recessive disorder caused by a missense mutation in the HBB gene (Glu → Val) detectable by PCR–restriction enzyme (MstII) analysis.",
+        "isTrue": true,
+        "rationale": "In sickle cell anaemia, a missense mutation in HBB converts GAG (Glu) → GUG (Val), inherited in an autosomal recessive pattern and diagnosed by PCR-RE (MstII), AS-PCR, or sequencing."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_2_b",
+        "label": "B",
+        "text": "Spinal muscular atrophy (SMA) is caused by deletion of exon 7 of the SMN1 gene, and the presence of three or more copies of SMN2 results in a milder phenotype.",
+        "isTrue": true,
+        "rationale": "Autosomal recessive SMA results from loss of SMN1 (exon 7 deletion); ≥3 copies of the paralogous SMN2 gene ameliorate clinical severity."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_2_c",
+        "label": "C",
+        "text": "Routine Sanger sequencing is the preferred first-line test for Duchenne muscular dystrophy because single-nucleotide variants account for 70% of cases.",
+        "isTrue": false,
+        "trapWord": "Routine Sanger sequencing",
+        "rationale": ", \"single-nucleotide variants account for 70%\". Exon deletions account for 70% of DMD pathogenic variants (duplications 5–10%), so MLPA or CMA deletion–duplication analysis is used; sequencing is not routine because of the huge size of the 79-exon DMD gene."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_2_d",
+        "label": "D",
+        "text": "Full mutation in Fragile X syndrome involves >200 CGG repeats with promoter hypermethylation of the FMR1 gene, inhibiting FMRP protein expression.",
+        "isTrue": true,
+        "rationale": "Expansion >200 CGG repeats triggers hypermethylation of the FMR1 promoter, silencing transcription and causing loss of FMRP protein (Fragile X syndrome)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_2_e",
+        "label": "E",
+        "text": "Congenital myotonic dystrophy is caused by a CTG trinucleotide repeat expansion in the 3'-untranslated region of the DMPK gene.",
+        "isTrue": true,
+        "rationale": "Congenital myotonic dystrophy results from CTG repeat expansion in the 3'-UTR of the DMPK gene."
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "Chromosome Structure & Numerical Abnormalities (L7)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding chromosome karyotyping and numerical chromosomal disorders:",
+    "statements": [
+      {
+        "id": "msk_mmp_l6_8_mtf_3_a",
+        "label": "A",
+        "text": "Karyotyping examines chromosomes fixed at mitotic metaphase, where chromatin is maximally condensed, using banding techniques to identify individual chromosomes.",
+        "isTrue": true,
+        "rationale": "Metaphase chromosomes are replicated and highly condensed; banding techniques distinguish chromosomes of similar size and centromere position (arranged in groups A–G)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_3_b",
+        "label": "B",
+        "text": "Meiotic nondisjunction occurs more frequently during spermatogenesis than oogenesis.",
+        "isTrue": false,
+        "trapWord": "spermatogenesis than oogenesis",
+        "rationale": "Nondisjunction is more frequent during oogenesis than spermatogenesis (and increases with advancing maternal age)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_3_c",
+        "label": "C",
+        "text": "Approximately 95% of Down syndrome cases arise from meiotic nondisjunction (predominantly maternal meiosis I), ~4% from Robertsonian translocation t(14;21), and ~2% from mosaicism.",
+        "isTrue": true,
+        "rationale": "95% of Down syndrome is simple trisomy 21 (maternal MI nondisjunction predominating), ~4% is unbalanced Robertsonian t(14;21), and ~2% is mosaicism."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_3_d",
+        "label": "D",
+        "text": "Balanced Robertsonian translocation t(14;21) carriers have 45 chromosomes and a normal phenotype, but carry an increased risk of having offspring with Down syndrome.",
+        "isTrue": true,
+        "rationale": "Fusion of the long arms of 14 and 21 (with loss of non-essential short arms) leaves 45 chromosomes and two functional copies of chromosome 21 (normal phenotype), but elevates recurrence risk."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_3_e",
+        "label": "E",
+        "text": "Turner syndrome (45,XO) presents in males with tall stature, gynaecomastia, and small testes.",
+        "isTrue": false,
+        "trapWord": "males",
+        "rationale": ", \"tall stature, gynaecomastia, and small testes\". That describes Klinefelter syndrome (47,XXY); Turner syndrome (45,XO) affects females (short stature, webbed neck, streak ovaries, coarctation of aorta)."
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "Structural Chromosomal Abnormalities & Microdeletions (L7)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding structural chromosomal rearrangements and microdeletion syndromes:",
+    "statements": [
+      {
+        "id": "msk_mmp_l6_8_mtf_4_a",
+        "label": "A",
+        "text": "Pericentric inversions involve two breakpoints that include the centromere, whereas paracentric inversions do not involve the centromere.",
+        "isTrue": true,
+        "rationale": "Both inversions involve 2 breakpoints on 1 chromosome with 180° flipping; pericentric includes the centromere, paracentric excludes it."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_4_b",
+        "label": "B",
+        "text": "An isochromosome is a mirror-image abnormal chromosome composed of two copies of one arm (p or q) with deletion of the opposite arm.",
+        "isTrue": true,
+        "rationale": "Isochromosomes (e.g., isochromosome X, or acrocentric 13/14) duplicate one arm and delete the other, creating an unbalanced rearrangement."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_4_c",
+        "label": "C",
+        "text": "Conventional karyotyping is the standard diagnostic technique for microdeletion syndromes (<5 Mb) such as Cri-du-chat (5p−) and DiGeorge syndrome (22q11.2).",
+        "isTrue": false,
+        "trapWord": "Conventional karyotyping",
+        "rationale": "Microdeletions (<5 Mb) are undetectable on conventional karyotyping; FISH (Fluorescence In Situ Hybridization) is the standard diagnostic test."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_4_d",
+        "label": "D",
+        "text": "Both Prader-Willi syndrome and Angelman syndrome involve chromosome 15q11–q13, with Prader-Willi resulting from loss of the paternal copy and Angelman from loss of the maternal copy or UBE3A mutation.",
+        "isTrue": true,
+        "rationale": "Genomic imprinting on 15q11–q13: paternal loss/UPD causes Prader-Willi (developmental delay, excessive weight gain), whereas maternal loss/UBE3A mutation/UPD causes Angelman (severe intellectual disability, happy demeanour, epilepsy, non-verbal)."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_4_e",
+        "label": "E",
+        "text": "The Philadelphia chromosome in 95% of chronic myeloid leukaemia (CML) patients is a t(9;22) translocation fusing BCR and ABL, whereas Burkitt lymphoma involves t(8;14) relocating c-myc.",
+        "isTrue": true,
+        "rationale": "t(9;22) forms BCR-ABL (Philadelphia chromosome in 95% of CML), and t(8;14) moves c-myc near antibody heavy-chain enhancers in Burkitt lymphoma."
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "Inheritance Patterns, Hardy-Weinberg & Genetic Variation (L8)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding inheritance patterns, population genetics, and human genomic variation:",
+    "statements": [
+      {
+        "id": "msk_mmp_l6_8_mtf_5_a",
+        "label": "A",
+        "text": "In mitochondrial (maternal) inheritance, only females can transmit mitochondrial DNA mutations to their children because only egg mitochondria contribute to the developing embryo.",
+        "isTrue": true,
+        "rationale": "Affected fathers do not transmit mitochondrial disorders (e.g., LHON, Kearns-Sayre, Leigh syndrome); affected mothers pass mtDNA mutations to offspring."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_5_b",
+        "label": "B",
+        "text": "Complex (multifactorial) disorders follow strict Mendelian inheritance with complete penetrance and minimal environmental influence.",
+        "isTrue": false,
+        "trapWord": "strict Mendelian",
+        "rationale": ", \"complete penetrance\", \"minimal environmental\". Complex disorders involve >1 gene, a huge environmental role, quantitative traits, incomplete penetrance, and do NOT follow Mendelian inheritance."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_5_c",
+        "label": "C",
+        "text": "Core assumptions of the Hardy-Weinberg Principle include random mating, large population size, no mutation, no migration, and no natural selection.",
+        "isTrue": true,
+        "rationale": "All five Hardy-Weinberg assumptions maintain constant allele and genotype frequencies (p² + 2pq + q² = 1) across generations."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_5_d",
+        "label": "D",
+        "text": "Microsatellites (STRs) consist of repeat units shorter than 8 base pairs, whereas minisatellites (VNTRs) consist of repeat units approximately 8–100 base pairs long.",
+        "isTrue": true,
+        "rationale": "STRs/microsatellites (<8 bp repeat unit) are easily amplified by PCR for forensics/paternity, while VNTRs/minisatellites are medium-length (8–100 bp) repeats."
+      },
+      {
+        "id": "msk_mmp_l6_8_mtf_5_e",
+        "label": "E",
+        "text": "Mutations in the CCR5 gene provide protection against HIV/AIDS infection, while sickle cell trait carriers are less likely to die from malaria.",
+        "isTrue": true,
+        "rationale": "CCR5 mutations impair HIV binding/entry, and heterozygous sickle cell carriers have protective survival advantage against malaria."
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST accurate classification of this point mutation  — Nonsense mutation",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During molecular sequencing of a patient with a severe monogenic disorder, a single-base substitution converts a glutamine codon (CAG) in the coding strand into a premature termination codon (TAG), halting translation early and producing a shortened, non-functional polypeptide.",
+    "question": "The MOST accurate classification of this point mutation is a:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nonsense mutation",
+        "rationale": "A nonsense mutation replaces an amino acid codon (e.g., CAG/Gln) with a stop codon (TAG), causing premature termination of protein synthesis and a truncated, non-functional protein (seen in CF, DMD, SMA)."
+      },
+      {
+        "letter": "B",
+        "text": "Frameshift mutation",
+        "rationale": "Frameshift mutations result from insertion or deletion of bases not in multiples of 3, shifting the entire downstream reading frame rather than a single-base substitution creating a direct stop codon."
+      },
+      {
+        "letter": "C",
+        "text": "Missense mutation",
+        "rationale": "Missense mutations substitute one amino acid for a different amino acid without introducing a stop codon."
+      },
+      {
+        "letter": "D",
+        "text": "Silent mutation",
+        "rationale": "Silent (synonymous) mutations change a nucleotide without altering the encoded amino acid."
+      }
+    ],
+    "clinicalPearl": "Single-base substitution converting an amino acid codon into a premature STOP codon = Nonsense mutation (producing a shortened, non-functional protein)."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST likely clinical impact of having three or more  — Milder disease phenotype",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 10-month-old infant presents with progressive hypotonia, muscle weakness, and atrophy. Genetic testing confirms autosomal recessive spinal muscular atrophy (SMA) caused by homozygous deletion of exon 7 of the SMN1 gene. Further copy-number quantification by MLPA reveals that the infant carries four copies of the SMN2 gene.",
+    "question": "The MOST likely clinical impact of having three or more copies of SMN2 is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Conversion to X-linked dominant inheritance",
+        "rationale": "SMN2 copy number modifies phenotype severity; it does not alter SMA's autosomal recessive inheritance pattern."
+      },
+      {
+        "letter": "B",
+        "text": "Milder disease phenotype",
+        "rationale": "In SMA (caused by loss of SMN1 via exon 7 deletion), the presence of three or more copies of the SMN2 gene compensates partially and produces a milder clinical phenotype."
+      },
+      {
+        "letter": "C",
+        "text": "Rapid progression to neonatal death",
+        "rationale": "Lower SMN2 copy numbers (not ≥3 copies) correlate with more severe early-onset disease."
+      },
+      {
+        "letter": "D",
+        "text": "Complete cure without muscle weakness",
+        "rationale": "SMN2 produces mostly non-functional SMN protein, so extra copies ameliorate severity rather than preventing disease completely."
+      }
+    ],
+    "clinicalPearl": "SMA is caused by autosomal recessive SMN1 exon 7 deletion; ≥3 copies of SMN2 confer a milder phenotype (detected via MLPA, CMA, qPCR, or NGS)."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST appropriate first-line molecular test to detect — Multiplex ligation-dependent probe amplifi",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-year-old boy with proximal muscle weakness, calf pseudohypertrophy, and markedly elevated serum creatine kinase is clinically suspected of having Duchenne muscular dystrophy (DMD). Because deletions of one or more exons account for 70% of pathogenic variants in the massive 79-exon DMD gene, routine Sanger sequencing is not used initially.",
+    "question": "The MOST appropriate first-line molecular test to detect exon deletions or duplications is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Southern blot methylation assay",
+        "rationale": "Southern blot methylation analysis is used for FMR1 CGG repeat expansion and promoter methylation in Fragile X syndrome."
+      },
+      {
+        "letter": "B",
+        "text": "Allele-specific PCR",
+        "rationale": "AS-PCR targets a single known point mutation, not whole-exon deletions/duplications across 79 exons."
+      },
+      {
+        "letter": "C",
+        "text": "Multiplex ligation-dependent probe amplification (MLPA)",
+        "rationale": "MLPA (or chromosomal microarray / CMA) is the first-line deletion–duplication analysis for DMD, efficiently detecting exon deletions (70%) and duplications (5–10%) across the 79-exon gene."
+      },
+      {
+        "letter": "D",
+        "text": "Conventional G-banded karyotyping",
+        "rationale": "Conventional karyotyping detects large chromosomal rearrangements/aneuploidies (>5 Mb), not individual exon deletions within DMD."
+      }
+    ],
+    "clinicalPearl": "Because 70% of DMD mutations are whole-exon deletions in a huge 79-exon gene, use MLPA (or CMA) first rather than routine sequencing."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST accurate classification of his FMR1 allele is a — Premutation allele",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Ahmad, a 58-year-old man, presents with progressive intention tremor and gait ataxia diagnosed as Fragile X–associated tremor/ataxia syndrome (FXTAS). Targeted molecular testing of his FMR1 gene demonstrates 95 CGG trinucleotide repeats with an unmethylated promoter region.",
+    "question": "The MOST accurate classification of his FMR1 allele is a:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Full mutation allele",
+        "rationale": "Full mutation FMR1 alleles have >200 CGG repeats with promoter hypermethylation and cause Fragile X syndrome (loss of FMRP)."
+      },
+      {
+        "letter": "B",
+        "text": "Normal allele",
+        "rationale": "Normal FMR1 alleles contain fewer than 55 CGG repeats (<55)."
+      },
+      {
+        "letter": "C",
+        "text": "Silent synonymous variant",
+        "rationale": "FMR1 repeat expansions are dynamic trinucleotide repeat mutations, not silent point substitutions."
+      },
+      {
+        "letter": "D",
+        "text": "Premutation allele",
+        "rationale": "Premutation FMR1 alleles contain 55–200 CGG repeats, are not hypermethylated, do not cause Fragile X syndrome, can cause FXTAS, and often expand upon maternal transmission into a full mutation in the next generation."
+      }
+    ],
+    "clinicalPearl": "FMR1 CGG repeat ranges: <55 = Normal; 55–200 (unmethylated) = Premutation (FXTAS, expands maternally); >200 (hypermethylated) = Full mutation (Fragile X syndrome)."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST appropriate molecular test is — Southern blot",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A clinical genetics laboratory receives a blood sample from a 4-year-old boy with developmental delay and suspected Fragile X syndrome. Standard PCR accurately sizes normal and lower premutation alleles, but the lab needs a test (>99% detection rate) capable of measuring full CGG expansions (>200 repeats) across all repeat ranges AND assessing FMR1 promoter methylation status.",
+    "question": "The MOST appropriate molecular test is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Southern blot",
+        "rationale": "Southern blot detects CGG expansion in FMR1 across all repeat ranges (including full mutations >200 repeats) AND evaluates promoter methylation status, achieving >99% detection."
+      },
+      {
+        "letter": "B",
+        "text": "Denaturing HPLC (DHPLC)",
+        "rationale": "DHPLC screens for single-base substitutions and small indels, not massive CGG repeat expansions and methylation."
+      },
+      {
+        "letter": "C",
+        "text": "FISH",
+        "rationale": "FISH detects rare (<1%) large whole-gene FMR1 deletions, not >99% of CGG expansions."
+      },
+      {
+        "letter": "D",
+        "text": "Allele-specific PCR",
+        "rationale": "AS-PCR detects known single-base point mutations, not large >200 CGG expansions or methylation status."
+      }
+    ],
+    "clinicalPearl": "For Fragile X syndrome, standard PCR sizes normal/lower premutation alleles, while Southern blot detects all repeat sizes (>200) plus FMR1 promoter methylation (>99% sensitivity)."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "Which chromosomal mechanism accounts for approximately 9 — Maternal meiosis I nondisjunction",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 41-year-old woman delivers a male infant with hypotonia, flat facial profile, epicanthic folds, single palmar (simian) crease, and a congenital heart defect. Karyotyping confirms Down syndrome with 47 chromosomes (47,XY,+21).",
+    "question": "Which chromosomal mechanism accounts for approximately 95% of all Down syndrome cases?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Robertsonian translocation t(14;21)",
+        "rationale": "Unbalanced Robertsonian translocation t(14;21) accounts for ~4% of Down syndrome cases."
+      },
+      {
+        "letter": "B",
+        "text": "Maternal meiosis I nondisjunction",
+        "rationale": "Approximately 95% of Down syndrome cases result from simple trisomy 21 caused by maternal meiotic nondisjunction in meiosis I (5% paternal, predominantly meiosis II; congenital heart disease is the main cause of death)."
+      },
+      {
+        "letter": "C",
+        "text": "Balanced reciprocal translocation",
+        "rationale": "Balanced reciprocal translocation does not cause trisomy 21."
+      },
+      {
+        "letter": "D",
+        "text": "Post-zygotic mitotic mosaicism",
+        "rationale": "Mosaicism (mixture of diploid and trisomy 21 cells) accounts for only ~2% of Down syndrome cases and produces milder features."
+      }
+    ],
+    "clinicalPearl": "Down syndrome mechanisms: 95% Trisomy 21 (maternal MI nondisjunction), ~4% Robertsonian t(14;21), ~2% Mosaicism; congenital heart disease is the main cause of death."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST accurate description of the mother's karyotype  — Balanced Robertsonian translocation",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A phenotypically normal 28-year-old mother undergoes karyotyping after giving birth to a child with translocation Down syndrome. Her karyotype reveals 45 chromosomes due to centric fusion of the long arms of chromosomes 14 and 21, with loss of the small derivative chromosome containing the two short arms.",
+    "question": "The MOST accurate description of the mother's karyotype is a:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Isochromosome 21q",
+        "rationale": "An isochromosome is a mirror-image chromosome with two copies of one arm and deletion of the other arm."
+      },
+      {
+        "letter": "B",
+        "text": "Paracentric inversion",
+        "rationale": "A paracentric inversion flips an internal segment on a single chromosome without involving the centromere or changing chromosome count."
+      },
+      {
+        "letter": "C",
+        "text": "Balanced Robertsonian translocation",
+        "rationale": "Fusion of two acrocentric chromosomes (13, 14, 15, 21, or 22) at the centromere with loss of non-essential short arms produces a balanced Robertsonian translocation carrier with 45 chromosomes and a normal phenotype (two functional copies of 21q), but high risk of unbalanced (46-chromosome) Down syndrome offspring."
+      },
+      {
+        "letter": "D",
+        "text": "Unbalanced reciprocal translocation",
+        "rationale": "Unbalanced reciprocal translocation causes abnormal phenotype due to segmental monosomy or trisomy."
+      }
+    ],
+    "clinicalPearl": "Balanced Robertsonian translocation (acrocentric 13, 14, 15, 21, 22) = 45 chromosomes + normal phenotype + elevated risk of trisomy offspring."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "The MOST likely karyotype is — 45,XO",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 15-year-old girl is referred for primary amenorrhoea and short stature. Physical examination shows a webbed neck, low posterior hairline, broad chest with widely spaced nipples, cubitus valgus, and diminished femoral pulses due to coarctation of the aorta, with normal intelligence. Pelvic ultrasound reveals streak ovaries.",
+    "question": "The MOST likely karyotype is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "47,XX,+18",
+        "rationale": "Trisomy 18 (Edwards syndrome) causes clenched hands, small head, dysplastic ears, and severe early mortality."
+      },
+      {
+        "letter": "B",
+        "text": "47,XXY",
+        "rationale": "47,XXY causes Klinefelter syndrome in males (tall stature, gynaecomastia, small testes, male hypogonadism)."
+      },
+      {
+        "letter": "C",
+        "text": "46,XX,del(5p)",
+        "rationale": "5p deletion causes Cri-du-chat syndrome (high-pitched cry, microcephaly, severe intellectual disability)."
+      },
+      {
+        "letter": "D",
+        "text": "45,XO",
+        "rationale": "Turner syndrome (45,XO) — partial or complete monosomy of the X chromosome (1 in 2,000 live female births; less commonly isochromosome Xq) — presents with short stature, webbed neck, low hairline, broad chest, cubitus valgus, coarctation of the aorta, streak ovaries/primary hypogonadism, and usually normal mental status."
+      }
+    ],
+    "clinicalPearl": "Female + short stature + webbed neck + broad chest + coarctation of aorta + streak ovaries + normal IQ = Turner syndrome (45,XO)."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L7 – Microdeletion Syndromes & FISH",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-week-old newborn girl at Hospital Al-Sultan Abdullah is noted to have a distinctive high-pitched, cat-like cry, microcephaly, low birth weight, hypotonia, and feeding difficulties. Routine G-banded karyotyping is reported as normal because the suspected structural deletion is smaller than 5 Mb.",
+    "question": "The BEST confirmatory test and MOST likely chromosomal abnormality are:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FISH for 5p deletion",
+        "rationale": "Cri-du-chat syndrome (5p− / 5p15 microdeletion; 1 in 20,000–50,000 live births) presents with a high-pitched cry, microcephaly, low birth weight, hypotonia, feeding problems, and severe intellectual disability. Microdeletions (<5 Mb) are missed on routine karyotyping and require fluorescence in situ hybridisation (FISH)."
+      },
+      {
+        "letter": "B",
+        "text": "Southern blot for CGG expansion",
+        "rationale": "Southern blot for CGG repeat expansion is used to diagnose Fragile X syndrome (FMR1), not a 5p chromosomal microdeletion."
+      },
+      {
+        "letter": "C",
+        "text": "Karyotyping for trisomy 18",
+        "rationale": "Trisomy 18 (Edwards syndrome) is a whole-chromosome aneuploidy readily detected by conventional karyotyping and does not present with the classic high-pitched cat-like cry."
+      },
+      {
+        "letter": "D",
+        "text": "FISH for 22q11.2 deletion",
+        "rationale": "22q11.2 microdeletion causes DiGeorge / velocardiofacial syndrome, not Cri-du-chat syndrome."
+      }
+    ],
+    "clinicalPearl": "Submicroscopic deletions (<5 Mb) such as Cri-du-chat (5p−), Williams (7q11.23), and DiGeorge (22q11.2) require FISH rather than conventional G-banded karyotyping."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L7 – Genomic Imprinting & 15q11–q13 Microdeletion",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 4-year-old boy is brought to the paediatric neurology clinic for severe intellectual disability, microcephaly, frequent epileptic seizures, and complete absence of speech. Despite his developmental delay, his parents note that he has an unusually happy demeanour with frequent smiling and autistic-like behaviour. Molecular cytogenetic testing reveals a maternally inherited microdeletion at chromosome 15q11–q13 involving the UBE3A region.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Prader-Willi syndrome",
+        "rationale": "Prader-Willi syndrome involves a paternal deletion (or uniparental disomy) of 15q11–q13 and presents with language/motor developmental delays and excessive weight gain rather than epilepsy, microcephaly, and a happy demeanour."
+      },
+      {
+        "letter": "B",
+        "text": "Angelman syndrome",
+        "rationale": "Angelman syndrome results from a maternal deletion of 15q11–q13, maternal UBE3A mutation, or uniparental disomy, classically causing severe intellectual disability, non-verbal/speech impairment, epilepsy, microcephaly, autistic behaviour, and a happy demeanour."
+      },
+      {
+        "letter": "C",
+        "text": "Wolf-Hirschhorn syndrome",
+        "rationale": "Wolf-Hirschhorn syndrome is caused by a 4p microdeletion, not 15q11–q13."
+      },
+      {
+        "letter": "D",
+        "text": "Williams syndrome",
+        "rationale": "Williams syndrome is caused by a 7q11.23 microdeletion, not 15q11–q13."
+      }
+    ],
+    "clinicalPearl": "Same locus (15q11–q13), opposite parent of origin — Paternal deletion causes Prader-Willi syndrome, whereas Maternal deletion (or UBE3A loss) causes Angelman syndrome."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_11",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L8 – Non-Mendelian Inheritance Patterns",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 26-year-old man, Encik Farhan, presents with subacute, painless bilateral central vision loss diagnosed as Leber hereditary optic neuropathy (LHON). A detailed three-generation family pedigree shows that his mother and both of his sisters are affected, whereas his affected maternal uncle has four healthy children with no visual impairment.",
+    "question": "The MOST likely mode of inheritance in this family is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "X-linked recessive inheritance",
+        "rationale": "In X-linked recessive inheritance, an affected father passes the mutant allele to all of his daughters (making them obligate carriers), and affected females are uncommon."
+      },
+      {
+        "letter": "B",
+        "text": "Autosomal recessive inheritance",
+        "rationale": "Autosomal recessive traits typically skip generations (horizontal pattern) rather than transmitting from an affected mother to all offspring."
+      },
+      {
+        "letter": "C",
+        "text": "Mitochondrial maternal inheritance",
+        "rationale": "Mitochondrial (mtDNA) inheritance is strictly maternal because only the egg contributes mitochondria to the embryo. Affected mothers transmit the trait to all children (sons and daughters), while affected fathers transmit it to none of their offspring. LHON, Kearns-Sayre syndrome, and Leigh syndrome are classic examples."
+      },
+      {
+        "letter": "D",
+        "text": "Autosomal dominant inheritance",
+        "rationale": "Autosomal dominant inheritance allows male-to-male and male-to-female transmission (~50% risk to offspring of affected fathers)."
+      }
+    ],
+    "clinicalPearl": "In mitochondrial inheritance, mothers pass mtDNA to all children while affected fathers never transmit the condition to any offspring."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_12",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L8 – Hardy-Weinberg Carrier Frequency Calculation",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A population genetics survey is conducted in a large, randomly mating Malaysian community that satisfies Hardy-Weinberg equilibrium for an autosomal recessive metabolic disorder. Molecular screening reveals that the frequency of the recessive disease allele (q) in this population is 0.2.",
+    "question": "The MOST accurate expected frequency of heterozygous carriers (2pq) in this population is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0.64",
+        "rationale": "0.64 represents p² (0.8²), which is the frequency of homozygous dominant unaffected non-carriers."
+      },
+      {
+        "letter": "B",
+        "text": "0.04",
+        "rationale": "0.04 represents q² (0.2²), which is the frequency of homozygous recessive affected individuals, not heterozygous carriers."
+      },
+      {
+        "letter": "C",
+        "text": "0.16",
+        "rationale": "0.16 equals pq (0.8 × 0.2), omitting the factor of 2 in the Hardy-Weinberg heterozygote term 2pq."
+      },
+      {
+        "letter": "D",
+        "text": "0.32",
+        "rationale": "Given q = 0.2 and p + q = 1, the dominant allele frequency p = 1 − 0.2 = 0.8. Therefore, the heterozygous carrier frequency is 2pq = 2 × 0.8 × 0.2 = 0.32 (32%)."
+      }
+    ],
+    "clinicalPearl": "Always remember the factor of 2 in 2pq for heterozygous carriers once p = 1 − q is calculated."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_13",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L8 – Hardy-Weinberg Allele Frequency Derivation",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "In an isolated population assumed to be in Hardy-Weinberg equilibrium for a single-locus Mendelian trait, 81% of individuals display the homozygous recessive phenotype (aa). Using the Hardy-Weinberg equation (p² + 2pq + q² = 1), the MOST accurate frequency of the dominant allele (p) in this population is:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0.10",
+        "rationale": "The homozygous recessive genotype frequency is q² = 0.81, so q = √0.81 = 0.9. Since p + q = 1, the dominant allele frequency is p = 1 − 0.9 = 0.10 (10%)."
+      },
+      {
+        "letter": "B",
+        "text": "0.01",
+        "rationale": "0.01 represents p² (0.1²), the homozygous dominant genotype frequency, not the dominant allele frequency p."
+      },
+      {
+        "letter": "C",
+        "text": "0.18",
+        "rationale": "0.18 represents 2pq (2 × 0.1 × 0.9), the heterozygous carrier genotype frequency."
+      },
+      {
+        "letter": "D",
+        "text": "0.90",
+        "rationale": "0.90 is the recessive allele frequency (q), not the dominant allele frequency (p)."
+      }
+    ],
+    "clinicalPearl": "Start Hardy-Weinberg problems from the homozygous recessive phenotype (q²), take its square root to find q, and subtract from 1 to obtain p."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_14",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L8 – Tandem Repeats in Forensic Identification",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A forensic DNA laboratory is performing paternity testing and human identification from buccal swab samples using polymerase chain reaction (PCR). The assay targets polymorphic loci composed of short 4-base-pair repeat units (such as AGAT repeats) arranged head-to-tail across multiple chromosomes because their small amplicon size permits rapid, reliable PCR amplification.",
+    "question": "The MOST likely class of genetic variation targeted by this assay is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Variable number tandem repeats",
+        "rationale": "Variable number tandem repeats (VNTRs / minisatellites) have larger repeat units of 8–100 bp, unlike the 4-bp repeat motif described."
+      },
+      {
+        "letter": "B",
+        "text": "Short tandem repeats",
+        "rationale": "Short tandem repeats (STRs / microsatellites) consist of repeat units <8 bp (e.g., 4-bp AGAT repeats). They are highly polymorphic, easily amplified by PCR, and widely used in forensic human identification and paternity testing."
+      },
+      {
+        "letter": "C",
+        "text": "Copy number variations",
+        "rationale": "Copy number variations (CNVs) involve large DNA segments (>1 kb, typically whole genes) undergoing gain or loss, not 4-bp tandem repeats."
+      },
+      {
+        "letter": "D",
+        "text": "Single nucleotide polymorphisms",
+        "rationale": "Single nucleotide polymorphisms (SNPs) are single-base substitutions occurring every 100–300 bases rather than tandemly repeated 4-bp motifs."
+      }
+    ],
+    "clinicalPearl": "STRs (microsatellites) have repeat units <8 bp and are ideal for PCR-based forensic identification, whereas VNTRs (minisatellites) have 8–100 bp repeat units."
+  },
+  {
+    "id": "msk_mmp_l6_8_sbaq_15",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "L8 – Copy Number Variation & Disease Susceptibility",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A clinical research team investigates genetic contributors to severe early-onset obesity in a cohort of young adults. Genomic dosage analysis reveals that participants carrying fewer than 4 copies of the salivary amylase (AMY1) gene—representing a loss of DNA segments larger than 1 kb—have an approximately 8-fold higher risk of obesity compared to individuals carrying more than 9 copies.",
+    "question": "The MOST accurate classification of this genomic alteration is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Short tandem repeat expansion",
+        "rationale": "STR expansion involves short (<8 bp) repeat motifs (e.g., CAG or CGG repeats), not whole-gene (>1 kb) copy number changes."
+      },
+      {
+        "letter": "B",
+        "text": "Transition point mutation",
+        "rationale": "A transition point mutation is a single-base substitution (purine ↔ purine or pyrimidine ↔ pyrimidine), not a multi-kilobase gene dosage change."
+      },
+      {
+        "letter": "C",
+        "text": "Copy number variation",
+        "rationale": "Copy number variations (CNVs) are structural changes in the copy number of large DNA segments (>1 kb, usually whole genes), including gains/duplications (CN > 2) or losses/deletions (CN < 2). Having <4 copies of AMY1 confers an ~8× higher risk of obesity compared with >9 copies (other examples include HER2 amplification and susceptibility to Parkinson disease, Alzheimer disease, autism, and schizophrenia)."
+      },
+      {
+        "letter": "D",
+        "text": "Balanced reciprocal translocation",
+        "rationale": "A balanced reciprocal translocation exchanges segments between non-homologous chromosomes without net gain or loss of genetic material."
+      }
+    ],
+    "clinicalPearl": "Copy number variations (CNVs) involve gains or losses of >1 kb DNA segments (often whole genes), exemplified by AMY1 dosage in obesity and HER2 amplification in cancer."
+  },
+  {
+    "id": "msk_mmp_l6_8_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "(L6 – Genetic Mutations, SNPs & Molecular Detection Techniques)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Differentiate between a genetic mutation and a single nucleotide polymorphism (SNP) based on THREE (3) characteristics. (3 M)\n(b) State TWO (2) key differences between Sanger sequencing and Next-Generation Sequencing (NGS). (1.5 M)\n(c) Explain why Multiplex Ligation-dependent Probe Amplification (MLPA) is preferred over routine DNA sequencing as the first-line molecular test for Duchenne muscular dystrophy (DMD). (1.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Mutation vs. SNP (1 M per valid contrasting pair; 0.5 M each side; max 3 M):\nType of sequence change (1 M): Mutation can be insertions, deletions, duplications, or substitutions (0.5 M) vs. SNP is strictly a single nucleotide substitution (0.5 M).\nPopulation frequency (1 M): Mutation occurs at any frequency, often rare / <1% (0.5 M) vs. SNP occurs in ≥1% of the population (every 100–300 bases) (0.5 M).\nFunctional / clinical impact (1 M): Mutation can alter protein function and directly cause disease (0.5 M) vs. SNP influences disease susceptibility/risk and does not directly cause disease (0.5 M).\n(b) Sanger sequencing vs. NGS (0.75 M per valid contrasting point; max 1.5 M):\nThroughput / scale (0.75 M): Sanger sequences a single DNA fragment at a time, whereas NGS is massively parallel and sequences millions of fragments simultaneously (hundreds to thousands of genes at once).\nVariant discovery power (0.75 M): NGS has higher discovery power for detecting novel or rare variants across large genomic regions compared with targeted single-fragment Sanger sequencing.\n(c) Rationale for MLPA in DMD (0.5 M per point; max 1.5 M):\nMajority of DMD mutations (~70%) are large whole-exon deletions (and 5–10% are duplications) (0.5 M).\nThe dystrophin (DMD) gene is extremely large (79 exons), making routine exon-by-exon sequencing impractical/costly as a first-line test (0.5 M).\nMLPA rapidly detects copy number variations (≥1 kb) and known/unknown whole-exon deletions or duplications across up to 40 targets with high throughput and low cost (0.5 M).",
+    "rubric": [
+      {
+        "id": "msk_mmp_l6_8_seq_1_r1",
+        "label": "Type of sequence change : Mutation can be insertions, deletions, duplications, or substitutions vs. SNP is strictly a single nucleotide subs",
+        "marks": 1,
+        "keywords": [
+          "type",
+          "sequence",
+          "change",
+          "mutation",
+          "insertions",
+          "deletions"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r2",
+        "label": "Population frequency : Mutation occurs at any frequency, often rare / <1% vs. SNP occurs in ≥1% of the population (every 100–300 bases)",
+        "marks": 1,
+        "keywords": [
+          "population",
+          "frequency",
+          "mutation",
+          "occurs",
+          "often",
+          "rare"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r3",
+        "label": "Functional / clinical impact : Mutation can alter protein function and directly cause disease vs. SNP influences disease susceptibility/risk",
+        "marks": 1,
+        "keywords": [
+          "functional",
+          "clinical",
+          "impact",
+          "mutation",
+          "alter",
+          "protein"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r4",
+        "label": "Throughput / scale : Sanger sequences a single DNA fragment at a time, whereas NGS is massively parallel and sequences millions of fragments",
+        "marks": 0.75,
+        "keywords": [
+          "throughput",
+          "scale",
+          "sanger",
+          "sequences",
+          "single",
+          "fragment"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r5",
+        "label": "Variant discovery power : NGS has higher discovery power for detecting novel or rare variants across large genomic regions compared with tar",
+        "marks": 0.75,
+        "keywords": [
+          "variant",
+          "discovery",
+          "power",
+          "higher",
+          "detecting",
+          "novel"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r6",
+        "label": "Majority of DMD mutations (~70%) are large whole-exon deletions (and 5–10% are duplications)",
+        "marks": 0.5,
+        "keywords": [
+          "majority",
+          "mutations",
+          "large",
+          "whole-exon",
+          "deletions"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r7",
+        "label": "The dystrophin (DMD) gene is extremely large (79 exons), making routine exon-by-exon sequencing impractical/costly as a first-line test",
+        "marks": 0.5,
+        "keywords": [
+          "dystrophin",
+          "gene",
+          "extremely",
+          "large",
+          "making",
+          "routine"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_1_r8",
+        "label": "MLPA rapidly detects copy number variations (≥1 kb) and known/unknown whole-exon deletions or duplications across up to 40 targets with high",
+        "marks": 0.5,
+        "keywords": [
+          "mlpa",
+          "rapidly",
+          "detects",
+          "copy",
+          "number",
+          "variations"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "(L6 – Fragile X Syndrome & Sickle Cell Anaemia)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 5-year-old boy is referred for developmental delay, intellectual disability, and macroorchidism. His maternal grandfather has recently developed progressive intention tremor and ataxia in his 60s. Genetic testing confirms an FMR1 CGG trinucleotide repeat disorder in the family.\n(a) Classify the THREE (3) FMR1 CGG repeat size categories, stating the repeat range, methylation/transcription status, and clinical phenotype for each. (3 M)\n(b) In a separate haematology clinic, a child is diagnosed with sickle cell anaemia. State the mode of inheritance, the exact molecular mutation (gene, DNA/mRNA change, and amino acid substitution), and TWO (2) molecular techniques used to confirm the diagnosis. (3 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) FMR1 CGG repeat categories (1 M per category; max 3 M):\nNormal allele (1 M): <55 CGG repeats (0.5 M); unmethylated with normal FMRP production and normal phenotype (0.5 M).\nPremutation allele (1 M): 55–200 CGG repeats (0.5 M); unmethylated, does NOT cause Fragile X syndrome, expands on maternal transmission, and causes Fragile X-associated tremor/ataxia syndrome (FXTAS) in older carriers (0.5 M).\nFull mutation allele (1 M): >200 CGG repeats (0.5 M); promoter hypermethylation inhibits FMR1 transcription → loss of FMRP → causes Fragile X syndrome (0.5 M).\n(b) Sickle cell anaemia (max 3 M):\nMode of inheritance (0.5 M): Autosomal recessive.\nExact molecular mutation (1.5 M): Missense point mutation in the HBB (β-globin) gene (0.5 M); DNA CTC → CAC / mRNA GAG → GUG (0.5 M); resulting in Glutamic acid (Glu) → Valine (Val) substitution (0.5 M).\nTwo molecular diagnostic techniques (0.5 M each; any 2; max 1 M): (1) PCR followed by restriction enzyme digestion (PCR-RE using MstII), (2) Allele-specific PCR (AS-PCR), (3) DNA sequencing analysis.",
+    "rubric": [
+      {
+        "id": "msk_mmp_l6_8_seq_2_r1",
+        "label": "Normal allele : <55 CGG repeats ; unmethylated with normal FMRP production and normal phenotype",
+        "marks": 1,
+        "keywords": [
+          "normal",
+          "allele",
+          "repeats",
+          "unmethylated",
+          "fmrp",
+          "production"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_2_r2",
+        "label": "Premutation allele : 55–200 CGG repeats ; unmethylated, does NOT cause Fragile X syndrome, expands on maternal transmission, and causes Frag",
+        "marks": 1,
+        "keywords": [
+          "premutation",
+          "allele",
+          "repeats",
+          "unmethylated",
+          "does",
+          "cause"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_2_r3",
+        "label": "Full mutation allele : >200 CGG repeats ; promoter hypermethylation inhibits FMR1 transcription → loss of FMRP → causes Fragile X syndrome",
+        "marks": 1,
+        "keywords": [
+          "full",
+          "mutation",
+          "allele",
+          "repeats",
+          "promoter",
+          "hypermethylation"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_2_r4",
+        "label": "Mode of inheritance : Autosomal recessive.",
+        "marks": 0.5,
+        "keywords": [
+          "mode",
+          "inheritance",
+          "autosomal",
+          "recessive"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_2_r5",
+        "label": "Exact molecular mutation : Missense point mutation in the HBB (β-globin) gene ; DNA CTC → CAC / mRNA GAG → GUG ; resulting in Glutamic acid ",
+        "marks": 1.5,
+        "keywords": [
+          "exact",
+          "molecular",
+          "mutation",
+          "missense",
+          "gene",
+          "mrna"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_2_r6",
+        "label": "Two molecular diagnostic techniques : (1) PCR followed by restriction enzyme digestion (PCR-RE using MstII), (2) Allele-specific PCR (AS-PCR",
+        "marks": 0.5,
+        "keywords": [
+          "molecular",
+          "diagnostic",
+          "techniques",
+          "followed",
+          "restriction",
+          "enzyme"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_seq_3",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "(L7 – Down Syndrome & Robertsonian Translocation)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 29-year-old woman gives birth to a baby boy with hypotonia, upslanting palpebral fissures, single palmar crease, and an atrioventricular septal defect. Karyotyping confirms Down syndrome caused by an unbalanced Robertsonian translocation t(14;21). Subsequent parental karyotyping shows that the mother is a balanced Robertsonian translocation carrier with 45 chromosomes.\n(a) List the THREE (3) chromosomal mechanisms that cause Down syndrome, stating the approximate percentage frequency of each. (3 M)\n(b) Explain why the mother has a normal phenotype despite having only 45 chromosomes, and state the genetic counselling implication for her future pregnancies. (3 M)",
+    "totalMarks": 4.5,
+    "modelAnswer": "(a) Three mechanisms of Down syndrome with frequencies (1 M each: 0.5 M mechanism + 0.5 M frequency; max 3 M):\nFree Trisomy 21 due to meiotic nondisjunction (predominantly maternal meiosis I; ~5% paternal meiosis II) (0.5 M) — ~95% of cases (0.5 M).\nUnbalanced Robertsonian translocation, commonly t(14;21) (46 chromosomes with an extra 21q attached to chromosome 14) (0.5 M) — ~4% of cases (0.5 M).\nMosaicism (post-zygotic mitotic nondisjunction; milder phenotype) (0.5 M) — ~2% of cases (0.5 M).\n(b) Balanced Robertsonian carrier (max 3 M):\nNormal phenotype despite 45 chromosomes (2 M): The long arms (q arms) of chromosomes 14 and 21 are fused into a single translocated chromosome, so she still possesses two functional copies of all essential genes on 14q and 21q (1 M). The short arms (p arms) lost during acrocentric fusion contain non-essential/redundant genetic material, causing no phenotypic abnormality (1 M).\nGenetic counselling implication (1 M): Significantly increased recurrence risk of producing gametes with an extra 21q (unbalanced translocation Down syndrome) or monosomy/miscarriage in future pregnancies, independent of advanced maternal age (1 M).",
+    "rubric": [
+      {
+        "id": "msk_mmp_l6_8_seq_3_r1",
+        "label": "Free Trisomy 21 due to meiotic nondisjunction (predominantly maternal meiosis I; ~5% paternal meiosis II) — ~95% of cases",
+        "marks": 0.5,
+        "keywords": [
+          "free",
+          "trisomy",
+          "meiotic",
+          "nondisjunction",
+          "cases"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_3_r2",
+        "label": "Unbalanced Robertsonian translocation, commonly t(14;21) (46 chromosomes with an extra 21q attached to chromosome 14) — ~4% of cases",
+        "marks": 0.5,
+        "keywords": [
+          "unbalanced",
+          "robertsonian",
+          "translocation",
+          "commonly",
+          "cases"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_3_r3",
+        "label": "Mosaicism (post-zygotic mitotic nondisjunction; milder phenotype) — ~2% of cases",
+        "marks": 0.5,
+        "keywords": [
+          "mosaicism",
+          "cases"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_3_r4",
+        "label": "Normal phenotype despite 45 chromosomes : The long arms (q arms) of chromosomes 14 and 21 are fused into a single translocated chromosome, s",
+        "marks": 2,
+        "keywords": [
+          "normal",
+          "phenotype",
+          "despite",
+          "chromosomes",
+          "long",
+          "arms"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_3_r5",
+        "label": "Genetic counselling implication : Significantly increased recurrence risk of producing gametes with an extra 21q (unbalanced translocation D",
+        "marks": 1,
+        "keywords": [
+          "genetic",
+          "counselling",
+          "implication",
+          "significantly",
+          "increased",
+          "recurrence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "(L7 – Sex Chromosome Aneuploidies & Microdeletion Syndromes)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare Turner syndrome and Klinefelter syndrome in terms of karyotype and TWO (2) characteristic clinical features for each condition. (3 M)\n(b) Differentiate between Prader-Willi syndrome and Angelman syndrome regarding parental origin of the chromosome 15q11–q13 deletion and TWO (2) clinical features of each, and name the standard cytogenetic test used to detect microdeletions (<5 Mb). (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Turner vs. Klinefelter syndrome (1.5 M each; max 3 M):\nTurner syndrome (1.5 M): Karyotype 45,XO (less commonly isochromosome Xq) (0.5 M); any TWO features (0.5 M each, max 1 M): short stature, webbed neck, low posterior hairline, broad chest with widely spaced nipples, cubitus valgus, coarctation of the aorta, streak ovaries / amenorrhoea / infertility, usually normal IQ.\nKlinefelter syndrome (1.5 M): Karyotype 47,XXY (0.5 M); any TWO features (0.5 M each, max 1 M): tall stature, small testes / male hypogonadism, gynaecomastia (~30%), reduced facial/body/pubic hair, mildly impaired IQ (~15 points below average), osteoporosis.\n(b) Prader-Willi vs. Angelman syndrome & FISH (max 3 M):\nPrader-Willi syndrome (1 M): Paternal deletion (or maternal UPD) of 15q11–q13 (0.5 M); clinical features: language/motor/developmental delays and excessive weight gain (0.5 M).\nAngelman syndrome (1 M): Maternal deletion (or maternal UBE3A mutation / paternal UPD) of 15q11–q13 (0.5 M); any two clinical features: severe intellectual disability, happy demeanour, non-verbal/speech problem, autistic behaviour, epilepsy, microcephaly (0.5 M).\nStandard diagnostic test for microdeletions (<5 Mb) (1 M): Fluorescence in situ hybridisation (FISH) (1 M).",
+    "rubric": [
+      {
+        "id": "msk_mmp_l6_8_seq_4_r1",
+        "label": "Turner syndrome : Karyotype 45,XO (less commonly isochromosome Xq) ; any TWO features : short stature, webbed neck, low posterior hairline, ",
+        "marks": 1.5,
+        "keywords": [
+          "turner",
+          "syndrome",
+          "karyotype",
+          "features",
+          "short",
+          "stature"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_4_r2",
+        "label": "Klinefelter syndrome : Karyotype 47,XXY ; any TWO features : tall stature, small testes / male hypogonadism, gynaecomastia (~30%), reduced f",
+        "marks": 1.5,
+        "keywords": [
+          "klinefelter",
+          "syndrome",
+          "karyotype",
+          "features",
+          "tall",
+          "stature"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_4_r3",
+        "label": "Prader-Willi syndrome : Paternal deletion (or maternal UPD) of 15q11–q13 ; clinical features: language/motor/developmental delays and excess",
+        "marks": 1,
+        "keywords": [
+          "prader-willi",
+          "syndrome",
+          "paternal",
+          "deletion",
+          "15q11",
+          "clinical"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_4_r4",
+        "label": "Angelman syndrome : Maternal deletion (or maternal UBE3A mutation / paternal UPD) of 15q11–q13 ; any two clinical features: severe intellect",
+        "marks": 1,
+        "keywords": [
+          "angelman",
+          "syndrome",
+          "maternal",
+          "deletion",
+          "15q11",
+          "clinical"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_4_r5",
+        "label": "Standard diagnostic test for microdeletions (<5 Mb) : Fluorescence in situ hybridisation (FISH)",
+        "marks": 1,
+        "keywords": [
+          "standard",
+          "diagnostic",
+          "test",
+          "microdeletions",
+          "fluorescence",
+          "situ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_mmp_l6_8_seq_5",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "MMP",
+    "semester": 1,
+    "lectureId": "lec-msk-l6-l8-mutations-chromosomal-abnormalities-inheri",
+    "lectureTitle": "L6–L8: Mutations, Chromosomal Abnormalities & Inheritance",
+    "title": "(L8 – Complex Traits & Hardy-Weinberg Equilibrium)",
+    "sourceTag": "UiTM MSK · MMP L6–L8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Contrast monogenic disorders and complex (multifactorial) disorders using TWO (2) distinguishing features. (2 M)\n(b) List FOUR (4) assumptions required for a population to remain in Hardy-Weinberg equilibrium. (2 M)\n(c) In a large population in Hardy-Weinberg equilibrium for an autosomal recessive trait, 16% of individuals are affected (homozygous recessive, q² = 0.16). Calculate:\n(i) The recessive allele frequency (q) and dominant allele frequency (p). (1 M)\n(ii) The frequency of homozygous dominant individuals (p²) and heterozygous carriers (2pq). (1 M)",
+    "totalMarks": 8.5,
+    "modelAnswer": "(a) Monogenic vs. Complex disorders (1 M per valid contrasting pair; 0.5 M each side; any 2; max 2 M):\nGenetic basis (1 M): Single gene mutation (0.5 M) vs. Additive effects of more than one gene / polygenic (0.5 M).\nEnvironmental influence (1 M): Minimal environmental influence (0.5 M) vs. Huge environmental role (0.5 M).\nTrait type / inheritance / penetrance (1 M): Qualitative trait, Mendelian inheritance, complete penetrance (0.5 M) vs. Quantitative trait, non-Mendelian inheritance, incomplete penetrance (0.5 M).\n(b) Four Hardy-Weinberg assumptions (0.5 M each; any 4 of 5; max 2 M):\nRandom mating (0.5 M)\nLarge population size (0.5 M)\nNo mutation (0.5 M)\nNo migration / gene flow (0.5 M)\nNo natural selection (0.5 M)\n(c) Hardy-Weinberg calculation (max 2 M):\n(i) Allele frequencies (1 M):\nq² = 0.16 → q = √0.16 = 0.4 (0.5 M)\np = 1 − q = 1 − 0.4 = 0.6 (0.5 M)\n(ii) Genotype frequencies (1 M):\nHomozygous dominant p² = (0.6)² = 0.36 (or 36%) (0.5 M)\nHeterozygous carriers 2pq = 2 × 0.6 × 0.4 = 0.48 (or 48%) (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_mmp_l6_8_seq_5_r1",
+        "label": "Genetic basis : Single gene mutation vs. Additive effects of more than one gene / polygenic",
+        "marks": 1,
+        "keywords": [
+          "genetic",
+          "basis",
+          "single",
+          "gene",
+          "mutation",
+          "additive"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r2",
+        "label": "Environmental influence : Minimal environmental influence vs. Huge environmental role",
+        "marks": 1,
+        "keywords": [
+          "environmental",
+          "influence",
+          "minimal",
+          "huge",
+          "role"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r3",
+        "label": "Trait type / inheritance / penetrance : Qualitative trait, Mendelian inheritance, complete penetrance vs. Quantitative trait, non-Mendelian ",
+        "marks": 1,
+        "keywords": [
+          "trait",
+          "type",
+          "inheritance",
+          "penetrance",
+          "qualitative",
+          "mendelian"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r4",
+        "label": "Random mating",
+        "marks": 0.5,
+        "keywords": [
+          "random",
+          "mating"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r5",
+        "label": "Large population size",
+        "marks": 0.5,
+        "keywords": [
+          "large",
+          "population",
+          "size"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r6",
+        "label": "No mutation",
+        "marks": 0.5,
+        "keywords": [
+          "mutation"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r7",
+        "label": "No migration / gene flow",
+        "marks": 0.5,
+        "keywords": [
+          "migration",
+          "gene",
+          "flow"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r8",
+        "label": "No natural selection",
+        "marks": 0.5,
+        "keywords": [
+          "natural",
+          "selection"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r9",
+        "label": "q² = 0.16 → q = √0.16 = 0.4",
+        "marks": 0.5,
+        "keywords": [
+          "q² = 0.16 → q = √0.1"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r10",
+        "label": "p = 1 − q = 1 − 0.4 = 0.6",
+        "marks": 0.5,
+        "keywords": [
+          "p = 1 − q = 1 − 0.4 "
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r11",
+        "label": "(ii) Genotype frequencies :",
+        "marks": 1,
+        "keywords": [
+          "genotype",
+          "frequencies"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r12",
+        "label": "Homozygous dominant p² = (0.6)² = 0.36 (or 36%)",
+        "marks": 0.5,
+        "keywords": [
+          "homozygous",
+          "dominant"
+        ]
+      },
+      {
+        "id": "msk_mmp_l6_8_seq_5_r13",
+        "label": "Heterozygous carriers 2pq = 2 × 0.6 × 0.4 = 0.48 (or 48%)",
+        "marks": 0.5,
+        "keywords": [
+          "heterozygous",
+          "carriers"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Myasthenia Gravis & Neuromuscular Junction (L1)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding myasthenia gravis:",
+    "statements": [
+      {
+        "id": "msk_pat_l1_3_mtf_1_a",
+        "label": "A",
+        "text": "It is caused by autoantibodies against postsynaptic acetylcholine receptors leading to receptor degradation and complement-mediated membrane damage.",
+        "isTrue": true,
+        "rationale": "Autoantibodies block postsynaptic AChR function, causing (1) aggregation and degradation of receptors and (2) damage of the postsynaptic membrane via complement fixation."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_1_b",
+        "label": "B",
+        "text": "Approximately 60% of cases are associated with thymoma, whereas 20% are associated with thymic hyperplasia.",
+        "isTrue": false,
+        "trapWord": "60% ... thymoma",
+        "rationale": ", \"20% ... thymic hyperplasia\". The percentages are reversed: 60% of cases are associated with thymic hyperplasia (reactive intrathymic B-cell hyperplasia) and 20% with thymoma."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_1_c",
+        "label": "C",
+        "text": "Muscle weakness characteristically worsens with repetitive use of muscles and improves with rest.",
+        "isTrue": true,
+        "rationale": "Diagnostic hallmark: repetitive muscle use worsens weakness (fatigability), while rest allows affected muscles to recharge and recover."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_1_d",
+        "label": "D",
+        "text": "Clinical presentation almost always begins with pelvic girdle weakness and calf muscle pseudohypertrophy.",
+        "isTrue": false,
+        "trapWord": "pelvic girdle weakness and calf muscle pseudohypertrophy",
+        "rationale": "Myasthenia gravis almost always begins with ocular muscle weakness (ptosis, dysconjugate gaze/diplopia, eye closure weakness); pelvic girdle weakness and calf pseudohypertrophy are classic for Duchenne muscular dystrophy."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_1_e",
+        "label": "E",
+        "text": "Myasthenic crisis is a serious complication characterized by respiratory muscle weakness leading to respiratory failure.",
+        "isTrue": true,
+        "rationale": "Major complications of myasthenia gravis include myasthenic crisis (respiratory failure), myocarditis, and aspiration pneumonia."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Dystrophinopathies & Inflammatory Myopathies (L1)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding inherited and acquired non-neoplastic skeletal muscle diseases:",
+    "statements": [
+      {
+        "id": "msk_pat_l1_3_mtf_2_a",
+        "label": "A",
+        "text": "Both Duchenne (DMD) and Becker muscular dystrophy (BMD) are X-linked recessive disorders caused by loss-of-function mutations in the dystrophin gene at Xp21.",
+        "isTrue": true,
+        "rationale": "The dystrophin gene lies on the short arm of the X chromosome (Xp21, ~2.4 Mb, one of the largest human genes); mutations cause X-linked DMD and BMD."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_2_b",
+        "label": "B",
+        "text": "Muscle biopsy in Becker muscular dystrophy (BMD) shows a complete absence of membrane-associated dystrophin on immunohistochemical staining.",
+        "isTrue": false,
+        "trapWord": "complete absence",
+        "rationale": "Complete absence of dystrophin is seen in DMD (out-of-frame/nonsense mutations); BMD (in-frame mutations) shows patchy staining due to reduced or altered, partially functional dystrophin."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_2_c",
+        "label": "C",
+        "text": "Polymyositis is an autoimmune myopathy featuring endomysial CD8+ cytotoxic T-cell infiltrates and increased MHC class I expression on myofibers without a skin rash.",
+        "isTrue": true,
+        "rationale": "Polymyositis affects proximal muscles (shoulders, hips, thighs) with no skin rash, increased myofiber MHC class I expression, and endomysial CD8+ T-cell infiltrates causing myofiber necrosis."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_2_d",
+        "label": "D",
+        "text": "Dermatomyositis in adults can present as a paraneoplastic disorder and shows perivascular mononuclear infiltrates, capillary dropout, and perifascicular myofiber damage.",
+        "isTrue": true,
+        "rationale": "Dermatomyositis is the commonest inflammatory myopathy in children (isolated) and may be paraneoplastic in adults; microscopy shows perivascular infiltrates, capillary dropout, endothelial tubuloreticular inclusions, and perifascicular/paraseptal myofiber damage."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_2_e",
+        "label": "E",
+        "text": "Inclusion body myositis (IBM) typically shows a rapid, dramatic response to corticosteroid therapy.",
+        "isTrue": false,
+        "trapWord": "rapid, dramatic response to corticosteroid",
+        "rationale": "IBM generally does NOT respond well to immunosuppressive agents and features rimmed vacuoles containing hyperphosphorylated tau, β-amyloid, and TDP-43."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Osteoporosis (L3)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding osteoporosis:",
+    "statements": [
+      {
+        "id": "msk_pat_l1_3_mtf_3_a",
+        "label": "A",
+        "text": "WHO defines osteoporosis as bone mass at least 2.5 standard deviations below mean peak bone mass (T-score ≤ −2.5).",
+        "isTrue": true,
+        "rationale": "WHO T-score criteria: Normal (> −1.0), Osteopenia (−1.0 to −2.5), Osteoporosis (≤ −2.5 SD below peak bone mass)."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_3_b",
+        "label": "B",
+        "text": "Estrogen deficiency in postmenopausal osteoporosis elevates IL-1, IL-6, and TNF-α, which increase RANKL and reduce osteoprotegerin (OPG), driving osteoclast activity.",
+        "isTrue": true,
+        "rationale": "Low oestrogen increases monocyte secretion of IL-1, IL-6, and TNF-α → ↑ RANKL, ↓ OPG, ↑ osteoclast activity, and prevention of osteoclast apoptosis."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_3_c",
+        "label": "C",
+        "text": "Histologically, osteoporotic bone is qualitatively abnormal with excessive unmineralized osteoid seams.",
+        "isTrue": false,
+        "trapWord": "qualitatively abnormal",
+        "rationale": ", \"excessive unmineralized osteoid\". The hallmark of osteoporosis is histologically normal bone that is decreased in quantity; excessive unmineralized osteoid is the hallmark of osteomalacia/rickets."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_3_d",
+        "label": "D",
+        "text": "Plain radiographs reliably detect osteoporosis once 1% of bone mass is lost.",
+        "isTrue": false,
+        "trapWord": "Plain radiographs",
+        "rationale": ", \"1%\". DEXA scan detects changes after ~1% loss, whereas plain radiographs only become positive after 30% to 40% of bone mass is lost."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_3_e",
+        "label": "E",
+        "text": "Serum calcium, phosphate, and alkaline phosphatase levels are typically normal in uncomplicated postmenopausal and senile osteoporosis.",
+        "isTrue": true,
+        "rationale": "Routine blood calcium, phosphate, and ALP are normal in postmenopausal/senile osteoporosis (abnormal levels suggest secondary causes like hyperparathyroidism or malignancy)."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Osteomalacia & Rickets (L3)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding osteomalacia and rickets:",
+    "statements": [
+      {
+        "id": "msk_pat_l1_3_mtf_4_a",
+        "label": "A",
+        "text": "Both rickets and osteomalacia are caused by inadequate mineralization of osteoid matrix, mainly due to vitamin D deficiency or abnormal vitamin D metabolism.",
+        "isTrue": true,
+        "rationale": "The basic derangement in both conditions is excess unmineralized osteoid matrix due to vitamin D deficiency or disordered metabolism."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_4_b",
+        "label": "B",
+        "text": "Secondary hyperparathyroidism in vitamin D deficiency restores serum calcium toward normal while causing persistent hypophosphataemia via increased renal phosphate excretion.",
+        "isTrue": true,
+        "rationale": "Low Ca²⁺ triggers PTH release → mobilizes bone Ca²⁺, decreases renal Ca²⁺ excretion, activates renal α-1-hydroxylase, and increases renal phosphate excretion → near-normal Ca²⁺ but persistent hypophosphataemia impairing mineralization."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_4_c",
+        "label": "C",
+        "text": "Rickets affects both growing children and adults equally because bone remodelling occurs throughout life.",
+        "isTrue": false,
+        "trapWord": "both growing children and adults equally",
+        "rationale": "Rickets occurs only in children because adults no longer have growth plates (epiphyseal plates); in adults, defective mineralization manifests as osteomalacia."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_4_d",
+        "label": "D",
+        "text": "Clinical features of childhood rickets include craniotabes, frontal bossing, rachitic rosary, pigeon breast deformity, Harrison groove, and bowing of the legs.",
+        "isTrue": true,
+        "rationale": "All listed skeletal deformities are classic clinical manifestations of childhood rickets."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_4_e",
+        "label": "E",
+        "text": "Serum alkaline phosphatase is typically decreased in osteomalacia due to reduced osteoblast activity.",
+        "isTrue": false,
+        "trapWord": "decreased",
+        "rationale": ", \"reduced osteoblast activity\". Serum alkaline phosphatase is elevated in osteomalacia/rickets due to compensatory increased osteoblast activity."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Paget Disease of the Bone (L3)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Paget disease of the bone:",
+    "statements": [
+      {
+        "id": "msk_pat_l1_3_mtf_5_a",
+        "label": "A",
+        "text": "Approximately 50% of familial Paget disease and 10% of sporadic cases harbor mutations in the SQSTM1 gene, increasing NF-κB and osteoclast activity.",
+        "isTrue": true,
+        "rationale": "SQSTM1 mutations increase NF-κB signalling → increased osteoclast activity (environmental factors such as paramyxovirus/measles infection of osteoclast precursors are also implicated)."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_5_b",
+        "label": "B",
+        "text": "Paget disease progresses through three sequential phases: initial osteolytic, mixed osteolytic–osteoblastic, and final burned-out osteosclerotic phase.",
+        "isTrue": true,
+        "rationale": "The three sequential phases are osteolytic (giant osteoclasts with up to 100+ nuclei), mixed osteolytic–osteoblastic (osteoclasts + prominent osteoblasts + vascular marrow), and burned-out osteosclerotic (mosaic bone)."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_5_c",
+        "label": "C",
+        "text": "The pathognomonic histological hallmark of the sclerotic phase is a jigsaw-puzzle \"mosaic pattern\" of lamellar bone joined by prominent cement lines.",
+        "isTrue": true,
+        "rationale": "Prominent cement lines uniting haphazardly oriented lamellar bone units create the classic jigsaw-puzzle mosaic pattern; the bone is thickened yet structurally weak."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_5_d",
+        "label": "D",
+        "text": "Most affected individuals show markedly elevated serum calcium and phosphorus alongside normal serum alkaline phosphatase.",
+        "isTrue": false,
+        "trapWord": "elevated serum calcium and phosphorus",
+        "rationale": ", \"normal serum alkaline phosphatase\". Paget disease classically shows elevated serum alkaline phosphatase with normal serum calcium and phosphorus."
+      },
+      {
+        "id": "msk_pat_l1_3_mtf_5_e",
+        "label": "E",
+        "text": "Complications include chalk-stick fractures, platybasia, high-output heart failure in severe polyostotic disease, and secondary osteosarcoma (<1%).",
+        "isTrue": true,
+        "rationale": "Hypervascular pagetic bone warms overlying skin and can cause high-output heart failure; weakened bone causes chalk-stick fractures, platybasia, leontiasis ossea, and <1% risk of secondary osteosarcoma."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST specific confirmatory laboratory test for her c — Serum anti-acetylcholine receptor antibody",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Cik Amina, a 29-year-old administrative clerk, reports drooping of both eyelids (ptosis), double vision, and slurred speech that are mild in the morning but worsen progressively by evening and after prolonged talking or upward gaze. She notices her strength improves temporarily after resting, and a chest CT reveals anterior mediastinal thymic hyperplasia.",
+    "question": "The MOST specific confirmatory laboratory test for her condition is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elevated serum alkaline phosphatase",
+        "rationale": "Elevated alkaline phosphatase is a bone turnover marker seen in osteomalacia and Paget disease, not myasthenia gravis."
+      },
+      {
+        "letter": "B",
+        "text": "Elevated serum creatine kinase",
+        "rationale": "Markedly elevated serum CK reflects ongoing myofiber necrosis in dystrophinopathies (DMD/BMD) or inflammatory myopathies, not postsynaptic NMJ blockade."
+      },
+      {
+        "letter": "C",
+        "text": "Serum anti-Mi-2 antibody",
+        "rationale": "Anti-Mi-2 (nuclear helicase) is a relatively specific autoantibody for dermatomyositis, not myasthenia gravis."
+      },
+      {
+        "letter": "D",
+        "text": "Serum anti-acetylcholine receptor antibody",
+        "rationale": "Myasthenia gravis (fatigable ocular/bulbar weakness improving with rest, associated with thymic hyperplasia in 60% and thymoma in 20%) is confirmed by detecting serum autoantibodies against postsynaptic acetylcholine receptors (AChR)."
+      }
+    ],
+    "clinicalPearl": "Fluctuating ocular/bulbar weakness worsening with repetitive use and improving with rest + thymic hyperplasia (60%) → confirm myasthenia gravis with serum anti-AChR antibodies."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MAIN histological process responsible for his enlarg — Myofiber hypertrophy followed by fat and f",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-year-old boy is brought to clinic for clumsiness, frequent falls, and inability to keep up with his peers. When asked to stand up from the floor, he pushes himself upright by walking his hands successively up his knees and thighs (Gowers manoeuvre). Examination shows noticeably enlarged, firm calves (pseudohypertrophy) and markedly elevated serum creatine kinase.",
+    "question": "The MAIN histological process responsible for his enlarged calves is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Myofiber hypertrophy followed by fat and fibrosis",
+        "rationale": "In Duchenne muscular dystrophy (DMD), early calf enlargement (pseudohypertrophy) results initially from myofiber hypertrophy, followed by progressive replacement of degenerating muscle fibers by adipose tissue (fat) and endomysial fibrosis as degeneration outpaces repair."
+      },
+      {
+        "letter": "B",
+        "text": "Perifascicular oedema and capillary proliferation",
+        "rationale": "Perifascicular atrophy and capillary dropout (not proliferation) are features of dermatomyositis."
+      },
+      {
+        "letter": "C",
+        "text": "Reactive osteoid deposition within muscle fascicles",
+        "rationale": "Osteoid deposition does not occur in dystrophinopathy calf pseudohypertrophy."
+      },
+      {
+        "letter": "D",
+        "text": "Amyloid deposition within endomysial vessels",
+        "rationale": "β-amyloid aggregates occur inside rimmed vacuoles in elderly inclusion body myositis, not calf pseudohypertrophy in DMD."
+      }
+    ],
+    "clinicalPearl": "In DMD, calf pseudohypertrophy reflects initial myofiber hypertrophy progressively replaced by fat and endomysial fibrosis; serum CK is very high early but falls later as muscle mass is lost."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST likely diagnosis is — Becker muscular dystrophy",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Ahmad, a 16-year-old boy, presents with slowly progressive proximal limb weakness that began in late childhood and recently developed dyspnoea from dilated cardiomyopathy. Genetic analysis identifies an in-frame deletion of exon 48 in the dystrophin gene on Xp21, and muscle biopsy shows reduced, patchy immunohistochemical staining for dystrophin.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Myasthenia gravis",
+        "rationale": "Myasthenia gravis is an acquired NMJ autoantibody disorder without dystrophin gene mutations."
+      },
+      {
+        "letter": "B",
+        "text": "Becker muscular dystrophy",
+        "rationale": "Becker muscular dystrophy (BMD) results from in-frame mutations (e.g., exon 48 deletion) producing truncated, partially functional dystrophin (patchy immunostaining), causing later onset, slower progression, near-normal lifespan, and prominent cardiac involvement."
+      },
+      {
+        "letter": "C",
+        "text": "Duchenne muscular dystrophy",
+        "rationale": "DMD results from out-of-frame/nonsense mutations causing complete absence of dystrophin, onset by age 5, wheelchair dependence in teens, and death by early adulthood."
+      },
+      {
+        "letter": "D",
+        "text": "Inclusion body myositis",
+        "rationale": "IBM is an acquired myopathy in older adults (>60 years) with distal finger/quadriceps weakness and rimmed vacuoles."
+      }
+    ],
+    "clinicalPearl": "Out-of-frame Xp21 mutation → absent dystrophin = severe DMD; in-frame Xp21 mutation → truncated/patchy dystrophin = milder, slower BMD (watch for dominant cardiac involvement)."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MAIN cellular consequence of DGC disruption during m — Sarcolemmal membrane tears with Ca²⁺ influ",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 4-year-old boy with genetically confirmed Duchenne muscular dystrophy has complete absence of dystrophin on muscle biopsy. Dystrophin normally forms part of the dystrophin-glycoprotein complex (DGC) coupling the sarcolemma to the extracellular matrix (laminin-2) and intracellular actin cytoskeleton.",
+    "question": "The MAIN cellular consequence of DGC disruption during muscle contraction is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autoantibody complement fixation at ACh receptors",
+        "rationale": "Autoantibody complement fixation at postsynaptic AChR is the pathogenesis of myasthenia gravis."
+      },
+      {
+        "letter": "B",
+        "text": "Blockade of presynaptic calcium influx at motor axons",
+        "rationale": "Presynaptic Ca²⁺ influx blockade is not the defect in dystrophinopathies."
+      },
+      {
+        "letter": "C",
+        "text": "Sarcolemmal membrane tears with Ca²⁺ influx and protease activation",
+        "rationale": "Without dystrophin stabilizing the sarcolemma, contraction causes transient membrane tears, allowing constant leakage/influx of Ca²⁺ into the myofiber, which activates intracellular proteases and disrupts cell signalling, leading to progressive myofiber necrosis and fibrosis."
+      },
+      {
+        "letter": "D",
+        "text": "Upregulation of MHC class I attracting CD8+ T cells",
+        "rationale": "Upregulation of myofiber MHC class I with CD8+ cytotoxic T-cell infiltration is the pathogenesis of polymyositis."
+      }
+    ],
+    "clinicalPearl": "Absent dystrophin destabilizes the DGC → contraction-induced sarcolemmal tears → Ca²⁺ influx → protease activation → progressive myofiber necrosis, fibrosis, and cardiomyopathy."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST likely diagnosis is — Polymyositis",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Rohaya, a 45-year-old woman, presents with a 3-month history of progressive symmetrical weakness of her shoulders, hips, and thighs, causing difficulty climbing stairs and combing her hair. Physical examination confirms proximal muscle weakness with NO skin rash. Muscle biopsy reveals increased MHC class I expression on myofibers, myofiber necrosis, and predominantly endomysial inflammatory infiltrates composed of CD8+ cytotoxic T cells.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dermatomyositis",
+        "rationale": "Dermatomyositis features a skin rash, perivascular mononuclear infiltrates, capillary dropout, and perifascicular atrophy rather than predominantly endomysial CD8+ T-cell infiltrates without rash."
+      },
+      {
+        "letter": "B",
+        "text": "Inclusion body myositis",
+        "rationale": "IBM affects adults >60 years with distal weakness (finger flexion, knee extension, ankle dorsiflexion) and rimmed vacuoles."
+      },
+      {
+        "letter": "C",
+        "text": "Becker muscular dystrophy",
+        "rationale": "BMD is an X-linked inherited dystrophinopathy in males, not an adult female CD8+ T-cell–mediated inflammatory myopathy."
+      },
+      {
+        "letter": "D",
+        "text": "Polymyositis",
+        "rationale": "Polymyositis is an autoimmune inflammatory myopathy affecting proximal muscles (shoulders, hips, thighs) without a skin rash, characterized by myofiber MHC class I upregulation and endomysial CD8+ cytotoxic T-cell infiltrates; treated with corticosteroids/immunosuppressants."
+      }
+    ],
+    "clinicalPearl": "Proximal muscle weakness + NO skin rash + endomysial CD8+ cytotoxic T-cell infiltrates + increased myofiber MHC class I = Polymyositis."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Select the SINGLE best answer. — Occult underlying malignancy",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Tan, a 56-year-old man, presents with progressive proximal muscle weakness, a characteristic skin rash, and dysphagia. Serum testing is positive for anti-Mi-2 autoantibodies, and muscle biopsy reveals perivascular mononuclear cell infiltrates, capillary \"dropout,\" endothelial tubuloreticular inclusions, and perifascicular myofiber damage. Because he is an adult with this diagnosis, the MOST important additional clinical evaluation to consider is screening for:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Occult underlying malignancy",
+        "rationale": "Dermatomyositis (anti-Mi-2, p155/p140 autoantibodies; type I interferon upregulation; perivascular infiltrates, capillary dropout, endothelial tubuloreticular inclusions, perifascicular damage) appears as an isolated entity in children but can manifest as a paraneoplastic disorder in adults, warranting malignancy screening."
+      },
+      {
+        "letter": "B",
+        "text": "X-linked Xp21 exon deletion",
+        "rationale": "Xp21 deletions cause DMD/BMD, not dermatomyositis."
+      },
+      {
+        "letter": "C",
+        "text": "Anterior mediastinal thymoma",
+        "rationale": "Thymoma (20%) and thymic hyperplasia (60%) are associated with myasthenia gravis, not dermatomyositis."
+      },
+      {
+        "letter": "D",
+        "text": "Vitamin D receptor polymorphism",
+        "rationale": "Vitamin D receptor polymorphisms influence peak bone mass in osteoporosis and rickets, not dermatomyositis."
+      }
+    ],
+    "clinicalPearl": "Dermatomyositis = perivascular infiltrates + capillary dropout + endothelial tubuloreticular inclusions + perifascicular atrophy; in adults, always think paraneoplastic malignancy\\!"
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST likely diagnosis is — Inclusion body myositis",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Lim, a 68-year-old retired engineer, presents with a 2-year history of slowly progressive weakness affecting finger flexion (difficulty gripping keys), knee extension, and ankle dorsiflexion, with minimal shoulder or hip weakness. He shows poor clinical response to oral corticosteroids. Muscle biopsy reveals chronic myopathic changes, mononuclear infiltrates, and characteristic rimmed vacuoles containing hyperphosphorylated tau, β-amyloid, and TDP-43 aggregates.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dermatomyositis",
+        "rationale": "Dermatomyositis causes proximal weakness with skin rash and perifascicular damage, not distal finger-flexion weakness with rimmed vacuoles."
+      },
+      {
+        "letter": "B",
+        "text": "Inclusion body myositis",
+        "rationale": "Inclusion body myositis (IBM) is the most common inflammatory myopathy in adults >60 years, characteristically affecting finger flexion, knee extension, and ankle dorsiflexion, responding poorly to immunosuppressants, and showing rimmed vacuoles containing neurodegenerative-type protein aggregates (tau, β-amyloid, TDP-43)."
+      },
+      {
+        "letter": "C",
+        "text": "Myasthenia gravis",
+        "rationale": "Myasthenia gravis presents with fatigable ocular/bulbar weakness and normal muscle biopsy without rimmed vacuoles."
+      },
+      {
+        "letter": "D",
+        "text": "Polymyositis",
+        "rationale": "Polymyositis affects proximal shoulder/hip muscles, responds to corticosteroids, and lacks rimmed vacuoles."
+      }
+    ],
+    "clinicalPearl": "Age >60 + finger flexion/knee extension/ankle dorsiflexion weakness + poor steroid response + rimmed vacuoles (tau, β-amyloid, TDP-43) = Inclusion Body Myositis (IBM)."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MAIN hormonal and cytokine mechanism accelerating bo — Increased IL-1, IL-6, and TNF-α with incre",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Salmah, a 66-year-old postmenopausal woman, sustains a distal radius (Colles') fracture after a minor fall at home. A DEXA scan shows a T-score of −2.8, while her serum calcium, phosphate, and alkaline phosphatase are all within normal limits.",
+    "question": "The MAIN hormonal and cytokine mechanism accelerating bone resorption after menopause is decreased oestrogen leading to:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased osteoblast replication with impaired osteoid mineralization",
+        "rationale": "Impaired osteoid mineralization is the mechanism of osteomalacia/rickets, not osteoporosis."
+      },
+      {
+        "letter": "B",
+        "text": "Mutation in SQSTM1 with formation of 100-nuclei osteoclasts",
+        "rationale": "SQSTM1 mutation with huge multinucleated osteoclasts (up to 100+ nuclei) is the pathogenesis of Paget disease of bone."
+      },
+      {
+        "letter": "C",
+        "text": "Increased IL-1, IL-6, and TNF-α with increased RANKL and decreased OPG",
+        "rationale": "In postmenopausal osteoporosis, low oestrogen increases monocyte secretion of IL-1, IL-6, and TNF-α → ↑ RANKL and ↓ osteoprotegerin (OPG) → increased osteoclast recruitment/activity and reduced osteoclast apoptosis."
+      },
+      {
+        "letter": "D",
+        "text": "Decreased IL-1, IL-6, and TNF-α with increased OPG",
+        "rationale": "Estrogen deficiency increases (not decreases) inflammatory cytokines and decreases (not increases) protective OPG."
+      }
+    ],
+    "clinicalPearl": "Postmenopausal oestrogen loss → ↑ IL-1, IL-6, TNF-α → ↑ RANKL + ↓ OPG → unopposed osteoclast bone resorption."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST accurate histological hallmark of osteoporosis  — Histologically normal bone decreased in qu",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Kassim, a 74-year-old man with progressive thoracic kyphosis and loss of height, undergoes vertebral evaluation after a spontaneous thoracic compression fracture. Histological examination of the vertebral body shows markedly thinned cortical bone and sparse, perforated horizontal trabeculae that have lost their interconnections, while the remaining lamellar bone architecture and mineralization appear entirely normal.",
+    "question": "The MOST accurate histological hallmark of osteoporosis demonstrated here is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Replacement of marrow by fibrous tissue and giant osteoclasts",
+        "rationale": "Marrow vascularity/fibrosis with abnormally large osteoclasts (up to 100+ nuclei) is characteristic of Paget disease, not osteoporosis."
+      },
+      {
+        "letter": "B",
+        "text": "Disorganized mosaic lamellar bone with prominent cement lines",
+        "rationale": "A jigsaw-puzzle mosaic pattern of lamellar bone with prominent cement lines is the hallmark of Paget disease (sclerotic phase)."
+      },
+      {
+        "letter": "C",
+        "text": "Excessively thick uncalcified red osteoid seams",
+        "rationale": "Excessively thick uncalcified osteoid covering normal-thickness trabeculae is the hallmark of osteomalacia."
+      },
+      {
+        "letter": "D",
+        "text": "Histologically normal bone decreased in quantity",
+        "rationale": "The defining histological hallmark of osteoporosis is histologically normal bone (normal mineralization/lamellar quality) that is decreased in quantity (thinned cortices, sparse perforated trabeculae with loss of horizontal interconnections)."
+      }
+    ],
+    "clinicalPearl": "Osteoporosis = normal bone quality, reduced bone quantity; Osteomalacia = reduced mineralization (excess osteoid); Paget disease = disorganized mosaic bone."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The BEST explanation for the insensitivity of plain radi — 30% to 40% of bone mass",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Faridah, a 64-year-old woman recently diagnosed with osteoporosis by DEXA scan (T-score −2.6), asks why her plain lumbar spine X-ray performed 6 months ago showed no obvious abnormality.",
+    "question": "The BEST explanation for the insensitivity of plain radiographs in early osteoporosis is that plain X-ray changes become visible only after loss of:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30% to 40% of bone mass",
+        "rationale": "Osteoporosis cannot be reliably detected early on plain radiographs because X-ray changes only become visible once 30% to 40% of bone mass is lost, whereas DEXA detects ~1% change."
+      },
+      {
+        "letter": "B",
+        "text": "1% to 5% of bone mass",
+        "rationale": "A 1% change in bone mass is detectable by DEXA scan, not plain radiographs."
+      },
+      {
+        "letter": "C",
+        "text": "10% to 15% of bone mass",
+        "rationale": "Plain radiographs cannot reliably detect 10–15% bone loss."
+      },
+      {
+        "letter": "D",
+        "text": "60% to 70% of bone mass",
+        "rationale": "Waiting for 60–70% loss far exceeds the 30–40% radiographic threshold stated in the lecture."
+      }
+    ],
+    "clinicalPearl": "DEXA scan detects ~1% bone loss (gold standard for screening/diagnosis), whereas plain X-ray misses osteoporosis until 30–40% of bone mass is already gone."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_11",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST appropriate osteoanabolic agent described is — Parathyroid hormone analogue",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Aminah, a 71-year-old woman with severe postmenopausal osteoporosis and multiple vertebral compression fractures, is being reviewed for pharmacotherapy. Her specialist explains the difference between antiresorptive agents (bisphosphonates, calcitonin, oestrogen, denosumab) and an osteoanabolic agent that directly stimulates osteoblastic bone formation.",
+    "question": "The MOST appropriate osteoanabolic agent described is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Calcitonin",
+        "rationale": "Calcitonin is an antiresorptive agent, not an osteoanabolic agent."
+      },
+      {
+        "letter": "B",
+        "text": "Parathyroid hormone analogue",
+        "rationale": "Parathyroid hormone (or a PTH analogue) given in appropriate amounts acts as an osteoanabolic agent that stimulates osteoblastic activity to build bone."
+      },
+      {
+        "letter": "C",
+        "text": "Denosumab",
+        "rationale": "Denosumab is an antiresorptive agent (blocks osteoclast bone resorption), not an osteoanabolic agent."
+      },
+      {
+        "letter": "D",
+        "text": "Bisphosphonate",
+        "rationale": "Bisphosphonates are antiresorptive agents that decrease osteoclast-mediated bone resorption."
+      }
+    ],
+    "clinicalPearl": "Antiresorptives (bisphosphonates, calcitonin, oestrogen, denosumab) inhibit osteoclast resorption; PTH/analogues are osteoanabolic agents that stimulate osteoblasts."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_12",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST characteristic serum biochemical profile in thi — Low/normal calcium, low phosphate, elevate",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-year-old toddler with poor dietary vitamin D intake and minimal sunlight exposure is brought to clinic for delayed walking and marked bowing of both legs. Physical examination reveals flattened occipital bones (craniotabes), frontal bossing, palpable beading at the costochondral junctions (rachitic rosary), anterior sternal protrusion (pigeon breast), and a Harrison groove.",
+    "question": "The MOST characteristic serum biochemical profile in this child is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Normal calcium, normal phosphate, markedly elevated alkaline phosphatase",
+        "rationale": "Isolated elevated ALP with normal calcium and normal phosphate is the classic biochemical profile of Paget disease of bone."
+      },
+      {
+        "letter": "B",
+        "text": "Elevated calcium, elevated phosphate, normal alkaline phosphatase",
+        "rationale": "Vitamin D deficiency does not cause hypercalcaemia and hyperphosphataemia."
+      },
+      {
+        "letter": "C",
+        "text": "Low/normal calcium, low phosphate, elevated alkaline phosphatase",
+        "rationale": "In vitamin D deficiency (rickets/osteomalacia), secondary PTH release restores serum calcium toward low/normal while increasing renal phosphate excretion (low phosphate), and compensatory osteoblast activity produces elevated serum alkaline phosphatase (with low/normal vitamin D)."
+      },
+      {
+        "letter": "D",
+        "text": "Normal calcium, normal phosphate, normal alkaline phosphatase",
+        "rationale": "Normal calcium, phosphate, and ALP is the classic biochemical profile of uncomplicated postmenopausal/senile osteoporosis."
+      }
+    ],
+    "clinicalPearl": "Know the 3 classic bone biochemistry profiles: Osteoporosis = all normal; Rickets/Osteomalacia = ↓/N Ca²⁺, ↓ PO4³⁻, ↑ ALP; Paget disease = N Ca²⁺, N PO4³⁻, ↑↑ ALP."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_13",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST likely diagnosis is — Osteomalacia",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Zainab, a 42-year-old woman with chronic intestinal malabsorption and minimal sun exposure, presents with diffuse deep bone pain and a femoral neck microfracture. Plain X-ray shows osteopenia with radiolucent bands, and bone histology reveals trabeculae of normal thickness whose central core is calcified, but whose surfaces are covered by excessively thick, unmineralized red osteoid seams.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Osteoporosis",
+        "rationale": "Osteoporosis shows thinned, sparse trabeculae with normal mineralization (no excess uncalcified osteoid)."
+      },
+      {
+        "letter": "B",
+        "text": "Paget disease of bone",
+        "rationale": "Paget disease shows giant osteoclasts and a disorganized mosaic pattern of lamellar bone."
+      },
+      {
+        "letter": "C",
+        "text": "Rickets",
+        "rationale": "Rickets occurs only in children with open growth plates (epiphyseal plates), not in a 42-year-old adult."
+      },
+      {
+        "letter": "D",
+        "text": "Osteomalacia",
+        "rationale": "Osteomalacia (\"softening of the bones\") is inadequate mineralization of osteoid matrix in mature adult bone (normal-thickness trabeculae covered by thick uncalcified osteoid seams), predisposing vertebral bodies and femoral necks to pain and microfractures."
+      }
+    ],
+    "clinicalPearl": "Rickets = defective mineralization at open growth plates in children; Osteomalacia = thick uncalcified osteoid seams on mature adult bone causing bone pain and femoral/vertebral microfractures."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_14",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST likely diagnosis is — Paget disease of bone",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 69-year-old man presents with progressive enlargement of his skull—finding it increasingly heavy to hold his head erect (leontiasis ossea)—along with bowing of his right tibia and localized bone pain. Laboratory investigations show markedly elevated serum alkaline phosphatase with completely normal serum calcium and phosphorus. Bone biopsy demonstrates thickened lamellar bone arranged in a disorganized jigsaw-puzzle \"mosaic pattern\" joined by unusually prominent cement lines.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Paget disease of bone",
+        "rationale": "Paget disease of bone (late adulthood, M > F, linked to SQSTM1 mutations → ↑ NF-κB → ↑ osteoclast activity) classically presents with skull enlargement (leontiasis ossea), bowed weight-bearing bones, isolated ↑ ALP with normal Ca²⁺/PO4³⁻, and the pathognomonic sclerotic-phase mosaic pattern of lamellar bone."
+      },
+      {
+        "letter": "B",
+        "text": "Osteoporosis",
+        "rationale": "Osteoporosis shows thinned, normal lamellar bone and normal serum alkaline phosphatase."
+      },
+      {
+        "letter": "C",
+        "text": "Primary hyperparathyroidism",
+        "rationale": "Primary hyperparathyroidism causes hypercalcaemia rather than normal serum calcium with mosaic bone."
+      },
+      {
+        "letter": "D",
+        "text": "Osteomalacia",
+        "rationale": "Osteomalacia shows thick uncalcified osteoid seams and low serum phosphate, not mosaic lamellar bone with normal phosphate."
+      }
+    ],
+    "clinicalPearl": "Late-adulthood skull enlargement (leontiasis ossea) + bowed tibia + isolated ↑ ALP (normal Ca²⁺ & PO4³⁻) + jigsaw-puzzle mosaic bone = Paget disease of bone."
+  },
+  {
+    "id": "msk_pat_l1_3_sbaq_15",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "The MOST likely cardiovascular complication of his sever — High-output heart failure",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 74-year-old man with severe polyostotic Paget disease involving his pelvis, lumbar spine, and both femora notices that the skin overlying his bowed right tibia feels noticeably warm to the touch. Over the past 3 months, he has developed progressive exertional dyspnoea, orthopnoea, and bilateral ankle oedema.",
+    "question": "The MOST likely cardiovascular complication of his severe polyostotic Paget disease is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pulmonary thromboembolism",
+        "rationale": "Pulmonary embolism is highlighted as a common complication of osteoporotic fractures rather than hypervascular polyostotic Paget disease."
+      },
+      {
+        "letter": "B",
+        "text": "High-output heart failure",
+        "rationale": "Pagetic bone marrow develops marked hypervascularity (warming the overlying skin); in severe polyostotic disease, the markedly increased bone blood flow leads to high-output heart failure or exacerbation of underlying heart disease."
+      },
+      {
+        "letter": "C",
+        "text": "Constrictive pericarditis",
+        "rationale": "Constrictive pericarditis is not a complication of pagetic bone hypervascularity."
+      },
+      {
+        "letter": "D",
+        "text": "Infective endocarditis",
+        "rationale": "Infective endocarditis is not a direct complication of Paget disease."
+      }
+    ],
+    "clinicalPearl": "Hypervascular pagetic bone warms overlying skin and, in severe polyostotic disease, can precipitate high-output heart failure (other key complications: chalk-stick fractures, platybasia, <1% secondary osteosarcoma)."
+  },
+  {
+    "id": "msk_pat_l1_3_seq_1",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Myasthenia Gravis (L1)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 32-year-old woman presents with progressive bilateral ptosis and diplopia that worsen in the evening and improve after resting.\n(a) Explain the autoimmune pathogenesis of myasthenia gravis, including the role of thymic abnormalities and why muscle weakness worsens with activity and improves with rest. (3 M)\n(b) State THREE (3) characteristic clinical signs (1.5 M) and THREE (3) complications of myasthenia gravis (1.5 M).",
+    "totalMarks": 8.5,
+    "modelAnswer": "(a) Pathogenesis, thymic role & fatigability (3 M):\nAutoantibody mechanism (1 M): Caused by autoantibodies binding and blocking postsynaptic acetylcholine receptors (AChR) at the neuromuscular junction → (1) aggregation and degradation of AChR and (2) postsynaptic membrane damage via complement fixation. (1 M)\nRole of thymic abnormalities (1 M): 60% of cases are associated with thymic hyperplasia (reactive intrathymic B-cell hyperplasia) and 20% with thymoma → these thymic lesions disturb self-tolerance, promoting generation of autoreactive T and B cells. (1 M)\nActivity worsening / rest improvement (1 M): Reduced functional AChRs diminish the muscle's ability to receive chemical signals during repetitive stimulation (fatigability); resting allows affected muscles time to recharge/repolarize and restore contraction. (1 M)\n(b) Clinical signs & complications (3 M):\nClinical signs (0.5 M each, max 1.5 M — accept any 3):\nPtosis (drooping eyelids)\nDiplopia / dysconjugate gaze / eye closure weakness\nFacial weakness (weakness of smile / \"hanging jaw sign\")\nSlurred speech / neck flexion weakness / fatigability on repetitive use (e.g., Simpson upward-gaze test)\nComplications (0.5 M each, max 1.5 M — accept any 3):\n1. Myasthenic crisis (respiratory muscle weakness → respiratory failure) (0.5 M)\n2. Myocarditis (0.5 M)\n3. Aspiration pneumonia (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l1_3_seq_1_r1",
+        "label": "Autoantibody mechanism : Caused by autoantibodies binding and blocking postsynaptic acetylcholine receptors (AChR) at the neuromuscular junc",
+        "marks": 1,
+        "keywords": [
+          "autoantibody",
+          "mechanism",
+          "caused",
+          "autoantibodies",
+          "binding",
+          "blocking"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r2",
+        "label": "Role of thymic abnormalities : 60% of cases are associated with thymic hyperplasia (reactive intrathymic B-cell hyperplasia) and 20% with th",
+        "marks": 1,
+        "keywords": [
+          "role",
+          "thymic",
+          "abnormalities",
+          "cases",
+          "associated",
+          "hyperplasia"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r3",
+        "label": "Activity worsening / rest improvement : Reduced functional AChRs diminish the muscle's ability to receive chemical signals during repetitive",
+        "marks": 1,
+        "keywords": [
+          "activity",
+          "worsening",
+          "rest",
+          "improvement",
+          "reduced",
+          "functional"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r4",
+        "label": "Ptosis (drooping eyelids)",
+        "marks": 1,
+        "keywords": [
+          "ptosis"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r5",
+        "label": "Diplopia / dysconjugate gaze / eye closure weakness",
+        "marks": 1,
+        "keywords": [
+          "diplopia",
+          "dysconjugate",
+          "gaze",
+          "closure",
+          "weakness"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r6",
+        "label": "Facial weakness (weakness of smile / \"hanging jaw sign\")",
+        "marks": 1,
+        "keywords": [
+          "facial",
+          "weakness"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r7",
+        "label": "Slurred speech / neck flexion weakness / fatigability on repetitive use (e.g., Simpson upward-gaze test)",
+        "marks": 1,
+        "keywords": [
+          "slurred",
+          "speech",
+          "neck",
+          "flexion",
+          "weakness",
+          "fatigability"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r8",
+        "label": "1. Myasthenic crisis (respiratory muscle weakness → respiratory failure)",
+        "marks": 0.5,
+        "keywords": [
+          "myasthenic",
+          "crisis"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r9",
+        "label": "2. Myocarditis",
+        "marks": 0.5,
+        "keywords": [
+          "myocarditis"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_1_r10",
+        "label": "3. Aspiration pneumonia",
+        "marks": 0.5,
+        "keywords": [
+          "aspiration",
+          "pneumonia"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Duchenne vs. Becker Muscular Dystrophy (L1)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the normal function of the dystrophin-glycoprotein complex (DGC) and how absence of dystrophin leads to myofiber necrosis and calf pseudohypertrophy in Duchenne muscular dystrophy (DMD). (3 M)\n(b) Differentiate between DMD and Becker muscular dystrophy (BMD) with respect to genetic mutation type, dystrophin immunostaining, and clinical course/prognosis. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) DGC function, myofiber necrosis & pseudohypertrophy (3 M):\nNormal DGC function (1 M): Couples the sarcolemma (cell membrane) to extracellular matrix proteins (laminin-2) and intracellular actin cytoskeleton, stabilizing the muscle cell during contraction and mediating intracellular signalling (via dystroglycans, sarcoglycans, nNOS, syntrophin, caveolin). (1 M)\nMechanism of myofiber necrosis (1 M): Absence of dystrophin makes the sarcolemma vulnerable to transient membrane tears during contraction → constant Ca²⁺ influx/leakage into the myofiber → activates proteases and disrupts signalling → myofiber degeneration/necrosis that outpaces repair. (1 M)\nCalf pseudohypertrophy (1 M): Early calf enlargement begins as myofiber hypertrophy, and as fibers progressively degenerate, muscle tissue is replaced by adipose tissue (fat) and endomysial fibrosis. (1 M)\n(b) DMD vs. BMD comparison (3 M):\nGenetic mutation type (1 M): Both affect the Xp21 dystrophin gene (X-linked recessive); DMD: out-of-frame deletion/duplication or nonsense mutation (premature stop) (0.5 M) vs. BMD: in-frame deletion/duplication or missense mutation (0.5 M).\nDystrophin immunostaining (1 M): DMD: Complete absence of membrane-associated dystrophin (0.5 M) vs. BMD: Reduced/altered (truncated, partially functional) dystrophin showing patchy staining (0.5 M).\nClinical course & prognosis (1 M): DMD: Evident by age 5, wheelchair-bound by teens, death by early adulthood (respiratory insufficiency, pneumonia, cardiac decompensation) (0.5 M) vs. BMD: Later onset (late childhood/adolescence), slower progression, near-normal lifespan (though cardiac involvement may dominate) (0.5 M).",
+    "rubric": [
+      {
+        "id": "msk_pat_l1_3_seq_2_r1",
+        "label": "Normal DGC function : Couples the sarcolemma (cell membrane) to extracellular matrix proteins (laminin-2) and intracellular actin cytoskelet",
+        "marks": 1,
+        "keywords": [
+          "normal",
+          "function",
+          "couples",
+          "sarcolemma",
+          "extracellular",
+          "matrix"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_2_r2",
+        "label": "Mechanism of myofiber necrosis : Absence of dystrophin makes the sarcolemma vulnerable to transient membrane tears during contraction → cons",
+        "marks": 1,
+        "keywords": [
+          "mechanism",
+          "myofiber",
+          "necrosis",
+          "absence",
+          "dystrophin",
+          "makes"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_2_r3",
+        "label": "Calf pseudohypertrophy : Early calf enlargement begins as myofiber hypertrophy, and as fibers progressively degenerate, muscle tissue is rep",
+        "marks": 1,
+        "keywords": [
+          "calf",
+          "pseudohypertrophy",
+          "early",
+          "enlargement",
+          "begins",
+          "myofiber"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_2_r4",
+        "label": "Genetic mutation type : Both affect the Xp21 dystrophin gene (X-linked recessive); DMD: out-of-frame deletion/duplication or nonsense mutati",
+        "marks": 1,
+        "keywords": [
+          "genetic",
+          "mutation",
+          "type",
+          "affect",
+          "xp21",
+          "dystrophin"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_2_r5",
+        "label": "Dystrophin immunostaining : DMD: Complete absence of membrane-associated dystrophin vs. BMD: Reduced/altered (truncated, partially functiona",
+        "marks": 1,
+        "keywords": [
+          "dystrophin",
+          "immunostaining",
+          "complete",
+          "absence",
+          "membrane-associated",
+          "reduced"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_2_r6",
+        "label": "Clinical course & prognosis : DMD: Evident by age 5, wheelchair-bound by teens, death by early adulthood (respiratory insufficiency, pneumon",
+        "marks": 1,
+        "keywords": [
+          "clinical",
+          "course",
+          "prognosis",
+          "evident",
+          "wheelchair-bound",
+          "teens"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_seq_3",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Inflammatory Myopathies (L1)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Compare and contrast polymyositis, dermatomyositis, and inclusion body myositis (IBM) with respect to:\n(a) Clinical muscle distribution and notable systemic/age associations (2 M)\n(b) Key histological/microscopic hallmarks (3 M)\n(c) Response to immunosuppressive therapy (1 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Clinical distribution & associations (2 M):\nPolymyositis: Affects proximal muscles (shoulders, hips, thighs) with NO skin rash. (0.5 M)\nDermatomyositis: Commonest inflammatory myopathy in children (isolated) and may present as a paraneoplastic disorder in adults (with skin rash ± joints, oesophagus, lungs, heart; anti-Mi-2, p155/p140 autoantibodies). (0.75 M)\nInclusion body myositis (IBM): Commonest inflammatory myopathy in >60 years; characteristic progressive distal/asymmetric weakness of finger flexion, knee extension, and ankle dorsiflexion (less proximal shoulder/hip involvement). (0.75 M)\n(b) Key histological hallmarks (3 M):\nPolymyositis (1 M): Increased MHC class I expression on myofibers + predominantly endomysial inflammatory infiltrates containing CD8+ cytotoxic T cells + myofiber necrosis. (1 M)\nDermatomyositis (1 M): Perivascular mononuclear cell infiltrates, capillary \"dropout\", endothelial tubuloreticular inclusions, and perifascicular / paraseptal myofiber damage (upregulation of Type I interferon–induced gene products). (1 M)\nInclusion body myositis (1 M): Presence of rimmed vacuoles containing neurodegenerative protein aggregates (hyperphosphorylated tau, β-amyloid, TDP-43), plus chronic myopathic changes, mononuclear infiltrates, endomysial fibrosis, and fatty replacement. (1 M)\n(c) Response to immunosuppressive therapy (1 M):\nPolymyositis & Dermatomyositis: Respond to corticosteroids or other immunosuppressive agents. (0.5 M)\nInclusion body myositis (IBM): Generally does NOT respond well to immunosuppressive agents (suggesting a degenerative disorder of ageing with secondary inflammation). (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l1_3_seq_3_r1",
+        "label": "Polymyositis: Affects proximal muscles (shoulders, hips, thighs) with NO skin rash.",
+        "marks": 0.5,
+        "keywords": [
+          "polymyositis",
+          "affects",
+          "proximal",
+          "muscles",
+          "skin",
+          "rash"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r2",
+        "label": "Dermatomyositis: Commonest inflammatory myopathy in children (isolated) and may present as a paraneoplastic disorder in adults (with skin ra",
+        "marks": 0.75,
+        "keywords": [
+          "dermatomyositis",
+          "commonest",
+          "inflammatory",
+          "myopathy",
+          "children",
+          "present"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r3",
+        "label": "Inclusion body myositis (IBM): Commonest inflammatory myopathy in >60 years; characteristic progressive distal/asymmetric weakness of finger",
+        "marks": 0.75,
+        "keywords": [
+          "inclusion",
+          "body",
+          "myositis",
+          "commonest",
+          "inflammatory",
+          "myopathy"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r4",
+        "label": "Polymyositis : Increased MHC class I expression on myofibers + predominantly endomysial inflammatory infiltrates containing CD8+ cytotoxic T",
+        "marks": 1,
+        "keywords": [
+          "polymyositis",
+          "increased",
+          "class",
+          "expression",
+          "myofibers",
+          "predominantly"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r5",
+        "label": "Dermatomyositis : Perivascular mononuclear cell infiltrates, capillary \"dropout\", endothelial tubuloreticular inclusions, and perifascicular",
+        "marks": 1,
+        "keywords": [
+          "dermatomyositis",
+          "perivascular",
+          "mononuclear",
+          "cell",
+          "infiltrates",
+          "capillary"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r6",
+        "label": "Inclusion body myositis : Presence of rimmed vacuoles containing neurodegenerative protein aggregates (hyperphosphorylated tau, β-amyloid, T",
+        "marks": 1,
+        "keywords": [
+          "inclusion",
+          "body",
+          "myositis",
+          "presence",
+          "rimmed",
+          "vacuoles"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r7",
+        "label": "Polymyositis & Dermatomyositis: Respond to corticosteroids or other immunosuppressive agents.",
+        "marks": 0.5,
+        "keywords": [
+          "polymyositis",
+          "dermatomyositis",
+          "respond",
+          "corticosteroids",
+          "other",
+          "immunosuppressive"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_3_r8",
+        "label": "Inclusion body myositis (IBM): Generally does NOT respond well to immunosuppressive agents (suggesting a degenerative disorder of ageing wit",
+        "marks": 0.5,
+        "keywords": [
+          "inclusion",
+          "body",
+          "myositis",
+          "generally",
+          "does",
+          "respond"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Pathogenesis of Osteoporosis vs. Osteomalacia/Rickets (L3)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the pathogenesis of postmenopausal osteoporosis and senile osteoporosis, highlighting the roles of oestrogen, RANKL/OPG, and ageing osteoblasts. (3 M)\n(b) Explain how vitamin D deficiency causes secondary hyperparathyroidism, hypophosphataemia, and defective bone mineralization in rickets/osteomalacia. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Pathogenesis of primary osteoporosis (3 M):\nPostmenopausal osteoporosis (1.5 M): Oestrogen deficiency increases monocyte secretion of inflammatory cytokines (IL-1, IL-6, TNF-α) (0.5 M) → ↑ RANKL expression and ↓ osteoprotegerin (OPG) (0.5 M) → ↑ osteoclast recruitment/activity and prevention of osteoclast apoptosis (compensatory osteoblast activity is inadequate) (0.5 M).\nSenile osteoporosis (1.5 M): Advancing age causes ↓ replicative activity of osteoprogenitor cells and ↓ synthetic activity of osteoblasts (0.5 M), ↓ biologic activity of matrix-bound growth factors (0.5 M), and reduced physical activity while osteoclasts retain youthful vigour → net bone loss (~0.7%/year) (0.5 M).\n(b) Pathogenesis of rickets / osteomalacia (3 M):\nVitamin D deficiency → hypocalcaemia: Decreased active 1,25-(OH)2D reduces intestinal Ca²⁺/PO4³⁻ absorption and renal distal tubular Ca²⁺ reabsorption → tendency to hypocalcaemia. (1 M)\nSecondary PTH release: Low serum Ca²⁺ stimulates parathyroid hormone (PTH) release → mobilizes Ca²⁺ from bone, ↓ renal Ca²⁺ excretion, activates renal α-1-hydroxylase, and ↑ renal excretion of phosphate. (1 M)\nDefective mineralization: Serum Ca²⁺ is restored to near-normal, but hypophosphataemia persists (↓ Ca × P product) → impaired mineralization of osteoid matrix and epiphyseal cartilage → excess unmineralized osteoid (rickets in children's growth plates; osteomalacia in mature adult bone). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l1_3_seq_4_r1",
+        "label": "Postmenopausal osteoporosis : Oestrogen deficiency increases monocyte secretion of inflammatory cytokines (IL-1, IL-6, TNF-α) → ↑ RANKL expr",
+        "marks": 1.5,
+        "keywords": [
+          "postmenopausal",
+          "osteoporosis",
+          "oestrogen",
+          "deficiency",
+          "increases",
+          "monocyte"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_4_r2",
+        "label": "Senile osteoporosis : Advancing age causes ↓ replicative activity of osteoprogenitor cells and ↓ synthetic activity of osteoblasts , ↓ biolo",
+        "marks": 1.5,
+        "keywords": [
+          "senile",
+          "osteoporosis",
+          "advancing",
+          "causes",
+          "replicative",
+          "activity"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_4_r3",
+        "label": "Vitamin D deficiency → hypocalcaemia: Decreased active 1,25-(OH)2D reduces intestinal Ca²⁺/PO4³⁻ absorption and renal distal tubular Ca²⁺ re",
+        "marks": 1,
+        "keywords": [
+          "vitamin",
+          "deficiency",
+          "hypocalcaemia",
+          "decreased",
+          "active",
+          "reduces"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_4_r4",
+        "label": "Secondary PTH release: Low serum Ca²⁺ stimulates parathyroid hormone (PTH) release → mobilizes Ca²⁺ from bone, ↓ renal Ca²⁺ excretion, activ",
+        "marks": 1,
+        "keywords": [
+          "secondary",
+          "release",
+          "serum",
+          "stimulates",
+          "parathyroid",
+          "hormone"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_4_r5",
+        "label": "Defective mineralization: Serum Ca²⁺ is restored to near-normal, but hypophosphataemia persists (↓ Ca × P product) → impaired mineralization",
+        "marks": 1,
+        "keywords": [
+          "defective",
+          "mineralization",
+          "serum",
+          "restored",
+          "near-normal",
+          "hypophosphataemia"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l1_3_seq_5",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-non-neoplastic-skeletal-muscle-bone-diseas",
+    "lectureTitle": "L1 & L3: Non-Neoplastic Skeletal Muscle & Bone Diseases",
+    "title": "Paget Disease of the Bone (L3)",
+    "sourceTag": "UiTM MSK · PAT L1, L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe the THREE (3) sequential histological phases of Paget disease of the bone, highlighting the diagnostic hallmark of the final phase. (3 M)\n(b) State FOUR (4) clinical manifestations or complications of Paget disease (2 M) and state its characteristic serum biochemical profile (1 M).",
+    "totalMarks": 11,
+    "modelAnswer": "(a) Three sequential phases of Paget disease (3 M):\n1. Initial osteolytic phase (1 M): Markedly increased bone resorption with abnormally large, numerous osteoclasts (may have 100 or more nuclei) and resorption pits. (1 M)\n2. Mixed osteolytic–osteoblastic phase (1 M): Osteoclasts persist while bone surfaces become lined by prominent osteoblasts forming new bone, and the marrow becomes highly vascularized with fibrous tissue. (1 M)\n3. Final burned-out (quiescent) osteosclerotic phase (1 M): Bone resorption declines leaving hard, thickened, structurally unstable bone showing the pathognomonic \"mosaic pattern\" of lamellar bone (jigsaw-puzzle appearance produced by unusually prominent cement lines joining haphazardly oriented lamellar bone units). (1 M)\n(b) Clinical manifestations/complications & biochemical profile (3 M):\nClinical manifestations / complications (0.5 M each, max 2 M — accept any 4):\nLocalized bone pain (microfractures or nerve root compression)\nLeontiasis ossea (\"lion face\") / heavy enlarged cranium\nPlatybasia (skull base invagination compressing posterior fossa)\nChalk-stick fractures (femoral shaft/subtrochanteric) or vertebral compression fractures / kyphosis\nBowing of weight-bearing long bones (tibia/femur)\nHigh-output heart failure (in severe polyostotic disease due to hypervascularity; warm overlying skin)\nSecondary osteosarcoma (<1% of cases)\nCharacteristic biochemical profile (1 M): Elevated serum alkaline phosphatase (ALP) (0.5 M) with normal serum calcium and phosphorus (0.5 M).",
+    "rubric": [
+      {
+        "id": "msk_pat_l1_3_seq_5_r1",
+        "label": "1. Initial osteolytic phase : Markedly increased bone resorption with abnormally large, numerous osteoclasts (may have 100 or more nuclei) a",
+        "marks": 1,
+        "keywords": [
+          "initial",
+          "osteolytic",
+          "phase",
+          "markedly",
+          "increased",
+          "bone"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r2",
+        "label": "2. Mixed osteolytic–osteoblastic phase : Osteoclasts persist while bone surfaces become lined by prominent osteoblasts forming new bone, and",
+        "marks": 1,
+        "keywords": [
+          "mixed",
+          "osteolytic",
+          "osteoblastic",
+          "phase",
+          "osteoclasts",
+          "persist"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r3",
+        "label": "3. Final burned-out (quiescent) osteosclerotic phase : Bone resorption declines leaving hard, thickened, structurally unstable bone showing ",
+        "marks": 1,
+        "keywords": [
+          "final",
+          "burned-out",
+          "osteosclerotic",
+          "phase",
+          "bone",
+          "resorption"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r4",
+        "label": "Localized bone pain (microfractures or nerve root compression)",
+        "marks": 1,
+        "keywords": [
+          "localized",
+          "bone",
+          "pain"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r5",
+        "label": "Leontiasis ossea (\"lion face\") / heavy enlarged cranium",
+        "marks": 1,
+        "keywords": [
+          "leontiasis",
+          "ossea",
+          "heavy",
+          "enlarged",
+          "cranium"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r6",
+        "label": "Platybasia (skull base invagination compressing posterior fossa)",
+        "marks": 1,
+        "keywords": [
+          "platybasia"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r7",
+        "label": "Chalk-stick fractures (femoral shaft/subtrochanteric) or vertebral compression fractures / kyphosis",
+        "marks": 1,
+        "keywords": [
+          "chalk-stick",
+          "fractures",
+          "vertebral",
+          "compression",
+          "kyphosis"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r8",
+        "label": "Bowing of weight-bearing long bones (tibia/femur)",
+        "marks": 1,
+        "keywords": [
+          "bowing",
+          "weight-bearing",
+          "long",
+          "bones"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r9",
+        "label": "High-output heart failure (in severe polyostotic disease due to hypervascularity; warm overlying skin)",
+        "marks": 1,
+        "keywords": [
+          "high-output",
+          "heart",
+          "failure"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r10",
+        "label": "Secondary osteosarcoma (<1% of cases)",
+        "marks": 1,
+        "keywords": [
+          "secondary",
+          "osteosarcoma"
+        ]
+      },
+      {
+        "id": "msk_pat_l1_3_seq_5_r11",
+        "label": "Characteristic biochemical profile : Elevated serum alkaline phosphatase (ALP) with normal serum calcium and phosphorus",
+        "marks": 1,
+        "keywords": [
+          "characteristic",
+          "biochemical",
+          "profile",
+          "elevated",
+          "serum",
+          "alkaline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Osteoarthritis vs. Rheumatoid Arthritis (L6)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding osteoarthritis (OA) and rheumatoid arthritis (RA):",
+    "statements": [
+      {
+        "id": "msk_pat_l2_6_mtf_1_a",
+        "label": "A",
+        "text": "Osteoarthritis is the most common type of joint disease and characteristically progresses to bony ankylosis (joint fusion).",
+        "isTrue": false,
+        "trapWord": "progresses to bony ankylosis (joint fusion)",
+        "rationale": "Osteoarthritis shows NO ankylosis; fibrous and bony ankylosis are classic features of rheumatoid arthritis (and severe chronic tophaceous gout)."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_1_b",
+        "label": "B",
+        "text": "Osteophytes impinging on spinal foramina in osteoarthritis can cause cervical or lumbar nerve root compression and radicular pain.",
+        "isTrue": true,
+        "rationale": "Peripheral osteophytes at spinal foramina can compress cervical and lumbar nerve roots, producing radicular pain and muscle spasms."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_1_c",
+        "label": "C",
+        "text": "Rheumatoid arthritis is three times more common in women than men and peaks in the second to fourth decades of life.",
+        "isTrue": true,
+        "rationale": "RA is an autoimmune non-suppurative proliferative synovitis that is 3× more common in females and peaks in the 2nd–4th decades (50% inherited genetic susceptibility)."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_1_d",
+        "label": "D",
+        "text": "Rheumatoid arthritis typically involves the lumbosacral spine and hips early while sparing the metacarpophalangeal joints.",
+        "isTrue": false,
+        "trapWord": "lumbosacral spine and hips early",
+        "rationale": ", \"sparing the metacarpophalangeal joints\". RA classically starts symmetrically in small joints of the hands (MCP and PIP) and feet, while the lumbosacral region and hips are usually spared."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_1_e",
+        "label": "E",
+        "text": "Systemic amyloidosis is a long-term complication occurring in 5% to 10% of patients with rheumatoid arthritis.",
+        "isTrue": true,
+        "rationale": "Long-term complications of RA include systemic amyloidosis (5–10% of patients) and opportunistic infections in patients on anti-TNF or immunosuppressive therapy."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Crystal-Induced & Infectious Arthritis (L6)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding crystal-induced and infectious arthritis:",
+    "statements": [
+      {
+        "id": "msk_pat_l2_6_mtf_2_a",
+        "label": "A",
+        "text": "Hyperuricaemia (plasma urate >6.8 mg/dL) is necessary, but not sufficient on its own, for the development of gout.",
+        "isTrue": true,
+        "rationale": "Plasma urate >6.8 mg/dL is required for MSU crystallization, but many hyperuricaemic individuals never develop clinical gout (usually appears after 20–30 years of hyperuricaemia)."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_2_b",
+        "label": "B",
+        "text": "Monosodium urate (MSU) crystals in acute gout are rhomboid-shaped and positively birefringent under polarized light.",
+        "isTrue": false,
+        "trapWord": "rhomboid-shaped",
+        "rationale": ", \"positively birefringent\". MSU crystals in gout are long, slender, needle-shaped, and negatively birefringent; rhomboid, positively birefringent crystals are characteristic of calcium pyrophosphate dihydrate (CPPD / pseudogout)."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_2_c",
+        "label": "C",
+        "text": "Tophi are the hallmark of gout and consist of large aggregations of urate crystals surrounded by foreign-body giant cells, macrophages, and lymphocytes.",
+        "isTrue": true,
+        "rationale": "Tophi (hallmark of gout) are acellular amorphous pale eosinophilic urate aggregates encircled by foreign-body giant cells, histiocytes/macrophages, and lymphocytes."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_2_d",
+        "label": "D",
+        "text": "Individuals with sickle cell disease are particularly prone to Salmonella suppurative arthritis.",
+        "isTrue": true,
+        "rationale": "Salmonella suppurative arthritis occurs at any age and particularly predisposes patients with sickle cell disease."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_2_e",
+        "label": "E",
+        "text": "Lyme arthritis is caused by the spirochaete Borrelia burgdorferi, transmitted by deer ticks.",
+        "isTrue": true,
+        "rationale": "Lyme arthritis is caused by Borrelia burgdorferi transmitted via deer ticks."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Juvenile Idiopathic Arthritis & Seronegative Spondyloarthropathies (L6)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding juvenile idiopathic arthritis (JIA) and seronegative spondyloarthropathies:",
+    "statements": [
+      {
+        "id": "msk_pat_l2_6_mtf_3_a",
+        "label": "A",
+        "text": "Juvenile idiopathic arthritis (JIA) is defined as arthritis beginning before age 16 and persisting for at least 6 weeks.",
+        "isTrue": true,
+        "rationale": "JIA begins before age 16 and persists ≥6 weeks, sharing Th1/Th17 cytokine pathogenesis (IL-1, IL-17, TNF, IFN-γ) with adult RA."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_3_b",
+        "label": "B",
+        "text": "Compared to adult RA, JIA more commonly presents with rheumatoid nodules and positive rheumatoid factor rather than ANA seropositivity.",
+        "isTrue": false,
+        "trapWord": "rheumatoid nodules and positive rheumatoid factor",
+        "rationale": "Compared to adult RA, JIA has absent rheumatoid nodules and absent rheumatoid factor, while ANA seropositivity is common (with more frequent oligoarthritis, large-joint involvement, and systemic disease)."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_3_c",
+        "label": "C",
+        "text": "Seronegative spondyloarthropathies involve ligamentous attachments (entheses) rather than synovium, affect sacroiliac joints, lack rheumatoid factor, and are associated with HLA-B27.",
+        "isTrue": true,
+        "rationale": "All four defining features of seronegative spondyloarthropathies (ankylosing spondylitis, reactive arthritis, enteritis-associated arthritis, psoriatic arthritis) are accurate."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_3_d",
+        "label": "D",
+        "text": "Reactive arthritis is classically defined by the triad of arthritis, non-gonococcal urethritis or cervicitis, and conjunctivitis.",
+        "isTrue": true,
+        "rationale": "Reactive arthritis presents with the classic triad following prior Chlamydia (GU) or Shigella/Salmonella/Yersinia/Campylobacter (GI) infection."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_3_e",
+        "label": "E",
+        "text": "Psoriatic arthritis classically affects distal interphalangeal (DIP) joints asymmetrically, producing the \"pencil-in-cup\" deformity and dactylitis.",
+        "isTrue": true,
+        "rationale": "Psoriatic arthritis affects DIP joints asymmetrically in >50% of patients (\"pencil-in-cup\" X-ray deformity), with nail pitting, sausage digits (dactylitis), and Achilles tendinitis."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Types & Complications of Fractures (L2)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding fracture classification and complications:",
+    "statements": [
+      {
+        "id": "msk_pat_l2_6_mtf_4_a",
+        "label": "A",
+        "text": "A greenstick fracture extends only partially through soft infant bone, causing bending without complete fracturing.",
+        "isTrue": true,
+        "rationale": "Greenstick fractures are incomplete fractures common in infants/children where soft bone bends without breaking completely through."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_4_b",
+        "label": "B",
+        "text": "A comminuted fracture is defined as a clean break producing exactly two bone fragments that pierce through the skin.",
+        "isTrue": false,
+        "trapWord": "exactly two bone fragments",
+        "rationale": ", \"pierce through the skin\". A comminuted fracture shatters bone into three or more pieces from strong impact; bone piercing through skin defines a compound (open) fracture."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_4_c",
+        "label": "C",
+        "text": "Hypovolaemic shock due to internal or external bleeding is the commonest immediate cause of death in fractures.",
+        "isTrue": true,
+        "rationale": "Immediate fracture complications occur at the time of injury; hypovolaemic shock from vascular bleeding is the commonest cause of death."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_4_d",
+        "label": "D",
+        "text": "Compartment syndrome (Volkmann's ischaemia) and fat embolism are classified as early complications of fractures.",
+        "isTrue": true,
+        "rationale": "Early local complications include compartment syndrome (Volkmann's ischaemia), haemarthrosis, and wound infection (tetanus/gas gangrene); early systemic complications include fat embolism/thromboembolism, ARDS, and septicaemia."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_4_e",
+        "label": "E",
+        "text": "Avascular necrosis, malunion, non-union, and myositis ossificans are classified as late complications of fractures.",
+        "isTrue": true,
+        "rationale": "Late complications include imperfect union (malunion, delayed union, non-union), avascular necrosis, osteomyelitis, osteoarthritis, Volkmann's ischaemic contracture, and myositis ossificans."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Process & Complications of Fracture Healing (L2)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the stages and complications of fracture healing:",
+    "statements": [
+      {
+        "id": "msk_pat_l2_6_mtf_5_a",
+        "label": "A",
+        "text": "During the reactive phase (day 0–1), a fracture haematoma forms a fibrin mesh facilitating influx of inflammatory cells, fibroblasts, and new capillaries.",
+        "isTrue": true,
+        "rationale": "Vascular rupture creates a haematoma/fibrin scaffold that recruits inflammatory cells, fibroblasts, and new capillaries and triggers cytokine release."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_5_b",
+        "label": "B",
+        "text": "PDGF, TGF-β, and FGF released by degranulated platelets and inflammatory cells activate osteoprogenitor cells to form the soft fibrocartilaginous callus.",
+        "isTrue": true,
+        "rationale": "Platelet/inflammatory growth factors (PDGF, TGF-β, FGF) stimulate periosteal, medullary, and soft-tissue osteoprogenitors and fibroblasts to form an uncalcified soft callus by the end of week 1–2."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_5_c",
+        "label": "C",
+        "text": "The soft callus transforms into a hard bony callus through endochondral ossification of newly formed cartilage and deposition of woven bone.",
+        "isTrue": true,
+        "rationale": "Activated osteoprogenitors deposit woven bone and newly formed hyaline/fibrocartilage undergoes endochondral ossification to form the hard bony callus (2–3 weeks to months)."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_5_d",
+        "label": "D",
+        "text": "During the remodelling phase, lamellar bone is progressively replaced by woven bone while obliterating the medullary cavity.",
+        "isTrue": false,
+        "trapWord": "lamellar bone is progressively replaced by woven bone",
+        "rationale": ", \"obliterating the medullary cavity\". Remodelling resorbs excess woven bone/cartilage under weight-bearing stress to re-establish lamellar bone and restore the medullary cavity."
+      },
+      {
+        "id": "msk_pat_l2_6_mtf_5_e",
+        "label": "E",
+        "text": "Non-union is the failure of a fracture to unite by bony continuity with no radiologically visible progressive healing, often resulting in pseudoarthrosis.",
+        "isTrue": true,
+        "rationale": "Non-union shows complete failure of bony continuity on imaging and may form a false joint (pseudoarthrosis)."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely diagnosis is — Osteoarthritis",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Razak, a 68-year-old man, presents with a 1-year history of deep, achy left knee pain that worsens with walking and weight-bearing, accompanied by audible crepitus and limited range of motion. Plain radiograph of the knee demonstrates joint-space narrowing, subchondral bone sclerosis, scattered oval radiolucent subchondral cysts, and peripheral osteophyte lipping with no bony fusion.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gouty arthritis",
+        "rationale": "Chronic gout shows punched-out bony erosions with retained bone density and soft tissue tophi rather than classic eburnation/subchondral cysts and osteophytes without erosions."
+      },
+      {
+        "letter": "B",
+        "text": "Pseudogout",
+        "rationale": "Pseudogout (CPPD) shows chalky chondrocalcinosis in articular cartilage/menisci and rhomboid positively birefringent crystals."
+      },
+      {
+        "letter": "C",
+        "text": "Osteoarthritis",
+        "rationale": "Osteoarthritis (most common joint disease, ~40% of people >70 years) presents with mechanical pain worse with use, crepitus, and the classic radiographic quartet: joint-space narrowing, subchondral sclerosis, subchondral cysts, and osteophytes (with NO ankylosis)."
+      },
+      {
+        "letter": "D",
+        "text": "Rheumatoid arthritis",
+        "rationale": "RA shows symmetrical small-joint involvement, juxta-articular osteopenia, periarticular bony erosions, and progression to fibrous/bony ankylosis."
+      }
+    ],
+    "clinicalPearl": "Osteoarthritis radiographic quartet = joint-space narrowing + subchondral sclerosis + subchondral cysts + peripheral osteophytes (with NO ankylosis)."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MAIN enzymes secreted by chondrocytes that degrade t — Matrix metalloproteinases",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Aminah, a 62-year-old woman, presents with bony enlargements at the distal interphalangeal (DIP) joints (Heberden's nodes) and proximal interphalangeal (PIP) joints (Bouchard's nodes) of both hands due to primary osteoarthritis. Histopathology of osteoarthritic cartilage demonstrates characteristic fibrillation and progressive loss of extracellular matrix.",
+    "question": "The MAIN enzymes secreted by chondrocytes that degrade type II collagen in this process are:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lysosomal elastases",
+        "rationale": "Elastase/collagenase/stromelysin are released by activated fibroblasts and synovial cells in rheumatoid arthritis pannus rather than the primary chondrocyte MMP mechanism emphasized in OA."
+      },
+      {
+        "letter": "B",
+        "text": "Xanthine oxidases",
+        "rationale": "Xanthine oxidase catalyzes uric acid synthesis in gout, not cartilage matrix degradation."
+      },
+      {
+        "letter": "C",
+        "text": "Alkaline phosphatases",
+        "rationale": "Alkaline phosphatase is an osteoblast enzyme involved in bone mineralization, not cartilage type II collagen breakdown."
+      },
+      {
+        "letter": "D",
+        "text": "Matrix metalloproteinases",
+        "rationale": "In osteoarthritis, injured/proliferating chondrocytes secrete matrix metalloproteinases (MMPs) that directly degrade collagen type II and proteoglycans, driving cartilage fibrillation and loss."
+      }
+    ],
+    "clinicalPearl": "In OA (Heberden's nodes at DIP, Bouchard's nodes at PIP), chondrocytes secrete matrix metalloproteinases (MMPs) that degrade type II collagen."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST accurate term for this destructive synovial tis — Pannus",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Siti, a 34-year-old woman, presents with symmetrical morning stiffness lasting over an hour and warm, painful swelling of her metacarpophalangeal (MCP) and proximal interphalangeal (PIP) joints. Synovial biopsy reveals a thickened, oedematous mass of synovium containing chronic inflammatory cells, granulation tissue, and proliferating fibroblasts growing over and eroding the articular cartilage.",
+    "question": "The MOST accurate term for this destructive synovial tissue is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pannus",
+        "rationale": "Pannus is the hallmark destructive mass of oedematous synovium, inflammatory cells, granulation tissue, and fibroblasts in rheumatoid arthritis that erodes cartilage/bone and can bridge apposing bones to cause fibrous and bony ankylosis."
+      },
+      {
+        "letter": "B",
+        "text": "Osteophyte",
+        "rationale": "An osteophyte is a peripheral bony spur seen in osteoarthritis."
+      },
+      {
+        "letter": "C",
+        "text": "Eburnation",
+        "rationale": "Eburnation refers to polished, exposed subchondral bone seen in late osteoarthritis after full-thickness cartilage loss."
+      },
+      {
+        "letter": "D",
+        "text": "Involucrum",
+        "rationale": "Involucrum is new periosteal bone formed around a dead sequestrum in chronic osteomyelitis."
+      }
+    ],
+    "clinicalPearl": "Pannus = oedematous synovium + chronic inflammatory cells + granulation tissue + fibroblasts eroding articular cartilage → fibrous and bony ankylosis in RA."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely diagnosis of these subcutaneous lesions  — Rheumatoid nodules",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Norlia, a 46-year-old woman with longstanding seropositive rheumatoid arthritis (positive RF and anti-CCP), develops several firm, non-tender, round subcutaneous lumps along the ulnar aspect of her forearm and elbows. Excisional biopsy demonstrates a central zone of fibrinoid necrosis surrounded by a prominent rim of palisaded activated macrophages (histiocytes), lymphocytes, and plasma cells.",
+    "question": "The MOST likely diagnosis of these subcutaneous lesions is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gouty tophi",
+        "rationale": "Gouty tophi consist of acellular amorphous pale eosinophilic urate crystal aggregates surrounded by foreign-body giant cells, not central fibrinoid necrosis with palisaded histiocytes."
+      },
+      {
+        "letter": "B",
+        "text": "Rheumatoid nodules",
+        "rationale": "Rheumatoid nodules are firm, non-tender subcutaneous nodules classically over pressure points (ulnar forearm, elbows, occiput, lumbosacral area) showing central fibrinoid necrosis rimmed by palisaded macrophages/histiocytes."
+      },
+      {
+        "letter": "C",
+        "text": "Heberden's nodes",
+        "rationale": "Heberden's nodes are bony osteophytic enlargements at the DIP joints in osteoarthritis."
+      },
+      {
+        "letter": "D",
+        "text": "Osteochondromas",
+        "rationale": "Osteochondromas are cartilage-capped bony exostoses arising from long-bone metaphyses."
+      }
+    ],
+    "clinicalPearl": "Firm, non-tender subcutaneous nodules over the elbows/ulnar forearm showing central fibrinoid necrosis + palisaded histiocytes = Rheumatoid nodules."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST accurate name for this specific finger deformit — Swan-neck deformity",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Fatimah, a 41-year-old woman with advanced rheumatoid arthritis, shows radial deviation of the wrists, ulnar deviation of the fingers at the MCP joints, and a characteristic finger deformity consisting of hyperextension of the proximal interphalangeal (PIP) joint with flexion of the distal interphalangeal (DIP) joint.",
+    "question": "The MOST accurate name for this specific finger deformity is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cubitus varus deformity",
+        "rationale": "Cubitus varus is an elbow malunion deformity following humeral fracture, not an RA finger deformity."
+      },
+      {
+        "letter": "B",
+        "text": "Pencil-in-cup deformity",
+        "rationale": "\"Pencil-in-cup\" deformity is the classic radiographic DIP deformity of psoriatic arthritis."
+      },
+      {
+        "letter": "C",
+        "text": "Swan-neck deformity",
+        "rationale": "Swan-neck deformity is characterized by hyperextension of the PIP joint and flexion of the DIP joint (seen alongside ulnar deviation of fingers and radial deviation of wrists in late RA)."
+      },
+      {
+        "letter": "D",
+        "text": "Boutonnière deformity",
+        "rationale": "Boutonnière deformity is the opposite pattern: flexion of the PIP joint and hyperextension of the DIP joint."
+      }
+    ],
+    "clinicalPearl": "Remember RA hand deformities: Swan-neck = PIP hyperextension + DIP flexion; Boutonnière = PIP flexion + DIP hyperextension (plus ulnar drift of fingers and radial wrist deviation)."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely chemical composition of these crystals i — Monosodium urate",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Johan, a 50-year-old man with obesity and heavy alcohol consumption, wakes up with excruciating pain, erythema, warmth, and marked oedema of his right first metatarsophalangeal (MTP) joint. Polarized light microscopy of aspirated synovial fluid reveals dense neutrophils and abundant long, slender, needle-shaped, negatively birefringent crystals.",
+    "question": "The MOST likely chemical composition of these crystals is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Corticosteroid ester",
+        "rationale": "Corticosteroid ester crystals are exogenous crystals, not the cause of alcohol-triggered first-MTP acute gout."
+      },
+      {
+        "letter": "B",
+        "text": "Basic calcium phosphate",
+        "rationale": "Basic calcium phosphate is another endogenous crystal but does not form the classic needle-shaped negatively birefringent crystals of first-MTP podagra."
+      },
+      {
+        "letter": "C",
+        "text": "Calcium pyrophosphate dihydrate",
+        "rationale": "Calcium pyrophosphate dihydrate (CPPD / pseudogout) forms rhomboid, positively birefringent crystals, most commonly affecting the knee."
+      },
+      {
+        "letter": "D",
+        "text": "Monosodium urate",
+        "rationale": "Acute gouty arthritis is triggered by precipitation of monosodium urate (MSU) crystals—long, slender, needle-shaped, negatively birefringent crystals—favoured in cool peripheral joints like the first MTP joint."
+      }
+    ],
+    "clinicalPearl": "Acute first-MTP arthritis + needle-shaped, negatively birefringent crystals = Monosodium urate (Gout)."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely diagnosis is — Pseudogout (CPPD)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Chew, a 64-year-old woman with a history of haemochromatosis and hyperparathyroidism, presents with acute painful swelling of her right knee. Knee radiograph demonstrates linear calcifications within the menisci and articular cartilage (chondrocalcinosis). Synovial fluid smear shows rhomboid-shaped, positively birefringent crystals (0.5–5 μm), and cartilage biopsy reveals oval blue-purple basophilic aggregates.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pseudogout (CPPD)",
+        "rationale": "Pseudogout / Calcium pyrophosphate crystal deposition disease (CPPD) affects individuals >50 years (secondary form linked to haemochromatosis, hyperparathyroidism, hypomagnesaemia, hypothyroidism, ochronosis, diabetes), most commonly involves the knees, and shows rhomboid, positively birefringent crystals with chalky white/basophilic cartilage deposits."
+      },
+      {
+        "letter": "B",
+        "text": "Chronic tophaceous gout",
+        "rationale": "Gout forms needle-shaped negatively birefringent MSU crystals and pale eosinophilic amorphous tophi, not basophilic rhomboid positively birefringent crystals."
+      },
+      {
+        "letter": "C",
+        "text": "Osteoarthritis",
+        "rationale": "OA lacks positively birefringent rhomboid crystals and chondrocalcinosis deposits."
+      },
+      {
+        "letter": "D",
+        "text": "Reactive arthritis",
+        "rationale": "Reactive arthritis is sterile post-infectious arthritis without crystal deposition."
+      }
+    ],
+    "clinicalPearl": "Knee arthritis in >50 years + chondrocalcinosis + rhomboid, positively birefringent crystals = Pseudogout (CPPD); screen for secondary causes like haemochromatosis and hyperparathyroidism."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely diagnosis is — Juvenile idiopathic arthritis",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "An 11-year-old girl is brought to paediatric clinic with a 10-week history of persistent painful swelling involving her right knee and left ankle (oligoarthritis). Blood tests show negative rheumatoid factor (RF) and positive antinuclear antibody (ANA), and physical examination reveals no subcutaneous rheumatoid nodules.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Osteoarthritis",
+        "rationale": "Primary OA is a degenerative disease of older adults (>50 years)."
+      },
+      {
+        "letter": "B",
+        "text": "Juvenile idiopathic arthritis",
+        "rationale": "Juvenile idiopathic arthritis (JIA) is defined by arthritis beginning before age 16 and persisting ≥6 weeks; compared to adult RA, JIA more often shows oligoarthritis, large-joint involvement, absent RF and rheumatoid nodules, and common ANA seropositivity."
+      },
+      {
+        "letter": "C",
+        "text": "Psoriatic arthritis",
+        "rationale": "Psoriatic arthritis features psoriasis, asymmetric DIP involvement, nail pitting, and dactylitis rather than classic ANA-positive childhood oligoarthritis."
+      },
+      {
+        "letter": "D",
+        "text": "Adult-type rheumatoid arthritis",
+        "rationale": "Adult RA peaks in the 2nd–4th decades, affects small hand/feet joints symmetrically, and is typically RF/anti-CCP positive (80%) with rheumatoid nodules."
+      }
+    ],
+    "clinicalPearl": "Age <16 + ≥6 weeks arthritis + large-joint oligoarthritis + RF negative + ANA positive = Juvenile Idiopathic Arthritis (JIA)."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely diagnosis is — Psoriatic arthritis",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Hafiz, a 39-year-old man with chronic scaly skin plaques over his elbows, presents with asymmetric painful swelling of the distal interphalangeal (DIP) joints of his fingers, nail pitting and discoloration, diffuse \"sausage-like\" swelling of two toes (dactylitis), and heel pain at the Achilles tendon. Hand radiograph reveals a classic \"pencil-in-cup\" deformity of the affected DIP joint, and rheumatoid factor is negative.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Rheumatoid arthritis",
+        "rationale": "RA is RF/anti-CCP positive (80%) and symmetrically affects MCP/PIP joints while classically sparing DIP joints."
+      },
+      {
+        "letter": "B",
+        "text": "Ankylosing spondylitis",
+        "rationale": "Ankylosing spondylitis (rheumatoid spondylitis) predominantly affects the axial sacroiliac and spinal joints rather than producing asymmetric DIP \"pencil-in-cup\" deformity and nail pitting."
+      },
+      {
+        "letter": "C",
+        "text": "Psoriatic arthritis",
+        "rationale": "Psoriatic arthritis is an HLA-B27–associated seronegative spondyloarthropathy affecting peripheral/axial joints and entheses (Achilles tendinitis), classically presenting with asymmetric DIP involvement (>50%), \"pencil-in-cup\" deformity, nail pitting, and sausage fingers/toes (dactylitis)."
+      },
+      {
+        "letter": "D",
+        "text": "Osteoarthritis",
+        "rationale": "OA produces Heberden's nodes and osteophytes at the DIP joints without nail pitting, sausage digits (dactylitis), enthesitis, or pencil-in-cup erosions."
+      }
+    ],
+    "clinicalPearl": "Asymmetric DIP arthritis + \"pencil-in-cup\" deformity + nail pitting + sausage digits (dactylitis) + RF negative = Psoriatic arthritis."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Which causative organism are individuals with sickle cel — Salmonella spp.",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old man with known sickle cell disease presents to the Emergency Department with acute high fever, severe right hip pain, and inability to bear weight. Joint aspiration yields turbid, purulent synovial fluid confirming acute suppurative (infectious) arthritis.",
+    "question": "Which causative organism are individuals with sickle cell disease particularly prone to developing in this condition?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Borrelia burgdorferi",
+        "rationale": "Borrelia burgdorferi (deer tick–borne spirochaete) causes Lyme arthritis, not acute sickle cell suppurative arthritis."
+      },
+      {
+        "letter": "B",
+        "text": "Haemophilus influenzae",
+        "rationale": "Haemophilus influenzae predominates in children younger than 2 years of age, not specifically sickle cell adults."
+      },
+      {
+        "letter": "C",
+        "text": "Mycobacterium tuberculosis",
+        "rationale": "M. tuberculosis causes chronic monoarticular mycobacterial arthritis with confluent caseating granulomas."
+      },
+      {
+        "letter": "D",
+        "text": "Salmonella spp.",
+        "rationale": "While S. aureus is the commonest overall cause in older children and adults, individuals with sickle cell disease are classically prone to acute suppurative arthritis caused by Salmonella spp."
+      }
+    ],
+    "clinicalPearl": "Suppurative arthritis triggers by host: <2 years = H. influenzae; older children/adults = S. aureus; sickle cell disease = Salmonella; young sexually active adults = Gonococcus."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_11",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST accurate classification of this fracture is — Greenstick fracture",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-year-old boy falls onto his outstretched right forearm while playing at home. Plain radiograph demonstrates a fracture line extending only partially through the soft cortex of the radial shaft, causing the bone to bend without breaking completely into two separate fragments.",
+    "question": "The MOST accurate classification of this fracture is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Greenstick fracture",
+        "rationale": "A greenstick fracture extends only partially through the bone, allowing soft infant/paediatric bones to bend without fracturing completely."
+      },
+      {
+        "letter": "B",
+        "text": "Compound fracture",
+        "rationale": "A compound (open) fracture disrupts overlying skin and soft tissues so that broken bone ends pierce through the skin."
+      },
+      {
+        "letter": "C",
+        "text": "Pathological fracture",
+        "rationale": "A pathological fracture occurs through bone weakened by an underlying disease (e.g., tumour or osteoporosis) following minimal force."
+      },
+      {
+        "letter": "D",
+        "text": "Comminuted fracture",
+        "rationale": "A comminuted fracture shatters bone into three or more separate fragments due to high-energy impact."
+      }
+    ],
+    "clinicalPearl": "Incomplete fracture extending partially through soft paediatric bone that bends without completely breaking = Greenstick fracture."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_12",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST likely type of fracture is — Stress fracture",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 22-year-old university long-distance runner develops gradually worsening anterior tibial pain over 3 weeks of intense daily marathon preparation, with no history of a single fall or direct trauma. Imaging reveals a small hairline cortical crack in the mid-shaft of the tibia resulting from repetitive mechanical overuse.",
+    "question": "The MOST likely type of fracture is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pathological fracture",
+        "rationale": "A pathological fracture occurs in structurally diseased bone (tumour, osteoporosis) under light force, not healthy athlete bone under repetitive overuse."
+      },
+      {
+        "letter": "B",
+        "text": "Stress fracture",
+        "rationale": "A stress fracture is commonly seen in athletes due to repeated mechanical stress and overuse (e.g., running long distances or repeated jumping)."
+      },
+      {
+        "letter": "C",
+        "text": "Displaced fracture",
+        "rationale": "A displaced fracture occurs when broken bone ends are completely misaligned after an acute break."
+      },
+      {
+        "letter": "D",
+        "text": "Greenstick fracture",
+        "rationale": "A greenstick fracture is an incomplete bending fracture seen in soft infant bones after acute trauma."
+      }
+    ],
+    "clinicalPearl": "Gradual localized bone pain in a runner/athlete from repetitive overuse without acute trauma = Stress fracture."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_13",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Which immediate complication represents the COMMONEST ca — Hypovolaemic shock",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Kamal, a 35-year-old motorcyclist involved in a high-speed road traffic accident, is brought to the Emergency Department with a severe femoral shaft fracture and pelvic trauma. He rapidly becomes pale, cold, tachycardic, and hypotensive due to massive internal bleeding from injured blood vessels.",
+    "question": "Which immediate complication represents the COMMONEST cause of death in fractures?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Compartment syndrome",
+        "rationale": "Compartment syndrome (Volkmann's ischaemia) is an early local complication threatening limb viability rather than the commonest immediate cause of death."
+      },
+      {
+        "letter": "B",
+        "text": "Fat embolism",
+        "rationale": "Fat embolism is an early systemic complication occurring after the immediate injury window."
+      },
+      {
+        "letter": "C",
+        "text": "Hypovolaemic shock",
+        "rationale": "Hypovolaemic shock due to external or internal bleeding from injured blood vessels is the commonest immediate cause of death occurring at the time of fracture."
+      },
+      {
+        "letter": "D",
+        "text": "Osteomyelitis",
+        "rationale": "Osteomyelitis is a late complication occurring after substantial time has passed."
+      }
+    ],
+    "clinicalPearl": "Remember fracture complication timing: Immediate = hypovolaemic shock (commonest cause of death); Early = compartment syndrome, fat embolism, tetanus/gas gangrene; Late = malunion, delayed union, non-union, AVN, myositis ossificans."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_14",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST accurate diagnosis of this healing complication — Non-union",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Azman, a 40-year-old man who sustained an open, comminuted tibial shaft fracture with soft tissue interposition and poor stabilization, returns to orthopaedic clinic 9 months after injury with persistent pain and abnormal mobility at the fracture site. Serial radiographs show complete failure of bony continuity with no progressive signs of healing and formation of a false joint (pseudoarthrosis).",
+    "question": "The MOST accurate diagnosis of this healing complication is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Delayed union",
+        "rationale": "Delayed union means a fracture takes longer than the usual time (>6 months for long-bone shaft, >3 months for femoral neck) but still shows signs of progressing toward union."
+      },
+      {
+        "letter": "B",
+        "text": "Malunion",
+        "rationale": "Malunion occurs when the fracture has united, but in an abnormal, misaligned position causing deformity and shortening."
+      },
+      {
+        "letter": "C",
+        "text": "Avascular necrosis",
+        "rationale": "Avascular necrosis is ischaemic bone death due to interrupted blood supply, not formation of a pseudoarthrosis across a fracture gap."
+      },
+      {
+        "letter": "D",
+        "text": "Non-union",
+        "rationale": "Non-union is the complete failure of a fracture to unite by bony continuity, showing no radiologically visible progressive signs of healing and often developing a pseudoarthrosis (false joint)."
+      }
+    ],
+    "clinicalPearl": "Malunion = healed in wrong alignment; Delayed union = slow healing (>6 m shaft, >3 m femoral neck); Non-union = complete failure of bony continuity ± pseudoarthrosis."
+  },
+  {
+    "id": "msk_pat_l2_6_sbaq_15",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "The MOST accurate term for this fracture healing complic — Malunion",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "An 8-year-old boy who sustained a displaced supracondylar fracture of the humerus 6 months ago presents with a visibly crooked elbow (cubitus varus deformity), mild shortening of the arm, and reduced range of motion. Radiographs confirm that the bone has completely united, but the two ends healed in an abnormal misaligned position.",
+    "question": "The MOST accurate term for this fracture healing complication is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Malunion",
+        "rationale": "Malunion occurs when the two ends of a broken bone are not lined up properly and the fracture heals in an abnormal position, resulting in deformity (e.g., cubitus varus), shortening, muscle wasting, and loss of function."
+      },
+      {
+        "letter": "B",
+        "text": "Non-union",
+        "rationale": "Non-union refers to failure of bony union altogether, whereas this boy's fracture has fully united in malalignment."
+      },
+      {
+        "letter": "C",
+        "text": "Delayed union",
+        "rationale": "Delayed union refers to slow healing beyond expected timeframes, not completed healing in a deformed alignment."
+      },
+      {
+        "letter": "D",
+        "text": "Myositis ossificans",
+        "rationale": "Myositis ossificans is heterotopic bone formation within muscle after trauma, not misaligned bony union."
+      }
+    ],
+    "clinicalPearl": "Complete bony healing in an abnormal alignment causing deformity (e.g., cubitus varus), shortening, muscle wasting, and loss of function = Malunion."
+  },
+  {
+    "id": "msk_pat_l2_6_seq_1",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Osteoarthritis Pathogenesis & OA vs. RA Comparison (L6)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Outline the THREE (3) phases in the pathogenesis of osteoarthritis (OA). (3 M)\n(b) Compare the joint morphology and hand manifestations of osteoarthritis versus rheumatoid arthritis. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Three phases of osteoarthritis pathogenesis (3 M):\n1. Chondrocyte injury (1 M): Initiated by genetic susceptibility, biochemical factors, and/or repeated biomechanical stress causing initial injury to articular chondrocytes. (1 M)\n2. Early OA (1 M): Chondrocytes proliferate and attempt matrix repair, secreting inflammatory mediators, collagens, proteoglycans, and proteases (MMPs degrading type II collagen), initiating secondary inflammatory changes where matrix degradation exceeds repair. (1 M)\n3. Late OA (1 M): Repetitive injury and chronic inflammation lead to chondrocyte drop-out, marked loss of articular cartilage (fibrillation & exposed eburnated bone), and extensive subchondral bone changes (sclerosis, cysts, osteophytes). (1 M)\n(b) OA vs. RA morphology & hand manifestations (3 M):\nCartilage & bone morphology (1 M):OA: Thinned/fibrillated cartilage, eburnation, subchondral sclerosis, subchondral cysts, osteophytes (bony spurs)(0.5 M) vs. RA: Destructive synovial pannus eroding cartilage and bone, juxta-articular osteopenia, periarticular erosions (0.5 M).\nAnkylosis (1 M):OA:No ankylosis(0.5 M) vs. RA: Progresses to fibrous ankylosis and bony ankylosis (joint fusion) (0.5 M).\nHand involvement & deformities (1 M):OA: Affects DIP (Heberden's nodes), PIP (Bouchard's nodes), and 1st CMC joints (0.5 M) vs. RA: Symmetrical MCP and PIP involvement (sparing DIP) causing ulnar deviation of fingers, radial deviation of wrist, swan-neck deformity, and boutonnière deformity(0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "msk_pat_l2_6_seq_1_r1",
+        "label": "1. Chondrocyte injury : Initiated by genetic susceptibility, biochemical factors, and/or repeated biomechanical stress causing initial injur",
+        "marks": 1,
+        "keywords": [
+          "chondrocyte",
+          "injury",
+          "initiated",
+          "genetic",
+          "susceptibility",
+          "biochemical"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_1_r2",
+        "label": "2. Early OA : Chondrocytes proliferate and attempt matrix repair, secreting inflammatory mediators, collagens, proteoglycans, and proteases ",
+        "marks": 1,
+        "keywords": [
+          "early",
+          "chondrocytes",
+          "proliferate",
+          "attempt",
+          "matrix",
+          "repair"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_1_r3",
+        "label": "3. Late OA : Repetitive injury and chronic inflammation lead to chondrocyte drop-out, marked loss of articular cartilage (fibrillation & exp",
+        "marks": 1,
+        "keywords": [
+          "late",
+          "repetitive",
+          "injury",
+          "chronic",
+          "inflammation",
+          "lead"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_1_r4",
+        "label": "Cartilage & bone morphology :OA: Thinned/fibrillated cartilage, eburnation, subchondral sclerosis, subchondral cysts, osteophytes (bony spur",
+        "marks": 1,
+        "keywords": [
+          "cartilage",
+          "bone",
+          "morphology",
+          "thinned",
+          "fibrillated",
+          "eburnation"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_1_r5",
+        "label": "Ankylosis :OA:No ankylosis vs. RA: Progresses to fibrous ankylosis and bony ankylosis (joint fusion)",
+        "marks": 1,
+        "keywords": [
+          "ankylosis",
+          "progresses",
+          "fibrous",
+          "bony"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_1_r6",
+        "label": "Hand involvement & deformities :OA: Affects DIP (Heberden's nodes), PIP (Bouchard's nodes), and 1st CMC joints vs. RA: Symmetrical MCP and P",
+        "marks": 1,
+        "keywords": [
+          "hand",
+          "involvement",
+          "deformities",
+          "affects",
+          "joints",
+          "symmetrical"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Rheumatoid Arthritis Pathogenesis & Extra-Articular Features (L6)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the immune and cytokine-mediated pathogenesis of rheumatoid arthritis, specifying the roles of IFN-γ, IL-17, TNF/IL-1, and RANKL in causing pannus formation and joint destruction. (4 M)\n(b) State FOUR (4) extra-articular manifestations of rheumatoid arthritis. (2 M)",
+    "totalMarks": 14,
+    "modelAnswer": "(a) Pathogenesis of rheumatoid arthritis (4 M):\nInitiation (1 M): Genetic susceptibility (HLA-DRB1, PTPN22) causes failure of self-tolerance + environmental triggers (smoking, infection) cause enzymatic modification (citrullination) of self-proteins → CD4+ T-cell and B-cell autoimmune responses (RF, anti-CCP). (1 M)\nSpecific cytokine roles (2 M — 0.5 M each):\nIFN-γ (from Th1 cells): Activates macrophages and resident synovial cells. (0.5 M)\nIL-17 (from Th17 cells): Recruits neutrophils and monocytes. (0.5 M)\nTNF and IL-1 (from macrophages): Stimulate resident synovial cells to secrete proteases (collagenase, stromelysin, elastase, PGE2) that destroy hyaline cartilage. (0.5 M)\nRANKL (on activated T cells): Stimulates osteoclasts and bone resorption. (0.5 M)\nPannus & ankylosis (1 M): Activation/proliferation of fibroblasts, chondrocytes, and synovial cells produces pannus (oedematous synovium + inflammatory cells + granulation tissue + fibroblasts) that erodes cartilage and bone → fibrous and bony ankylosis. (1 M)\n(b) Extra-articular manifestations of RA (2 M):\n0.5 M each, max 2 M — accept any 4:\nSubcutaneous rheumatoid nodules (central fibrinoid necrosis + palisaded macrophages)\nVasculitis (necrotizing / leukocytoclastic vasculitis — nail bed infarction, cutaneous ulcers, peripheral neuropathy)\nAnaemia\nLymphadenopathy and splenomegaly\nPericarditis (or cardiac nodules)\nDry eyes and mouth (Sjögren syndrome) / uveitis and scleritis\nPulmonary changes (nodules, interstitial fibrosis, obstructive airway disease)\nSystemic amyloidosis (5–10% long-term)\n---",
+    "rubric": [
+      {
+        "id": "msk_pat_l2_6_seq_2_r1",
+        "label": "Initiation : Genetic susceptibility (HLA-DRB1, PTPN22) causes failure of self-tolerance + environmental triggers (smoking, infection) cause ",
+        "marks": 1,
+        "keywords": [
+          "initiation",
+          "genetic",
+          "susceptibility",
+          "causes",
+          "failure",
+          "self-tolerance"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r2",
+        "label": "Specific cytokine roles :",
+        "marks": 2,
+        "keywords": [
+          "specific",
+          "cytokine",
+          "roles"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r3",
+        "label": "IFN-γ (from Th1 cells): Activates macrophages and resident synovial cells.",
+        "marks": 0.5,
+        "keywords": [
+          "ifn-",
+          "activates",
+          "macrophages",
+          "resident",
+          "synovial",
+          "cells"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r4",
+        "label": "IL-17 (from Th17 cells): Recruits neutrophils and monocytes.",
+        "marks": 0.5,
+        "keywords": [
+          "il-17",
+          "recruits",
+          "neutrophils",
+          "monocytes"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r5",
+        "label": "TNF and IL-1 (from macrophages): Stimulate resident synovial cells to secrete proteases (collagenase, stromelysin, elastase, PGE2) that dest",
+        "marks": 0.5,
+        "keywords": [
+          "il-1",
+          "stimulate",
+          "resident",
+          "synovial",
+          "cells",
+          "secrete"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r6",
+        "label": "RANKL (on activated T cells): Stimulates osteoclasts and bone resorption.",
+        "marks": 0.5,
+        "keywords": [
+          "rankl",
+          "stimulates",
+          "osteoclasts",
+          "bone",
+          "resorption"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r7",
+        "label": "Pannus & ankylosis : Activation/proliferation of fibroblasts, chondrocytes, and synovial cells produces pannus (oedematous synovium + inflam",
+        "marks": 1,
+        "keywords": [
+          "pannus",
+          "ankylosis",
+          "activation",
+          "proliferation",
+          "fibroblasts",
+          "chondrocytes"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r8",
+        "label": "Subcutaneous rheumatoid nodules (central fibrinoid necrosis + palisaded macrophages)",
+        "marks": 1,
+        "keywords": [
+          "subcutaneous",
+          "rheumatoid",
+          "nodules"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r9",
+        "label": "Vasculitis (necrotizing / leukocytoclastic vasculitis — nail bed infarction, cutaneous ulcers, peripheral neuropathy)",
+        "marks": 1,
+        "keywords": [
+          "vasculitis"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r10",
+        "label": "Anaemia",
+        "marks": 1,
+        "keywords": [
+          "anaemia"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r11",
+        "label": "Lymphadenopathy and splenomegaly",
+        "marks": 1,
+        "keywords": [
+          "lymphadenopathy",
+          "splenomegaly"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r12",
+        "label": "Pericarditis (or cardiac nodules)",
+        "marks": 1,
+        "keywords": [
+          "pericarditis"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r13",
+        "label": "Dry eyes and mouth (Sjögren syndrome) / uveitis and scleritis",
+        "marks": 1,
+        "keywords": [
+          "eyes",
+          "mouth",
+          "uveitis",
+          "scleritis"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r14",
+        "label": "Pulmonary changes (nodules, interstitial fibrosis, obstructive airway disease)",
+        "marks": 1,
+        "keywords": [
+          "pulmonary",
+          "changes"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_2_r15",
+        "label": "Systemic amyloidosis (5–10% long-term)",
+        "marks": 1,
+        "keywords": [
+          "systemic",
+          "amyloidosis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_seq_3",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Gout vs. Pseudogout (L6)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the TWO (2) inflammatory pathways involved in the pathogenesis of acute gouty arthritis. (3 M)\n(b) Differentiate between gout and pseudogout (CPPD) in terms of crystal composition, crystal morphology & birefringence, and most commonly affected joint. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Two inflammatory pathways in acute gout (3 M):\nPathway 1 — Inflammasome pathway (1.5 M): Precipitation of monosodium urate (MSU) crystals in joints → phagocytosis by macrophages(0.5 M) → activation of inflammasomes → release of IL-1β and other cytokines (0.5 M) → recruits more neutrophils/macrophages releasing proteases, LTB4, prostaglandins, and free radicals (vicious cycle) (0.5 M).\nPathway 2 — Complement pathway (1.5 M): MSU crystals directly activate complement → generates chemotactic complement byproducts causing neutrophil chemotaxis(0.5 M) → neutrophils phagocytose crystals (0.5 M) → lysis/rupture of neutrophils releases lysosomal enzymes and free crystals → acute tissue injury and inflammation (0.5 M).\n(b) Gout vs. Pseudogout (CPPD) comparison (3 M):\nCrystal composition (1 M):Gout:Monosodium urate (MSU)(0.5 M) vs. Pseudogout:Calcium pyrophosphate dihydrate (CPPD)(0.5 M).\nMorphology & birefringence (1 M):Gout:Long, slender, needle-shaped and negatively birefringent(0.5 M) vs. Pseudogout:Rhomboid-shaped (0.5–5 μm) and positively birefringent(0.5 M).\nMost commonly affected joint (1 M):Gout:First metatarsophalangeal (1st MTP / big toe) joint (cool peripheral joint) (0.5 M) vs. Pseudogout:Knee (followed by wrists, elbows, shoulders, ankles) (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "msk_pat_l2_6_seq_3_r1",
+        "label": "Pathway 1 — Inflammasome pathway : Precipitation of monosodium urate (MSU) crystals in joints → phagocytosis by macrophages → activation of ",
+        "marks": 1.5,
+        "keywords": [
+          "pathway",
+          "inflammasome",
+          "precipitation",
+          "monosodium",
+          "urate",
+          "crystals"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_3_r2",
+        "label": "Pathway 2 — Complement pathway : MSU crystals directly activate complement → generates chemotactic complement byproducts causing neutrophil ",
+        "marks": 1.5,
+        "keywords": [
+          "pathway",
+          "complement",
+          "crystals",
+          "directly",
+          "activate",
+          "generates"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_3_r3",
+        "label": "Crystal composition :Gout:Monosodium urate (MSU) vs. Pseudogout:Calcium pyrophosphate dihydrate (CPPD)",
+        "marks": 1,
+        "keywords": [
+          "crystal",
+          "composition",
+          "gout",
+          "monosodium",
+          "urate",
+          "pseudogout"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_3_r4",
+        "label": "Morphology & birefringence :Gout:Long, slender, needle-shaped and negatively birefringent vs. Pseudogout:Rhomboid-shaped (0.5–5 μm) and posi",
+        "marks": 1,
+        "keywords": [
+          "morphology",
+          "birefringence",
+          "gout",
+          "long",
+          "slender",
+          "needle-shaped"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_3_r5",
+        "label": "Most commonly affected joint :Gout:First metatarsophalangeal (1st MTP / big toe) joint (cool peripheral joint) vs. Pseudogout:Knee (followed",
+        "marks": 1,
+        "keywords": [
+          "most",
+          "commonly",
+          "affected",
+          "joint",
+          "gout",
+          "first"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Process of Fracture Healing (L2)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Describe the THREE (3) sequential phases of fracture healing, detailing the key cellular, vascular, and matrix events in each phase:\n(a) Reactive phase (2 M)\n(b) Reparative phase (Soft callus & Hard/bony callus) (2.5 M)\n(c) Remodelling phase (1.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Reactive phase — Day 0–1 (2 M):\nRupture of blood vessels at the fracture site forms a haematoma / blood clot filling the fracture gap (0.5 M).\nHaematoma provides a fibrin meshwork enabling influx of inflammatory cells and ingrowth of fibroblasts and new capillaries(1 M).\nInflammatory cells release cytokines and growth factors that activate osteoprogenitor cells (causing local inflammation: pain and swelling) (0.5 M).\n(b) Reparative phase — Soft & Hard Callus (2.5 M):\nSoft (fibrocartilaginous) callus (0–2 weeks) (1.25 M): Degranulated platelets and inflammatory cells release PDGF, TGF-β, and FGF → activate osteoprogenitor cells in periosteum, medullary cavity, and soft tissues (0.75 M); fibroblasts secrete collagen fibres forming a predominantly uncalcified fibrocartilaginous soft callus bridging bone ends by end of week 1 (0.5 M).\nHard (bony) callus (2–3 weeks to months) (1.25 M): Activated osteoprogenitor cells deposit woven bone(0.5 M); mesenchymal cells differentiate into chondrocytes producing hyaline/fibrocartilage that undergoes endochondral ossification → transforms soft callus into a contiguous bony (hard) callus bridging fractured ends (0.75 M).\n(c) Remodelling phase — Months to Years (1.5 M):\nCallus is subjected to weight-bearing / mechanical forces → portions not physically stressed (excess fibrous tissue, cartilage, woven bone) are resorbed(0.5 M).\nWoven bone is re-established into structurally strong lamellar bone restoring original bone shape/outline (0.5 M).\nRestoration of the medullary cavity completes healing (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "msk_pat_l2_6_seq_4_r1",
+        "label": "Rupture of blood vessels at the fracture site forms a haematoma / blood clot filling the fracture gap",
+        "marks": 0.5,
+        "keywords": [
+          "rupture",
+          "blood",
+          "vessels",
+          "fracture",
+          "site",
+          "forms"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r2",
+        "label": "Haematoma provides a fibrin meshwork enabling influx of inflammatory cells and ingrowth of fibroblasts and new capillaries",
+        "marks": 1,
+        "keywords": [
+          "haematoma",
+          "provides",
+          "fibrin",
+          "meshwork",
+          "enabling",
+          "influx"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r3",
+        "label": "Inflammatory cells release cytokines and growth factors that activate osteoprogenitor cells (causing local inflammation: pain and swelling)",
+        "marks": 0.5,
+        "keywords": [
+          "inflammatory",
+          "cells",
+          "release",
+          "cytokines",
+          "growth",
+          "factors"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r4",
+        "label": "Soft (fibrocartilaginous) callus (0–2 weeks) : Degranulated platelets and inflammatory cells release PDGF, TGF-β, and FGF → activate osteopr",
+        "marks": 1.25,
+        "keywords": [
+          "soft",
+          "callus",
+          "degranulated",
+          "platelets",
+          "inflammatory",
+          "cells"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r5",
+        "label": "Hard (bony) callus (2–3 weeks to months) : Activated osteoprogenitor cells deposit woven bone; mesenchymal cells differentiate into chondroc",
+        "marks": 1.25,
+        "keywords": [
+          "hard",
+          "callus",
+          "activated",
+          "osteoprogenitor",
+          "cells",
+          "deposit"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r6",
+        "label": "Callus is subjected to weight-bearing / mechanical forces → portions not physically stressed (excess fibrous tissue, cartilage, woven bone) ",
+        "marks": 0.5,
+        "keywords": [
+          "callus",
+          "subjected",
+          "weight-bearing",
+          "mechanical",
+          "forces",
+          "portions"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r7",
+        "label": "Woven bone is re-established into structurally strong lamellar bone restoring original bone shape/outline",
+        "marks": 0.5,
+        "keywords": [
+          "woven",
+          "bone",
+          "re-established",
+          "structurally",
+          "strong",
+          "lamellar"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_4_r8",
+        "label": "Restoration of the medullary cavity completes healing",
+        "marks": 0.5,
+        "keywords": [
+          "restoration",
+          "medullary",
+          "cavity",
+          "completes",
+          "healing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l2_6_seq_5",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l2-l6-arthritis-fracture-healing",
+    "lectureTitle": "L2 & L6: Arthritis & Fracture Healing",
+    "title": "Factors Influencing & Complications of Fracture Healing (L2)",
+    "sourceTag": "UiTM MSK · PAT L2, L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) State THREE (3) local (injury-related) factors and THREE (3) systemic (patient-related) factors that negatively influence fracture healing. (3 M)\n(b) Differentiate between malunion, delayed union, and non-union. (3 M)",
+    "totalMarks": 16,
+    "modelAnswer": "(a) Factors impairing fracture healing (3 M):\nLocal (injury-related) factors(0.5 M each, max 1.5 M — accept any 3):\nOpen / compound fracture (impedes haematoma formation, ↑ infection risk)\nIntra-articular fracture (loss of joint congruity → delayed/non-union, stiffness)\nComminuted fracture\nSoft tissue interposition\nExtensive soft tissue injury\nDamage to blood vessels (poor blood supply)\nSystemic (patient-related) factors(0.5 M each, max 1.5 M — accept any 3):\nOlder age\nPoor general health (diabetes mellitus, underlying malignancy, vitamin deficiency)\nPoor nutritional status (energy, protein, carbohydrate deficiency)\nSmoking\nDrugs (corticosteroids)\nUnderlying bone diseases (osteoporosis, osteomalacia, bone tumour/cyst, Paget disease)\nImproper treatment / inadequate fracture stabilization (excessive mobilization)\n(b) Malunion vs. Delayed union vs. Non-union (3 M):\nMalunion (1 M): Broken bone ends are not aligned properly and heal in an abnormal position, causing deformity (e.g., cubitus varus), shortening, muscle wasting, and loss of function. (1 M)\nDelayed union (1 M): Fracture takes longer than the usual time to unite — >6 months for a long-bone shaft fracture or >3 months for a femoral neck fracture. (1 M)\nNon-union (1 M): Complete failure of a fracture to unite by bony continuity, with no radiologically visible progressive signs of healing, often forming a pseudoarthrosis (false joint). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l2_6_seq_5_r1",
+        "label": "Open / compound fracture (impedes haematoma formation, ↑ infection risk)",
+        "marks": 1,
+        "keywords": [
+          "open",
+          "compound",
+          "fracture"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r2",
+        "label": "Intra-articular fracture (loss of joint congruity → delayed/non-union, stiffness)",
+        "marks": 1,
+        "keywords": [
+          "intra-articular",
+          "fracture"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r3",
+        "label": "Comminuted fracture",
+        "marks": 1,
+        "keywords": [
+          "comminuted",
+          "fracture"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r4",
+        "label": "Soft tissue interposition",
+        "marks": 1,
+        "keywords": [
+          "soft",
+          "tissue",
+          "interposition"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r5",
+        "label": "Extensive soft tissue injury",
+        "marks": 1,
+        "keywords": [
+          "extensive",
+          "soft",
+          "tissue",
+          "injury"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r6",
+        "label": "Damage to blood vessels (poor blood supply)",
+        "marks": 1,
+        "keywords": [
+          "damage",
+          "blood",
+          "vessels"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r7",
+        "label": "Older age",
+        "marks": 1,
+        "keywords": [
+          "older"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r8",
+        "label": "Poor general health (diabetes mellitus, underlying malignancy, vitamin deficiency)",
+        "marks": 1,
+        "keywords": [
+          "poor",
+          "general",
+          "health"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r9",
+        "label": "Poor nutritional status (energy, protein, carbohydrate deficiency)",
+        "marks": 1,
+        "keywords": [
+          "poor",
+          "nutritional",
+          "status"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r10",
+        "label": "Smoking",
+        "marks": 1,
+        "keywords": [
+          "smoking"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r11",
+        "label": "Drugs (corticosteroids)",
+        "marks": 1,
+        "keywords": [
+          "drugs"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r12",
+        "label": "Underlying bone diseases (osteoporosis, osteomalacia, bone tumour/cyst, Paget disease)",
+        "marks": 1,
+        "keywords": [
+          "underlying",
+          "bone",
+          "diseases"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r13",
+        "label": "Improper treatment / inadequate fracture stabilization (excessive mobilization)",
+        "marks": 1,
+        "keywords": [
+          "improper",
+          "treatment",
+          "inadequate",
+          "fracture",
+          "stabilization"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r14",
+        "label": "Malunion : Broken bone ends are not aligned properly and heal in an abnormal position, causing deformity (e.g., cubitus varus), shortening, ",
+        "marks": 1,
+        "keywords": [
+          "malunion",
+          "broken",
+          "bone",
+          "ends",
+          "aligned",
+          "properly"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r15",
+        "label": "Delayed union : Fracture takes longer than the usual time to unite — >6 months for a long-bone shaft fracture or >3 months for a femoral nec",
+        "marks": 1,
+        "keywords": [
+          "delayed",
+          "union",
+          "fracture",
+          "takes",
+          "longer",
+          "usual"
+        ]
+      },
+      {
+        "id": "msk_pat_l2_6_seq_5_r16",
+        "label": "Non-union : Complete failure of a fracture to unite by bony continuity, with no radiologically visible progressive signs of healing, often f",
+        "marks": 1,
+        "keywords": [
+          "non-union",
+          "complete",
+          "failure",
+          "fracture",
+          "unite",
+          "bony"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Soft Tissue Tumours: General Principles, Lipoma, Liposarcoma & Rhabdomyosarcoma (L4)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding soft tissue tumours:",
+    "statements": [
+      {
+        "id": "msk_pat_l4_5_7_mtf_1_a",
+        "label": "A",
+        "text": "Benign soft tissue tumours are approximately 100 times more common than sarcomas, except for skeletal muscle tumours.",
+        "isTrue": true,
+        "rationale": "Benign soft tissue tumours outnumber sarcomas ~100:1 overall, with skeletal muscle tumours being the key exception."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_1_b",
+        "label": "B",
+        "text": "Sarcomas typically metastasize early via regional lymph nodes rather than by the haematogenous route.",
+        "isTrue": false,
+        "trapWord": "early via regional lymph nodes",
+        "rationale": "Sarcomas typically metastasize via the haematogenous route (lungs, liver, bone, brain); lymph node spread occurs late and indicates widespread dissemination."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_1_c",
+        "label": "C",
+        "text": "Lipomas commonly undergo malignant transformation into liposarcomas if left unexcised.",
+        "isTrue": false,
+        "trapWord": "commonly",
+        "rationale": "Lipomas rarely ever transform into liposarcoma, and sarcomas generally do not arise from benign precursor lesions."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_1_d",
+        "label": "D",
+        "text": "Amplification of chromosome 12q13–q15 involving the MDM2 gene (an inhibitor of p53) is associated with liposarcoma.",
+        "isTrue": true,
+        "rationale": "Liposarcoma genetics include amplification of 12q13–q15 (MDM2, which inhibits p53), t(12;16) FUS-DDIT3 fusion, and complex karyotypes."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_1_e",
+        "label": "E",
+        "text": "Rhabdomyosarcoma is the most common soft tissue tumour in childhood and adolescence (<20 years) and features diagnostic rhabdomyoblasts (\"tadpole/strap cells\").",
+        "isTrue": true,
+        "rationale": "Rhabdomyosarcoma is the commonest soft tissue tumour in <20 years; microscopy shows densely packed primitive small round cells and diagnostic rhabdomyoblasts (round or elongated tadpole/strap cells with granular eosinophilic cytoplasm)."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Tumour–Genetic/Molecular Abnormality Matching (L4 & L5)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "The following musculoskeletal tumours are correctly matched with their characteristic genetic or molecular abnormality:",
+    "statements": [
+      {
+        "id": "msk_pat_l4_5_7_mtf_2_a",
+        "label": "A",
+        "text": "Alveolar rhabdomyosarcoma : t(2;13) PAX3-FOXO1 or t(1;13) PAX7-FOXO1 fusion gene",
+        "isTrue": true,
+        "rationale": "Alveolar rhabdomyosarcoma is driven by t(2;13) PAX3-FOXO1 or t(1;13) PAX7-FOXO1 chimeric transcription factors that disrupt skeletal muscle differentiation."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_2_b",
+        "label": "B",
+        "text": "Myxoid liposarcoma : t(12;16) FUS-DDIT3 fusion gene arresting adipocytic differentiation",
+        "isTrue": true,
+        "rationale": "Myxoid liposarcoma carries t(12;16)(q13;p11) forming the FUS-DDIT3 fusion gene, which arrests adipocytic differentiation."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_2_c",
+        "label": "C",
+        "text": "Giant cell tumour of bone : recurrent H3F3A point mutation with RANKL expression by mononuclear stromal cells",
+        "isTrue": true,
+        "rationale": "~90–95% of conventional GCTs harbor a specific H3F3A point mutation, and the neoplastic mononuclear stromal cells express RANKL to drive osteoclast-like giant cell formation."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_2_d",
+        "label": "D",
+        "text": "Primary aneurysmal bone cyst : germline loss-of-function mutations in EXT1 or EXT2 genes",
+        "isTrue": false,
+        "trapWord": "EXT1 or EXT2 genes",
+        "rationale": "Primary aneurysmal bone cyst (ABC) arises de novo due to USP6 gene rearrangements; EXT1/EXT2 germline mutations cause multiple hereditary exostosis (osteochondroma)."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_2_e",
+        "label": "E",
+        "text": "Osteosarcoma : associated with RB gene mutations and TP53 mutations (Li-Fraumeni syndrome)",
+        "isTrue": true,
+        "rationale": "Osteosarcoma pathogenesis is linked to RB (retinoblastoma) and TP53 (Li-Fraumeni syndrome) tumour suppressor mutations, as well as rapid bone growth, Paget disease, radiation, and bone infarcts."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Bone & Cartilage Neoplasms and Metastatic Bone Tumours (L5)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding primary and secondary bone and cartilage tumours:",
+    "statements": [
+      {
+        "id": "msk_pat_l4_5_7_mtf_3_a",
+        "label": "A",
+        "text": "Osteosarcoma is the most common primary malignant bone tumour (excluding haematologic malignancies) and shows a bimodal age distribution (10–20 years and >50 years).",
+        "isTrue": true,
+        "rationale": "Osteosarcoma is the commonest primary malignant bone tumour (75% in adolescents/young adults 10–20 years; older peak >50 years secondary to Paget disease, radiation, or bone infarcts)."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_3_b",
+        "label": "B",
+        "text": "Osteoid osteoma is typically larger than 2 cm, arises predominantly in the spine, and responds poorly to NSAIDs.",
+        "isTrue": false,
+        "trapWord": "larger than 2 cm",
+        "rationale": ", \"spine\", \"responds poorly\". Those features describe osteoblastoma; osteoid osteoma is <2 cm, cortical long bones (femur, tibia), with severe nocturnal pain dramatically relieved by NSAIDs (aspirin) due to excess PGE2."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_3_c",
+        "label": "C",
+        "text": "Osteochondroma is the most common benign bone tumour and radiologically demonstrates continuity of both cortex and medullary cavity with the host bone.",
+        "isTrue": true,
+        "rationale": "Osteochondroma (exostosis) is the most common benign bone tumour; radiologically, the stalk cortex merges with host cortex and the medullary cavity is continuous with the host bone."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_3_d",
+        "label": "D",
+        "text": "Enchondroma typically affects the small tubular bones of the hands and feet, whereas conventional chondrosarcoma favours the central skeleton (pelvis, shoulder, ribs).",
+        "isTrue": true,
+        "rationale": "Enchondromas typically occur in the small bones of the hands and feet, whereas conventional chondrosarcomas commonly involve the pelvis, shoulder, and ribs (rarely distal extremities)."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_3_e",
+        "label": "E",
+        "text": "Prostate adenocarcinoma bone metastases classically produce purely lytic bone lesions via PTH-related protein secretion.",
+        "isTrue": false,
+        "trapWord": "purely lytic",
+        "rationale": ", \"PTH-related protein\". Prostate adenocarcinoma classically induces a sclerotic (osteoblastic) response by secreting WNT proteins; lytic lesions (via prostaglandins, cytokines, PTHrP) are typical of kidney, lung, GI, and melanoma metastases."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Benign, Premalignant & Non-Melanoma Skin Tumours (L7)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding epithelial skin tumours:",
+    "statements": [
+      {
+        "id": "msk_pat_l4_5_7_mtf_4_a",
+        "label": "A",
+        "text": "Seborrheic keratosis is a benign keratinocyte proliferation linked to somatic FGFR3 mutations and histologically shows horn cysts and pseudohorn cysts.",
+        "isTrue": true,
+        "rationale": "Seborrheic keratosis is associated with somatic FGFR3 mutations (stimulating RAS and PI3K/AKT pathways), rarely transforms, and displays sheets of basaloid cells with horn cysts and pseudohorn cysts."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_4_b",
+        "label": "B",
+        "text": "Actinic keratosis is the most common precursor lesion of basal cell carcinoma and shows solar elastosis in the superficial dermis.",
+        "isTrue": false,
+        "trapWord": "basal cell carcinoma",
+        "rationale": "Actinic keratosis is the most common precursor of cutaneous squamous cell carcinoma (SqCC) (0.1%–2.6%/year progression), though it does show dermal solar elastosis."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_4_c",
+        "label": "C",
+        "text": "Loss-of-function mutations in PTCH1 causing excessive Hedgehog signalling activation are the molecular hallmark of basal cell carcinoma (BCC).",
+        "isTrue": true,
+        "rationale": "PTCH1 loss-of-function mutations (removing negative regulation of Hedgehog signalling) are the molecular hallmark of BCC (with TP53 mutations also seen)."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_4_d",
+        "label": "D",
+        "text": "Basal cell carcinoma frequently metastasizes early to distant organs such as the lungs and liver.",
+        "isTrue": false,
+        "trapWord": "frequently metastasizes early",
+        "rationale": "BCC is slow-growing, locally aggressive (can invade bone/facial sinuses if neglected), and rarely metastasizes to distant sites."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_4_e",
+        "label": "E",
+        "text": "Histological features of cutaneous squamous cell carcinoma (SqCC) include basement membrane breaching, polygonal eosinophilic cells, and keratin pearls.",
+        "isTrue": true,
+        "rationale": "Invasive cutaneous SqCC breaches the basement membrane and features sheets/islands of polygonal eosinophilic cells with pleomorphic nuclei, cellular keratinization, and keratin pearls."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Malignant Melanoma (L7)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding malignant melanoma:",
+    "statements": [
+      {
+        "id": "msk_pat_l4_5_7_mtf_5_a",
+        "label": "A",
+        "text": "Malignant melanoma is less common than BCC and SqCC, but is the most deadly of all skin cancers.",
+        "isTrue": true,
+        "rationale": "Melanoma is less frequent than BCC/SqCC but accounts for the highest lethality among skin cancers."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_5_b",
+        "label": "B",
+        "text": "Familial malignant melanoma is associated with germline mutations in the CDKN2A locus (encoding p16).",
+        "isTrue": true,
+        "rationale": "Familial melanoma is linked to germline CDKN2A mutations, and loss of CDKN2A/p16 drives transition from radial to vertical growth phase."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_5_c",
+        "label": "C",
+        "text": "Melanoma in the radial growth phase grows downward as an expansile dermal nodule and already possesses high metastatic potential.",
+        "isTrue": false,
+        "trapWord": "radial growth phase",
+        "rationale": ", \"expansile dermal nodule\", \"high metastatic potential\". Radial growth phase is melanoma in situ with no capacity to invade or metastasize; downward expansile dermal growth with metastatic potential defines the vertical growth phase."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_5_d",
+        "label": "D",
+        "text": "Histologically, melanoma cells display large irregular nuclei with prominent \"cherry-red\" nucleoli and pagetoid spread in the epidermis.",
+        "isTrue": true,
+        "rationale": "Melanoma shows pagetoid spread in the radial phase and large cells with irregular nuclear contours, hyperchromasia, and prominent \"cherry-red\" nucleoli in the vertical phase."
+      },
+      {
+        "id": "msk_pat_l4_5_7_mtf_5_e",
+        "label": "E",
+        "text": "Breslow thickness measures the depth of invasion (in mm) of the vertical growth phase from the top of the granular cell layer and strongly predicts prognosis.",
+        "isTrue": true,
+        "rationale": "Breslow thickness (mm from the top of the epidermal granular cell layer to the deepest vertical growth phase cell) directly predicts metastatic probability and worse prognosis."
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Lipoma",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Azizah, a 48-year-old woman, presents with a 3-year history of a solitary, soft, mobile, painless subcutaneous lump on her upper back. Simple excision yields a well-circumscribed, encapsulated, glistening, lobulated homogeneous yellow mass. Microscopy reveals uniform sheets of mature adipocytes with small eccentric nuclei displaced to the periphery and no cellular atypia.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Deep fibromatosis",
+        "rationale": "Deep fibromatosis occurs in the abdominal wall (age 30–40) and consists of dense collagen with long unidirectional fascicles, not mature adipocytes."
+      },
+      {
+        "letter": "B",
+        "text": "Lipoma",
+        "rationale": "Lipoma is the most common soft tissue tumour (mid-adulthood, F > M), presenting as a superficial, well-circumscribed, mobile, painless, encapsulated yellow mass of uniform mature adipocytes without atypia; cured by simple excision."
+      },
+      {
+        "letter": "C",
+        "text": "Liposarcoma",
+        "rationale": "Liposarcoma is deep-seated, unencapsulated, and contains atypical pleomorphic lipoblasts with scalloped nuclei and mitotic figures."
+      },
+      {
+        "letter": "D",
+        "text": "Rhabdomyoma",
+        "rationale": "Rhabdomyoma is a benign skeletal muscle tumour of the head and neck composed of polygonal rhabdomyoblasts (\"spider\" cells)."
+      }
+    ],
+    "clinicalPearl": "A superficial, mobile, painless, encapsulated yellow mass composed of uniform mature adipocytes with eccentric nuclei and zero atypia is a benign lipoma."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST diagnostic cell identified on microscopy is a — Lipoblast",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Bakar, a 67-year-old man, presents with a large, deep, fixed painless mass in the intermuscular region of his left thigh. Surgical resection shows a large, unencapsulated yellow-white lobulated tumour with haemorrhagic spots and myxoid areas. Microscopy demonstrates pleomorphic hyperchromatic cells, mitotic figures, and characteristic multivacuolated cells whose cytoplasmic lipid vacuoles indent and scallop the atypical nuclei.",
+    "question": "The MOST diagnostic cell identified on microscopy is a:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Osteoclast-like giant cell",
+        "rationale": "Osteoclast-like giant cells are characteristic of giant cell tumour of bone and aneurysmal bone cyst."
+      },
+      {
+        "letter": "B",
+        "text": "Rhabdomyoblast",
+        "rationale": "Rhabdomyoblasts (\"tadpole/strap cells\") with granular eosinophilic cytoplasm are diagnostic of rhabdomyosarcoma."
+      },
+      {
+        "letter": "C",
+        "text": "Lipoblast",
+        "rationale": "Lipoblasts—immature fetal-like adipocytes containing univacuolated or multivacuolated cytoplasmic lipid droplets that indent/scallop hyperchromatic bizarre nuclei—are the diagnostic hallmark of liposarcoma."
+      },
+      {
+        "letter": "D",
+        "text": "Koilocyte",
+        "rationale": "Koilocytes are HPV-infected squamous epithelial cells with perinuclear halos, not adipose sarcoma cells."
+      }
+    ],
+    "clinicalPearl": "Deep-seated thigh/retroperitoneal mass in an older adult (60s–70s) + multivacuolated lipoblasts scalloping atypical nuclei = liposarcoma."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Rhabdomyosarcoma",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-year-old girl is brought to hospital with painless unilateral orbital swelling and bloody nasal discharge. Imaging reveals an aggressive soft tissue mass arising in the paranasal sinus. Biopsy demonstrates densely packed, primitive small round-to-oval cells with hyperchromatic nuclei and scant cytoplasm, interspersed with elongated \"tadpole/strap\" cells containing granular, stringy eosinophilic cytoplasm.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Synovial sarcoma",
+        "rationale": "Synovial sarcoma affects young adults (15–40 years) in the thigh/leg with t(X;18) SS18-SSX fusions and tight fascicles of basophilic spindle cells."
+      },
+      {
+        "letter": "B",
+        "text": "Ewing sarcoma",
+        "rationale": "Ewing sarcoma arises in the diaphysis of long bones (t(11;22) EWS-FLI1) and consists of uniform small round cells without eosinophilic strap/tadpole rhabdomyoblasts."
+      },
+      {
+        "letter": "C",
+        "text": "Liposarcoma",
+        "rationale": "Liposarcoma predominantly affects older adults (60s–70s) in deep extremities/retroperitoneum and contains lipoblasts."
+      },
+      {
+        "letter": "D",
+        "text": "Rhabdomyosarcoma",
+        "rationale": "Rhabdomyosarcoma is the most common soft tissue tumour in children and adolescents (<20 years), frequently arising in sites with little skeletal muscle (sinuses, head & neck, genitourinary tract) and characterized by diagnostic rhabdomyoblasts (tadpole/strap cells rich in thick and thin filaments)."
+      }
+    ],
+    "clinicalPearl": "Childhood (<20 y) head/neck, sinus, or GU tract tumour with eosinophilic \"tadpole/strap\" rhabdomyoblasts = rhabdomyosarcoma."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST typical route and primary organ of distant meta — Haematogenous spread to the lungs",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Zul, a 58-year-old man, is diagnosed with a high-grade, deep-seated soft tissue sarcoma of the proximal thigh. During staging workup, the oncology team explains that prognosis depends on histologic grade and stage, and prioritizes imaging of the most frequent site of distant spread.",
+    "question": "The MOST typical route and primary organ of distant metastasis for soft tissue sarcomas is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Haematogenous spread to the lungs",
+        "rationale": "The typical mode of metastasis for soft tissue sarcomas is the haematogenous route, spreading primarily to the lungs (as well as liver, bone, and brain)."
+      },
+      {
+        "letter": "B",
+        "text": "Direct extension to adjacent joints",
+        "rationale": "Local invasion occurs, but distant metastasis is not defined by direct joint extension."
+      },
+      {
+        "letter": "C",
+        "text": "Intraspinal seeding via Batson plexus",
+        "rationale": "Intraspinal seeding via the Batson venous plexus is a pathway for metastatic bone carcinomas (e.g., prostate), not the typical soft tissue sarcoma route."
+      },
+      {
+        "letter": "D",
+        "text": "Early lymphatic spread to inguinal nodes",
+        "rationale": "Lymph node metastasis in soft tissue sarcomas occurs late and signifies widespread dissemination rather than early spread."
+      }
+    ],
+    "clinicalPearl": "Soft tissue sarcomas metastasize predominantly via the haematogenous route (especially to the lungs); lymph node involvement is late and ominous."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Select the SINGLE best answer. — Lace-like malignant osteoid",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 16-year-old boy presents with a 3-month history of progressive right knee pain that is worse at night, accompanied by a tender swelling over the distal femur. Plain radiograph reveals a destructive, poorly defined mixed lytic and sclerotic metaphyseal mass with a \"sunburst\" periosteal reaction and an elevated periosteum (Codman triangle). Biopsy shows pleomorphic malignant cells producing irregular, lace-like eosinophilic material. The KEY diagnostic histological hallmark confirming osteosarcoma is:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Multivacuolated lipoblasts",
+        "rationale": "Multivacuolated lipoblasts are diagnostic of liposarcoma."
+      },
+      {
+        "letter": "B",
+        "text": "Lace-like malignant osteoid",
+        "rationale": "Direct production of irregular, lace-like eosinophilic malignant osteoid (or immature woven bone) by pleomorphic neoplastic cells is the definitive diagnostic hallmark of osteosarcoma (whereas Codman triangle is characteristic but not diagnostic)."
+      },
+      {
+        "letter": "C",
+        "text": "Sheets of osteoclast giant cells",
+        "rationale": "Uniform sheets of osteoclast-type giant cells with mononuclear stromal cells define giant cell tumour of bone."
+      },
+      {
+        "letter": "D",
+        "text": "Benign hyaline cartilage cap",
+        "rationale": "A benign hyaline cartilage cap overlying a bony stalk is characteristic of osteochondroma."
+      }
+    ],
+    "clinicalPearl": "Distal femur/proximal tibia metaphysis in a teenager + sunburst/Codman triangle + lace-like malignant osteoid = osteosarcoma (50% occur around the knee)."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MAIN mediator responsible for this patient's classic — Prostaglandin E2",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Ahmad, an 18-year-old college student, complains of severe localized pain in his right shin for 4 months that awakens him every night and is dramatically relieved within 30 minutes of taking aspirin. CT scan of the tibia demonstrates a well-circumscribed 1.2 cm cortical radiolucent nidus surrounded by dense reactive bone sclerosis.",
+    "question": "The MAIN mediator responsible for this patient's classic nocturnal pain is excess tumour production of:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "WNT proteins",
+        "rationale": "WNT proteins are secreted by prostate adenocarcinoma metastases to stimulate osteoblastic (sclerotic) bone formation."
+      },
+      {
+        "letter": "B",
+        "text": "Histamine",
+        "rationale": "Histamine does not mediate osteoid osteoma bone pain."
+      },
+      {
+        "letter": "C",
+        "text": "Prostaglandin E2",
+        "rationale": "Osteoid osteoma (<2 cm cortical nidus with marked reactive sclerosis) produces excess prostaglandin E2 (PGE2), causing severe nocturnal pain that is dramatically relieved by NSAIDs/aspirin."
+      },
+      {
+        "letter": "D",
+        "text": "Parathyroid hormone–related protein",
+        "rationale": "PTHrP is secreted by metastatic lytic carcinomas (e.g., lung, kidney) to stimulate osteoclastic bone resorption, not osteoid osteoma pain."
+      }
+    ],
+    "clinicalPearl": "Small (<2 cm) cortical radiolucent nidus + dense reactive sclerosis + nocturnal pain dramatically relieved by aspirin (excess PGE2) = osteoid osteoma."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Giant cell tumour of bone",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Nadia, a 29-year-old woman, presents with progressive right knee pain, swelling, and reduced range of motion mimicking arthritis. Plain X-ray shows an eccentric, well-defined, non-sclerotic lytic lesion with a \"soap bubble\" appearance located in the epiphysis of the distal femur extending to the subchondral bone. Biopsy reveals numerous osteoclast-type multinucleated giant cells uniformly distributed among mononuclear stromal cells.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aneurysmal bone cyst",
+        "rationale": "Aneurysmal bone cyst occurs mainly in patients <20 years in the metaphysis, showing blood-filled cavities with fluid–fluid levels on MRI and giant cells confined to fibrous septa."
+      },
+      {
+        "letter": "B",
+        "text": "Chondrosarcoma",
+        "rationale": "Chondrosarcoma typically affects adults >40 years in the central skeleton (pelvis, shoulder, ribs) with atypical chondrocytes in a chondromyxoid matrix."
+      },
+      {
+        "letter": "C",
+        "text": "Osteoblastoma",
+        "rationale": "Osteoblastoma (>2 cm) typically arises in the posterior elements of the spine with woven bone trabeculae and osteoblastic rimming."
+      },
+      {
+        "letter": "D",
+        "text": "Giant cell tumour of bone",
+        "rationale": "Giant cell tumour (GCT) is a locally aggressive benign epiphyseal neoplasm of young adults (20–40 years, slight female predominance) around the knee/distal radius, showing a \"soap bubble\" lytic epiphyseal lesion and uniformly distributed osteoclast-type giant cells driven by RANKL-expressing mononuclear stromal cells (H3F3A mutation)."
+      }
+    ],
+    "clinicalPearl": "Young adult (20–40 y) + epiphyseal \"soap bubble\" lytic lesion around the knee + uniform osteoclast-type giant cells (H3F3A / RANKL) = Giant Cell Tumour (GCT)."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Aneurysmal bone cyst",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 14-year-old girl presents with a painful, rapidly expanding swelling of her proximal right tibia. Plain radiograph demonstrates an eccentric, expansile, \"blow-out\" osteolytic lesion in the metaphysis, and MRI reveals characteristic fluid–fluid levels. Biopsy shows multiple blood-filled cystic spaces lacking an endothelial lining, separated by fibrous septa containing fibroblasts, osteoclast-type giant cells, and reactive woven bone.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aneurysmal bone cyst",
+        "rationale": "Aneurysmal bone cyst (ABC) affects children/adolescents (<20 years) in the metaphysis of long bones (or posterior vertebrae), producing a \"blow-out\" expansile lytic lesion with characteristic MRI fluid–fluid levels and non-endothelialized blood-filled spaces separated by cellular fibrous septa (primary ABC linked to USP6 rearrangements)."
+      },
+      {
+        "letter": "B",
+        "text": "Giant cell tumour of bone",
+        "rationale": "GCT is a solid epiphyseal tumour in 20–40 year olds where fluid–fluid levels are rare."
+      },
+      {
+        "letter": "C",
+        "text": "Osteoid osteoma",
+        "rationale": "Osteoid osteoma is a <2 cm cortical nidus with marked reactive sclerosis, not a blood-filled expansile metaphyseal lesion."
+      },
+      {
+        "letter": "D",
+        "text": "Enchondroma",
+        "rationale": "Enchondroma is a benign hyaline cartilage nodule typically in the small bones of the hands and feet with central calcifications and an intact cortex."
+      }
+    ],
+    "clinicalPearl": "Adolescent (<20 y) + metaphyseal \"blow-out\" lytic lesion + MRI fluid–fluid levels + blood-filled spaces without endothelial lining = Aneurysmal Bone Cyst (ABC)."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Osteochondroma",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Amir, a 19-year-old man, notices a painless, slow-growing hard lump near his left knee that stopped enlarging after his growth plates fused. Plain radiograph reveals a pedunculated, mushroom-shaped bony excrescence arising from the distal femoral metaphysis whose cortex and medullary cavity are directly continuous with those of the host femur, capped by benign hyaline cartilage.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Osteosarcoma",
+        "rationale": "Osteosarcoma is an aggressive, destructive metaphyseal tumour with sunburst periosteal reaction, Codman triangle, and malignant osteoid."
+      },
+      {
+        "letter": "B",
+        "text": "Osteochondroma",
+        "rationale": "Osteochondroma (exostosis) is the most common benign bone tumour (M:F = 3:1), arising from the metaphysis of endochondral long bones (especially around the knee) as a cartilage-capped bony stalk whose cortex and medullary cavity merge continuously with the host bone."
+      },
+      {
+        "letter": "C",
+        "text": "Chondrosarcoma",
+        "rationale": "Chondrosarcoma is a destructive malignant cartilage-forming tumour in adults >40 years involving the central skeleton (pelvis, shoulder, ribs) with endosteal scalloping and atypical binucleated/multinucleated chondrocytes."
+      },
+      {
+        "letter": "D",
+        "text": "Enchondroma",
+        "rationale": "Enchondroma is an intramedullary hyaline cartilage nodule typically occurring in the small tubular bones of the hands and feet, without a protruding stalk."
+      }
+    ],
+    "clinicalPearl": "Continuity of both cortex and medullary cavity with the host bone + benign hyaline cartilage cap = osteochondroma (15% occur in autosomal dominant multiple hereditary exostosis with EXT1/EXT2 mutations)."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely primary malignancy responsible for these — Prostate adenocarcinoma",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Lim, a 68-year-old man, presents with progressive lower back and pelvic bone pain. A radionuclide bone scan shows multiple dark \"hot spots\" throughout the vertebral column, pelvis, and ribs, and plain radiographs confirm purely sclerotic (osteoblastic) bone lesions.",
+    "question": "The MOST likely primary malignancy responsible for these osteoblastic bone metastases is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Malignant melanoma",
+        "rationale": "Malignant melanoma typically produces lytic bone metastases, not purely sclerotic lesions."
+      },
+      {
+        "letter": "B",
+        "text": "Primary lung carcinoma",
+        "rationale": "Lung carcinoma typically produces lytic (or mixed) bone metastases rather than purely sclerotic lesions."
+      },
+      {
+        "letter": "C",
+        "text": "Prostate adenocarcinoma",
+        "rationale": "Prostate adenocarcinoma is the classic primary cancer producing sclerotic (osteoblastic) bone metastases via secretion of WNT proteins that stimulate osteoblastic bone formation (remember the \"lead kettle\" PBKTL mnemonic: Prostate, Breast, Kidney, Thyroid, Lung)."
+      },
+      {
+        "letter": "D",
+        "text": "Renal cell carcinoma",
+        "rationale": "Renal cell carcinoma (and thyroid carcinoma) classically produces solitary, purely lytic bone metastases."
+      }
+    ],
+    "clinicalPearl": "Over 75% of adult skeletal metastases come from PBKTL (Prostate, Breast, Kidney, Thyroid, Lung); prostate classically produces WNT-driven sclerotic (osteoblastic) metastases."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_11",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Seborrheic keratosis",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Hassan, a 65-year-old man, visits the dermatology clinic for multiple well-circumscribed, dark brown, \"coin-like\" waxy, velvety exophytic plaques on his upper trunk that have appeared gradually over several years. Biopsy reveals benign proliferation of sheets of basaloid keratinocytes with hyperkeratosis, keratin-filled horn cysts, and pseudohorn cysts communicating with the surface.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Basal cell carcinoma",
+        "rationale": "BCC presents as a pearly papule with telangiectasia and rolled borders (\"rodent ulcer\") showing peripheral nuclear palisading and cleft retraction artifacts."
+      },
+      {
+        "letter": "B",
+        "text": "Squamous cell carcinoma",
+        "rationale": "Cutaneous SqCC shows invasive polygonal eosinophilic cells breaching the basement membrane with keratin pearls."
+      },
+      {
+        "letter": "C",
+        "text": "Actinic keratosis",
+        "rationale": "Actinic keratosis presents as small (<1 cm), poorly defined, rough sandpaper-like lesions on sun-damaged skin with lower epidermal basal atypia and dermal solar elastosis."
+      },
+      {
+        "letter": "D",
+        "text": "Seborrheic keratosis",
+        "rationale": "Seborrheic keratosis is a benign keratinocyte proliferation in middle-aged/elderly individuals (associated with somatic FGFR3 mutations), classically presenting as round, coin-like, waxy brown plaques with basaloid cells, horn cysts, and pseudohorn cysts."
+      }
+    ],
+    "clinicalPearl": "Well-circumscribed, coin-like, waxy brown plaque + basaloid sheets + horn cysts/pseudohorn cysts (somatic FGFR3 mutation) = benign seborrheic keratosis."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_12",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Actinic keratosis",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik David, a 58-year-old fair-skinned outdoor golfer, presents with several small (<1 cm), poorly defined reddish-tan lesions with a rough, sandpaper-like consistency over his bald scalp and the dorsum of his hands. Biopsy shows hyperkeratosis, parakeratosis, basal cell atypia confined to the lower epidermis (with TP53 mutation), and blue-grey elastic fibres (solar elastosis) in the superficial dermis.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Actinic keratosis",
+        "rationale": "Actinic keratosis is the most common premalignant precursor of cutaneous squamous cell carcinoma (>40 years, M > F, sun-damaged skin), presenting as <1 cm rough sandpaper-like lesions (or cutaneous horns) with lower epidermal basal atypia, parakeratosis, and dermal solar elastosis."
+      },
+      {
+        "letter": "B",
+        "text": "Seborrheic keratosis",
+        "rationale": "Seborrheic keratosis is a benign waxy, coin-like plaque with horn cysts and no epidermal dysplasia."
+      },
+      {
+        "letter": "C",
+        "text": "Basal cell carcinoma",
+        "rationale": "BCC is an invasive intradermal basaloid tumour with peripheral palisading and PTCH1 mutations, not a small sandpaper-like epidermal dysplasia."
+      },
+      {
+        "letter": "D",
+        "text": "Malignant melanoma",
+        "rationale": "Malignant melanoma is a pigmented melanocytic malignancy with ABCDE warning signs and cherry-red nucleoli."
+      }
+    ],
+    "clinicalPearl": "Small (<1 cm), rough, sandpaper-like sun-exposed lesion with lower epidermal atypia and dermal solar elastosis = actinic keratosis (most common precursor of cutaneous SqCC)."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_13",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST characteristic molecular hallmark of this tumou — PTCH1",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Muthu, a 70-year-old retired plantation supervisor, presents with a slow-growing, pearly papule on the side of his nose featuring prominent dilated subepidermal blood vessels (telangiectasia), rolled borders, and central ulceration (\"rodent ulcer\"). Biopsy demonstrates intradermal nests of basaloid cells with scant cytoplasm, peripheral nuclear palisading, and cleft retraction artifacts within a mucinous stroma.",
+    "question": "The MOST characteristic molecular hallmark of this tumour is a loss-of-function mutation in:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "BRAF",
+        "rationale": "BRAF (or RAS) is the initiating mutation commonly seen in benign naevi and malignant melanoma, not BCC."
+      },
+      {
+        "letter": "B",
+        "text": "PTCH1",
+        "rationale": "Basal cell carcinoma (the most common malignant skin tumour; pearly papule, telangiectasia, rolled borders, peripheral palisading, cleft retraction) has loss-of-function mutations in PTCH1 (activating Hedgehog signalling) as its molecular hallmark (and is also linked to Gorlin syndrome and TP53 mutations)."
+      },
+      {
+        "letter": "C",
+        "text": "CDKN2A",
+        "rationale": "CDKN2A (encoding p16) mutations are associated with familial melanoma and transition to vertical growth phase."
+      },
+      {
+        "letter": "D",
+        "text": "FGFR3",
+        "rationale": "Somatic FGFR3 mutations are associated with benign seborrheic keratosis."
+      }
+    ],
+    "clinicalPearl": "Pearly papule + telangiectasia + rolled borders (\"rodent ulcer\") + peripheral nuclear palisading + cleft retraction artifacts = BCC (PTCH1 / Hedgehog pathway)."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_14",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST likely diagnosis is — Squamous cell carcinoma",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Salleh, a 72-year-old man with a decades-old chronic non-healing burn scar on his lower leg, develops a firm, reddish, indurated, ulcerated hyperkeratotic nodule over the scar. Histopathology reveals invasive sheets and islands of polygonal malignant cells with abundant eosinophilic cytoplasm, pleomorphic nuclei, prominent nucleoli, and concentric keratin pearls breaching the basement membrane.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Basal cell carcinoma",
+        "rationale": "BCC consists of basaloid cells with scant cytoplasm and peripheral palisading, not polygonal eosinophilic cells forming keratin pearls."
+      },
+      {
+        "letter": "B",
+        "text": "Malignant melanoma",
+        "rationale": "Melanoma is a melanocytic tumour with pagetoid spread and cherry-red nucleoli, lacking keratin pearls."
+      },
+      {
+        "letter": "C",
+        "text": "Squamous cell carcinoma",
+        "rationale": "Cutaneous squamous cell carcinoma (2nd most common skin cancer; risk factors include UV/TP53, actinic keratosis, chronic non-healing ulcers, chronic osteomyelitis, and old burn scars) shows basement membrane invasion by polygonal eosinophilic cells with keratin pearls; tumours arising in burn scars behave more aggressively."
+      },
+      {
+        "letter": "D",
+        "text": "Actinic keratosis",
+        "rationale": "Actinic keratosis is a premalignant lesion confined to the lower epidermis without breaching the basement membrane."
+      }
+    ],
+    "clinicalPearl": "Invasive polygonal eosinophilic cells breaching the basement membrane + keratin pearls (especially in sun-damaged skin, chronic ulcers, osteomyelitis, or old burn scars) = Squamous Cell Carcinoma."
+  },
+  {
+    "id": "msk_pat_l4_5_7_sbaq_15",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "The MOST important histological measurement predicting h — Breslow thickness",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Mei, a 52-year-old woman, notices a pre-existing mole on her back enlarging to 9 mm with asymmetry, irregular borders, and variegated black, brown, and dark-blue pigmentation. Excisional biopsy confirms malignant melanoma in the vertical growth phase with large dermal tumour cells containing prominent \"cherry-red\" nucleoli.",
+    "question": "The MOST important histological measurement predicting her probability of metastasis and overall prognosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Presence of horn cysts",
+        "rationale": "Horn cysts are a benign feature of seborrheic keratosis."
+      },
+      {
+        "letter": "B",
+        "text": "Degree of solar elastosis",
+        "rationale": "Solar elastosis is a feature of chronic UV dermal damage seen in actinic keratosis, not the staging predictor for melanoma metastasis."
+      },
+      {
+        "letter": "C",
+        "text": "Number of keratin pearls",
+        "rationale": "Keratin pearls are a histological feature of well-differentiated squamous cell carcinoma, not melanoma."
+      },
+      {
+        "letter": "D",
+        "text": "Breslow thickness",
+        "rationale": "Breslow thickness—the depth of invasion (in mm) of the vertical growth phase nodule measured from the top of the granular cell layer of the overlying epidermis—is the strongest predictor of metastatic probability and prognosis in malignant melanoma."
+      }
+    ],
+    "clinicalPearl": "Breslow thickness (depth in mm from the top of the granular cell layer in vertical growth phase) is the single most important predictor of metastasis and prognosis in malignant melanoma."
+  },
+  {
+    "id": "msk_pat_l4_5_7_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Lipoma vs. Liposarcoma (L4)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare and contrast the gross (macroscopic) and microscopic morphological features of lipoma and liposarcoma. (4 M)\n(b) State TWO (2) genetic abnormalities associated with liposarcoma. (2 M)",
+    "totalMarks": 11,
+    "modelAnswer": "(a) Gross and microscopic comparison (4 M):\nGross (macroscopic) features (2 M):\nLipoma: Well-circumscribed, encapsulated, round-to-oval, soft, glistening/greasy, lobulated, homogeneous yellow mass (usually superficial/subcutaneous). (1 M)\nLiposarcoma: Large, unencapsulated, round-to-oval, yellow-white lobulated mass (usually deep extremity/retroperitoneum) with haemorrhagic spots and myxoid change. (1 M)\nMicroscopic features (2 M):\nLipoma: Sheets of uniform mature adipocytes with small eccentric nuclei displaced to the periphery by a single large lipid globule, well-defined edge, no cellular atypia. (1 M)\nLiposarcoma: Proliferation of atypical lipoblasts (univacuolated/multivacuolated cytoplasmic lipid vacuoles that indent/scallop the nucleus), pleomorphic cells, hyperchromatic bizarre nuclei, and mitotic figures (± myxoid change). (1 M)\n(b) Genetic abnormalities in liposarcoma (2 M):\n1 M each, max 2 M — accept any 2:\n1. Amplification of chromosome 12q13–q15, including the MDM2 gene (which encodes a potent inhibitor of p53). (1 M)\n2. t(12;16)(q13;p11) producing the FUS-DDIT3 fusion gene (myxoid liposarcoma; arrests adipocytic differentiation). (1 M)\n3. Complex karyotypes (>2 chromosomal abnormalities / aneuploidy / genetic instability). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r1",
+        "label": "Gross (macroscopic) features :",
+        "marks": 2,
+        "keywords": [
+          "gross",
+          "features"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r2",
+        "label": "Lipoma: Well-circumscribed, encapsulated, round-to-oval, soft, glistening/greasy, lobulated, homogeneous yellow mass (usually superficial/su",
+        "marks": 1,
+        "keywords": [
+          "lipoma",
+          "well-circumscribed",
+          "encapsulated",
+          "round-to-oval",
+          "soft",
+          "glistening"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r3",
+        "label": "Liposarcoma: Large, unencapsulated, round-to-oval, yellow-white lobulated mass (usually deep extremity/retroperitoneum) with haemorrhagic sp",
+        "marks": 1,
+        "keywords": [
+          "liposarcoma",
+          "large",
+          "unencapsulated",
+          "round-to-oval",
+          "yellow-white",
+          "lobulated"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r4",
+        "label": "Microscopic features :",
+        "marks": 2,
+        "keywords": [
+          "microscopic",
+          "features"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r5",
+        "label": "Lipoma: Sheets of uniform mature adipocytes with small eccentric nuclei displaced to the periphery by a single large lipid globule, well-def",
+        "marks": 1,
+        "keywords": [
+          "lipoma",
+          "sheets",
+          "uniform",
+          "mature",
+          "adipocytes",
+          "small"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r6",
+        "label": "Liposarcoma: Proliferation of atypical lipoblasts (univacuolated/multivacuolated cytoplasmic lipid vacuoles that indent/scallop the nucleus)",
+        "marks": 1,
+        "keywords": [
+          "liposarcoma",
+          "proliferation",
+          "atypical",
+          "lipoblasts",
+          "pleomorphic",
+          "cells"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r7",
+        "label": "1. Amplification of chromosome 12q13–q15, including the MDM2 gene (which encodes a potent inhibitor of p53).",
+        "marks": 1,
+        "keywords": [
+          "amplification",
+          "chromosome",
+          "12q13",
+          "including",
+          "mdm2",
+          "gene"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r8",
+        "label": "2. t(12;16)(q13;p11) producing the FUS-DDIT3 fusion gene (myxoid liposarcoma; arrests adipocytic differentiation).",
+        "marks": 1,
+        "keywords": [
+          "producing",
+          "fus-ddit3",
+          "fusion",
+          "gene"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_1_r9",
+        "label": "3. Complex karyotypes (>2 chromosomal abnormalities / aneuploidy / genetic instability).",
+        "marks": 1,
+        "keywords": [
+          "complex",
+          "karyotypes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Osteosarcoma & Osteoid Osteoma vs. Osteoblastoma (L5)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe the classic radiological and microscopic features of osteosarcoma. (3 M)\n(b) Compare osteoid osteoma and osteoblastoma in terms of size, pain & NSAID response, and common anatomical site. (3 M)",
+    "totalMarks": 8.5,
+    "modelAnswer": "(a) Radiological and microscopic features of osteosarcoma (3 M):\nRadiological features (1.5 M):\nMixed lytic and sclerotic (blastic) lesion with poorly defined / infiltrative margins (typically metaphysis around the knee). (0.5 M)\nPeriosteal reaction: Sunburst appearance (0.5 M) and Codman triangle (elevated periosteum — characteristic but not diagnostic) (0.5 M).\nMicroscopic features (1.5 M):\nPleomorphic malignant cells with large hyperchromatic nuclei, bizarre tumour giant cells, and mitoses (± necrosis). (0.5 M)\nMalignant osteoid (key diagnostic hallmark): irregular, lace-like eosinophilic material (immature bone) produced directly by malignant tumour cells. (1 M)\n(b) Osteoid osteoma vs. Osteoblastoma (3 M):\nSize (1 M): Osteoid osteoma: <2 cm (0.5 M) vs. Osteoblastoma: >2 cm (0.5 M).\nPain & NSAID response (1 M): Osteoid osteoma: Severe nocturnal pain, good/dramatic response to NSAIDs/aspirin (due to excess PGE2) (0.5 M) vs. Osteoblastoma: Dull, persistent pain, poor response to NSAIDs (0.5 M).\nCommon site (1 M): Osteoid osteoma: Cortical long bones (femur, tibia; marked sclerosis) (0.5 M) vs. Osteoblastoma: Spine (posterior elements of vertebrae; minimal sclerosis) (0.5 M).",
+    "rubric": [
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r1",
+        "label": "Radiological features :",
+        "marks": 1.5,
+        "keywords": [
+          "radiological",
+          "features"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r2",
+        "label": "Mixed lytic and sclerotic (blastic) lesion with poorly defined / infiltrative margins (typically metaphysis around the knee).",
+        "marks": 0.5,
+        "keywords": [
+          "mixed",
+          "lytic",
+          "sclerotic",
+          "lesion",
+          "poorly",
+          "defined"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r3",
+        "label": "Periosteal reaction: Sunburst appearance and Codman triangle (elevated periosteum — characteristic but not diagnostic)",
+        "marks": 0.5,
+        "keywords": [
+          "periosteal",
+          "reaction",
+          "sunburst",
+          "appearance",
+          "codman",
+          "triangle"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r4",
+        "label": "Microscopic features :",
+        "marks": 1.5,
+        "keywords": [
+          "microscopic",
+          "features"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r5",
+        "label": "Pleomorphic malignant cells with large hyperchromatic nuclei, bizarre tumour giant cells, and mitoses (± necrosis).",
+        "marks": 0.5,
+        "keywords": [
+          "pleomorphic",
+          "malignant",
+          "cells",
+          "large",
+          "hyperchromatic",
+          "nuclei"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r6",
+        "label": "Malignant osteoid (key diagnostic hallmark): irregular, lace-like eosinophilic material (immature bone) produced directly by malignant tumou",
+        "marks": 1,
+        "keywords": [
+          "malignant",
+          "osteoid",
+          "irregular",
+          "lace-like",
+          "eosinophilic",
+          "material"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r7",
+        "label": "Size : Osteoid osteoma: <2 cm vs. Osteoblastoma: >2 cm",
+        "marks": 1,
+        "keywords": [
+          "size",
+          "osteoid",
+          "osteoma",
+          "osteoblastoma"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r8",
+        "label": "Pain & NSAID response : Osteoid osteoma: Severe nocturnal pain, good/dramatic response to NSAIDs/aspirin (due to excess PGE2) vs. Osteoblast",
+        "marks": 1,
+        "keywords": [
+          "pain",
+          "nsaid",
+          "response",
+          "osteoid",
+          "osteoma",
+          "severe"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_2_r9",
+        "label": "Common site : Osteoid osteoma: Cortical long bones (femur, tibia; marked sclerosis) vs. Osteoblastoma: Spine (posterior elements of vertebra",
+        "marks": 1,
+        "keywords": [
+          "common",
+          "site",
+          "osteoid",
+          "osteoma",
+          "cortical",
+          "long"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_seq_3",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "GCT vs. ABC & Metastatic Bone Tumours (L5)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare giant cell tumour (GCT) and aneurysmal bone cyst (ABC) in terms of typical age group, anatomical location, radiology/MRI findings, and microscopy. (4 M)\n(b) List the FIVE (5) most common primary cancers that metastasize to bone in adults and explain why the axial skeleton is preferentially affected. (2 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) GCT vs. ABC (4 M):\nAge group (1 M): GCT: 20–40 years (young adults) (0.5 M) vs. ABC: <20 years (children and adolescents, first two decades) (0.5 M).\nLocation (1 M): GCT: Epiphysis of long bones (extending to subchondral bone, around knee/distal radius) (0.5 M) vs. ABC: Metaphysis of long bones (femur, tibia, humerus) or posterior vertebrae (0.5 M).\nRadiology/MRI (1 M): GCT: Eccentric, well-defined non-sclerotic lytic \"soap bubble\" lesion; solid tumour (fluid–fluid levels rare) (0.5 M) vs. ABC: Eccentric, expansile \"blow-out\" lytic lesion with characteristic fluid–fluid levels on MRI (0.5 M).\nMicroscopy (1 M): GCT: Diffuse, uniformly distributed osteoclast-type multinucleated giant cells in a background of mononuclear stromal cells (0.5 M) vs. ABC: Multiple blood-filled cystic spaces (no endothelial lining) separated by fibrous septa containing fibroblasts, osteoclast-type giant cells, and reactive woven bone (0.5 M).\n(b) Adult bone metastases (2 M):\nFive most common primary sites (1 M): Prostate, Breast, Kidney, Thyroid, and Lung (\"lead kettle\" / PBKTL — award 1 M for all 5; 0.5 M for 3–4).\nReason axial skeleton is preferentially affected (1 M): The axial skeleton (vertebral column, pelvis, ribs, skull, sternum) contains red marrow with a rich capillary network and slow blood flow, which facilitates implantation and growth of metastatic tumour cells (also mention Batson venous plexus for intraspinal seeding as bonus/valid point).",
+    "rubric": [
+      {
+        "id": "msk_pat_l4_5_7_seq_3_r1",
+        "label": "Age group : GCT: 20–40 years (young adults) vs. ABC: <20 years (children and adolescents, first two decades)",
+        "marks": 1,
+        "keywords": [
+          "group",
+          "years"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_3_r2",
+        "label": "Location : GCT: Epiphysis of long bones (extending to subchondral bone, around knee/distal radius) vs. ABC: Metaphysis of long bones (femur,",
+        "marks": 1,
+        "keywords": [
+          "location",
+          "epiphysis",
+          "long",
+          "bones",
+          "metaphysis",
+          "posterior"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_3_r3",
+        "label": "Radiology/MRI : GCT: Eccentric, well-defined non-sclerotic lytic \"soap bubble\" lesion; solid tumour (fluid–fluid levels rare) vs. ABC: Eccen",
+        "marks": 1,
+        "keywords": [
+          "radiology",
+          "eccentric",
+          "well-defined",
+          "non-sclerotic",
+          "lytic",
+          "soap"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_3_r4",
+        "label": "Microscopy : GCT: Diffuse, uniformly distributed osteoclast-type multinucleated giant cells in a background of mononuclear stromal cells vs.",
+        "marks": 1,
+        "keywords": [
+          "microscopy",
+          "diffuse",
+          "uniformly",
+          "distributed",
+          "osteoclast-type",
+          "multinucleated"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_3_r5",
+        "label": "Five most common primary sites : Prostate, Breast, Kidney, Thyroid, and Lung (\"lead kettle\" / PBKTL — award 1 M for all 5; 0.5 M for 3–4).",
+        "marks": 1,
+        "keywords": [
+          "five",
+          "most",
+          "common",
+          "primary",
+          "sites",
+          "prostate"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_3_r6",
+        "label": "Reason axial skeleton is preferentially affected : The axial skeleton (vertebral column, pelvis, ribs, skull, sternum) contains red marrow w",
+        "marks": 1,
+        "keywords": [
+          "reason",
+          "axial",
+          "skeleton",
+          "preferentially",
+          "affected",
+          "contains"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Basal Cell Carcinoma vs. Squamous Cell Carcinoma (L7)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare and contrast the gross and microscopic features of basal cell carcinoma (BCC) and cutaneous squamous cell carcinoma (SqCC). (4 M)\n(b) State the molecular hallmark of BCC (1 M) and explain how chronic UV radiation–induced TP53 mutation drives the pathogenesis of SqCC (1 M).",
+    "totalMarks": 10,
+    "modelAnswer": "(a) Gross and microscopic comparison of BCC vs. SqCC (4 M):\nGross features (2 M):\nBCC: Pearly papule with prominent dilated subepidermal blood vessels (telangiectasia), rolled borders, and central ulceration (\"rodent ulcer\"). (1 M)\nSqCC: Well-defined reddish, indurated, nodular and ulcerated lesion with a hyperkeratotic scaly plaque (± irregular borders). (1 M)\nMicroscopic features (2 M):\nBCC: Intradermal nests/nodules of basaloid cells (high N/C ratio, scant cytoplasm, hyperchromatic nuclei), peripheral nuclear palisading, and cleft retraction artifacts in myxoid/fibrotic stroma. (1 M)\nSqCC: Invasive sheets/islands breaching the basement membrane composed of polygonal cells with abundant eosinophilic cytoplasm, pleomorphic nuclei, prominent nucleoli, and cellular keratinization / keratin pearls (with abnormal mitoses). (1 M)\n(b) Molecular pathogenesis of BCC & SqCC (2 M):\nBCC molecular hallmark (1 M): Loss-of-function mutations in PTCH1 (tumour suppressor gene) → removes negative regulation → excessive Hedgehog signalling pathway activation → cell growth and survival. (1 M)\nSqCC UV-induced TP53 pathway (1 M): Chronic UV causes DNA damage and TP53 mutation → loss of p53-mediated G1 cell cycle arrest, DNA repair, or apoptosis → damaged DNA repaired by error-prone mechanisms → accumulation of mutations (± ↑ RAS and ↓ Notch signalling). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r1",
+        "label": "Gross features :",
+        "marks": 2,
+        "keywords": [
+          "gross",
+          "features"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r2",
+        "label": "BCC: Pearly papule with prominent dilated subepidermal blood vessels (telangiectasia), rolled borders, and central ulceration (\"rodent ulcer",
+        "marks": 1,
+        "keywords": [
+          "pearly",
+          "papule",
+          "prominent",
+          "dilated",
+          "subepidermal",
+          "blood"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r3",
+        "label": "SqCC: Well-defined reddish, indurated, nodular and ulcerated lesion with a hyperkeratotic scaly plaque (± irregular borders).",
+        "marks": 1,
+        "keywords": [
+          "sqcc",
+          "well-defined",
+          "reddish",
+          "indurated",
+          "nodular",
+          "ulcerated"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r4",
+        "label": "Microscopic features :",
+        "marks": 2,
+        "keywords": [
+          "microscopic",
+          "features"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r5",
+        "label": "BCC: Intradermal nests/nodules of basaloid cells (high N/C ratio, scant cytoplasm, hyperchromatic nuclei), peripheral nuclear palisading, an",
+        "marks": 1,
+        "keywords": [
+          "intradermal",
+          "nests",
+          "nodules",
+          "basaloid",
+          "cells",
+          "peripheral"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r6",
+        "label": "SqCC: Invasive sheets/islands breaching the basement membrane composed of polygonal cells with abundant eosinophilic cytoplasm, pleomorphic ",
+        "marks": 1,
+        "keywords": [
+          "sqcc",
+          "invasive",
+          "sheets",
+          "islands",
+          "breaching",
+          "basement"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r7",
+        "label": "BCC molecular hallmark : Loss-of-function mutations in PTCH1 (tumour suppressor gene) → removes negative regulation → excessive Hedgehog sig",
+        "marks": 1,
+        "keywords": [
+          "molecular",
+          "hallmark",
+          "loss-of-function",
+          "mutations",
+          "ptch1",
+          "removes"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_4_r8",
+        "label": "SqCC UV-induced TP53 pathway : Chronic UV causes DNA damage and TP53 mutation → loss of p53-mediated G1 cell cycle arrest, DNA repair, or ap",
+        "marks": 1,
+        "keywords": [
+          "sqcc",
+          "uv-induced",
+          "tp53",
+          "pathway",
+          "chronic",
+          "causes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_pat_l4_5_7_seq_5",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PAT",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l5-l7-soft-tissue-bone-cartilage-skin-tumours",
+    "lectureTitle": "L4, L5 & L7: Soft Tissue, Bone, Cartilage & Skin Tumours",
+    "title": "Malignant Melanoma (L7)",
+    "sourceTag": "UiTM MSK · PAT L4, L5, L7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) List the ABCDE gross morphological warning signs of malignant melanoma. (2.5 M)\n(b) Differentiate between the radial growth phase and vertical growth phase of malignant melanoma (2 M), and define Breslow thickness and its prognostic significance (1.5 M).",
+    "totalMarks": 8.5,
+    "modelAnswer": "(a) ABCDE gross warning signs (2.5 M):\n0.5 M each:\nA — Asymmetry (0.5 M)\nB — Irregular Border (0.5 M)\nC — Variable Colour (variegation: black, brown, dark blue, grey) (0.5 M)\nD — Diameter (>6 mm) (0.5 M)\nE — Evolution (change in size, colour, or shape of an existing naevus) (0.5 M)\n(b) Growth phases & Breslow thickness (3.5 M):\nRadial growth phase (1 M): Melanoma in situ (nested and single melanoma cells within the epidermis; pagetoid spread); no capacity to invade or metastasize (associated with telomerase activation). (1 M)\nVertical growth phase (1 M): Tumour grows downward into deeper dermis as an expansile nodular mass with loss of cellular maturation (large cells with prominent \"cherry-red\" nucleoli) and metastatic potential (driven by loss of CDKN2A/p16, and later p53/PTEN). (1 M)\nBreslow thickness & significance (1.5 M):\nDefinition: Depth of invasion (in mm) of the vertical growth phase nodule measured from the top of the granular cell layer of the overlying epidermis. (1 M)\nSignificance: Predicts the probability of metastasis — ↑ thickness strongly correlates with worse prognosis. (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r1",
+        "label": "0.5 M each:",
+        "marks": 1,
+        "keywords": [
+          "0.5 m each:"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r2",
+        "label": "A — Asymmetry",
+        "marks": 0.5,
+        "keywords": [
+          "asymmetry"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r3",
+        "label": "B — Irregular Border",
+        "marks": 0.5,
+        "keywords": [
+          "irregular",
+          "border"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r4",
+        "label": "C — Variable Colour (variegation: black, brown, dark blue, grey)",
+        "marks": 0.5,
+        "keywords": [
+          "variable",
+          "colour"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r5",
+        "label": "D — Diameter (>6 mm)",
+        "marks": 0.5,
+        "keywords": [
+          "diameter"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r6",
+        "label": "E — Evolution (change in size, colour, or shape of an existing naevus)",
+        "marks": 0.5,
+        "keywords": [
+          "evolution"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r7",
+        "label": "Radial growth phase : Melanoma in situ (nested and single melanoma cells within the epidermis; pagetoid spread); no capacity to invade or me",
+        "marks": 1,
+        "keywords": [
+          "radial",
+          "growth",
+          "phase",
+          "melanoma",
+          "situ",
+          "capacity"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r8",
+        "label": "Vertical growth phase : Tumour grows downward into deeper dermis as an expansile nodular mass with loss of cellular maturation (large cells ",
+        "marks": 1,
+        "keywords": [
+          "vertical",
+          "growth",
+          "phase",
+          "tumour",
+          "grows",
+          "downward"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r9",
+        "label": "Breslow thickness & significance :",
+        "marks": 1.5,
+        "keywords": [
+          "breslow",
+          "thickness",
+          "significance"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r10",
+        "label": "Definition: Depth of invasion (in mm) of the vertical growth phase nodule measured from the top of the granular cell layer of the overlying ",
+        "marks": 1,
+        "keywords": [
+          "definition",
+          "depth",
+          "invasion",
+          "vertical",
+          "growth",
+          "phase"
+        ]
+      },
+      {
+        "id": "msk_pat_l4_5_7_seq_5_r11",
+        "label": "Significance: Predicts the probability of metastasis — ↑ thickness strongly correlates with worse prognosis.",
+        "marks": 0.5,
+        "keywords": [
+          "significance",
+          "predicts",
+          "probability",
+          "metastasis",
+          "thickness",
+          "strongly"
         ]
       }
     ]

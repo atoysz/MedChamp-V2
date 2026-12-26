@@ -1,9 +1,9 @@
 import type { ModuleId, StudyCard } from '../../types/medchamp';
 
-// Built-in seed bank: 200 curated UiTM MBBS MSK questions imported from 8 Google Docs
-// (ANA L1–L12: 125 cards, BMM L1–L3: 50 cards, MMP L4–L5: 25 cards).
+// Built-in seed bank: 300 curated UiTM MBBS MSK questions imported from 12 Google Docs
+// (ANA L1–L12: 125, PAT L1–L7: 75, BMM L1–L3: 50, MMP L4–L8: 50).
 export const SEED_MODULE_COUNTS: Record<ModuleId, number> = {
-  MSK: 200,
+  MSK: 300,
   CVS: 0,
   URS: 0,
   CNS: 0,
