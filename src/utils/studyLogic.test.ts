@@ -57,16 +57,29 @@ test('V1 Taxonomy parity: 4 semesters, 10 modules, 7 disciplines', () => {
   assert.deepEqual(SEMESTERS[3].modules, ['REPRO', 'ENDOCRINE', 'ICD']);
 });
 
-test('Workspace starts empty (0 built-in seed cards, 0 seed lectures, 0 sample cohort packs)', async () => {
-  assert.equal(TOTAL_SEED_COUNT, 0);
-  assert.equal(
-    Object.values(SEED_MODULE_COUNTS).reduce((a, b) => a + b, 0),
-    0
-  );
-  assert.equal((await loadModuleSeeds('CNS')).length, 0);
-  assert.equal((await loadAllSeeds()).length, 0);
+test('Built-in MSK seed bank loads 200 curated UiTM MBBS cards with 0 validation or duplicate errors', async () => {
+  assert.equal(TOTAL_SEED_COUNT, 200);
+  assert.equal(SEED_MODULE_COUNTS.MSK, 200);
+  const mskCards = await loadModuleSeeds('MSK');
+  assert.equal(mskCards.length, 200);
+  assert.equal((await loadAllSeeds()).length, 200);
   assert.equal(SEED_LECTURES.length, 0);
   assert.equal(SEED_COHORT_PACKS.length, 0);
+
+  const uniqueIds = new Set(mskCards.map((c) => c.id));
+  assert.equal(uniqueIds.size, 200);
+  assert.equal(findPossibleDuplicateCardIds(mskCards).size, 0);
+
+  const mtfCards = mskCards.filter((c) => c.format === 'MTF');
+  const sbaqCards = mskCards.filter((c) => c.format === 'SBAQ');
+  const seqCards = mskCards.filter((c) => c.format === 'SEQ');
+  assert.equal(mtfCards.length, 40);
+  assert.equal(sbaqCards.length, 120);
+  assert.equal(seqCards.length, 40);
+
+  for (const card of mskCards) {
+    assert.deepEqual(validateCardFormat(card), [], `Invalid card: ${card.id}`);
+  }
 });
 
 test('Fixture MTF & SBAQ cards satisfy strict MBBS format rules (5 statements A-E, 4 choices A-D)', () => {
