@@ -75,6 +75,8 @@ if (fs.existsSync(cfgPath)) {
   }
 }
 
+const DEFAULT_FIRESTORE_DATABASE_ID = 'medsprint-db';
+
 const DEFAULT_PUBLIC_FIREBASE_CONFIG = {
   apiKey: 'AIzaSyBexg9LCi40VbFqif6oW08ydxl2k0vxRak',
   authDomain: 'planar-river-jv85f.firebaseapp.com',
@@ -83,6 +85,7 @@ const DEFAULT_PUBLIC_FIREBASE_CONFIG = {
   messagingSenderId: '897367739006',
   appId: '1:897367739006:web:8ada330cf2e47e3a77a62f',
   measurementId: 'G-ENE07HQSE8',
+  firestoreDatabaseId: DEFAULT_FIRESTORE_DATABASE_ID,
 };
 
 function resolvePublicFirebaseConfig() {
@@ -128,9 +131,23 @@ function resolvePublicFirebaseConfig() {
     messagingSenderId: pick('FIREBASE_MESSAGING_SENDER_ID', 'VITE_FIREBASE_MESSAGING_SENDER_ID'),
     appId: pick('FIREBASE_APP_ID', 'VITE_FIREBASE_APP_ID'),
   };
-  const dbId = pick('FIREBASE_DATABASE_ID', 'VITE_FIREBASE_DATABASE_ID');
-  if (dbId) cfg.firestoreDatabaseId = dbId;
+  const dbId =
+    pick('FIREBASE_DATABASE_ID', 'VITE_FIREBASE_DATABASE_ID') ||
+    DEFAULT_FIRESTORE_DATABASE_ID;
+  cfg.firestoreDatabaseId = dbId;
   return cfg;
+}
+
+const firestoreDatabaseId =
+  String(
+    process.env.FIREBASE_DATABASE_ID ||
+      process.env.VITE_FIREBASE_DATABASE_ID ||
+      fileFirebaseConfig?.firestoreDatabaseId ||
+      DEFAULT_FIRESTORE_DATABASE_ID
+  ).trim() || DEFAULT_FIRESTORE_DATABASE_ID;
+
+function getMedChampAdminDb() {
+  return getAdminFirestore(firestoreDatabaseId);
 }
 
 const projectId =
@@ -278,7 +295,7 @@ function createDefaultCacheStore(memoryCache) {
       if (memHit) return memHit;
       if (!firestoreAdminEnabled) return null;
       try {
-        const snap = await getAdminFirestore()
+        const snap = await getMedChampAdminDb()
           .collection('aiExplanationCache')
           .doc(key)
           .get();
@@ -301,7 +318,7 @@ function createDefaultCacheStore(memoryCache) {
       try {
         const responseJson = JSON.stringify(value);
         if (responseJson.length > 200_000) return;
-        await getAdminFirestore()
+        await getMedChampAdminDb()
           .collection('aiExplanationCache')
           .doc(key)
           .set({
@@ -343,7 +360,7 @@ function createDefaultRateLimiter(memoryLimiter) {
       }
       const dateKey = getUtcDateKey();
       const docId = `${uid}_${dateKey}`;
-      const dbAdmin = getAdminFirestore();
+      const dbAdmin = getMedChampAdminDb();
       const ref = dbAdmin.collection('aiUsageLimits').doc(docId);
       try {
         return await dbAdmin.runTransaction(async (tx) => {

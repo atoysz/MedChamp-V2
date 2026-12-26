@@ -40,6 +40,7 @@ export const DEFAULT_FIREBASE_CONFIG: FirebaseAppletConfig = {
   messagingSenderId: '897367739006',
   appId: '1:897367739006:web:8ada330cf2e47e3a77a62f',
   measurementId: 'G-ENE07HQSE8',
+  firestoreDatabaseId: 'medsprint-db',
 };
 
 function loadBuildTimeFirebaseConfig(): FirebaseAppletConfig | null {
