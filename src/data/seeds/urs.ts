@@ -1,8 +1,8 @@
 import type { StudyCard } from '../../types/medchamp';
 
-// Built-in URS seed bank imported from 10 UiTM MBBS Google Docs
-// (PHY LEC 1–8, MMP/PHM UTI & Diuretics, ANA/Histo/Emb LEC 1–5, PAT/ChemPat LEC 1–5).
-// Total: 250 curated questions (MTF A–E, SBAQ A–D evenly balanced, SEQ/PBQ mark-by-mark rubrics).
+// Built-in URS seed bank imported from 12 UiTM MBBS Google Docs
+// (PHY LEC 1–8, MMP/PHM UTI & Diuretics, ANA/Histo/Emb LEC 1–5, PAT/ChemPat LEC 1–8).
+// Total: 300 curated questions (MTF A–E, SBAQ A–D evenly balanced, SEQ/PBQ mark-by-mark rubrics).
 const URS_SEEDS: StudyCard[] = [
   {
     "id": "urs_phy_l1_2_mtf_1",
@@ -14874,7 +14874,7 @@ const URS_SEEDS: StudyCard[] = [
     "semester": 2,
     "lectureId": "lec-urs-lec-3-4-5-water-electrolyte-imbalance-and-acid-b",
     "lectureTitle": "LEC 3, 4 & 5: Water & Electrolyte Imbalance and Acid-Base Disorders",
-    "title": "SEQ / PBQ 1 (6 Marks)",
+    "title": "A 60-year-old man with pneumonia is found to have a serum Na⁺ of 121 mmol/L. (a) Classif",
     "sourceTag": "UiTM URS · CHEMPAT LEC 3–5",
     "verification": "Verified",
     "highYield": true,
@@ -15015,7 +15015,7 @@ const URS_SEEDS: StudyCard[] = [
     "semester": 2,
     "lectureId": "lec-urs-lec-3-4-5-water-electrolyte-imbalance-and-acid-b",
     "lectureTitle": "LEC 3, 4 & 5: Water & Electrolyte Imbalance and Acid-Base Disorders",
-    "title": "SEQ / PBQ 2 (6 Marks)",
+    "title": "A 46-year-old patient is investigated in the medical clinic for abnormal serum potassium",
     "sourceTag": "UiTM URS · CHEMPAT LEC 3–5",
     "verification": "Verified",
     "highYield": true,
@@ -15160,7 +15160,7 @@ const URS_SEEDS: StudyCard[] = [
     "semester": 2,
     "lectureId": "lec-urs-lec-3-4-5-water-electrolyte-imbalance-and-acid-b",
     "lectureTitle": "LEC 3, 4 & 5: Water & Electrolyte Imbalance and Acid-Base Disorders",
-    "title": "SEQ / PBQ 3 (6 Marks)",
+    "title": "A 28-year-old man with poorly controlled type 1 diabetes mellitus is admitted with vomit",
     "sourceTag": "UiTM URS · CHEMPAT LEC 3–5",
     "verification": "Verified",
     "highYield": true,
@@ -15268,7 +15268,7 @@ const URS_SEEDS: StudyCard[] = [
     "semester": 2,
     "lectureId": "lec-urs-lec-3-4-5-water-electrolyte-imbalance-and-acid-b",
     "lectureTitle": "LEC 3, 4 & 5: Water & Electrolyte Imbalance and Acid-Base Disorders",
-    "title": "SEQ / PBQ 4 (6 Marks)",
+    "title": "State the THREE physiological defence mechanisms against blood pH change, specifying the",
     "sourceTag": "UiTM URS · CHEMPAT LEC 3–5",
     "verification": "Verified",
     "highYield": true,
@@ -15422,7 +15422,7 @@ const URS_SEEDS: StudyCard[] = [
     "semester": 2,
     "lectureId": "lec-urs-lec-3-4-5-water-electrolyte-imbalance-and-acid-b",
     "lectureTitle": "LEC 3, 4 & 5: Water & Electrolyte Imbalance and Acid-Base Disorders",
-    "title": "SEQ / PBQ 5 (6 Marks)",
+    "title": "Explain the THREE additive pathophysiological mechanisms by which prolonged, severe vomi",
     "sourceTag": "UiTM URS · CHEMPAT LEC 3–5",
     "verification": "Verified",
     "highYield": true,
@@ -15512,6 +15512,3180 @@ const URS_SEEDS: StudyCard[] = [
           "induces",
           "cerebral",
           "vasoconstriction"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_mtf_1",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "MTF 1",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding acute kidney injury (AKI) definition and pre-renal autoregulation:",
+    "statements": [
+      {
+        "id": "urs_pat_l6_7_mtf_1_a",
+        "label": "A",
+        "text": "Under the 2012 KDIGO criteria, AKI is diagnosed if serum creatinine rises by ≥ 0.3 mg/dL (≥ 26.5 µmol/L) within 48 hours.",
+        "isTrue": true,
+        "rationale": "KDIGO 2012 defines AKI by any one of: serum creatinine increase ≥ 0.3 mg/dL (≥ 26.5 µmol/L) within 48 h, increase to ≥ 1.5× baseline within 7 days, or urine output < 0.5 mL/kg/h for > 6 h."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_1_b",
+        "label": "B",
+        "text": "Urine output < 0.5 mL/kg/hour for more than 6 hours fulfils the KDIGO urine output criterion for AKI.",
+        "isTrue": true,
+        "rationale": "Urine output < 0.5 mL/kg/h for > 6 hours is one of the three KDIGO 2012 diagnostic criteria."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_1_c",
+        "label": "C",
+        "text": "Post-renal AKI accounts for the majority (35–70%) of all AKI cases.",
+        "isTrue": false,
+        "trapWord": "Post-renal\" swapped with intrinsic renal AKI percentage",
+        "rationale": "Post-renal AKI accounts for < 5% of AKI cases; intrinsic (renal) AKI accounts for 35–70% and pre-renal AKI for 25–60%."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_1_d",
+        "label": "D",
+        "text": "During decreased renal perfusion pressure, vasodilatory prostaglandins (PGE₂, PGI₂) dilate the afferent arteriole to maintain glomerular blood flow.",
+        "isTrue": true,
+        "rationale": "Vasodilatory prostaglandins (PGE₂, PGI₂) dilate the afferent arteriole to preserve glomerular capillary inflow during hypotension/hypovolaemia."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_1_e",
+        "label": "E",
+        "text": "ACE inhibitors and ARBs worsen pre-renal AKI by blocking prostaglandin-mediated afferent arteriole dilation.",
+        "isTrue": false,
+        "rationale": "ACE inhibitors and ARBs block angiotensin II–mediated efferent arteriole constriction; it is NSAIDs that block prostaglandin-mediated afferent arteriole dilation. (Trap phrase: \"prostaglandin-mediated afferent arteriole dilation\" — swaps ACEi/ARB with NSAID mechanism.)"
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_mtf_2",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "MTF 2",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding intrinsic AKI, post-renal AKI, and biochemical alterations in AKI:",
+    "statements": [
+      {
+        "id": "urs_pat_l6_7_mtf_2_a",
+        "label": "A",
+        "text": "Ischaemic and nephrotoxic injury together account for 80–90% of intrinsic renal AKI.",
+        "isTrue": true,
+        "rationale": "Ischaemic and nephrotoxic causes constitute 80–90% of intrinsic renal AKI."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_2_b",
+        "label": "B",
+        "text": "In intrinsic AKI, backleak of glomerular filtrate through damaged tubular epithelium and intraluminal obstruction by casts and debris both reduce GFR.",
+        "isTrue": true,
+        "rationale": "Tubular cell sloughing/casts obstruct the lumen (raising tubular pressure), while damaged tubular epithelium permits backleak of filtrate into renal interstitium."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_2_c",
+        "label": "C",
+        "text": "In oliguric pre-renal AKI, urine sodium concentration is typically > 40 mmol/L and the urine:plasma urea ratio is < 10:1.",
+        "isTrue": false,
+        "trapWord": "> 40 mmol/L\" and \"< 10:1\" — swapped from intrinsic AKI",
+        "rationale": "In pre-renal oliguria, urine Na⁺ is < 20 mmol/L, urine:plasma urea is > 20:1, and urine:plasma osmolality is > 1.5:1; values of > 40 mmol/L and < 10:1 characterise intrinsic AKI."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_2_d",
+        "label": "D",
+        "text": "Biochemical plasma changes in AKI typically include increased potassium, phosphate, magnesium, urate, and hydrogen ions alongside decreased sodium, bicarbonate, and calcium.",
+        "isTrue": true,
+        "rationale": "Plasma K⁺, urea, creatinine, phosphate, Mg²⁺, H⁺, and urate increase, while Na⁺, HCO₃⁻, and Ca²⁺ decrease in AKI."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_2_e",
+        "label": "E",
+        "text": "Post-renal AKI reduces GFR because elevated urinary tract hydrostatic pressure is transmitted back to Bowman's space, opposing net filtration pressure.",
+        "isTrue": true,
+        "rationale": "Urinary outflow obstruction elevates hydrostatic pressure from the renal pelvis and calyces back to Bowman's space, lowering net glomerular filtration pressure and GFR."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_mtf_3",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "MTF 3",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding chronic kidney disease (CKD), its morphology, and systemic complications:",
+    "statements": [
+      {
+        "id": "urs_pat_l6_7_mtf_3_a",
+        "label": "A",
+        "text": "CKD is defined as eGFR < 60 mL/min/1.73 m² or evidence of kidney damage (such as ACR ≥ 3 mg/mmol) present for more than 3 months.",
+        "isTrue": true,
+        "rationale": "CKD requires eGFR < 60 mL/min/1.73 m² for > 3 months (with/without damage) OR kidney damage markers (e.g., AER ≥ 30 mg/24 h or ACR ≥ 3 mg/mmol) for > 3 months."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_3_b",
+        "label": "B",
+        "text": "Stage 4 CKD corresponds to an eGFR of 30–44 mL/min/1.73 m².",
+        "isTrue": false,
+        "rationale": "Stage 4 CKD is eGFR 15–29 mL/min/1.73 m² (moderate-to-severe damage); 30–44 mL/min/1.73 m² is Stage 3B. (Trap range: \"30–44\" is Stage 3B, not Stage 4.)"
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_3_c",
+        "label": "C",
+        "text": "On microscopy, an end-stage kidney shows fibrotic cortex, hyaline sclerotic glomeruli, thickened arteries, and dilated tubules filled with pink casts resembling \"thyroidization\".",
+        "isTrue": true,
+        "rationale": "End-stage kidneys display this classic uniform morphology regardless of the underlying aetiology, which is why late biopsy often yields little diagnostic information."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_3_d",
+        "label": "D",
+        "text": "Insulin-treated diabetic patients who develop progressive CKD typically require higher doses of exogenous insulin because of increased renal insulin degradation.",
+        "isTrue": false,
+        "trapWord": "higher doses\" and \"increased renal insulin degradation\" reverse the physiology",
+        "rationale": "Because insulin is metabolised in the kidney, CKD causes reduced degradation of insulin, so insulin-treated diabetic patients often have decreased insulin requirements."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_3_e",
+        "label": "E",
+        "text": "In CKD-MBD, phosphate retention stimulates FGF23, which inhibits calcitriol synthesis, leading to hypocalcaemia and secondary hyperparathyroidism.",
+        "isTrue": true,
+        "rationale": "Hyperphosphataemia elevates FGF23 → inhibits 1α-hydroxylase → ↓ calcitriol → ↓ gut Ca²⁺ absorption → hypocalcaemia → ↑ PTH (secondary hyperparathyroidism)."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_mtf_4",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "MTF 4",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding haematuria definitions, pathophysiology, and investigations:",
+    "statements": [
+      {
+        "id": "urs_pat_l6_7_mtf_4_a",
+        "label": "A",
+        "text": "Microscopic haematuria is defined as ≥ 3 RBC per high-power field (hpf) on microscopic examination of a single properly collected urine specimen.",
+        "isTrue": true,
+        "rationale": "Per AUA Guidelines 2025 cited in LEC 7, microscopic haematuria is defined as ≥ 3 RBC/hpf on microscopy."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_4_b",
+        "label": "B",
+        "text": "A urine dipstick testing positive for blood is sufficient on its own to confirm microscopic haematuria.",
+        "isTrue": false,
+        "rationale": "A positive urine dipstick for blood does not equal microscopic haematuria; it must always be confirmed by urine microscopy (dipsticks can react with myoglobin/haemoglobin without intact RBCs). (Trap phrase: \"sufficient on its own\".)"
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_4_c",
+        "label": "C",
+        "text": "Rifampicin, phenazopyridine, beetroot, and myoglobin can cause false gross haematuria (pigmenturia).",
+        "isTrue": true,
+        "rationale": "Foods (beetroot, rhubarb, blackberries), drugs (rifampicin, phenazopyridine, phenytoin, hydroxocobalamin), and endogenous pigments (myoglobin, bilirubin, porphyrins) cause pigmenturia."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_4_d",
+        "label": "D",
+        "text": "Glomerular haematuria is characterised by dysmorphic RBCs, RBC casts trapped in Tamm-Horsfall protein, and significant proteinuria.",
+        "isTrue": true,
+        "rationale": "Mechanical damage to RBCs squeezing through the injured glomerular barrier produces dysmorphic RBCs (e.g., acanthocytes), and distal tubular trapping in Tamm-Horsfall protein forms RBC casts."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_4_e",
+        "label": "E",
+        "text": "Non-glomerular haematuria from renal stones or transitional cell carcinoma typically produces monomorphic, uniform-shaped RBCs in urine.",
+        "isTrue": true,
+        "rationale": "Because RBCs enter the urine distal to the glomeruli via disrupted uroepithelium, they bypass the narrow glomerular/tubular passages and retain their normal monomorphic shape."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_mtf_5",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "MTF 5",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding renal stones (urolithiasis), their pathogenesis, and subtypes:",
+    "statements": [
+      {
+        "id": "urs_pat_l6_7_mtf_5_a",
+        "label": "A",
+        "text": "Calcium stones (calcium oxalate and calcium phosphate) account for approximately 80% of all renal stones and are strongly radiopaque.",
+        "isTrue": true,
+        "rationale": "Calcium stones make up ~80% of stones (struvite 10%, uric acid 6–7%, cystine 1–2%) and are strongly radiopaque (+++)."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_5_b",
+        "label": "B",
+        "text": "Calcium oxalate stones require an alkaline urinary pH (> 7.0) to precipitate.",
+        "isTrue": false,
+        "rationale": "Calcium oxalate stones can form at any urinary pH; it is calcium phosphate and struvite stones that require alkaline urine (pH > 7.0). (Trap phrase: \"alkaline urinary pH (> 7.0)\" applies to calcium phosphate/struvite, not calcium oxalate.)"
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_5_c",
+        "label": "C",
+        "text": "Urinary citrate inhibits stone formation by forming a soluble complex with calcium ions and preventing crystal aggregation, growth, and epithelial adherence.",
+        "isTrue": true,
+        "rationale": "Citrate (along with magnesium, Tamm-Horsfall protein, osteopontin, and nephrocalcin) chelates Ca²⁺ to reduce supersaturation and blocks crystal growth/aggregation."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_5_d",
+        "label": "D",
+        "text": "Struvite (triple phosphate) stones are associated with urease-producing bacteria such as Proteus, Klebsiella, and Pseudomonas and show coffin-lid crystals microscopically.",
+        "isTrue": true,
+        "rationale": "Urease splits urea into NH₃ + CO₂ → NH₄⁺ + OH⁻, alkalinising urine to precipitate MgNH₄PO₄ staghorn calculi with characteristic coffin-lid crystals."
+      },
+      {
+        "id": "urs_pat_l6_7_mtf_5_e",
+        "label": "E",
+        "text": "Pure uric acid stones are strongly radiopaque on plain abdominal X-ray and form in alkaline urine.",
+        "isTrue": false,
+        "trapWord": "strongly radiopaque\" and \"alkaline urine\" — both inverted",
+        "rationale": "Pure uric acid stones are radiolucent on plain X-ray and form in acidic urine (pH < 5.5)."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_1",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST likely mechanism by which ibuprofen worsened hi — Inhibition of vasodilatory prostaglandin–m",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 71-year-old man with severe gastroenteritis and dehydration takes high-dose ibuprofen for knee pain over 48 hours. His serum creatinine rises from a baseline of 85 µmol/L to 140 µmol/L within 48 hours, and his urine output drops to 20 mL/hour (weight 70 kg).",
+    "question": "The MOST likely mechanism by which ibuprofen worsened his acute kidney injury is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct intraluminal tubular obstruction by drug crystals",
+        "rationale": "Intraluminal obstruction is seen with Bence Jones protein or tubular casts in intrinsic AKI, not the primary haemodynamic mechanism of NSAID-aggravated pre-renal AKI."
+      },
+      {
+        "letter": "B",
+        "text": "Blockade of angiotensin II–mediated efferent arteriole constriction",
+        "rationale": "Blocking angiotensin II–mediated efferent arteriole constriction is the mechanism of ACE inhibitors and ARBs, not NSAIDs."
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of vasodilatory prostaglandin–mediated afferent arteriole dilation",
+        "rationale": "During hypovolaemia/decreased perfusion pressure, renal autoregulation relies on vasodilatory prostaglandins (PGE₂, PGI₂) to dilate the afferent arteriole; NSAIDs inhibit prostaglandin synthesis, blunting this compensation and causing a sharp fall in GFR."
+      },
+      {
+        "letter": "D",
+        "text": "Immune-mediated glomerular basement membrane destruction",
+        "rationale": "Anti-GBM destruction is a mechanism of rapidly progressive glomerulonephritis, not NSAID-induced pre-renal hypoperfusion."
+      }
+    ],
+    "clinicalPearl": "In hypoperfused kidneys, NSAIDs collapse GFR by blocking prostaglandin-driven afferent dilation, while ACEi/ARBs block angiotensin II–driven efferent constriction."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_2",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST likely category of her acute kidney injury is — Pre-renal acute kidney injury",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 64-year-old woman develops oliguria (urine output 250 mL/24 h) two days after major abdominal surgery with significant intraoperative blood loss. Spot urinary investigations show urine Na⁺ of 12 mmol/L, urine:plasma urea ratio of 26:1, and urine:plasma osmolality ratio of 1.8:1.",
+    "question": "The MOST likely category of her acute kidney injury is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Post-renal acute kidney injury from bilateral ureteric ligation",
+        "rationale": "Post-renal obstruction does not classically present with preserved maximal tubular Na⁺ and water avidity following intraoperative blood loss."
+      },
+      {
+        "letter": "B",
+        "text": "End-stage chronic kidney disease",
+        "rationale": "CKD develops over > 3 months and impairs urinary concentrating ability (isosthenuria), rather than producing a U:P osmolality ratio of 1.8:1."
+      },
+      {
+        "letter": "C",
+        "text": "Established intrinsic acute tubular necrosis",
+        "rationale": "Intrinsic AKI (ATN) impairs tubular reabsorption and concentration, yielding urine Na⁺ > 40 mmol/L, urine:plasma urea < 10:1, and urine:plasma osmolality < 1.1:1."
+      },
+      {
+        "letter": "D",
+        "text": "Pre-renal acute kidney injury",
+        "rationale": "Per Table 5.3, oliguric pre-renal AKI shows avid tubular salt and water conservation: urine Na⁺ < 20 mmol/L, urine:plasma urea > 20:1, and urine:plasma osmolality > 1.5:1."
+      }
+    ],
+    "clinicalPearl": "Intact tubules in pre-renal AKI aggressively conserve sodium and water (U_Na < 20 mmol/L, U:P urea > 20:1, U:P osmolality > 1.5:1), whereas damaged tubules in intrinsic AKI cannot."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_3",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which combination of intrarenal mechanisms BEST explains — Tubular lumen obstruction by sloughed cell",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 59-year-old man receiving intravenous aminoglycosides for Gram-negative sepsis develops oliguric AKI on day 6, with urine Na⁺ 58 mmol/L and U:P osmolality 1.05:1.",
+    "question": "Which combination of intrarenal mechanisms BEST explains the fall in GFR in his condition?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tubular lumen obstruction by sloughed cells/casts, tubular filtrate backleak, and intrarenal vasoconstriction",
+        "rationale": "In ischaemic or nephrotoxic intrinsic AKI (e.g., aminoglycosides, contrast media), tubular injury causes sloughed cells/debris/casts to obstruct the lumen (raising intratubular pressure), damaged tubular walls allow backleak of glomerular filtrate into the interstitium, and intrarenal vasoactive substances cause vasoconstriction and interstitial oedema — all reducing GFR."
+      },
+      {
+        "letter": "B",
+        "text": "Pure afferent arteriole dilation from excess vasodilatory prostaglandins",
+        "rationale": "Afferent arteriole dilation increases glomerular blood flow and helps maintain GFR rather than reducing it."
+      },
+      {
+        "letter": "C",
+        "text": "Systemic vasodilation with preserved proximal tubular sodium reabsorption",
+        "rationale": "Systemic vasodilation with avid tubular reabsorption describes pre-renal AKI, not aminoglycoside-induced intrinsic AKI (U_Na 58 mmol/L > 40 mmol/L)."
+      },
+      {
+        "letter": "D",
+        "text": "Backpressure from bladder outlet obstruction transmitted directly to Bowman's space",
+        "rationale": "Backpressure from bladder outlet obstruction is the mechanism of post-renal AKI."
+      }
+    ],
+    "clinicalPearl": "Intrinsic AKI drops GFR through a triad of tubular lumen obstruction (casts/debris), tubular backleak of filtrate, and intrarenal vasoconstriction/interstitial oedema."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_4",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST direct physiological mechanism causing his decl — Transmission of elevated urinary tract hyd",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 74-year-old man with benign prostatic hyperplasia presents with lower abdominal pain, inability to pass urine for 18 hours, and a rapid rise in serum creatinine from 92 µmol/L to 245 µmol/L. Renal ultrasound shows bilateral pelvicalyceal dilation.",
+    "question": "The MOST direct physiological mechanism causing his declining GFR is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Immune-complex deposition blocking glomerular capillary fenestrations",
+        "rationale": "Immune-complex glomerular deposition causes intrinsic glomerular AKI, not obstructive uropathy with pelvicalyceal dilation."
+      },
+      {
+        "letter": "B",
+        "text": "Transmission of elevated urinary tract hydrostatic pressure back to Bowman's space opposing net filtration pressure",
+        "rationale": "Post-renal urinary outflow obstruction (here intramural bladder outlet obstruction from BPH) elevates hydrostatic pressure in the renal pelvis, calyces, and collecting ducts; backpressure extends to Bowman's space, directly opposing glomerular filtration pressure and reducing GFR."
+      },
+      {
+        "letter": "C",
+        "text": "Reduced cardiac output decreasing renal artery perfusion pressure",
+        "rationale": "Reduced cardiac output causes pre-renal AKI without bilateral hydronephrosis."
+      },
+      {
+        "letter": "D",
+        "text": "Direct nephrotoxic necrosis of proximal convoluted tubular epithelium",
+        "rationale": "Proximal tubular necrosis occurs in intrinsic nephrotoxic/ischaemic AKI."
+      }
+    ],
+    "clinicalPearl": "Post-renal AKI (< 5% of AKI) drops GFR because upstream backpressure in Bowman's space directly opposes net glomerular filtration pressure."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_5",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which mechanism BEST accounts for her hypocalcaemia — Hyperphosphataemia complexing serum calciu",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 50-year-old woman with severe oliguric AKI secondary to rhabdomyolysis has serum creatinine 480 µmol/L, serum K⁺ 6.1 mmol/L, serum phosphate 2.9 mmol/L (high), and serum Ca²⁺ 1.78 mmol/L (low).",
+    "question": "Which mechanism BEST accounts for her hypocalcaemia?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased conversion of 25-OH cholecalciferol to active calcitriol in damaged proximal tubules",
+        "rationale": "Kidney injury and hyperphosphataemia reduce (not increase) 1α-hydroxylation and calcitriol synthesis."
+      },
+      {
+        "letter": "B",
+        "text": "Enhanced intestinal calcium absorption suppressed by hyponatraemia",
+        "rationale": "Hyponatraemia does not directly suppress intestinal calcium absorption."
+      },
+      {
+        "letter": "C",
+        "text": "Hyperphosphataemia complexing serum calcium and inhibiting 1α-hydroxylase to reduce calcitriol-mediated gut calcium absorption",
+        "rationale": "Retained phosphate in AKI causes hypocalcaemia via two mechanisms: (1) high serum phosphorus complexes with serum Ca²⁺ and deposits into bone/tissues, and (2) hyperphosphataemia inhibits renal 1α-hydroxylase, reducing conversion of inactive vitamin D to active calcitriol, thereby decreasing intestinal Ca²⁺ absorption."
+      },
+      {
+        "letter": "D",
+        "text": "Excessive renal calcium excretion driven by elevated parathyroid hormone",
+        "rationale": "PTH conserves (reabsorbs) renal calcium rather than causing excessive renal calcium excretion."
+      }
+    ],
+    "clinicalPearl": "In AKI, retained phosphate drives hypocalcaemia both by direct Ca-phosphate complexing/deposition and by inhibiting renal 1α-hydroxylase (↓ calcitriol)."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_6",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which adaptive process BEST explains both his initially  — Compensatory hyperfiltration and hypertrop",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with long-standing diabetes mellitus and hypertension has early nephron loss on biopsy, yet his serum creatinine remains within the normal range for several years before eventually rising steeply.",
+    "question": "Which adaptive process BEST explains both his initially normal serum creatinine and his subsequent progressive nephron destruction?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chronic vasodilation of efferent arterioles preventing proteinuria",
+        "rationale": "Efferent arteriole vasodilation reduces intraglomerular pressure rather than driving progressive glomerulosclerosis."
+      },
+      {
+        "letter": "B",
+        "text": "Complete regeneration of new glomeruli from juxtaglomerular smooth muscle cells",
+        "rationale": "Damaged adult nephrons do not regenerate new glomeruli; surviving nephrons instead hypertrophy and hyperfilter."
+      },
+      {
+        "letter": "C",
+        "text": "Compensatory reduction in single-nephron GFR to protect glomerular capillaries",
+        "rationale": "Surviving nephrons increase (not reduce) their workload and single-nephron filtration."
+      },
+      {
+        "letter": "D",
+        "text": "Compensatory hyperfiltration and hypertrophy in surviving nephrons causing glomerular hypertension and glomerulosclerosis",
+        "rationale": "Initial nephron loss triggers compensatory hyperfiltration and hypertrophy in remaining nephrons (keeping serum creatinine normal initially); over time, sustained glomerular hypertension stretches and injures capillaries, leading to glomerulosclerosis, proteinuria, tubulointerstitial inflammation, fibrosis, and nephron dropout."
+      }
+    ],
+    "clinicalPearl": "Compensatory hyperfiltration masks early CKD by keeping serum creatinine normal, but the resulting glomerular hypertension drives maladaptive glomerulosclerosis and nephron dropout."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_7",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which microscopic description MOST characteristically ma — Fibrotic cortex, hyaline sclerotic glomeru",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old man with newly discovered Stage 5 CKD (eGFR 9 mL/min/1.73 m²) undergoes bilateral renal ultrasound showing symmetrically shrunken, atrophic kidneys (length 7.5 cm). A renal biopsy is performed to determine the original cause of his kidney disease, but the pathologist reports that the underlying aetiology cannot be identified.",
+    "question": "Which microscopic description MOST characteristically matches this \"end-stage kidney\"?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fibrotic cortex, hyaline sclerotic glomeruli, thickened arteries, chronic inflammatory infiltrates, and dilated tubules with pink casts (\"thyroidization\")",
+        "rationale": "Regardless of the initial aetiology, an end-stage kidney shows a uniform microscopic appearance: fibrotic cortex, sclerotic glomeruli from hyaline obliteration, scattered interstitial chronic inflammatory infiltrates, thickened arteries, and dilated tubules filled with pink casts giving the appearance of \"thyroidization\"."
+      },
+      {
+        "letter": "B",
+        "text": "Normal-sized glomeruli with thin capillary loops and 2–4 mesangial cells per mesangial area",
+        "rationale": "Thin delicate capillary loops with 2–4 mesangial cells describe a normal glomerulus on PAS stain."
+      },
+      {
+        "letter": "C",
+        "text": "Isolated neutrophil infiltration of the renal papillae with sparing of all glomeruli and arteries",
+        "rationale": "Neutrophilic tubulitis with glomerular sparing describes acute pyelonephritis, not end-stage CKD."
+      },
+      {
+        "letter": "D",
+        "text": "Purely normal light microscopy with intact tubules and isolated foot process effacement",
+        "rationale": "Normal light microscopy with isolated foot process effacement is minimal change disease, not shrunken end-stage kidneys."
+      }
+    ],
+    "clinicalPearl": "Biopsy in late Stage 5 CKD often yields little aetiologic information because all end-stage kidneys converge on cortical fibrosis, hyaline glomerulosclerosis, thickened vessels, and tubular \"thyroidization\"."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_8",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST likely explanation for his recurrent hypoglycae — Reduced renal degradation of insulin leadi",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 67-year-old man with type 2 diabetes mellitus on stable insulin therapy progresses to Stage 5 CKD (eGFR 11 mL/min/1.73 m²). Over the past two months, he has experienced frequent unexplained hypoglycaemic episodes despite unchanged diet and insulin doses, alongside pallor (Hb 8.4 g/dL, MCV 88 fL) and elevated serum triglycerides.",
+    "question": "The MOST likely explanation for his recurrent hypoglycaemia is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enhanced hepatic clearance of exogenous insulin triggered by uraemic toxins",
+        "rationale": "Enhanced insulin clearance would cause hyperglycaemia, not hypoglycaemia."
+      },
+      {
+        "letter": "B",
+        "text": "Reduced renal degradation of insulin leading to decreased insulin requirements",
+        "rationale": "Insulin is metabolised in the kidney; in CKD, reduced degradation of insulin prolongs its half-life, so insulin-treated diabetic patients commonly develop decreased insulin requirements and recurrent hypoglycaemia if doses are not reduced."
+      },
+      {
+        "letter": "C",
+        "text": "Excess erythropoietin production stimulating peripheral glucose uptake",
+        "rationale": "CKD causes decreased renal erythropoietin production (resulting in his normochromic normocytic anaemia)."
+      },
+      {
+        "letter": "D",
+        "text": "Increased renal gluconeogenesis from hypertrophied proximal tubules",
+        "rationale": "Advanced CKD impairs renal mass and does not cause excessive gluconeogenesis (which would raise, not lower, blood glucose)."
+      }
+    ],
+    "clinicalPearl": "Watch for falling insulin requirements (unexplained hypoglycaemia) as a classic clinical clue to worsening CKD in insulin-treated diabetics, alongside normochromic normocytic anaemia (↓ EPO) and hypertriglyceridaemia (↓ VLDL lipolysis)."
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_9",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which mediator is MOST directly upregulated by phosphate — Fibroblast growth factor 23 (FGF23)",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 56-year-old woman with Stage 5 CKD on maintenance dialysis presents with bone pain and vascular calcifications on imaging. Laboratory tests reveal hyperphosphataemia, hypocalcaemia, low serum calcitriol, and markedly elevated parathyroid hormone (PTH).",
+    "question": "Which mediator is MOST directly upregulated by phosphate retention to inhibit renal calcitriol synthesis in CKD-MBD?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antidiuretic hormone (ADH)",
+        "rationale": "ADH regulates collecting duct water reabsorption, not vitamin D activation."
+      },
+      {
+        "letter": "B",
+        "text": "Erythropoietin (EPO)",
+        "rationale": "Erythropoietin regulates red blood cell production and is decreased in CKD."
+      },
+      {
+        "letter": "C",
+        "text": "Fibroblast growth factor 23 (FGF23)",
+        "rationale": "In CKD-MBD (renal osteodystrophy), phosphate retention → hyperphosphataemia → increased production of FGF23, which inhibits renal calcitriol synthesis → hypocalcaemia (reduced gut Ca²⁺ absorption) → secondary hyperparathyroidism (also driven by low calcitriol and down-regulation of CaSR and VDR), while exceeding the Ca × P solubility product causes metastatic vascular calcification and osteosclerosis."
+      },
+      {
+        "letter": "D",
+        "text": "Tamm-Horsfall protein",
+        "rationale": "Tamm-Horsfall protein is a urinary glycoprotein that inhibits stone crystallisation and forms tubular casts, not a phosphate-regulated endocrine inhibitor of calcitriol."
+      }
+    ],
+    "clinicalPearl": "In CKD-MBD, phosphate retention raises FGF23, suppressing calcitriol and driving hypocalcaemia, secondary hyperparathyroidism, osteomalacia, and metastatic vascular calcification. ---"
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_10",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST likely mechanism producing the red cell casts s — Entrapment of glomerular-origin RBCs withi",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 10-year-old boy presents with early-morning periorbital puffiness, reduced urination frequency, and cloudy dark-brown urine. Urinalysis reveals protein 0.5 g/L, 20–30 RBCs/µL, dysmorphic RBCs (acanthocytes), and red cell casts, with elevated serum creatinine (94 µmol/L) and ASOT > 200 units/mL.",
+    "question": "The MOST likely mechanism producing the red cell casts seen on urine microscopy is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct erosion of the bladder uroepithelium by a migrating ureteric calculus",
+        "rationale": "Bladder/ureteric erosion causes non-glomerular haematuria with monomorphic RBCs and no RBC casts."
+      },
+      {
+        "letter": "B",
+        "text": "Excretion of free myoglobin binding to proximal tubular brush border enzymes",
+        "rationale": "Myoglobin causes false gross haematuria (pigmenturia) without intact RBCs or RBC casts."
+      },
+      {
+        "letter": "C",
+        "text": "Mechanical trauma to uniform monomorphic RBCs during urethral catheterisation",
+        "rationale": "Urethral trauma produces monomorphic RBCs without casts or significant proteinuria."
+      },
+      {
+        "letter": "D",
+        "text": "Entrapment of glomerular-origin RBCs within Tamm-Horsfall protein in the distal tubules",
+        "rationale": "In glomerular haematuria (here post-streptococcal GN), injury to the glomerular filtration barrier lets RBCs and protein escape; passage through narrow glomeruli/tubules creates dysmorphic RBCs, and RBCs trapped in Tamm-Horsfall protein in the distal tubules form RBC casts."
+      }
+    ],
+    "clinicalPearl": "Dysmorphic RBCs (acanthocytes), RBC casts (RBCs trapped in Tamm-Horsfall protein), and significant proteinuria localize haematuria squarely to the glomerulus. ---"
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_11",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST appropriate conclusion regarding his presentati — False gross haematuria (pigmenturia) most",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 34-year-old man recently started on antituberculosis therapy notices reddish-orange discolouration of his urine and worries he is passing blood. He has no flank pain or dysuria. A urine dipstick is negative for blood, and urine microscopy reveals 1 RBC/hpf.",
+    "question": "The MOST appropriate conclusion regarding his presentation is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "False gross haematuria (pigmenturia) most likely caused by rifampicin",
+        "rationale": "Rifampicin (along with phenazopyridine, phenytoin, hydroxocobalamin, beetroot, rhubarb, myoglobin, bilirubin, and porphyrins) causes false gross haematuria (pigmenturia) — coloured urine without pathological RBCs on microscopy."
+      },
+      {
+        "letter": "B",
+        "text": "Glomerular haematuria secondary to drug-induced IgA nephropathy",
+        "rationale": "Glomerular haematuria shows ≥ 3 RBC/hpf with dysmorphic RBCs, RBC casts, and proteinuria."
+      },
+      {
+        "letter": "C",
+        "text": "Non-glomerular upper tract haematuria from a radiolucent uric acid stone",
+        "rationale": "A renal stone causes true non-glomerular haematuria (≥ 3 monomorphic RBC/hpf), not 1 RBC/hpf with a negative dipstick."
+      },
+      {
+        "letter": "D",
+        "text": "Confirmed microscopic haematuria requiring urgent cystoscopy",
+        "rationale": "Microscopic haematuria is defined as ≥ 3 RBC/hpf; 1 RBC/hpf is normal."
+      }
+    ],
+    "clinicalPearl": "Always confirm suspected gross or dipstick-positive haematuria with urine microscopy (≥ 3 RBC/hpf) to exclude pigmenturia from foods, drugs like rifampicin, or myoglobin. ---"
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_12",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "The MOST likely stone composition is — Calcium oxalate stone",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 50-year-old steel-factory worker who works in high ambient heat, drinks little water, and takes high-dose calcium, vitamin D, and vitamin C supplements presents with severe left loin-to-groin colicky pain and gross haematuria. Urinalysis shows pH 6.0, 240 monomorphic RBC/hpf, no casts, and envelope-shaped (octahedral) crystals, while plain KUB X-ray demonstrates two strongly radiopaque calculi.",
+    "question": "The MOST likely stone composition is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Struvite (triple phosphate) stone",
+        "rationale": "Struvite stones require alkaline urine (pH > 7.0) from urease-producing UTI and show coffin-lid crystals."
+      },
+      {
+        "letter": "B",
+        "text": "Calcium oxalate stone",
+        "rationale": "Calcium oxalate is the most common renal stone (~80% calcium stones), forms at any urinary pH (here pH 6.0), is strongly radiopaque, shows envelope-shaped / octahedral (dihydrate) or dumbbell/ovoid (monohydrate) crystals, and is promoted by dehydration (low urine volume), hypercalciuria (high calcium/vitamin D), and hyperoxaluria (high vitamin C)."
+      },
+      {
+        "letter": "C",
+        "text": "Pure uric acid stone",
+        "rationale": "Pure uric acid stones are radiolucent on plain X-ray, form in acidic urine (pH < 5.5), and show rhomboid or rosette crystals."
+      },
+      {
+        "letter": "D",
+        "text": "Cystine stone",
+        "rationale": "Cystine stones are faintly radiopaque/radiolucent, occur in inherited cystinuria (usually peak in 20s), and form hexagonal crystals."
+      }
+    ],
+    "clinicalPearl": "Strongly radiopaque stones forming at any urinary pH with octahedral (\"envelope-shaped\") or dumbbell crystals are pathognomonic for calcium oxalate calculi. ---"
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_13",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Select the SINGLE best answer. — Proteus species (a urease-producing bacter",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 44-year-old woman with recurrent urinary tract infections presents with right flank pain, fever, and alkaline urine (pH 8.0). Plain abdominal X-ray shows a large radiopaque branching calculus filling the right renal pelvis and calyces, and urine microscopy reveals \"coffin-lid\" crystals. Urine culture is MOST likely to grow which organism?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Group A beta-haemolytic Streptococcus",
+        "rationale": "Group A Streptococcus causes post-streptococcal GN, not urease-mediated staghorn calculi."
+      },
+      {
+        "letter": "B",
+        "text": "Enterococcus faecalis (non-urease-producing)",
+        "rationale": "Non-urease-producing organisms do not hydrolyse urea to raise urinary pH > 7.0 and precipitate magnesium ammonium phosphate."
+      },
+      {
+        "letter": "C",
+        "text": "Proteus species (a urease-producing bacterium)",
+        "rationale": "Struvite (magnesium ammonium phosphate / triple phosphate) stones (~10% of stones) form branching staghorn calculi in alkaline urine (pH > 7.0) with coffin-lid crystals, driven by urease-producing bacteria (Proteus, Klebsiella, Pseudomonas) that hydrolyse urea to NH₃ + CO₂ → NH₄⁺ + OH⁻, reducing phosphate solubility."
+      },
+      {
+        "letter": "D",
+        "text": "Candida albicans",
+        "rationale": "Candida is not a urease-splitting bacterium responsible for triple-phosphate staghorn stones."
+      }
+    ],
+    "clinicalPearl": "Staghorn calculus + alkaline urine (pH > 7.0) + coffin-lid crystals = struvite stone from urease-producing bacteria (Proteus, Klebsiella, Pseudomonas). ---"
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_14",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which stone type and gold-standard imaging modality are  — Uric acid stone; non-contrast CT scan",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 61-year-old man with chronic gout and a history of chemotherapy-induced tumour lysis presents with acute left renal colic and microscopic haematuria. His urinary pH is 5.0, and urine microscopy reveals rhomboid and rosette-shaped crystals. A plain abdominal KUB X-ray shows no visible calculus.",
+    "question": "Which stone type and gold-standard imaging modality are MOST appropriate?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Struvite stone; abdominal X-ray repeat",
+        "rationale": "Struvite stones are radiopaque (++), form in alkaline urine, and produce coffin-lid crystals."
+      },
+      {
+        "letter": "B",
+        "text": "Calcium oxalate stone; renal biopsy",
+        "rationale": "Calcium oxalate stones are strongly radiopaque on KUB X-ray, and renal biopsy is not used to diagnose urolithiasis."
+      },
+      {
+        "letter": "C",
+        "text": "Calcium phosphate stone; intravenous urography",
+        "rationale": "Calcium phosphate stones are strongly radiopaque on plain X-ray, form in alkaline urine, and show needle-like rosettes."
+      },
+      {
+        "letter": "D",
+        "text": "Uric acid stone; non-contrast CT scan",
+        "rationale": "Uric acid stones (6–7% of stones) are radiolucent if pure (invisible on plain KUB X-ray), form in acidic urine (pH < 5.5) with hyperuricosuria (gout, tumour lysis syndrome, leukaemia), and display rhomboid or rosette crystals; CT scan is the gold-standard imaging test for renal stones."
+      }
+    ],
+    "clinicalPearl": "Pure uric acid stones are radiolucent on plain X-ray, favour acidic urine (pH < 5.5) in gout/tumour lysis, and require a CT scan (gold standard) for confirmation. ---"
+  },
+  {
+    "id": "urs_pat_l6_7_sbaq_15",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Which additional qualitative laboratory test is MOST spe — Cyanide-nitroprusside test",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old man presents with his third episode of recurrent renal stones since adolescence. His urinary pH is 5.2, plain KUB X-ray shows a faintly radiopaque calculus, and urine microscopy reveals flat hexagonal crystals. Gross inspection of a previously passed stone showed an amber-coloured, waxy appearance.",
+    "question": "Which additional qualitative laboratory test is MOST specific to confirm his underlying stone disorder?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cyanide-nitroprusside test",
+        "rationale": "Cystine stones (1–2% of stones) arise from an inherited renal transport defect (cystinuria, presenting in children/peak in 20s), favour acidic urine (pH < 5.5), are faintly radiopaque or radiolucent, appear amber and waxy grossly with hexagonal crystals microscopically, and are screened qualitatively using the cyanide-nitroprusside test."
+      },
+      {
+        "letter": "B",
+        "text": "Serum parathyroid hormone (PTH)",
+        "rationale": "Serum PTH is ordered when serum calcium is elevated (hyperparathyroidism causing calcium stones)."
+      },
+      {
+        "letter": "C",
+        "text": "Anti-streptolysin O titre (ASOT)",
+        "rationale": "ASOT detects prior streptococcal infection in post-streptococcal GN, not cystinuria."
+      },
+      {
+        "letter": "D",
+        "text": "Ammonium chloride loading test",
+        "rationale": "Ammonium chloride loading test (along with serum HCO₃⁻ and urine anion gap) is used to investigate renal tubular acidosis (associated with calcium phosphate stones and alkaline urine)."
+      }
+    ],
+    "clinicalPearl": "Young adult (20s) + recurrent stones + acidic urine + amber waxy stone + hexagonal crystals = cystinuria, confirmed qualitatively by the cyanide-nitroprusside test. ---"
+  },
+  {
+    "id": "urs_pat_l6_7_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "A 65-year-old man develops reduced urine output 24 hours after an emergency laparotomy. ",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 65-year-old man develops reduced urine output 24 hours after an emergency laparotomy. (a) State the THREE diagnostic criteria for acute kidney injury (AKI) according to the 2012 KDIGO guidelines. (3 M) (b) Compare pre-renal oliguric AKI and intrinsic oliguric AKI across THREE urinary biochemical indices (urine sodium concentration, urine:plasma urea ratio, and urine:plasma osmolality ratio). (3 M)",
+    "totalMarks": 6.5,
+    "modelAnswer": "Part (a) — 3 Marks (1 M each × 3 KDIGO 2012 criteria):\n1. Increase in serum creatinine by ≥ 0.3 mg/dL (≥ 26.5 µmol/L) within 48 hours (1 M).\n2. Increase in serum creatinine to ≥ 1.5 times baseline within the prior 7 days (1 M).\n3. Urine output < 0.5 mL/kg/hour for > 6 hours (1 M).\nPart (b) — 3 Marks (1 M per parameter: 0.5 M for pre-renal value, 0.5 M for intrinsic value):\n1. Urine sodium concentration: Pre-renal < 20 mmol/L (0.5 M) vs. Intrinsic > 40 mmol/L (0.5 M).\n2. Urine : plasma urea ratio: Pre-renal > 20 : 1 (0.5 M) vs. Intrinsic < 10 : 1 (0.5 M).\n3. Urine : plasma osmolality ratio: Pre-renal > 1.5 : 1 (0.5 M) vs. Intrinsic < 1.1 : 1 (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l6_7_seq_1_r1",
+        "label": "Part (a) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r2",
+        "label": "1. Increase in serum creatinine by ≥ 0.3 mg/dL (≥ 26.5 µmol/L) within 48 hours",
+        "marks": 1,
+        "keywords": [
+          "increase",
+          "serum",
+          "creatinine",
+          "within",
+          "hours"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r3",
+        "label": "2. Increase in serum creatinine to ≥ 1.5 times baseline within the prior 7 days",
+        "marks": 1,
+        "keywords": [
+          "increase",
+          "serum",
+          "creatinine",
+          "times",
+          "baseline",
+          "within"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r4",
+        "label": "3. Urine output < 0.5 mL/kg/hour for > 6 hours",
+        "marks": 1,
+        "keywords": [
+          "urine",
+          "output",
+          "hour",
+          "hours"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r5",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r6",
+        "label": "1. Urine sodium concentration: Pre-renal < 20 mmol/L vs. Intrinsic > 40 mmol/L",
+        "marks": 0.5,
+        "keywords": [
+          "urine",
+          "sodium",
+          "concentration",
+          "pre-renal",
+          "mmol",
+          "intrinsic"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r7",
+        "label": "2. Urine : plasma urea ratio: Pre-renal > 20 : 1 vs. Intrinsic < 10 : 1",
+        "marks": 0.5,
+        "keywords": [
+          "urine",
+          "plasma",
+          "urea",
+          "ratio",
+          "pre-renal",
+          "intrinsic"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_1_r8",
+        "label": "3. Urine : plasma osmolality ratio: Pre-renal > 1.5 : 1 vs. Intrinsic < 1.1 : 1",
+        "marks": 0.5,
+        "keywords": [
+          "urine",
+          "plasma",
+          "osmolality",
+          "ratio",
+          "pre-renal",
+          "intrinsic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Explain the TWO glomerular arteriolar autoregulatory responses that maintain GFR during ",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the TWO glomerular arteriolar autoregulatory responses that maintain GFR during decreased renal perfusion pressure, and explain how NSAIDs and ACE inhibitors/ARBs disrupt each mechanism. (4 M) (b) Outline TWO mechanisms that cause hypocalcaemia in acute kidney injury. (2 M)",
+    "totalMarks": 7,
+    "modelAnswer": "Part (a) — 4 Marks (2 M per arteriole):\n1. Afferent arteriole dilation: Mediated by vasodilatory prostaglandins (PGE₂, PGI₂) to increase blood flow into the glomerulus (1 M); NSAIDs inhibit prostaglandin synthesis, blocking afferent dilation and dropping GFR / worsening pre-renal AKI (1 M).\n2. Efferent arteriole constriction: Mediated by angiotensin II to maintain intraglomerular capillary hydrostatic/filtration pressure (1 M); ACE inhibitors / ARBs reduce angiotensin II action, blocking efferent constriction and lowering GFR further (1 M).\nPart (b) — 2 Marks (1 M per mechanism):\n1. Hyperphosphataemia / calcium-phosphate complexing: Retained serum phosphate complexes with serum calcium and deposits it into bone and other tissues, lowering serum Ca²⁺ (1 M).\n2. Inhibition of 1α-hydroxylase (↓ calcitriol): Hyperphosphataemia inhibits renal 1α-hydroxylase, reducing conversion of inactive vitamin D to active calcitriol, which decreases intestinal calcium absorption (1 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l6_7_seq_2_r1",
+        "label": "Part (a) — 4 Marks :",
+        "marks": 2,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_2_r2",
+        "label": "1. Afferent arteriole dilation: Mediated by vasodilatory prostaglandins (PGE₂, PGI₂) to increase blood flow into the glomerulus ; NSAIDs inh",
+        "marks": 1,
+        "keywords": [
+          "afferent",
+          "arteriole",
+          "dilation",
+          "mediated",
+          "vasodilatory",
+          "prostaglandins"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_2_r3",
+        "label": "2. Efferent arteriole constriction: Mediated by angiotensin II to maintain intraglomerular capillary hydrostatic/filtration pressure ; ACE i",
+        "marks": 1,
+        "keywords": [
+          "efferent",
+          "arteriole",
+          "constriction",
+          "mediated",
+          "angiotensin",
+          "maintain"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_2_r4",
+        "label": "Part (b) — 2 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_2_r5",
+        "label": "1. Hyperphosphataemia / calcium-phosphate complexing: Retained serum phosphate complexes with serum calcium and deposits it into bone and ot",
+        "marks": 1,
+        "keywords": [
+          "hyperphosphataemia",
+          "calcium-phosphate",
+          "complexing",
+          "retained",
+          "serum",
+          "phosphate"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_2_r6",
+        "label": "2. Inhibition of 1α-hydroxylase (↓ calcitriol): Hyperphosphataemia inhibits renal 1α-hydroxylase, reducing conversion of inactive vitamin D ",
+        "marks": 1,
+        "keywords": [
+          "inhibition",
+          "-hydroxylase",
+          "hyperphosphataemia",
+          "inhibits",
+          "renal",
+          "reducing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "A 60-year-old man with Stage 5 CKD (eGFR 10 mL/min/1.73 m²) has bilateral shrunken kidne",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 60-year-old man with Stage 5 CKD (eGFR 10 mL/min/1.73 m²) has bilateral shrunken kidneys and biochemical features of mineral and bone disorder (CKD-MBD). (a) State FOUR characteristic microscopic features of an \"end-stage kidney\". (2 M) (b) Explain the pathogenesis of CKD-MBD (renal osteodystrophy), including the roles of phosphate retention, FGF23, calcitriol, PTH, and metastatic calcification. (4 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 2 Marks (0.5 M each × 4, any four):\n1. Fibrotic renal cortex (0.5 M).\n2. Sclerotic glomeruli with hyaline obliteration (0.5 M).\n3. Scattered interstitial chronic inflammatory cell infiltrates (0.5 M).\n4. Thickened renal arteries (0.5 M).\n5. Dilated tubules filled with pink casts giving a \"thyroidization\" appearance (0.5 M).\nPart (b) — 4 Marks (0.5–1 M per linked step):\n1. Phosphate retention & FGF23: Nephron loss causes phosphate retention (hyperphosphataemia), which increases FGF23 production and inhibits renal calcitriol (1α-hydroxylase) synthesis (1 M).\n2. Hypocalcaemia: Reduced calcitriol decreases intestinal Ca²⁺ absorption, resulting in hypocalcaemia (1 M).\n3. Secondary hyperparathyroidism: Hypocalcaemia, low calcitriol, and down-regulation of calcium-sensing receptors (CaSR) and vitamin D receptors (VDR) stimulate excessive PTH secretion → increased bone resorption (plus acidosis-induced bone demineralization / osteomalacia) (1 M).\n4. Metastatic calcification: When high serum phosphate exceeds the calcium × phosphate solubility product, metastatic calcification occurs in blood vessels and contributes to sclerotic bone deposits (osteosclerosis) (1 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l6_7_seq_3_r1",
+        "label": "Part (a) — 2 Marks :",
+        "marks": 0.5,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r2",
+        "label": "1. Fibrotic renal cortex",
+        "marks": 0.5,
+        "keywords": [
+          "fibrotic",
+          "renal",
+          "cortex"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r3",
+        "label": "2. Sclerotic glomeruli with hyaline obliteration",
+        "marks": 0.5,
+        "keywords": [
+          "sclerotic",
+          "glomeruli",
+          "hyaline",
+          "obliteration"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r4",
+        "label": "3. Scattered interstitial chronic inflammatory cell infiltrates",
+        "marks": 0.5,
+        "keywords": [
+          "scattered",
+          "interstitial",
+          "chronic",
+          "inflammatory",
+          "cell",
+          "infiltrates"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r5",
+        "label": "4. Thickened renal arteries",
+        "marks": 0.5,
+        "keywords": [
+          "thickened",
+          "renal",
+          "arteries"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r6",
+        "label": "5. Dilated tubules filled with pink casts giving a \"thyroidization\" appearance",
+        "marks": 0.5,
+        "keywords": [
+          "dilated",
+          "tubules",
+          "filled",
+          "pink",
+          "casts",
+          "giving"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r7",
+        "label": "Part (b) — 4 Marks (0.5–1 M per linked step):",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r8",
+        "label": "1. Phosphate retention & FGF23: Nephron loss causes phosphate retention (hyperphosphataemia), which increases FGF23 production and inhibits ",
+        "marks": 1,
+        "keywords": [
+          "phosphate",
+          "retention",
+          "fgf23",
+          "nephron",
+          "loss",
+          "causes"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r9",
+        "label": "2. Hypocalcaemia: Reduced calcitriol decreases intestinal Ca²⁺ absorption, resulting in hypocalcaemia",
+        "marks": 1,
+        "keywords": [
+          "hypocalcaemia",
+          "reduced",
+          "calcitriol",
+          "decreases",
+          "intestinal",
+          "absorption"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r10",
+        "label": "3. Secondary hyperparathyroidism: Hypocalcaemia, low calcitriol, and down-regulation of calcium-sensing receptors (CaSR) and vitamin D recep",
+        "marks": 1,
+        "keywords": [
+          "secondary",
+          "hyperparathyroidism",
+          "hypocalcaemia",
+          "calcitriol",
+          "down-regulation",
+          "calcium-sensing"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_3_r11",
+        "label": "4. Metastatic calcification: When high serum phosphate exceeds the calcium × phosphate solubility product, metastatic calcification occurs i",
+        "marks": 1,
+        "keywords": [
+          "metastatic",
+          "calcification",
+          "high",
+          "serum",
+          "phosphate",
+          "exceeds"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Define microscopic haematuria and list FOUR causes of false gross haematuria (pigmenturi",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Define microscopic haematuria and list FOUR causes of false gross haematuria (pigmenturia), including at least ONE food, ONE drug, and ONE endogenous substance. (3 M) (b) Contrast glomerular and non-glomerular haematuria in terms of site/pathophysiology, RBC morphology, and associated urinary findings. (3 M)",
+    "totalMarks": 7,
+    "modelAnswer": "Part (a) — 3 Marks:\nDefinition of microscopic haematuria (1 M): Presence of ≥ 3 RBC per high-power field (hpf) on microscopic examination of a single properly collected urine specimen (0.5 M); positive urine dipstick alone must be confirmed by microscopy (0.5 M).\nFour causes of false gross haematuria / pigmenturia (0.5 M each × 4 = 2 M; must include ≥ 1 food, ≥ 1 drug, ≥ 1 endogenous):\nFood: beetroot, rhubarb, blackberries, or artificial food colourings (0.5 M).\nDrug: rifampicin, phenazopyridine, phenytoin, or hydroxocobalamin (0.5 M).\nEndogenous: myoglobin, bilirubin, or porphyrins (0.5 M).\nAny fourth valid item from the above lists (0.5 M).\nPart (b) — 3 Marks (1 M per comparison domain: 0.5 M glomerular vs. 0.5 M non-glomerular):\n1. Pathophysiology: Glomerular = damage/dysfunction of the glomerular filtration barrier allowing RBCs and protein to escape (0.5 M); Non-glomerular = disruption of uroepithelium integrity distal to glomeruli (mechanical, chemical, inflammation, erosion, trauma) (0.5 M).\n2. RBC morphology: Glomerular = dysmorphic RBCs (misshapen/fragmented, e.g., acanthocytes, crenated/ghost cells from mechanical passage through narrow glomeruli/tubules) (0.5 M); Non-glomerular = monomorphic RBCs (uniform normal size and shape) (0.5 M).\n3. Associated urinary findings: Glomerular = RBC casts (trapped in Tamm-Horsfall protein in distal tubules) and significant proteinuria (0.5 M); Non-glomerular = absence of RBC casts and no significant glomerular proteinuria (may show crystals, leukocytes/nitrites if UTI, or neoplastic cells on cytology) (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l6_7_seq_4_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r2",
+        "label": "Definition of microscopic haematuria : Presence of ≥ 3 RBC per high-power field (hpf) on microscopic examination of a single properly collec",
+        "marks": 1,
+        "keywords": [
+          "definition",
+          "microscopic",
+          "haematuria",
+          "presence",
+          "high-power",
+          "field"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r3",
+        "label": "Four causes of false gross haematuria / pigmenturia :",
+        "marks": 0.5,
+        "keywords": [
+          "four",
+          "causes",
+          "gross",
+          "haematuria",
+          "pigmenturia"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r4",
+        "label": "Food: beetroot, rhubarb, blackberries, or artificial food colourings",
+        "marks": 0.5,
+        "keywords": [
+          "food",
+          "beetroot",
+          "rhubarb",
+          "blackberries",
+          "artificial",
+          "colourings"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r5",
+        "label": "Drug: rifampicin, phenazopyridine, phenytoin, or hydroxocobalamin",
+        "marks": 0.5,
+        "keywords": [
+          "drug",
+          "rifampicin",
+          "phenazopyridine",
+          "phenytoin",
+          "hydroxocobalamin"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r6",
+        "label": "Endogenous: myoglobin, bilirubin, or porphyrins",
+        "marks": 0.5,
+        "keywords": [
+          "endogenous",
+          "myoglobin",
+          "bilirubin",
+          "porphyrins"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r7",
+        "label": "Any fourth valid item from the above lists",
+        "marks": 0.5,
+        "keywords": [
+          "fourth",
+          "valid",
+          "item",
+          "above",
+          "lists"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r8",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r9",
+        "label": "1. Pathophysiology: Glomerular = damage/dysfunction of the glomerular filtration barrier allowing RBCs and protein to escape ; Non-glomerula",
+        "marks": 0.5,
+        "keywords": [
+          "pathophysiology",
+          "glomerular",
+          "damage",
+          "dysfunction",
+          "filtration",
+          "barrier"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r10",
+        "label": "2. RBC morphology: Glomerular = dysmorphic RBCs (misshapen/fragmented, e.g., acanthocytes, crenated/ghost cells from mechanical passage thro",
+        "marks": 0.5,
+        "keywords": [
+          "morphology",
+          "glomerular",
+          "dysmorphic",
+          "rbcs",
+          "non-glomerular",
+          "monomorphic"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_4_r11",
+        "label": "3. Associated urinary findings: Glomerular = RBC casts (trapped in Tamm-Horsfall protein in distal tubules) and significant proteinuria ; No",
+        "marks": 0.5,
+        "keywords": [
+          "associated",
+          "urinary",
+          "findings",
+          "glomerular",
+          "casts",
+          "significant"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l6_7_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-6-7-aki-ckd-haematuria-renal-stones",
+    "lectureTitle": "LEC 6 & 7: AKI, CKD, Haematuria & Renal Stones",
+    "title": "Outline the pathogenesis of renal stone formation under supersaturation, THREE promoters",
+    "sourceTag": "UiTM URS · PAT LEC 6 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Outline the pathogenesis of renal stone formation under supersaturation, THREE promoters of crystallisation, and inhibitors of crystallisation (explaining citrate's mechanism). (3 M) (b) Compare calcium oxalate, struvite, uric acid, and cystine stones with respect to preferred urinary pH, radiopacity on plain X-ray, and microscopic crystal shape. (3 M)",
+    "totalMarks": 6.25,
+    "modelAnswer": "Part (a) — 3 Marks:\n1. Supersaturation (0.5 M): Excess urinary concentration of stone-forming solutes (calcium, oxalate, phosphate, uric acid) exceeds their solubility → crystal nucleation (0.5 M).\n2. Three promoters of crystallisation (0.5 M each × 3 = 1.5 M):\nDecreased urine volume → concentrated urine (supersaturation) + low flow rate (less crystal washout) (0.5 M).\nChanges in urinary pH → acidic urine (< 5.5) promotes uric acid/cystine; alkaline urine (> 7.0) promotes struvite/calcium phosphate (0.5 M).\nBacterial infection → urea-splitting organisms produce NH₃ and alkaline urine (struvite), and bacteria act as a nidus (0.5 M).\n3. Deficiency of inhibitors & citrate mechanism (1 M): Inhibitors include citrate, magnesium, Tamm-Horsfall proteins, osteopontin, and nephrocalcin (0.5 M for naming citrate + ≥ 1 other inhibitor); citrate chelates Ca²⁺ to form a soluble complex (reducing supersaturation) and binds crystal surfaces to prevent aggregation, growth, and epithelial adherence (0.5 M).\nPart (b) — 3 Marks (0.75 M per stone: 0.25 M pH, 0.25 M radiopacity, 0.25 M microscopic crystal):\n1. Calcium oxalate: Any urinary pH (0.25 M) | Strongly radiopaque +++ (0.25 M) | Dumbbell/ovoid (monohydrate) or octahedral / envelope-shaped (dihydrate) (0.25 M).\n2. Struvite (triple phosphate): Alkaline urine, pH > 7.0 (0.25 M) | Radiopaque ++ (0.25 M) | Coffin-lid crystals (0.25 M).\n3. Uric acid: Acidic urine, pH < 5.5 (0.25 M) | Radiolucent if pure (0.25 M) | Rhomboid or rosettes (0.25 M).\n4. Cystine: Acidic urine, pH < 5.5 (0.25 M) | Faintly radiopaque (+/-) or radiolucent (0.25 M) | Hexagonal crystals (0.25 M).",
+    "rubric": [
+      {
+        "id": "urs_pat_l6_7_seq_5_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r2",
+        "label": "1. Supersaturation : Excess urinary concentration of stone-forming solutes (calcium, oxalate, phosphate, uric acid) exceeds their solubility",
+        "marks": 0.5,
+        "keywords": [
+          "supersaturation",
+          "excess",
+          "urinary",
+          "concentration",
+          "stone-forming",
+          "solutes"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r3",
+        "label": "2. Three promoters of crystallisation :",
+        "marks": 0.5,
+        "keywords": [
+          "three",
+          "promoters",
+          "crystallisation"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r4",
+        "label": "Decreased urine volume → concentrated urine (supersaturation) + low flow rate (less crystal washout)",
+        "marks": 0.5,
+        "keywords": [
+          "decreased",
+          "urine",
+          "volume",
+          "concentrated",
+          "flow",
+          "rate"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r5",
+        "label": "Changes in urinary pH → acidic urine (< 5.5) promotes uric acid/cystine; alkaline urine (> 7.0) promotes struvite/calcium phosphate",
+        "marks": 0.5,
+        "keywords": [
+          "changes",
+          "urinary",
+          "acidic",
+          "urine",
+          "promotes",
+          "uric"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r6",
+        "label": "Bacterial infection → urea-splitting organisms produce NH₃ and alkaline urine (struvite), and bacteria act as a nidus",
+        "marks": 0.5,
+        "keywords": [
+          "bacterial",
+          "infection",
+          "urea-splitting",
+          "organisms",
+          "produce",
+          "alkaline"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r7",
+        "label": "3. Deficiency of inhibitors & citrate mechanism : Inhibitors include citrate, magnesium, Tamm-Horsfall proteins, osteopontin, and nephrocalc",
+        "marks": 1,
+        "keywords": [
+          "deficiency",
+          "inhibitors",
+          "citrate",
+          "mechanism",
+          "include",
+          "magnesium"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r8",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 0.75,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r9",
+        "label": "1. Calcium oxalate: Any urinary pH | Strongly radiopaque +++ | Dumbbell/ovoid (monohydrate) or octahedral / envelope-shaped (dihydrate)",
+        "marks": 0.25,
+        "keywords": [
+          "calcium",
+          "oxalate",
+          "urinary",
+          "strongly",
+          "radiopaque",
+          "dumbbell"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r10",
+        "label": "2. Struvite (triple phosphate): Alkaline urine, pH > 7.0 | Radiopaque ++ | Coffin-lid crystals",
+        "marks": 0.25,
+        "keywords": [
+          "struvite",
+          "alkaline",
+          "urine",
+          "radiopaque",
+          "coffin-lid",
+          "crystals"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r11",
+        "label": "3. Uric acid: Acidic urine, pH < 5.5 | Radiolucent if pure | Rhomboid or rosettes",
+        "marks": 0.25,
+        "keywords": [
+          "uric",
+          "acid",
+          "acidic",
+          "urine",
+          "radiolucent",
+          "pure"
+        ]
+      },
+      {
+        "id": "urs_pat_l6_7_seq_5_r12",
+        "label": "4. Cystine: Acidic urine, pH < 5.5 | Faintly radiopaque (+/-) or radiolucent | Hexagonal crystals",
+        "marks": 0.25,
+        "keywords": [
+          "cystine",
+          "acidic",
+          "urine",
+          "faintly",
+          "radiopaque",
+          "radiolucent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_mtf_1",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "MTF 1",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding renal oncocytoma and general features of renal cell carcinoma (RCC):",
+    "statements": [
+      {
+        "id": "urs_pat_l8_mtf_1_a",
+        "label": "A",
+        "text": "Oncocytoma is a benign renal tumour arising from the intercalated cells of the collecting ducts and accounts for 10% of renal neoplasms.",
+        "isTrue": true,
+        "rationale": "Oncocytoma is a benign tumour arising from intercalated cells of collecting ducts, comprising 10% of renal neoplasms."
+      },
+      {
+        "id": "urs_pat_l8_mtf_1_b",
+        "label": "B",
+        "text": "Grossly, oncocytoma has a mahogany-brown cut surface with a characteristic central stellate scar.",
+        "isTrue": true,
+        "rationale": "Oncocytoma is classically well-circumscribed, mahogany brown on cut surface, with a central stellate scar."
+      },
+      {
+        "id": "urs_pat_l8_mtf_1_c",
+        "label": "C",
+        "text": "Renal cell carcinoma accounts for 80–85% of all primary malignant neoplasms of the kidney and is derived from the renal tubular epithelium.",
+        "isTrue": true,
+        "rationale": "RCC makes up 80–85% of primary malignant kidney neoplasms and originates from renal tubular epithelium."
+      },
+      {
+        "id": "urs_pat_l8_mtf_1_d",
+        "label": "D",
+        "text": "Renal cell carcinoma affects women twice as commonly as men and is mainly located in the renal medulla.",
+        "isTrue": false,
+        "trapWord": "women\" and \"medulla\" — both reversed",
+        "rationale": "RCC affects men twice as commonly as women and is mainly located in the renal cortex (not medulla)."
+      },
+      {
+        "id": "urs_pat_l8_mtf_1_e",
+        "label": "E",
+        "text": "Long-term dialysis (acquired adult cystic kidney disease), cigarette smoking, cadmium/asbestos exposure, and unopposed oestrogen therapy are risk factors for RCC.",
+        "isTrue": true,
+        "rationale": "Risk factors include male gender, cigarette smoking, hypertension, obesity, cadmium/asbestos/heavy metals, long-term dialysis (acquired adult cystic kidney disease), tuberous sclerosis, unopposed oestrogen therapy, and VHL gene mutation."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_mtf_2",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "MTF 2",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding clear cell renal cell carcinoma genetics, paraneoplastic syndromes, and morphology:",
+    "statements": [
+      {
+        "id": "urs_pat_l8_mtf_2_a",
+        "label": "A",
+        "text": "Clear cell carcinoma is the most common subtype of RCC (65%) and is associated with homozygous loss or inactivation of the VHL tumour suppressor protein.",
+        "isTrue": true,
+        "rationale": "Clear cell RCC comprises 65% of RCCs (mostly sporadic in 60s–70s) and is linked to homozygous loss/inactivation of VHL tumour suppressor protein."
+      },
+      {
+        "id": "urs_pat_l8_mtf_2_b",
+        "label": "B",
+        "text": "Von Hippel-Lindau (VHL) disease is an autosomal recessive disorder presenting with cerebellar and retinal haemangioblastomas, bilateral renal cysts, and clear cell RCC.",
+        "isTrue": false,
+        "trapWord": "autosomal recessive",
+        "rationale": "Von Hippel-Lindau disease is an autosomal dominant disorder, not autosomal recessive."
+      },
+      {
+        "id": "urs_pat_l8_mtf_2_c",
+        "label": "C",
+        "text": "Paraneoplastic syndromes occur in up to 40% of RCC cases and include hypercalcaemia (PTHrP), hypertension (renin), polycythaemia (EPO), and Cushing syndrome (ectopic ACTH).",
+        "isTrue": true,
+        "rationale": "Up to 40% of RCC patients develop paraneoplastic endocrine/metabolic syndromes mediated by PTHrP, renin, EPO, or ectopic ACTH."
+      },
+      {
+        "id": "urs_pat_l8_mtf_2_d",
+        "label": "D",
+        "text": "Grossly, clear cell RCC is typically golden yellow due to its high lipid content, with a well-circumscribed pseudocapsule and areas of haemorrhage and necrosis.",
+        "isTrue": true,
+        "rationale": "Clear cell RCC is characteristically golden yellow (lipid-rich), solitary, well-circumscribed with a pseudocapsule, variegated solid-cystic, with haemorrhage and necrosis."
+      },
+      {
+        "id": "urs_pat_l8_mtf_2_e",
+        "label": "E",
+        "text": "Histologically, clear cell RCC shows nests and sheets of lipid-laden clear cells separated by a prominent dense desmoplastic stroma.",
+        "isTrue": false,
+        "rationale": "Clear cell RCC has a delicate chicken-wire vasculature and usually NO desmoplastic stroma. (Trap phrase: \"prominent dense desmoplastic stroma\".)"
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_mtf_3",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "MTF 3",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding RCC spread, non-clear cell RCC subtypes, and Wilms tumour:",
+    "statements": [
+      {
+        "id": "urs_pat_l8_mtf_3_a",
+        "label": "A",
+        "text": "Renal sinus invasion is the most common pathway of spread in clear cell RCC.",
+        "isTrue": true,
+        "rationale": "Renal sinus invasion is the most common pathway of spread in clear cell RCC (alongside direct invasion and haematogenous spread)."
+      },
+      {
+        "id": "urs_pat_l8_mtf_3_b",
+        "label": "B",
+        "text": "Lymphatic spread is more common in clear cell RCC than in papillary RCC or chromophobe RCC.",
+        "isTrue": false,
+        "trapWord": "more common\" reverses the comparison",
+        "rationale": "Lymphatic spread is less common in clear cell RCC compared to papillary RCC and chromophobe RCC (clear cell RCC spreads predominantly via renal sinus and haematogenous routes)."
+      },
+      {
+        "id": "urs_pat_l8_mtf_3_c",
+        "label": "C",
+        "text": "Papillary RCC is frequently associated with activating mutations of the MET oncogene and is often bilateral and multiple.",
+        "isTrue": true,
+        "rationale": "Papillary RCC is linked to increased expression and activating mutations of the MET oncogene, tends to be bilateral and multiple, and shows papillae with fibrovascular cores."
+      },
+      {
+        "id": "urs_pat_l8_mtf_3_d",
+        "label": "D",
+        "text": "Chromophobe RCC characteristically shows reticulated cytoplasm and raisinoid hyperchromatic nuclei surrounded by perinuclear halos.",
+        "isTrue": true,
+        "rationale": "Chromophobe RCC is tan-brown grossly and shows distinct cell membranes, reticulated cytoplasm, and raisinoid hyperchromatic nuclei with halos."
+      },
+      {
+        "id": "urs_pat_l8_mtf_3_e",
+        "label": "E",
+        "text": "Wilms tumour (nephroblastoma) is the 3rd most common solid cancer in children under 10 years old and displays a triphasic pattern of blastemal, epithelial, and stromal elements.",
+        "isTrue": true,
+        "rationale": "Wilms tumour arises from nephrogenic blastema, is a \"small round blue cell\" embryonal tumour with triphasic elements (blastemal, epithelial, stromal), and is the 3rd most common solid cancer in children < 10 years old."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_mtf_4",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "MTF 4",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding inverted urothelial papilloma and precursor pathways of urothelial carcinoma:",
+    "statements": [
+      {
+        "id": "urs_pat_l8_mtf_4_a",
+        "label": "A",
+        "text": "Inverted urothelial papilloma is a benign urothelial neoplasm showing an endophytic growth of complex interconnecting trabeculae composed of bland cells without cytologic atypia.",
+        "isTrue": true,
+        "rationale": "Inverted urothelial papilloma is benign, grows endophytically as interconnecting trabeculae, and consists of uniform bland urothelial cells with preserved polarity and no atypia."
+      },
+      {
+        "id": "urs_pat_l8_mtf_4_b",
+        "label": "B",
+        "text": "Majority of urinary bladder cancers are transitional cell (urothelial) carcinomas, typically affecting patients aged 50–80 years.",
+        "isTrue": true,
+        "rationale": "Transitional cell carcinoma (invasive urothelial carcinoma) accounts for the majority of bladder cancers (peak age 50–80 years)."
+      },
+      {
+        "id": "urs_pat_l8_mtf_4_c",
+        "label": "C",
+        "text": "In the non-papillary (flat) pathway, urothelial carcinoma in situ (CIS) is driven by FGFR3 mutations and 9q loss and rarely progresses to invasion.",
+        "isTrue": false,
+        "rationale": "Flat urothelial CIS is driven by TP53 mutations, RB loss, and 17p loss and carries a 50–75% risk of progression to invasive carcinoma; FGFR3/9q loss drives the low-grade papillary pathway. (Trap phrase: swaps CIS drivers/risk with the low-grade papillary pathway.)"
+      },
+      {
+        "id": "urs_pat_l8_mtf_4_d",
+        "label": "D",
+        "text": "Low-grade papillary urothelial carcinoma is associated with FGFR3 mutations and 9q loss, with < 10% progression to high-grade disease.",
+        "isTrue": true,
+        "rationale": "Low-grade papillary urothelial carcinoma is driven by FGFR3 mutations and 9q loss, progresses to high-grade in < 10% of cases, and is rarely invasive."
+      },
+      {
+        "id": "urs_pat_l8_mtf_4_e",
+        "label": "E",
+        "text": "About 50% of patients presenting with invasive urothelial carcinoma have no identifiable precursor lesion.",
+        "isTrue": true,
+        "rationale": "Approximately 50% of invasive urothelial carcinomas present with no precursor lesion found."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_mtf_5",
+    "format": "MTF",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "MTF 5",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding bladder carcinoma morphology, squamous cell carcinoma, and clinical features:",
+    "statements": [
+      {
+        "id": "urs_pat_l8_mtf_5_a",
+        "label": "A",
+        "text": "Occupational exposure to aromatic amines and azo dyes, prior cyclophosphamide therapy, and tobacco smoking are established risk factors for bladder carcinoma.",
+        "isTrue": true,
+        "rationale": "Risk factors include tobacco smoking, aromatic amines/hydrocarbons (azo dyes), cyclophosphamide, radiation, long-term analgesics, chronic inflammation, male gender, family history, and Schistosoma haematobium."
+      },
+      {
+        "id": "urs_pat_l8_mtf_5_b",
+        "label": "B",
+        "text": "Squamous cell carcinoma of the bladder is more common in Middle Eastern countries such as Egypt where urinary Schistosoma haematobium is endemic.",
+        "isTrue": true,
+        "rationale": "Endemic urinary schistosomiasis (Schistosoma haematobium) causes chronic bladder irritation and infection, strongly predisposing to squamous cell carcinoma (e.g., in Egypt)."
+      },
+      {
+        "id": "urs_pat_l8_mtf_5_c",
+        "label": "C",
+        "text": "Painless haematuria (visible or microscopic) is the key early warning symptom of urothelial carcinoma and helps differentiate it from UTI or stones.",
+        "isTrue": true,
+        "rationale": "Painless (often intermittent) haematuria is frequently the sole early symptom of urothelial carcinoma; absence of pain differentiates it from UTI or renal stones."
+      },
+      {
+        "id": "urs_pat_l8_mtf_5_d",
+        "label": "D",
+        "text": "Recurrence of urothelial carcinoma is rare after local excision.",
+        "isTrue": false,
+        "trapWord": "rare",
+        "rationale": "Recurrence is common after excision of urothelial carcinoma."
+      },
+      {
+        "id": "urs_pat_l8_mtf_5_e",
+        "label": "E",
+        "text": "Positive involvement of the muscularis propria (detrusor muscle) is a crucial prognostic factor that usually requires radical cystectomy.",
+        "isTrue": true,
+        "rationale": "Extent of invasion (especially detrusor / muscularis propria involvement), stage, and grade determine prognosis; muscularis propria invasion typically mandates radical cystectomy."
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_sbaq_1",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "The MOST likely diagnosis is — Renal oncocytoma",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 61-year-old man undergoes partial nephrectomy for an incidental, well-circumscribed 4 cm renal mass discovered on ultrasound. Gross sectioning reveals a homogeneous mahogany-brown tumour with a prominent central stellate scar. Microscopy shows nests of large, round eosinophilic cells with dense granular cytoplasm packed with mitochondria and regular round nuclei with even chromatin.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Clear cell renal cell carcinoma",
+        "rationale": "Clear cell RCC is golden yellow (lipid-rich) with haemorrhage/necrosis and clear cytoplasm, not mahogany brown with a central stellate scar and eosinophilic granular cytoplasm."
+      },
+      {
+        "letter": "B",
+        "text": "Renal oncocytoma",
+        "rationale": "Oncocytoma is a benign kidney tumour (10% of renal neoplasms) arising from intercalated cells of collecting ducts, classically showing a well-circumscribed mahogany-brown cut surface with a central stellate scar and mitochondria-rich eosinophilic oncocytes with regular round nuclei."
+      },
+      {
+        "letter": "C",
+        "text": "Chromophobe renal cell carcinoma",
+        "rationale": "Chromophobe RCC is tan-brown without the classic oncocytoma uniform mitochondrial granularity, and histologically features reticulated cytoplasm and raisinoid hyperchromatic nuclei with perinuclear halos."
+      },
+      {
+        "letter": "D",
+        "text": "Papillary renal cell carcinoma",
+        "rationale": "Papillary RCC is often bilateral/multiple and shows papillary architecture with fibrovascular cores."
+      }
+    ],
+    "clinicalPearl": "Mahogany-brown renal tumour + central stellate scar + mitochondria-packed eosinophilic cells with regular round nuclei = benign renal oncocytoma."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_2",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which genetic defect and inheritance pattern MOST accura — Autosomal dominant inactivation of the VHL",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 38-year-old man presents with ataxia, visual disturbance, and gross haematuria. MRI reveals cerebellar and retinal haemangioblastomas, while abdominal CT demonstrates bilateral renal cysts and a solid cortical mass in the left kidney. Biopsy confirms clear cell renal cell carcinoma.",
+    "question": "Which genetic defect and inheritance pattern MOST accurately explain his syndrome?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autosomal dominant mutation of FGFR3 with 9q loss",
+        "rationale": "FGFR3 mutations and 9q loss drive low-grade papillary urothelial carcinoma of the urinary tract."
+      },
+      {
+        "letter": "B",
+        "text": "Sporadic deletion of the RB1 gene without germline inheritance",
+        "rationale": "RB1 loss is a driver of flat urothelial CIS, not VHL syndrome."
+      },
+      {
+        "letter": "C",
+        "text": "Autosomal dominant inactivation of the VHL tumour suppressor gene",
+        "rationale": "Von Hippel-Lindau (VHL) disease is an autosomal dominant familial syndrome caused by VHL tumour suppressor gene inactivation, classically presenting with cerebellar and retinal haemangioblastomas, bilateral renal cysts, and clear cell RCC."
+      },
+      {
+        "letter": "D",
+        "text": "Autosomal recessive activating mutation of the MET oncogene",
+        "rationale": "Activating mutations of the MET oncogene are associated with papillary RCC, and VHL disease is autosomal dominant (not recessive)."
+      }
+    ],
+    "clinicalPearl": "Autosomal dominant von Hippel-Lindau disease pairs cerebellar/retinal haemangioblastomas with bilateral renal cysts and clear cell RCC."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_3",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which underlying condition MOST directly predisposed thi — Acquired adult cystic kidney disease",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 67-year-old male smoker who has been on long-term haemodialysis for 9 years presents with right-sided flank pain, gross haematuria, and a palpable abdominal mass. CT imaging reveals a solitary, large cortical mass arising from a kidney containing multiple acquired cysts.",
+    "question": "Which underlying condition MOST directly predisposed this dialysis patient to renal cell carcinoma?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nephrogenic blastema persistence",
+        "rationale": "Persistence of nephrogenic blastema gives rise to Wilms tumour in young children (< 10 years old), not adult RCC."
+      },
+      {
+        "letter": "B",
+        "text": "Urinary schistosomiasis",
+        "rationale": "Schistosoma haematobium predisposes to squamous cell carcinoma of the urinary bladder, not renal cell carcinoma."
+      },
+      {
+        "letter": "C",
+        "text": "Inverted urothelial papilloma",
+        "rationale": "Inverted urothelial papilloma is a benign urothelial lesion of the urinary tract, not a precursor of RCC."
+      },
+      {
+        "letter": "D",
+        "text": "Acquired adult cystic kidney disease",
+        "rationale": "Long-term dialysis predisposes patients to acquired adult cystic kidney disease, an established risk factor for RCC (alongside male gender, smoking, hypertension, obesity, cadmium/asbestos exposure, tuberous sclerosis, unopposed oestrogen, and VHL mutation); the patient also exhibits the classic RCC triad (flank pain, gross haematuria, palpable mass)."
+      }
+    ],
+    "clinicalPearl": "Long-term dialysis patients with acquired adult cystic kidney disease carry an elevated risk of clear cell RCC, classically presenting with the triad of flank pain, gross haematuria, and a palpable mass."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_4",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which tumour-derived mediator is MOST likely responsible — Parathyroid hormone-related protein (PTHrP",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 65-year-old man with a newly diagnosed unilateral renal cell carcinoma presents with progressive fatigue, confusion, bone pain, and recurrent kidney stones. Serum calcium is markedly elevated, while endogenous parathyroid hormone is suppressed.",
+    "question": "Which tumour-derived mediator is MOST likely responsible for this paraneoplastic syndrome?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Parathyroid hormone-related protein (PTHrP)",
+        "rationale": "Tumour secretion of PTHrP increases bone resorption and decreases renal Ca²⁺ excretion, producing paraneoplastic hypercalcaemia (fatigue, confusion, bone pain, kidney stones) — one of the paraneoplastic syndromes seen in up to 40% of RCC cases."
+      },
+      {
+        "letter": "B",
+        "text": "Ectopic adrenocorticotropic hormone (ACTH)",
+        "rationale": "Ectopic ACTH stimulates adrenal cortisol overproduction, causing paraneoplastic Cushing syndrome (moon face, buffalo hump, central obesity, striae, muscle weakness)."
+      },
+      {
+        "letter": "C",
+        "text": "Erythropoietin (EPO)",
+        "rationale": "Excess EPO causes polycythaemia (erythrocytosis) with elevated haematocrit, red flush (plethora), headache, and clot risk."
+      },
+      {
+        "letter": "D",
+        "text": "Excess renin",
+        "rationale": "Excess renin activates RAAS and causes salt retention with severe, resistant hypertension."
+      }
+    ],
+    "clinicalPearl": "Up to 40% of RCCs produce paraneoplastic syndromes — hypercalcaemia is driven by PTHrP, increasing bone resorption and decreasing renal Ca²⁺ excretion."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_5",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which paraneoplastic hormone produced by his tumour is M — Erythropoietin (EPO)",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old man with a 7 cm left renal cortical tumour presents with headaches, a ruddy facial plethora, and an elevated haematocrit of 58% despite normal oxygen saturation and no lung disease.",
+    "question": "Which paraneoplastic hormone produced by his tumour is MOST likely causing this presentation?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Excess renin",
+        "rationale": "Excess renin activates RAAS to cause severe, resistant hypertension."
+      },
+      {
+        "letter": "B",
+        "text": "Erythropoietin (EPO)",
+        "rationale": "Excess erythropoietin (EPO) production by RCC stimulates bone marrow erythrocyte production, resulting in paraneoplastic polycythaemia (erythrocytosis) characterized by elevated haematocrit, red flush (plethora), headache, and increased clot risk."
+      },
+      {
+        "letter": "C",
+        "text": "Ectopic ACTH",
+        "rationale": "Ectopic ACTH causes Cushing syndrome rather than isolated erythrocytosis."
+      },
+      {
+        "letter": "D",
+        "text": "Parathyroid hormone-related protein (PTHrP)",
+        "rationale": "PTHrP causes hypercalcaemia, not erythrocytosis."
+      }
+    ],
+    "clinicalPearl": "Unexplained polycythaemia (high haematocrit and plethora) in an older patient with a renal mass is a classic paraneoplastic effect of tumour-derived EPO."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_6",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which microscopic appearance is MOST characteristic of t — Nests and sheets of lipid-laden clear cell",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A radical nephrectomy specimen from a 64-year-old man contains a solitary, large, well-circumscribed cortical mass with a pseudocapsule and a golden-yellow, variegated solid-cystic cut surface with haemorrhage and necrosis.",
+    "question": "Which microscopic appearance is MOST characteristic of this tumour?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cells with reticulated cytoplasm and raisinoid hyperchromatic nuclei surrounded by halos",
+        "rationale": "Reticulated cytoplasm with raisinoid hyperchromatic nuclei and perinuclear halos defines chromophobe RCC."
+      },
+      {
+        "letter": "B",
+        "text": "Papillary fronds lined by eosinophilic cells over fibrovascular cores",
+        "rationale": "Papillary fronds with fibrovascular cores define papillary RCC."
+      },
+      {
+        "letter": "C",
+        "text": "Nests and sheets of lipid-laden clear cells with well-defined membranes and chicken-wire vasculature",
+        "rationale": "Clear cell RCC appears golden yellow grossly due to high lipid content and histologically shows nests and sheets of cells with well-defined cell membranes, lipid-laden clear cytoplasm, small round nuclei, chicken-wire vasculature, and usually no desmoplastic stroma (high-grade tumours may show anaplastic cells and sarcomatoid differentiation)."
+      },
+      {
+        "letter": "D",
+        "text": "Triphasic blastemal, epithelial, and stromal elements forming small round blue cells",
+        "rationale": "Triphasic small round blue cells define childhood Wilms tumour."
+      }
+    ],
+    "clinicalPearl": "Golden-yellow lipid-rich gross appearance + nests of clear cells + chicken-wire vasculature without desmoplastic stroma = clear cell RCC."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_7",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Select the SINGLE best answer. — Renal sinus invasion is the most common pa",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 70-year-old man is diagnosed with clear cell renal cell carcinoma and undergoes staging CT scans. Regarding the pathways of spread and prognosis of clear cell RCC compared with other RCC subtypes, which statement is MOST accurate?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lymphatic spread is the earliest and most frequent route of dissemination, exceeding that of papillary RCC",
+        "rationale": "Lymphatic spread is less common in clear cell RCC compared with papillary RCC and chromophobe RCC."
+      },
+      {
+        "letter": "B",
+        "text": "Clear cell RCC carries a significantly better prognosis than both papillary and chromophobe RCC",
+        "rationale": "Clear cell RCC has a worse prognosis than papillary and chromophobe RCC."
+      },
+      {
+        "letter": "C",
+        "text": "Haematogenous metastases are confined exclusively to the contralateral kidney and bladder",
+        "rationale": "Haematogenous spread commonly targets the adrenals, lung, bone, liver, retroperitoneum, and CNS."
+      },
+      {
+        "letter": "D",
+        "text": "Renal sinus invasion is the most common pathway of spread, and 5-year survival drops to 10% in metastatic disease",
+        "rationale": "Renal sinus invasion is the most common pathway of spread in clear cell RCC (with haematogenous spread to adrenals, lung, bone, liver, retroperitoneum, and CNS); 5-year survival is 50–70% after nephrectomy but falls to 10% in metastatic disease."
+      }
+    ],
+    "clinicalPearl": "Clear cell RCC spreads primarily via the renal sinus and haematogenous routes (lung, bone, adrenals, liver, CNS), has worse prognosis than papillary/chromophobe RCC, and has a 10% 5-year survival once metastatic."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_8",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which molecular alteration is MOST frequently associated — Activating mutation and increased expressi",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 57-year-old man undergoes bilateral renal imaging that reveals multiple bilateral cortical renal masses. Histological examination of a resected nodule shows branching papillae with fibrovascular cores lined by tumour cells with eosinophilic cytoplasm.",
+    "question": "Which molecular alteration is MOST frequently associated with this RCC subtype?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Activating mutation and increased expression of the MET oncogene",
+        "rationale": "Papillary RCC is classically bilateral and multiple, demonstrates papillary formations with fibrovascular cores, and is frequently associated with increased expression and activating mutations of the MET oncogene."
+      },
+      {
+        "letter": "B",
+        "text": "FGFR3 mutation with chromosome 9q loss",
+        "rationale": "FGFR3 mutation and 9q loss drive low-grade papillary urothelial carcinoma."
+      },
+      {
+        "letter": "C",
+        "text": "TP53 mutation with chromosome 17p loss",
+        "rationale": "TP53 mutation and 17p loss drive flat urothelial CIS."
+      },
+      {
+        "letter": "D",
+        "text": "Homozygous inactivation of the VHL tumour suppressor gene",
+        "rationale": "VHL inactivation is the hallmark of clear cell RCC."
+      }
+    ],
+    "clinicalPearl": "Bilateral, multifocal renal cortical tumours with fibrovascular papillary cores point directly to papillary RCC driven by the MET oncogene."
+  },
+  {
+    "id": "urs_pat_l8_sbaq_9",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "The MOST likely diagnosis is — Chromophobe renal cell carcinoma",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 55-year-old woman undergoes nephrectomy for a solitary, well-circumscribed tan-brown renal mass. Histological sections show sheets of cells with distinct cell membranes, reticulated cytoplasm, and raisinoid hyperchromatic nuclei surrounded by perinuclear halos.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Wilms tumour (nephroblastoma)",
+        "rationale": "Wilms tumour is a childhood (< 10 y/o) triphasic \"small round blue cell\" embryonal tumour."
+      },
+      {
+        "letter": "B",
+        "text": "Chromophobe renal cell carcinoma",
+        "rationale": "Chromophobe RCC is a less common RCC subtype with a tan-brown gross appearance and distinctive histology: prominent cell membranes, reticulated cytoplasm, and raisinoid hyperchromatic nuclei surrounded by halos."
+      },
+      {
+        "letter": "C",
+        "text": "Renal oncocytoma",
+        "rationale": "Oncocytoma has dense eosinophilic granular cytoplasm (mitochondria-packed) with round, regular nuclei and even chromatin, without raisinoid hyperchromatic nuclei or perinuclear halos."
+      },
+      {
+        "letter": "D",
+        "text": "Clear cell renal cell carcinoma",
+        "rationale": "Clear cell RCC is golden yellow grossly with lipid-laden clear cytoplasm and chicken-wire vasculature."
+      }
+    ],
+    "clinicalPearl": "Tan-brown gross tumour + reticulated cytoplasm + raisinoid hyperchromatic nuclei with perinuclear halos = chromophobe RCC. ---"
+  },
+  {
+    "id": "urs_pat_l8_sbaq_10",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "The MOST likely origin and diagnosis of this tumour are — Nephrogenic blastema; Wilms tumour (nephro",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 4-year-old girl is brought to clinic after her mother notices a painless, firm abdominal mass while bathing her. Imaging confirms a large unilateral renal mass. Biopsy reveals a \"small round blue cell\" tumour displaying a triphasic pattern of blastemal, epithelial, and stromal elements.",
+    "question": "The MOST likely origin and diagnosis of this tumour are:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Intercalated cells of collecting ducts; renal oncocytoma",
+        "rationale": "Intercalated cells of collecting ducts give rise to benign adult renal oncocytoma."
+      },
+      {
+        "letter": "B",
+        "text": "Renal tubular epithelium; papillary renal cell carcinoma",
+        "rationale": "Papillary RCC arises from adult renal tubular epithelium and shows papillae with fibrovascular cores."
+      },
+      {
+        "letter": "C",
+        "text": "Nephrogenic blastema; Wilms tumour (nephroblastoma)",
+        "rationale": "Wilms tumour (nephroblastoma) is the 3rd most common solid cancer in children < 10 years old (rare in adults); it is a malignant embryonal tumour arising from nephrogenic blastema showing a classic triphasic pattern (blastemal, epithelial, stromal) and \"small round blue cell\" histology."
+      },
+      {
+        "letter": "D",
+        "text": "Bladder urothelium; invasive transitional cell carcinoma",
+        "rationale": "Invasive transitional cell carcinoma arises from urothelium in older adults (50–80 years old)."
+      }
+    ],
+    "clinicalPearl": "A renal mass in a child under 10 showing a triphasic (blastemal, epithelial, stromal) \"small round blue cell\" histology is Wilms tumour (nephroblastoma) from nephrogenic blastema. ---"
+  },
+  {
+    "id": "urs_pat_l8_sbaq_11",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "The MOST likely diagnosis is — Inverted urothelial papilloma",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 52-year-old man undergoes cystoscopy for intermittent haematuria, revealing a small, smooth-surfaced polypoid bladder lesion. Histological examination shows an endophytic growth of complex, interconnecting trabeculae composed of uniform, bland urothelial cells with preserved polarity and no cytologic atypia.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "High-grade invasive urothelial carcinoma",
+        "rationale": "High-grade invasive urothelial carcinoma shows nuclear pleomorphism, coarse chromatin, prominent nucleoli, mitoses, necrosis, and lamina propria or muscularis propria invasion."
+      },
+      {
+        "letter": "B",
+        "text": "Squamous cell carcinoma of the bladder",
+        "rationale": "Squamous cell carcinoma is a malignant keratinising/squamous neoplasm linked to chronic irritation or S. haematobium."
+      },
+      {
+        "letter": "C",
+        "text": "Urothelial carcinoma in situ (CIS)",
+        "rationale": "Urothelial CIS is a flat, severe/high-grade atypia lesion with 50–75% risk of progression to invasive carcinoma."
+      },
+      {
+        "letter": "D",
+        "text": "Inverted urothelial papilloma",
+        "rationale": "Inverted urothelial papilloma is a benign urothelial neoplasm characterized by endophytic growth of complex interconnecting trabeculae lined by uniform bland urothelial cells with preserved polarity and no atypia."
+      }
+    ],
+    "clinicalPearl": "Endophytic interconnecting trabeculae of bland urothelial cells with preserved polarity and zero atypia define benign inverted urothelial papilloma. ---"
+  },
+  {
+    "id": "urs_pat_l8_sbaq_12",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which occupational carcinogen MOST specifically increase — Aromatic amines (azo dyes)",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 66-year-old retired textile dye factory worker with a 40-pack-year smoking history presents with painless visible haematuria. Cystoscopy and biopsy confirm invasive transitional cell carcinoma of the urinary bladder.",
+    "question": "Which occupational carcinogen MOST specifically increased his risk of developing this malignancy?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aromatic amines (azo dyes)",
+        "rationale": "Occupational carcinogens for bladder urothelial carcinoma specifically include aromatic amines and aromatic hydrocarbons (e.g., azo dyes), alongside tobacco smoking, cyclophosphamide, radiation, and long-term analgesics."
+      },
+      {
+        "letter": "B",
+        "text": "Unopposed oestrogen",
+        "rationale": "Unopposed oestrogen therapy is a risk factor for renal cell carcinoma."
+      },
+      {
+        "letter": "C",
+        "text": "Asbestos fibres",
+        "rationale": "Asbestos (along with cadmium and heavy metals) is listed as an occupational risk factor for renal cell carcinoma, not specifically bladder dye exposure."
+      },
+      {
+        "letter": "D",
+        "text": "Cadmium heavy metal",
+        "rationale": "Cadmium is a risk factor for renal cell carcinoma."
+      }
+    ],
+    "clinicalPearl": "Tobacco smoking and occupational aromatic amines / azo dyes (plus cyclophosphamide and radiation) are the classic environmental risk factors for bladder urothelial carcinoma. ---"
+  },
+  {
+    "id": "urs_pat_l8_sbaq_13",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which genetic alterations and clinical progression risk  — TP53 mutations, RB loss, and 17p loss; 50–",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old man undergoes bladder biopsy for painless haematuria, revealing a flat, non-papillary mucosal lesion with severe high-grade nuclear atypia confined to the urothelium, diagnosed as urothelial carcinoma in situ (CIS).",
+    "question": "Which genetic alterations and clinical progression risk are MOST characteristic of this precursor pathway?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FGFR3 mutations and 9q loss; < 10% risk of high-grade progression and rarely invasive",
+        "rationale": "FGFR3 mutations and 9q loss are the genetic drivers of low-grade papillary urothelial carcinoma, which progresses to high-grade in < 10% of cases and is rarely invasive."
+      },
+      {
+        "letter": "B",
+        "text": "TP53 mutations, RB loss, and 17p loss; 50–75% risk of progression to invasive carcinoma",
+        "rationale": "The non-papillary (flat) pathway progresses to urothelial CIS, driven by TP53 mutations, RB loss, and 17p loss, carrying a high (50–75%) risk of progression to invasive urothelial carcinoma (T1 and T2+)."
+      },
+      {
+        "letter": "C",
+        "text": "Homozygous VHL inactivation; 10% risk of progression to papillary carcinoma",
+        "rationale": "VHL inactivation drives clear cell RCC, not urothelial CIS."
+      },
+      {
+        "letter": "D",
+        "text": "MET oncogene activating mutation; benign clinical course without invasion",
+        "rationale": "MET oncogene activation drives papillary RCC, not bladder urothelial carcinoma."
+      }
+    ],
+    "clinicalPearl": "Flat urothelial CIS = TP53/RB/17p loss with 50–75% invasion risk, whereas low-grade papillary tumours = FGFR3/9q loss with < 10% progression. ---"
+  },
+  {
+    "id": "urs_pat_l8_sbaq_14",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Select the SINGLE best answer. — Squamous cell carcinoma; Schistosoma haema",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old Egyptian farmer with a long history of chronic urinary tract irritation and recurrent childhood blood in the urine presents with an invasive fungating bladder mass. Biopsy is MOST likely to reveal which histological subtype of bladder carcinoma and underlying infectious cause?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inverted urothelial papilloma; Proteus mirabilis",
+        "rationale": "Inverted urothelial papilloma is a benign lesion, not an invasive fungating mass caused by schistosomiasis."
+      },
+      {
+        "letter": "B",
+        "text": "Low-grade papillary urothelial carcinoma; Klebsiella pneumoniae",
+        "rationale": "Low-grade papillary urothelial carcinoma is non-invasive and linked to FGFR3/9q loss rather than S. haematobium."
+      },
+      {
+        "letter": "C",
+        "text": "Squamous cell carcinoma; Schistosoma haematobium",
+        "rationale": "Squamous cell carcinoma of the bladder is much more common in Middle Eastern countries such as Egypt where urinary schistosomiasis (Schistosoma haematobium) is endemic, driven by chronic bladder irritation and infection."
+      },
+      {
+        "letter": "D",
+        "text": "Adenocarcinoma; Escherichia coli",
+        "rationale": "Although adenocarcinoma is a rare bladder cancer type, urinary schistosomiasis in Egypt is specifically linked to squamous cell carcinoma."
+      }
+    ],
+    "clinicalPearl": "Endemic Schistosoma haematobium infection (e.g., in Egypt) causes chronic bladder irritation predisposing specifically to squamous cell carcinoma of the bladder. ---"
+  },
+  {
+    "id": "urs_pat_l8_sbaq_15",
+    "format": "SBAQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Which management decision is MOST directly mandated by t — Radical cystectomy due to positive muscula",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 72-year-old man presents with a single episode of painless gross haematuria without dysuria or flank pain. Cystoscopy shows a large, friable, fungating exophytic bladder tumour, and transurethral resection biopsy confirms high-grade urothelial carcinoma invading into the muscularis propria (detrusor muscle).",
+    "question": "Which management decision is MOST directly mandated by this biopsy finding?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Simple nephrectomy without bladder intervention",
+        "rationale": "The primary invasive tumour is in the urinary bladder, requiring radical cystectomy rather than isolated nephrectomy."
+      },
+      {
+        "letter": "B",
+        "text": "Reassurance and observation because recurrence is rare after excision",
+        "rationale": "Recurrence of urothelial carcinoma is common after excision, and muscle-invasive disease cannot be managed by observation."
+      },
+      {
+        "letter": "C",
+        "text": "Oral antibiotics alone to treat underlying cystitis",
+        "rationale": "Painless haematuria with a friable fungating mass invading detrusor muscle is invasive bladder carcinoma, not simple cystitis."
+      },
+      {
+        "letter": "D",
+        "text": "Radical cystectomy due to positive muscularis propria (detrusor muscle) involvement",
+        "rationale": "Painless haematuria (even a single episode) is the key early warning sign of urothelial carcinoma; detrusor muscle (muscularis propria) involvement is a critical prognostic factor that usually requires radical cystectomy."
+      }
+    ],
+    "clinicalPearl": "Always investigate even a single episode of painless haematuria — once biopsy confirms muscularis propria (detrusor) invasion, radical cystectomy is usually required. ---"
+  },
+  {
+    "id": "urs_pat_l8_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Compare and contrast Renal Oncocytoma, Clear Cell RCC, Papillary RCC, and Chromophobe RC",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Compare and contrast Renal Oncocytoma, Clear Cell RCC, Papillary RCC, and Chromophobe RCC in terms of (i) cell of origin or key genetic driver, (ii) gross appearance, and (iii) characteristic microscopic features. (6 M)",
+    "totalMarks": 12,
+    "modelAnswer": "1. Renal Oncocytoma (1.5 M):\nOrigin: Benign tumour arising from intercalated cells of collecting ducts (0.5 M).\nGross: Well-circumscribed, mahogany-brown cut surface with central stellate scar (0.5 M).\nMicroscopy: Large round eosinophilic cells (oncocytes) with dense granular cytoplasm packed with mitochondria, round regular nuclei with even chromatin (0.5 M).\n1. Clear Cell RCC (1.5 M):\nGenetics/Origin: Renal tubular epithelium; homozygous loss/inactivation of VHL tumour suppressor gene (0.5 M).\nGross: Solitary, golden-yellow (high lipid), well-circumscribed with pseudocapsule, variegated solid-cystic, haemorrhage/necrosis (0.5 M).\nMicroscopy: Nests/sheets of lipid-laden clear cells with well-defined membranes, chicken-wire vasculature, small round nuclei, usually no desmoplastic stroma (0.5 M).\n1. Papillary RCC (1.5 M):\nGenetics: Increased expression / activating mutations of MET oncogene (0.5 M).\nGross: Often bilateral and multiple cortical tumours (0.5 M).\nMicroscopy: Papillary formation with fibrovascular cores, lined by cells with clear or eosinophilic cytoplasm (0.5 M).\n1. Chromophobe RCC (1.5 M):\nContext: Less common malignant RCC subtype (0.5 M).\nGross: Tan-brown tumour (0.5 M).\nMicroscopy: Distinct cell membranes, reticulated cytoplasm, and raisinoid hyperchromatic nuclei surrounded by halos (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l8_seq_1_r1",
+        "label": "1. Renal Oncocytoma :",
+        "marks": 1.5,
+        "keywords": [
+          "renal",
+          "oncocytoma"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r2",
+        "label": "Origin: Benign tumour arising from intercalated cells of collecting ducts",
+        "marks": 0.5,
+        "keywords": [
+          "origin",
+          "benign",
+          "tumour",
+          "arising",
+          "intercalated",
+          "cells"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r3",
+        "label": "Gross: Well-circumscribed, mahogany-brown cut surface with central stellate scar",
+        "marks": 0.5,
+        "keywords": [
+          "gross",
+          "well-circumscribed",
+          "mahogany-brown",
+          "surface",
+          "central",
+          "stellate"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r4",
+        "label": "Microscopy: Large round eosinophilic cells (oncocytes) with dense granular cytoplasm packed with mitochondria, round regular nuclei with eve",
+        "marks": 0.5,
+        "keywords": [
+          "microscopy",
+          "large",
+          "round",
+          "eosinophilic",
+          "cells",
+          "dense"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r5",
+        "label": "1. Clear Cell RCC :",
+        "marks": 1.5,
+        "keywords": [
+          "clear",
+          "cell"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r6",
+        "label": "Genetics/Origin: Renal tubular epithelium; homozygous loss/inactivation of VHL tumour suppressor gene",
+        "marks": 0.5,
+        "keywords": [
+          "genetics",
+          "origin",
+          "renal",
+          "tubular",
+          "epithelium",
+          "homozygous"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r7",
+        "label": "Gross: Solitary, golden-yellow (high lipid), well-circumscribed with pseudocapsule, variegated solid-cystic, haemorrhage/necrosis",
+        "marks": 0.5,
+        "keywords": [
+          "gross",
+          "solitary",
+          "golden-yellow",
+          "well-circumscribed",
+          "pseudocapsule",
+          "variegated"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r8",
+        "label": "Microscopy: Nests/sheets of lipid-laden clear cells with well-defined membranes, chicken-wire vasculature, small round nuclei, usually no de",
+        "marks": 0.5,
+        "keywords": [
+          "microscopy",
+          "nests",
+          "sheets",
+          "lipid-laden",
+          "clear",
+          "cells"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r9",
+        "label": "1. Papillary RCC :",
+        "marks": 1.5,
+        "keywords": [
+          "papillary"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r10",
+        "label": "Genetics: Increased expression / activating mutations of MET oncogene",
+        "marks": 0.5,
+        "keywords": [
+          "genetics",
+          "increased",
+          "expression",
+          "activating",
+          "mutations",
+          "oncogene"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r11",
+        "label": "Gross: Often bilateral and multiple cortical tumours",
+        "marks": 0.5,
+        "keywords": [
+          "gross",
+          "often",
+          "bilateral",
+          "multiple",
+          "cortical",
+          "tumours"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r12",
+        "label": "Microscopy: Papillary formation with fibrovascular cores, lined by cells with clear or eosinophilic cytoplasm",
+        "marks": 0.5,
+        "keywords": [
+          "microscopy",
+          "papillary",
+          "formation",
+          "fibrovascular",
+          "cores",
+          "lined"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r13",
+        "label": "1. Chromophobe RCC :",
+        "marks": 1.5,
+        "keywords": [
+          "chromophobe"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r14",
+        "label": "Context: Less common malignant RCC subtype",
+        "marks": 0.5,
+        "keywords": [
+          "context",
+          "less",
+          "common",
+          "malignant",
+          "subtype"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r15",
+        "label": "Gross: Tan-brown tumour",
+        "marks": 0.5,
+        "keywords": [
+          "gross",
+          "tan-brown",
+          "tumour"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_1_r16",
+        "label": "Microscopy: Distinct cell membranes, reticulated cytoplasm, and raisinoid hyperchromatic nuclei surrounded by halos",
+        "marks": 0.5,
+        "keywords": [
+          "microscopy",
+          "distinct",
+          "cell",
+          "membranes",
+          "reticulated",
+          "cytoplasm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "A 66-year-old man presents with a unilateral renal cortical mass and paraneoplastic feat",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 66-year-old man presents with a unilateral renal cortical mass and paraneoplastic features.\n(a) State the classic clinical triad of renal cell carcinoma and list FOUR risk factors for developing RCC. (3 M)\n(b) List THREE paraneoplastic endocrine or metabolic syndromes associated with RCC, naming the causative agent and primary physiological effect for each. (3 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "Part (a) — 3 Marks:\nClassic triad (1 M total; must state all 3 for full 1 M, or 0.5 M for 2): Flank pain, gross haematuria, palpable mass (1 M).\nFour risk factors (0.5 M each × 4 = 2 M, any four): Male gender, cigarette smoking, hypertension, obesity, occupational exposure (cadmium, asbestos, heavy metals), long-term dialysis (acquired adult cystic kidney disease), tuberous sclerosis, unopposed oestrogen therapy, genetic VHL gene mutation.\nPart (b) — 3 Marks (1 M per syndrome: 0.5 M syndrome + causative agent, 0.5 M physiological effect; any three):\n1. Hypercalcaemia — PTHrP (0.5 M): increased bone resorption and decreased renal Ca²⁺ excretion (0.5 M).\n2. Hypertension — excess Renin (0.5 M): activation of the RAAS pathway and salt retention causing severe resistant BP elevation (0.5 M).\n3. Polycythaemia (erythrocytosis) — excess EPO (0.5 M): stimulation of bone marrow erythrocyte production increasing haematocrit (plethora, clot risk) (0.5 M).\n4. Cushing syndrome — ectopic ACTH (0.5 M): adrenal gland overstimulation producing excessive cortisol (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l8_seq_2_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r2",
+        "label": "Classic triad : Flank pain, gross haematuria, palpable mass",
+        "marks": 1,
+        "keywords": [
+          "classic",
+          "triad",
+          "flank",
+          "pain",
+          "gross",
+          "haematuria"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r3",
+        "label": "Four risk factors : Male gender, cigarette smoking, hypertension, obesity, occupational exposure (cadmium, asbestos, heavy metals), long-ter",
+        "marks": 0.5,
+        "keywords": [
+          "four",
+          "risk",
+          "factors",
+          "male",
+          "gender",
+          "cigarette"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r4",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r5",
+        "label": "1. Hypercalcaemia — PTHrP : increased bone resorption and decreased renal Ca²⁺ excretion",
+        "marks": 0.5,
+        "keywords": [
+          "hypercalcaemia",
+          "pthrp",
+          "increased",
+          "bone",
+          "resorption",
+          "decreased"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r6",
+        "label": "2. Hypertension — excess Renin : activation of the RAAS pathway and salt retention causing severe resistant BP elevation",
+        "marks": 0.5,
+        "keywords": [
+          "hypertension",
+          "excess",
+          "renin",
+          "activation",
+          "raas",
+          "pathway"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r7",
+        "label": "3. Polycythaemia (erythrocytosis) — excess EPO : stimulation of bone marrow erythrocyte production increasing haematocrit (plethora, clot ri",
+        "marks": 0.5,
+        "keywords": [
+          "polycythaemia",
+          "excess",
+          "stimulation",
+          "bone",
+          "marrow",
+          "erythrocyte"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_2_r8",
+        "label": "4. Cushing syndrome — ectopic ACTH : adrenal gland overstimulation producing excessive cortisol",
+        "marks": 0.5,
+        "keywords": [
+          "cushing",
+          "syndrome",
+          "ectopic",
+          "acth",
+          "adrenal",
+          "gland"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "For clear cell renal cell carcinoma, state (i) its most common pathway of spread, (ii) F",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) For clear cell renal cell carcinoma, state (i) its most common pathway of spread, (ii) FOUR haematogenous metastatic sites, and (iii) its 5-year survival rates after nephrectomy and in metastatic disease. (3 M)\n(b) Describe Wilms tumour (nephroblastoma) under epidemiology, cell of origin, and microscopic features. (3 M)",
+    "totalMarks": 6.75,
+    "modelAnswer": "Part (a) — 3 Marks:\n1. Most common pathway of spread (1 M): Renal sinus invasion (1 M). (Note: direct invasion to calyces/ureter/perinephric fat may be mentioned as additional routes, but renal sinus invasion is required for the mark.)\n2. Four haematogenous metastatic sites (0.25 M each × 4 = 1 M, any four): Adrenals, lung, bone, liver, retroperitoneum, CNS.\n3. 5-year survival rates (0.5 M each × 2 = 1 M): 50–70% after nephrectomy (0.5 M) and 10% in metastatic disease (0.5 M).\nPart (b) — 3 Marks (1 M each):\n1. Epidemiology: 3rd most common solid cancer in children < 10 years old (rare in adults) (1 M).\n2. Cell of origin: Malignant embryonal tumour arising from nephrogenic blastema (1 M).\n3. Microscopic features: \"Small round blue cell\" tumour showing a triphasic pattern consisting of blastemal, epithelial, and stromal elements in variable amounts (1 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l8_seq_3_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r2",
+        "label": "1. Most common pathway of spread : Renal sinus invasion (Note: direct invasion to calyces/ureter/perinephric fat may be mentioned as additio",
+        "marks": 1,
+        "keywords": [
+          "most",
+          "common",
+          "pathway",
+          "spread",
+          "renal",
+          "sinus"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r3",
+        "label": "2. Four haematogenous metastatic sites : Adrenals, lung, bone, liver, retroperitoneum, CNS.",
+        "marks": 0.25,
+        "keywords": [
+          "four",
+          "haematogenous",
+          "metastatic",
+          "sites",
+          "adrenals",
+          "lung"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r4",
+        "label": "3. 5-year survival rates : 50–70% after nephrectomy and 10% in metastatic disease",
+        "marks": 0.5,
+        "keywords": [
+          "5-year",
+          "survival",
+          "rates",
+          "after",
+          "nephrectomy",
+          "metastatic"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r5",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r6",
+        "label": "1. Epidemiology: 3rd most common solid cancer in children < 10 years old (rare in adults)",
+        "marks": 1,
+        "keywords": [
+          "epidemiology",
+          "most",
+          "common",
+          "solid",
+          "cancer",
+          "children"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r7",
+        "label": "2. Cell of origin: Malignant embryonal tumour arising from nephrogenic blastema",
+        "marks": 1,
+        "keywords": [
+          "cell",
+          "origin",
+          "malignant",
+          "embryonal",
+          "tumour",
+          "arising"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_3_r8",
+        "label": "3. Microscopic features: \"Small round blue cell\" tumour showing a triphasic pattern consisting of blastemal, epithelial, and stromal element",
+        "marks": 1,
+        "keywords": [
+          "microscopic",
+          "features",
+          "small",
+          "round",
+          "blue",
+          "cell"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "Contrast the Non-papillary (Flat) Pathway and the Papillary Pathway of urothelial carcin",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Contrast the Non-papillary (Flat) Pathway and the Papillary Pathway of urothelial carcinoma precursor lesions in terms of precursor lesions, key genetic drivers, and risk of progression to invasive carcinoma. (4 M)\n(b) List FOUR risk factors for urinary bladder carcinoma, explicitly identifying which histological subtype is associated with Schistosoma haematobium infection. (2 M)",
+    "totalMarks": 12.25,
+    "modelAnswer": "Part (a) — 4 Marks (2 M per pathway):\n1. Non-papillary (Flat) Pathway (2 M):\nPrecursor lesions: Urothelial dysplasia (< 20% to CIS) → Urothelial Carcinoma in Situ (CIS) with severe/high-grade atypia (0.5 M).\nGenetic drivers: TP53 mutations, RB loss, 17p loss (0.75 M).\nInvasion risk: High (50–75%) risk of progression to invasive urothelial carcinoma (T1/T2+) (0.75 M).\n2. Papillary Pathway (2 M):\nPrecursor lesions: Urothelial papilloma / PUNLMP → Low-grade papillary urothelial carcinoma (and high-grade papillary Ta variant) (0.5 M).\nGenetic drivers: FGFR3 mutations, 9q loss (0.75 M).\nInvasion risk: Low-grade papillary has < 10% progression to high-grade and is rarely invasive (whereas high-grade papillary Ta has 50–75% invasion risk) (0.75 M).\nPart (b) — 2 Marks:\nFour risk factors (0.25 M each × 4 = 1 M, any four): Male gender, tobacco smoking, occupational carcinogens (aromatic amines / azo dyes), prior cyclophosphamide or radiation therapy, long-term analgesic use, chronic bladder inflammation, family history, Schistosoma haematobium, genetic mutations (TP53, PIK3CA, RB1, FGFR3).\nSchistosoma haematobium association (1 M): Associated with squamous cell carcinoma (SqCC) of the bladder (endemic in Middle East e.g., Egypt, via chronic bladder irritation and infection) (1 M).\n---",
+    "rubric": [
+      {
+        "id": "urs_pat_l8_seq_4_r1",
+        "label": "Part (a) — 4 Marks :",
+        "marks": 2,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r2",
+        "label": "1. Non-papillary (Flat) Pathway :",
+        "marks": 2,
+        "keywords": [
+          "non-papillary",
+          "pathway"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r3",
+        "label": "Precursor lesions: Urothelial dysplasia (< 20% to CIS) → Urothelial Carcinoma in Situ (CIS) with severe/high-grade atypia",
+        "marks": 0.5,
+        "keywords": [
+          "precursor",
+          "lesions",
+          "urothelial",
+          "dysplasia",
+          "carcinoma",
+          "situ"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r4",
+        "label": "Genetic drivers: TP53 mutations, RB loss, 17p loss",
+        "marks": 0.75,
+        "keywords": [
+          "genetic",
+          "drivers",
+          "tp53",
+          "mutations",
+          "loss"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r5",
+        "label": "Invasion risk: High (50–75%) risk of progression to invasive urothelial carcinoma (T1/T2+)",
+        "marks": 0.75,
+        "keywords": [
+          "invasion",
+          "risk",
+          "high",
+          "progression",
+          "invasive",
+          "urothelial"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r6",
+        "label": "2. Papillary Pathway :",
+        "marks": 2,
+        "keywords": [
+          "papillary",
+          "pathway"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r7",
+        "label": "Precursor lesions: Urothelial papilloma / PUNLMP → Low-grade papillary urothelial carcinoma (and high-grade papillary Ta variant)",
+        "marks": 0.5,
+        "keywords": [
+          "precursor",
+          "lesions",
+          "urothelial",
+          "papilloma",
+          "punlmp",
+          "low-grade"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r8",
+        "label": "Genetic drivers: FGFR3 mutations, 9q loss",
+        "marks": 0.75,
+        "keywords": [
+          "genetic",
+          "drivers",
+          "fgfr3",
+          "mutations",
+          "loss"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r9",
+        "label": "Invasion risk: Low-grade papillary has < 10% progression to high-grade and is rarely invasive (whereas high-grade papillary Ta has 50–75% in",
+        "marks": 0.75,
+        "keywords": [
+          "invasion",
+          "risk",
+          "low-grade",
+          "papillary",
+          "progression",
+          "high-grade"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r10",
+        "label": "Part (b) — 2 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r11",
+        "label": "Four risk factors : Male gender, tobacco smoking, occupational carcinogens (aromatic amines / azo dyes), prior cyclophosphamide or radiation",
+        "marks": 0.25,
+        "keywords": [
+          "four",
+          "risk",
+          "factors",
+          "male",
+          "gender",
+          "tobacco"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_4_r12",
+        "label": "Schistosoma haematobium association : Associated with squamous cell carcinoma (SqCC) of the bladder (endemic in Middle East e.g., Egypt, via",
+        "marks": 1,
+        "keywords": [
+          "schistosoma",
+          "haematobium",
+          "association",
+          "associated",
+          "squamous",
+          "cell"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urs_pat_l8_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "URS",
+    "discipline": "PAT",
+    "semester": 2,
+    "lectureId": "lec-urs-lec-8-neoplasms-of-the-kidneys-urinary-tract",
+    "lectureTitle": "LEC 8: Neoplasms of the Kidneys & Urinary Tract",
+    "title": "A 70-year-old male smoker undergoes transurethral resection of a urinary bladder mass",
+    "sourceTag": "UiTM URS · PAT LEC 8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 70-year-old male smoker undergoes transurethral resection of a urinary bladder mass.\n(a) Describe the gross and microscopic features of invasive urothelial carcinoma. (3 M)\n(b) State (i) the key early warning symptom (and how it differs from UTI/stones), (ii) FOUR common metastatic sites, and (iii) the key histological finding that usually mandates radical cystectomy. (3 M)",
+    "totalMarks": 7.25,
+    "modelAnswer": "Part (a) — 3 Marks:\nGross features (1.5 M; 0.5 M each, any three): Large tumour, fungating, friable, exophytic mass, muscle invasion, haemorrhage, necrosis.\nMicroscopic features (1.5 M; 0.5 M each, any three): Papillary arrangement of tumour cells, muscularis propria invasion, nuclear pleomorphism, coarse chromatin, prominent nucleoli, mitoses, necrosis.\nPart (b) — 3 Marks:\n1. Key early warning symptom (1 M): Painless haematuria (visible or microscopic, often intermittent and the sole early symptom) (0.5 M); absence of pain differentiates it from UTI or renal stones (0.5 M).\n2. Four common metastatic sites (0.25 M each × 4 = 1 M): Regional lymph nodes (0.25 M), liver (0.25 M), lung (0.25 M), bone (0.25 M).\n3. Determinant for radical cystectomy (1 M): Positive involvement / invasion of the muscularis propria (detrusor muscle) (1 M).",
+    "rubric": [
+      {
+        "id": "urs_pat_l8_seq_5_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_5_r2",
+        "label": "Gross features : Large tumour, fungating, friable, exophytic mass, muscle invasion, haemorrhage, necrosis.",
+        "marks": 1.5,
+        "keywords": [
+          "gross",
+          "features",
+          "large",
+          "tumour",
+          "fungating",
+          "friable"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_5_r3",
+        "label": "Microscopic features : Papillary arrangement of tumour cells, muscularis propria invasion, nuclear pleomorphism, coarse chromatin, prominent",
+        "marks": 1.5,
+        "keywords": [
+          "microscopic",
+          "features",
+          "papillary",
+          "arrangement",
+          "tumour",
+          "cells"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_5_r4",
+        "label": "Part (b) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_5_r5",
+        "label": "1. Key early warning symptom : Painless haematuria (visible or microscopic, often intermittent and the sole early symptom) ; absence of pain",
+        "marks": 1,
+        "keywords": [
+          "early",
+          "warning",
+          "symptom",
+          "painless",
+          "haematuria",
+          "absence"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_5_r6",
+        "label": "2. Four common metastatic sites : Regional lymph nodes , liver , lung , bone",
+        "marks": 0.25,
+        "keywords": [
+          "four",
+          "common",
+          "metastatic",
+          "sites",
+          "regional",
+          "lymph"
+        ]
+      },
+      {
+        "id": "urs_pat_l8_seq_5_r7",
+        "label": "3. Determinant for radical cystectomy : Positive involvement / invasion of the muscularis propria (detrusor muscle)",
+        "marks": 1,
+        "keywords": [
+          "determinant",
+          "radical",
+          "cystectomy",
+          "positive",
+          "involvement",
+          "invasion"
         ]
       }
     ]
