@@ -1,8 +1,8 @@
 import type { StudyCard } from '../../types/medchamp';
 
-// Built-in GIT seed bank imported from 10 UiTM MBBS Google Docs
-// (ANA/Histology LEC 1–6, PHY LEC 1–6, PHM LEC 1–6, PH LEC 1–3).
-// Total: 250 curated questions (MTF A–E, SBAQ A–D evenly balanced, SEQ/PBQ mark-by-mark rubrics).
+// Built-in GIT seed bank imported from 20 UiTM MBBS Google Docs
+// (ANA/Histo/Embryo LEC 1–11, PHY LEC 1–6, PHM LEC 1–6, PH LEC 1–3, MMP LEC 1–7, BMM LEC 1–12).
+// Total: 500 curated questions (100 MTF A–E, 300 SBAQ A–D evenly balanced, 100 SEQ/PBQ mark-by-mark rubrics).
 const GIT_SEEDS: StudyCard[] = [
   {
     "id": "git_ana_l1_2_mtf_1",
@@ -13390,6 +13390,14795 @@ const GIT_SEEDS: StudyCard[] = [
         "marks": 6,
         "keywords": [
           "(lec 3 — prevention "
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Peritoneum, Omenta & Peritoneal Recesses",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the peritoneum, omenta, and peritoneal cavity:",
+    "statements": [
+      {
+        "id": "git_ana_l7_8_mtf_1_a",
+        "label": "A",
+        "text": "In females, the peritoneal cavity communicates with the exterior via the uterine tubes, uterus, and vagina.",
+        "isTrue": true,
+        "rationale": "The peritoneal cavity is completely closed in males, whereas in females it communicates externally through the uterine tubes, uterus, and vagina."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_1_b",
+        "label": "B",
+        "text": "Intraperitoneal organs such as the stomach and spleen lie physically inside the peritoneal cavity.",
+        "isTrue": false,
+        "trapWord": "physically inside",
+        "rationale": "No organs lie inside the peritoneal cavity (\"intraperitoneal ≠ inside peritoneal cavity\"); intraperitoneal organs are almost completely invested by visceral peritoneum."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_1_c",
+        "label": "C",
+        "text": "The anterior boundary of the epiploic foramen (foramen of Winslow) is formed by the free border of the lesser omentum containing the portal triad.",
+        "isTrue": true,
+        "rationale": "The hepatoduodenal ligament (free border of lesser omentum) forms the anterior boundary of the epiploic foramen and transmits the portal vein, hepatic artery, and common bile duct (posterior = IVC, superior = caudate lobe, inferior = 1st part of duodenum)."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_1_d",
+        "label": "D",
+        "text": "The right paracolic gutter allows free spread of fluid or infection between the pelvis and the subphrenic spaces.",
+        "isTrue": true,
+        "rationale": "The right paracolic gutter is wider and clinically allows spread of pus (e.g., from appendicitis) up to the subphrenic space, whereas upward spread in the left gutter is restricted by the phrenicocolic ligament."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_1_e",
+        "label": "E",
+        "text": "The splenorenal (lienorenal) ligament contains the splenic vessels and the tail of the pancreas.",
+        "isTrue": true,
+        "rationale": "The lienorenal ligament connects the spleen to the left kidney and houses the splenic vessels and tail of the pancreas."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Gross Anatomy of Liver, Biliary Tree & Pancreas",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the gross anatomy of the liver, gallbladder, biliary tract, and pancreas:",
+    "statements": [
+      {
+        "id": "git_ana_l7_8_mtf_2_a",
+        "label": "A",
+        "text": "Physiologically and surgically, both the caudate and quadrate lobes belong to the left liver.",
+        "isTrue": true,
+        "rationale": "The true physiological/surgical division runs from the gallbladder fossa to the IVC fossa, placing both the caudate and quadrate lobes in the left surgical liver."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_2_b",
+        "label": "B",
+        "text": "The bare area of the liver is devoid of peritoneum and lies in direct contact with the diaphragm, bounded on the left by the inferior vena cava.",
+        "isTrue": true,
+        "rationale": "The liver is intraperitoneal except for its bare area (bounded anteriorly/posteriorly by coronary ligaments and on the left by the IVC)."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_2_c",
+        "label": "C",
+        "text": "The cystic artery typically arises directly from the left hepatic artery.",
+        "isTrue": false,
+        "trapWord": "left hepatic artery",
+        "rationale": "The cystic artery arises from the RIGHT hepatic artery (coeliac trunk → common hepatic → hepatic artery proper → right hepatic → cystic artery)."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_2_d",
+        "label": "D",
+        "text": "The uncinate process of the head of the pancreas passes posterior to the superior mesenteric artery and vein.",
+        "isTrue": true,
+        "rationale": "The uncinate process projects from the lower left part of the pancreatic head behind the SMA and SMV."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_2_e",
+        "label": "E",
+        "text": "The portal vein is formed posterior to the neck of the pancreas by the union of the splenic vein and the superior mesenteric vein.",
+        "isTrue": true,
+        "rationale": "Posterior to the constricted pancreatic neck, the splenic vein joins the SMV to form the portal vein."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Porto-Systemic Anastomoses",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the five major sites of porto-systemic venous anastomosis:",
+    "statements": [
+      {
+        "id": "git_ana_l7_8_mtf_3_a",
+        "label": "A",
+        "text": "At the lower one-third of the oesophagus, oesophageal tributaries of the left gastric vein anastomose with oesophageal tributaries of the azygos vein.",
+        "isTrue": true,
+        "rationale": "Left gastric vein (portal) ↔ azygos vein (systemic) forms oesophageal varices in portal hypertension."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_3_b",
+        "label": "B",
+        "text": "Around the umbilicus, the paraumbilical veins traveling in the falciform ligament anastomose with superficial veins of the anterior abdominal wall, producing caput medusae in portal hypertension.",
+        "isTrue": true,
+        "rationale": "Paraumbilical veins (accompanying ligamentum teres in the falciform ligament) anastomose with superficial abdominal wall veins to form caput medusae."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_3_c",
+        "label": "C",
+        "text": "At the anal canal, the inferior rectal vein drains into the portal venous system while the superior rectal vein drains into the systemic IVC.",
+        "isTrue": false,
+        "trapWord": "inferior... portal",
+        "rationale": "/ \"superior... systemic\" (swapped). The SUPERIOR rectal vein drains into the portal system (via IMV), whereas the MIDDLE and INFERIOR rectal veins drain into the systemic IVC circulation."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_3_d",
+        "label": "D",
+        "text": "On the posterior abdominal wall, colic veins (portal) anastomose with renal and lumbar veins (systemic).",
+        "isTrue": true,
+        "rationale": "Retroperitoneal colic veins (portal) connect with lumbar and renal veins (systemic)."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_3_e",
+        "label": "E",
+        "text": "At the bare area of the liver, portal venous twigs anastomose with phrenic veins of the diaphragm.",
+        "isTrue": true,
+        "rationale": "Hepatic portal twigs at the bare area communicate with systemic diaphragmatic phrenic veins."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Histology of the Liver & Functional Lobules",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the microscopic anatomy of the liver:",
+    "statements": [
+      {
+        "id": "git_ana_l7_8_mtf_4_a",
+        "label": "A",
+        "text": "Hepatic sinusoids are lined by discontinuous fenestrated endothelial cells, allowing blood plasma to directly bathe hepatocyte microvilli in the perisinusoidal space of Disse.",
+        "isTrue": true,
+        "rationale": "Discontinuous fenestrated sinusoidal endothelium lets mixed arterial/portal plasma enter the space of Disse for direct hepatocyte exchange."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_4_b",
+        "label": "B",
+        "text": "Hepatic stellate cells (Ito cells) reside in the space of Disse and store vitamin A and other fat-soluble vitamins.",
+        "isTrue": true,
+        "rationale": "Ito (hepatic stellate) cells are fat-storing cells in the perisinusoidal space of Disse storing vitamin A."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_4_c",
+        "label": "C",
+        "text": "Kupffer cells are resident sinusoidal macrophages that phagocytose aged erythrocytes and store iron.",
+        "isTrue": true,
+        "rationale": "Kupffer cells sit within the sinusoidal lining to clear aged RBCs and store iron."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_4_d",
+        "label": "D",
+        "text": "The portal lobule is triangular with central venules at its angles and emphasizes the endocrine function of the liver.",
+        "isTrue": false,
+        "trapWord": "endocrine",
+        "rationale": "The portal lobule (centered on a portal triad/bile ductule with central venules at the three corners) emphasizes the EXOCRINE (bile-secreting) function of the liver; it is the classic hepatic lobule that emphasizes endocrine function."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_4_e",
+        "label": "E",
+        "text": "In the hepatic acinus, Zone III hepatocytes near the central vein receive the most oxygen and nutrients and primarily perform oxidative metabolism.",
+        "isTrue": false,
+        "trapWord": "Zone III",
+        "rationale": "/ \"most oxygen\" / \"oxidative metabolism\". Periportal ZONE I hepatocytes nearest the hepatic arteriole get the most O₂/nutrients (oxidative metabolism); Zone III near the central vein gets the LEAST O₂/nutrients (glycolysis, lipid formation)."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Histology of Biliary Tree, Gallbladder & Pancreas",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the histology of the biliary tract, gallbladder, and pancreas:",
+    "statements": [
+      {
+        "id": "git_ana_l7_8_mtf_5_a",
+        "label": "A",
+        "text": "The gallbladder mucosa is lined by folded simple columnar epithelium with microvilli and stores 30–50 mL of bile.",
+        "isTrue": true,
+        "rationale": "Gallbladder mucosa has tall folded simple columnar epithelium with microvilli tunneling into lamina propria, plus submucosa, smooth muscle muscularis externa, and adventitia."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_5_b",
+        "label": "B",
+        "text": "The canal of Hering is lined by simple cuboidal cholangiocytes connecting bile canaliculi to bile ductules.",
+        "isTrue": true,
+        "rationale": "Bile flows: bile canaliculi → canal of Hering (simple cuboidal cholangiocytes) → bile ductule (simple cuboidal/columnar) → hepatic/cystic/CBD (simple columnar)."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_5_c",
+        "label": "C",
+        "text": "Centroacinar cells are pale-staining intercalated duct cells extending into the lumen of secretory acini and are unique to the pancreas.",
+        "isTrue": true,
+        "rationale": "Pale-staining centroacinar cells inside acinar lumens are a pathognomonic histological hallmark unique to the pancreas."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_5_d",
+        "label": "D",
+        "text": "Striated ducts are prominent and numerous within the exocrine pancreas, distinguishing it from the parotid gland.",
+        "isTrue": false,
+        "trapWord": "prominent and numerous",
+        "rationale": "The pancreas has NO striated ducts (intercalated → intralobular → interlobular → main pancreatic duct), which directly distinguishes it from the parotid gland."
+      },
+      {
+        "id": "git_ana_l7_8_mtf_5_e",
+        "label": "E",
+        "text": "Pancreatic islets of Langerhans stain paler than surrounding exocrine acini because islet cells contain fewer rough endoplasmic reticulum (rER).",
+        "isTrue": true,
+        "rationale": "Exocrine acinar cells are deeply basophilic due to abundant rER and apical zymogen granules, whereas endocrine islet cells have fewer rER and therefore stain paler."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which three structures are being compressed inside the f — Portal vein, hepatic artery, and common bi",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During emergency surgery for severe liver trauma, a surgeon performs the Pringle manoeuvre by inserting a finger into the epiploic foramen (foramen of Winslow) and compressing its anterior boundary to control hepatic haemorrhage.",
+    "question": "Which three structures are being compressed inside the free border of the lesser omentum?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Portal vein, hepatic artery, and common bile duct",
+        "rationale": "The hepatoduodenal ligament (free border of the lesser omentum) forms the anterior boundary of the epiploic foramen and encloses the portal triad."
+      },
+      {
+        "letter": "B",
+        "text": "Inferior vena cava, aorta, and thoracic duct",
+        "rationale": "The IVC forms the POSTERIOR boundary of the epiploic foramen, not the anterior free border."
+      },
+      {
+        "letter": "C",
+        "text": "Splenic artery, splenic vein, and tail of pancreas",
+        "rationale": "Contained within the splenorenal (lienorenal) ligament on the left border of the lesser sac."
+      },
+      {
+        "letter": "D",
+        "text": "Superior mesenteric artery, superior mesenteric vein, and uncinate process",
+        "rationale": "Located at the pancreatic head/root of mesentery, not in the hepatoduodenal ligament."
+      }
+    ],
+    "clinicalPearl": "Boundaries of the epiploic foramen (Winslow): Anterior = portal triad in hepatoduodenal ligament; Posterior = IVC; Superior = caudate lobe; Inferior = 1st part of duodenum."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Select the SINGLE best answer. — Right paracolic gutter",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old man presents with perforated acute appendicitis in the right iliac fossa. Three days later, he develops a high fever and right shoulder-tip pain; ultrasound reveals a right subphrenic abscess. Through which anatomical peritoneal pathway did infected fluid MOST directly track upward from the right iliac fossa to the subphrenic space?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Epiploic foramen",
+        "rationale": "Connects the greater sac to the lesser sac, not the RIF directly to the right subphrenic space."
+      },
+      {
+        "letter": "B",
+        "text": "Right paracolic gutter",
+        "rationale": "Wider longitudinal peritoneal recess lateral to the ascending colon that allows free movement of intraperitoneal fluid, blood, or pus between the pelvis/RIF and the subphrenic spaces."
+      },
+      {
+        "letter": "C",
+        "text": "Rectovesical pouch",
+        "rationale": "Dependent pelvic recess in males; does not conduct fluid directly to the diaphragm."
+      },
+      {
+        "letter": "D",
+        "text": "Left paracolic gutter",
+        "rationale": "Lies lateral to the descending colon and has its upward spread restricted by the phrenicocolic ligament."
+      }
+    ],
+    "clinicalPearl": "The right paracolic gutter is an open highway for pus from a ruptured appendix to reach the subphrenic space; the left gutter is blocked superiorly by the phrenicocolic ligament."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Select the SINGLE best answer. — Right hepatic artery",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old woman undergoes laparoscopic cholecystectomy for symptomatic gallstones. To avoid injuring the vascular supply to the gallbladder, the surgeon carefully clips the cystic artery within the hepatobiliary triangle before dividing the cystic duct. From which parent vessel does the cystic artery MOST commonly arise?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Splenic artery",
+        "rationale": "Supplies the spleen, pancreas, and gastric fundus/greater curvature."
+      },
+      {
+        "letter": "B",
+        "text": "Left hepatic artery",
+        "rationale": "Supplies the left lobe of the liver, not typically the gallbladder."
+      },
+      {
+        "letter": "C",
+        "text": "Right hepatic artery",
+        "rationale": "Arterial cascade to gallbladder: coeliac trunk → common hepatic artery → hepatic artery proper → right hepatic artery → cystic artery."
+      },
+      {
+        "letter": "D",
+        "text": "Gastroduodenal artery",
+        "rationale": "Supplies the right gastroepiploic and superior pancreaticoduodenal arteries."
+      }
+    ],
+    "clinicalPearl": "Coeliac trunk → common hepatic → hepatic artery proper → right hepatic artery → cystic artery; and the S-shaped cystic duct is kept patent by spiral valves of Heister."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which portal venous tributary traveling inside the falci — Paraumbilical vein",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with alcoholic cirrhosis and portal hypertension presents with prominent, dilated tortuous veins radiating outward around his umbilicus (\"caput medusae\").",
+    "question": "Which portal venous tributary traveling inside the falciform ligament alongside the ligamentum teres hepatis directly feeds these dilated superficial abdominal wall veins?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Left gastric vein",
+        "rationale": "Forms oesophageal varices at the lower 1/3 of the oesophagus with the azygos vein."
+      },
+      {
+        "letter": "B",
+        "text": "Superior rectal vein",
+        "rationale": "Forms internal haemorrhoids in the anal canal wall with middle/inferior rectal veins."
+      },
+      {
+        "letter": "C",
+        "text": "Inferior mesenteric vein",
+        "rationale": "Drains the hindgut into the splenic/portal vein, not directly into the falciform ligament."
+      },
+      {
+        "letter": "D",
+        "text": "Paraumbilical vein",
+        "rationale": "Travels within the falciform ligament accompanying the ligamentum teres (remnant of fetal left umbilical vein) and anastomoses with superficial anterior abdominal wall veins around the umbilicus, dilating into caput medusae in portal hypertension."
+      }
+    ],
+    "clinicalPearl": "Remember \"Gut, Butt, Caput\" for clinical porto-systemic varices: left gastric ↔ azygos (oesophagus), superior ↔ mid/inf rectal (anal canal), and paraumbilical ↔ superficial abdominal veins (caput medusae)."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which part of the pancreas is MOST frequently involved b — Head of the pancreas",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old heavy smoker presents with a 2-month history of progressive painless jaundice, dark urine, pale stools, and significant weight loss. Abdominal CT shows a mass compressing the distal common bile duct as it passes posteriorly behind a retroperitoneal gland sitting within the C-shaped concavity of the duodenum.",
+    "question": "Which part of the pancreas is MOST frequently involved by this malignancy?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Head of the pancreas",
+        "rationale": "Pancreatic cancer most frequently involves the head of the pancreas; because the common bile duct runs along its posterior surface, compression classically produces late painless obstructive jaundice with poor prognosis."
+      },
+      {
+        "letter": "B",
+        "text": "Body of the pancreas",
+        "rationale": "Crosses the midline anteriorly giving attachment to the transverse mesocolon; does not directly compress the distal CBD early."
+      },
+      {
+        "letter": "C",
+        "text": "Accessory duct of Santorini",
+        "rationale": "Drains the uncinate process and lower head into the minor duodenal papilla, not a pancreatic region."
+      },
+      {
+        "letter": "D",
+        "text": "Tail of the pancreas",
+        "rationale": "Lies inside the lienorenal ligament near the splenic hilum, far from the common bile duct."
+      }
+    ],
+    "clinicalPearl": "The CBD runs directly posterior to the pancreatic head — hence pancreatic head carcinoma classically presents with painless obstructive jaundice."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which major venous junction lies immediately posterior t — Splenic vein and superior mesenteric vein",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During an abdominal resection of the pancreas, a surgeon carefully dissects behind the constricted pancreatic neck to avoid catastrophic venous haemorrhage.",
+    "question": "Which major venous junction lies immediately posterior to the neck of the pancreas?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Right and left hepatic veins entering the inferior vena cava",
+        "rationale": "Occurs superiorly at the posterior aspect of the liver."
+      },
+      {
+        "letter": "B",
+        "text": "Splenic vein and superior mesenteric vein forming the portal vein",
+        "rationale": "The neck of the pancreas directly overlies the confluence of the splenic vein and SMV where the hepatic portal vein begins."
+      },
+      {
+        "letter": "C",
+        "text": "Left and right common iliac veins forming the inferior vena cava",
+        "rationale": "Occurs lower at the L5 vertebral level, inferior to the pancreas."
+      },
+      {
+        "letter": "D",
+        "text": "Left gastric vein and azygos vein forming the superior vena cava",
+        "rationale": "Anastomose at the lower oesophagus, not behind the pancreatic neck."
+      }
+    ],
+    "clinicalPearl": "Pancreas posterior landmarks: Head → CBD & IVC (uncinate process behind SMA/SMV); Neck → splenic vein + SMV forming the portal vein."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which anatomical line defines this surgical boundary bet — Gallbladder fossa to IVC fossa; both belon",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A hepatobiliary surgeon plans a left hepatectomy based on the true physiological (surgical) division of the liver rather than the surface falciform ligament landmark.",
+    "question": "Which anatomical line defines this surgical boundary between the right and left liver, and to which surgical lobe do the caudate and quadrate lobes belong?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Falciform ligament to ligamentum venosum; both belong to the right liver",
+        "rationale": "Defines the external ANATOMICAL lobes (placing caudate/quadrate on the anatomical right), not the surgical/physiological lobes."
+      },
+      {
+        "letter": "B",
+        "text": "Porta hepatis to bare area; caudate is right and quadrate is left",
+        "rationale": "Incorrect surgical plane."
+      },
+      {
+        "letter": "C",
+        "text": "Gallbladder fossa to IVC fossa; both belong to the left liver",
+        "rationale": "The true physiological division of the liver runs from the fossa of the gallbladder to the fossa of the IVC, placing both the caudate and quadrate lobes within the left surgical liver."
+      },
+      {
+        "letter": "D",
+        "text": "Right triangular ligament to umbilical notch; both belong to the right liver",
+        "rationale": "Incorrect plane."
+      }
+    ],
+    "clinicalPearl": "Anatomical liver split = falciform/teres/venosum; Surgical/physiological liver split = gallbladder fossa to IVC fossa (caudate + quadrate = LEFT surgical liver)."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which ligament is the student describing — Falciform ligament",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 60-year-old woman undergoes diagnostic paracentesis for tense ascites caused by decompensated liver cirrhosis. Her medical student asks which peritoneal ligament connects the anterior surface of the liver to the anterior abdominal wall and carries the obliterated remnant of the fetal left umbilical vein in its free margin.",
+    "question": "Which ligament is the student describing?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Coronary ligament",
+        "rationale": "Upper and lower peritoneal reflections from the liver to the diaphragm surrounding the bare area."
+      },
+      {
+        "letter": "B",
+        "text": "Phrenicocolic ligament",
+        "rationale": "Connects the left colic flexure to the diaphragm."
+      },
+      {
+        "letter": "C",
+        "text": "Hepatogastric ligament",
+        "rationale": "Part of the lesser omentum connecting the liver to the lesser curvature of the stomach."
+      },
+      {
+        "letter": "D",
+        "text": "Falciform ligament",
+        "rationale": "Connects the liver to the diaphragm and anterior abdominal wall, enclosing the ligamentum teres hepatis (remnant of fetal left umbilical vein) in its free inferior margin."
+      }
+    ],
+    "clinicalPearl": "Falciform ligament encloses ligamentum teres (obliterated left umbilical vein); lesser omentum invests ligamentum venosum (obliterated ductus venosus). ### Section B: Single Best Answer Questions (SBAQ / BAQ) — Part 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which anatomical space and cell type are MOST accurately — Space of Disse and hepatic stellate (Ito)",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "An electron micrograph of hepatic parenchyma highlights a narrow extracellular compartment situated between the discontinuous fenestrated endothelial lining of a hepatic sinusoid and the irregular microvilli projecting from adjacent hepatocytes. Within this space lies a lipid-rich cell that stores vitamin A and other fat-soluble vitamins.",
+    "question": "Which anatomical space and cell type are MOST accurately identified?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Space of Disse and hepatic stellate (Ito) cell",
+        "rationale": "The perisinusoidal space of Disse lies between fenestrated sinusoidal endothelium and hepatocyte microvilli, housing fat-storing hepatic stellate (Ito) cells that store vitamin A."
+      },
+      {
+        "letter": "B",
+        "text": "Central vein and binucleated hepatocyte",
+        "rationale": "Central vein collects sinusoidal blood at the lobule center."
+      },
+      {
+        "letter": "C",
+        "text": "Bile canaliculus and Kupffer cell",
+        "rationale": "Bile canaliculi lie between adjacent hepatocyte plasma membranes sealed by tight junctions; Kupffer cells sit inside the sinusoidal lumen lining, not storing vitamin A."
+      },
+      {
+        "letter": "D",
+        "text": "Canal of Hering and cholangiocyte",
+        "rationale": "Simple cuboidal biliary channel leading from bile canaliculi to bile ductules."
+      }
+    ],
+    "clinicalPearl": "Inside the sinusoidal lumen = Kupffer cells (macrophages clearing aged RBCs/storing iron); inside the perisinusoidal Space of Disse = Ito/stellate cells (storing vitamin A)."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which hepatic cell type is MOST likely demonstrated — Kupffer cell",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A histology slide of the liver stained with carbon particles highlights large phagocytic macrophages embedded along the walls of the hepatic sinusoids. These cells recognize and destroy senescent erythrocytes and store iron.",
+    "question": "Which hepatic cell type is MOST likely demonstrated?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepatic stellate (Ito) cell",
+        "rationale": "Perisinusoidal cell in the space of Disse storing vitamin A and fat-soluble vitamins."
+      },
+      {
+        "letter": "B",
+        "text": "Kupffer cell",
+        "rationale": "Resident liver macrophage located within the sinusoidal lining that phagocytoses aged erythrocytes and stores iron."
+      },
+      {
+        "letter": "C",
+        "text": "Centroacinar cell",
+        "rationale": "Pale ductal cell extending into the lumen of pancreatic exocrine acini."
+      },
+      {
+        "letter": "D",
+        "text": "Cholangiocyte",
+        "rationale": "Simple cuboidal/columnar epithelial cell lining the canal of Hering and bile ductules."
+      }
+    ],
+    "clinicalPearl": "Kupffer cells = sinusoidal macrophages (phagocytose aged RBCs & store iron)."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Select the SINGLE best answer. — Zone III",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old man suffers prolonged cardiogenic shock, leading to severe ischaemic necrosis of hepatocytes located closest to the central veins of the liver while periportal hepatocytes remain relatively spared. Using the hepatic acinus functional model, which zone is MOST vulnerable to ischaemic hypoxia?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Zone II",
+        "rationale": "Intermediate zone with moderate oxygen and metabolic rates between Zone I and Zone III."
+      },
+      {
+        "letter": "B",
+        "text": "Portal triad",
+        "rationale": "Contains the incoming portal venule, hepatic arteriole, and bile ductule at the periphery."
+      },
+      {
+        "letter": "C",
+        "text": "Zone III",
+        "rationale": "Hepatocytes in Zone III lie nearest the central vein and receive the LEAST oxygen and nutrients along the sinusoidal gradient (normally performing glycolysis and lipid formation), making them most susceptible to hypoxia/ischaemia."
+      },
+      {
+        "letter": "D",
+        "text": "Zone I",
+        "rationale": "Periportal hepatocytes nearest the hepatic arteriole receive the MOST oxygen and nutrients and perform oxidative metabolism."
+      }
+    ],
+    "clinicalPearl": "Hepatic acinus O₂ gradient: Zone I (periportal) = richest O₂ (oxidative metabolism); Zone III (pericentral) = poorest O₂ (glycolysis/lipid formation, first to suffer ischaemia)."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which structure is this transitional channel — Canal of Hering",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A pathology student traces the intrahepatic pathway of bile from its secretion between adjacent hepatocytes toward the portal triad. Immediately after leaving the minute bile canaliculi formed by hepatocyte plasma membranes, bile enters a short channel lined by simple cuboidal cholangiocytes before reaching the bile ductule.",
+    "question": "Which structure is this transitional channel?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cystic duct",
+        "rationale": "Extrahepatic S-shaped duct connecting the gallbladder neck to the common hepatic duct."
+      },
+      {
+        "letter": "B",
+        "text": "Space of Disse",
+        "rationale": "Perisinusoidal plasma space facing the sinusoidal pole of hepatocytes, separated from bile canaliculi by tight junctions."
+      },
+      {
+        "letter": "C",
+        "text": "Ampulla of Vater",
+        "rationale": "Extrahepatic hepatopancreatic ampulla in the 2nd part of the duodenum."
+      },
+      {
+        "letter": "D",
+        "text": "Canal of Hering",
+        "rationale": "Lined by simple cuboidal cholangiocytes connecting hepatocyte bile canaliculi to portal bile ductules (bile canaliculi → canal of Hering → bile ductule → R/L hepatic ducts → CHD + cystic duct → CBD → duodenum)."
+      }
+    ],
+    "clinicalPearl": "Bile canaliculi (hepatocyte membranes) → Canal of Hering (simple cuboidal cholangiocytes) → bile ductule → hepatic/cystic/CBD (simple columnar)."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Which pair of histological features is MOST diagnostic o — Presence of centroacinar cells and absence",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A histology student is asked to differentiate an H&E slide of the exocrine pancreas from an H&E slide of the parotid salivary gland, as both contain purely serous secretory acini. Upon careful high-power inspection, the student identifies two decisive microscopic features that confirm the slide is pancreas.",
+    "question": "Which pair of histological features is MOST diagnostic of the pancreas?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Presence of centroacinar cells and absence of striated ducts",
+        "rationale": "Pale-staining centroacinar cells (intercalated duct cells projecting into acinar lumens) are UNIQUE to the pancreas, and the pancreas has NO striated ducts (plus pale-staining islets of Langerhans), clearly separating it from the parotid gland."
+      },
+      {
+        "letter": "B",
+        "text": "Presence of striated ducts and abundant adipose cell spaces",
+        "rationale": "Classic diagnostic features of the PAROTID salivary gland."
+      },
+      {
+        "letter": "C",
+        "text": "Presence of mucous tubules with serous demilunes and striated ducts",
+        "rationale": "Classic features of the submandibular/sublingual salivary glands."
+      },
+      {
+        "letter": "D",
+        "text": "Presence of binucleated hepatocytes and portal triads",
+        "rationale": "Classic features of liver parenchyma."
+      }
+    ],
+    "clinicalPearl": "Pancreas vs. Parotid spot-test trick: Pancreas has centroacinar cells + islets of Langerhans + NO striated ducts; Parotid has prominent striated ducts + fat spaces + NO islets/centroacinar cells."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "What is the MOST accurate cellular reason why these endo — Islet cells contain fewer rough endoplasmi",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "While inspecting an H&E section of the pancreas under medium power, a student notices scattered pale-staining rounded clusters of smaller epithelial cells embedded within a rich capillary network, standing out starkly against the deeply purple-stained surrounding exocrine acini.",
+    "question": "What is the MOST accurate cellular reason why these endocrine pancreatic islets stain paler than the exocrine acini?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Islet cells lack nuclei and cytoplasmic organelles",
+        "rationale": "False — islet cells are nucleated hormone-secreting endocrine cells."
+      },
+      {
+        "letter": "B",
+        "text": "Islet cells contain fewer rough endoplasmic reticulum (rER)",
+        "rationale": "Pancreatic islets of Langerhans (alpha, beta, delta, PP cells) stain paler on H&E because they possess far less basophilic rER than surrounding zymogen-producing exocrine acinar cells."
+      },
+      {
+        "letter": "C",
+        "text": "Islet cells are lined by keratinized squamous epithelium",
+        "rationale": "Absent in the pancreas."
+      },
+      {
+        "letter": "D",
+        "text": "Islet cells are completely filled with lipid droplets",
+        "rationale": "Characteristic of adipocytes/Ito cells, not pancreatic islets."
+      }
+    ],
+    "clinicalPearl": "Islets of Langerhans appear as pale vascular islands among dark-purple exocrine acini because islet cells have fewer basophilic rER."
+  },
+  {
+    "id": "git_ana_l7_8_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "What is the normal bile storage capacity and epithelial  — 30–50 mL; simple columnar epithelium",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A cholecystectomy specimen is sectioned and stained with H&E. Microscopy reveals a pear-shaped organ wall lined by tall, deeply folded simple columnar epithelium with apical microvilli tunneling into the underlying lamina propria, surrounded by submucosa, smooth muscle layers, and adventitia.",
+    "question": "What is the normal bile storage capacity and epithelial type of this organ?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5–10 mL; pseudostratified ciliated epithelium",
+        "rationale": "Lines the respiratory tract."
+      },
+      {
+        "letter": "B",
+        "text": "150–200 mL; transitional epithelium",
+        "rationale": "Transitional epithelium (urothelium) lines the urinary tract, not the gallbladder."
+      },
+      {
+        "letter": "C",
+        "text": "30–50 mL; simple columnar epithelium",
+        "rationale": "The gallbladder is a hollow pear-shaped sac storing 30–50 mL of bile, lined by folded tall simple columnar epithelium with microvilli."
+      },
+      {
+        "letter": "D",
+        "text": "30–50 mL; stratified squamous epithelium",
+        "rationale": "Stratified squamous epithelium lines protective tracts (oesophagus, anal canal), not the gallbladder."
+      }
+    ],
+    "clinicalPearl": "Gallbladder = 30–50 mL capacity, folded simple columnar epithelium with microvilli, drained by S-shaped cystic duct with spiral valves of Heister. ---"
+  },
+  {
+    "id": "git_ana_l7_8_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Peritoneal Cavity, Epiploic Foramen & Paracolic Gutters",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) State the four (4) anatomical boundaries of the epiploic foramen (foramen of Winslow), including the three structures within its anterior boundary. (3 M)\n- (b) Compare the clinical significance of the right paracolic gutter versus the left paracolic gutter, and state the contents of the gastrosplenic and splenorenal (lienorenal) ligaments. (3 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 3 Marks:\nAnterior boundary (1.5 M): Free border of the lesser omentum / hepatoduodenal ligament (0.5 M) containing the portal vein, hepatic artery, and common bile duct (1 M for all three; 0.5 M for two).\nPosterior boundary (0.5 M): Inferior vena cava (IVC) (0.5 M).\nSuperior boundary (0.5 M): Caudate lobe of the liver (0.5 M).\nInferior boundary (0.5 M): First part of the duodenum (0.5 M).\nPart (b) — 3 Marks:\nRight vs. left paracolic gutter (1.5 M): Right paracolic gutter (lateral to ascending colon) is wider and allows free spread of fluid/pus/blood between the pelvis and subphrenic spaces (e.g., appendicitis) (0.75 M); left paracolic gutter (lateral to descending colon) restricts upward spread due to the phrenicocolic ligament (0.75 M).\nLigament contents (1.5 M): Gastrosplenic ligament connects stomach to spleen and contains short gastric vessels (0.75 M); splenorenal (lienorenal) ligament connects spleen to left kidney and contains splenic vessels and tail of the pancreas (0.75 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l7_8_seq_1_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r2",
+        "label": "Anterior boundary : Free border of the lesser omentum / hepatoduodenal ligament containing the portal vein, hepatic artery, and common bile ",
+        "marks": 1.5,
+        "keywords": [
+          "anterior",
+          "boundary",
+          "free",
+          "border",
+          "lesser",
+          "omentum"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r3",
+        "label": "Posterior boundary : Inferior vena cava (IVC)",
+        "marks": 0.5,
+        "keywords": [
+          "posterior",
+          "boundary",
+          "inferior",
+          "vena",
+          "cava"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r4",
+        "label": "Superior boundary : Caudate lobe of the liver",
+        "marks": 0.5,
+        "keywords": [
+          "superior",
+          "boundary",
+          "caudate",
+          "lobe",
+          "liver"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r5",
+        "label": "Inferior boundary : First part of the duodenum",
+        "marks": 0.5,
+        "keywords": [
+          "inferior",
+          "boundary",
+          "first",
+          "part",
+          "duodenum"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r6",
+        "label": "Part (b) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r7",
+        "label": "Right vs. left paracolic gutter : Right paracolic gutter (lateral to ascending colon) is wider and allows free spread of fluid/pus/blood bet",
+        "marks": 1.5,
+        "keywords": [
+          "right",
+          "left",
+          "paracolic",
+          "gutter",
+          "wider",
+          "allows"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_1_r8",
+        "label": "Ligament contents : Gastrosplenic ligament connects stomach to spleen and contains short gastric vessels ; splenorenal (lienorenal) ligament",
+        "marks": 1.5,
+        "keywords": [
+          "ligament",
+          "contents",
+          "gastrosplenic",
+          "connects",
+          "stomach",
+          "spleen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Gross Anatomy of Liver, Biliary Tree & Pancreas",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Contrast the anatomical versus surgical (physiological) division of the liver, and list the five (5) contents of the porta hepatis. (3 M)\n- (b) State the four (4) parts of the pancreas with one (1) key posterior or peritoneal relation for each, and name its two (2) ducts with their duodenal openings. (3 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 3 Marks:\nAnatomical vs. surgical lobes (1.5 M): Anatomical right and left lobes are separated by falciform ligament, ligamentum teres, and ligamentum venosum (0.5 M). True surgical/physiological division runs from gallbladder fossa to IVC fossa (0.5 M), placing both caudate and quadrate lobes in the left liver (0.5 M).\nContents of porta hepatis (1.5 M; 0.3 M each — award 1.5 M for all 5, 1 M for 3–4, 0.5 M for 2): Portal vein (& 2 branches), hepatic artery (& 2 branches), right & left hepatic ducts (uniting to form CHD), autonomic nerves, and lymphatic vessels.\nPart (b) — 3 Marks:\nFour parts & relations (2 M; 0.5 M each): Head (in duodenal concavity; uncinate process behind SMA/SMV; CBD & IVC posteriorly); Neck (posteriorly: splenic vein + SMV forming portal vein); Body (anteriorly gives attachment to transverse mesocolon); Tail (lies inside lienorenal ligament with splenic vessels).\nTwo pancreatic ducts (1 M; 0.5 M each): Main pancreatic duct (of Wirsung) unites with CBD → ampulla of Vater → major duodenal papilla (0.5 M); Accessory pancreatic duct (of Santorini) drains uncinate process & lower head → minor duodenal papilla (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l7_8_seq_2_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_2_r2",
+        "label": "Anatomical vs. surgical lobes : Anatomical right and left lobes are separated by falciform ligament, ligamentum teres, and ligamentum venosu",
+        "marks": 1.5,
+        "keywords": [
+          "anatomical",
+          "surgical",
+          "lobes",
+          "right",
+          "left",
+          "separated"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_2_r3",
+        "label": "Contents of porta hepatis : Portal vein (& 2 branches), hepatic artery (& 2 branches), right & left hepatic ducts (uniting to form CHD), aut",
+        "marks": 1.5,
+        "keywords": [
+          "contents",
+          "porta",
+          "hepatis",
+          "portal",
+          "vein",
+          "hepatic"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_2_r4",
+        "label": "Part (b) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_2_r5",
+        "label": "Four parts & relations : Head (in duodenal concavity; uncinate process behind SMA/SMV; CBD & IVC posteriorly); Neck (posteriorly: splenic ve",
+        "marks": 2,
+        "keywords": [
+          "four",
+          "parts",
+          "relations",
+          "head",
+          "neck",
+          "body"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_2_r6",
+        "label": "Two pancreatic ducts : Main pancreatic duct (of Wirsung) unites with CBD → ampulla of Vater → major duodenal papilla ; Accessory pancreatic ",
+        "marks": 1,
+        "keywords": [
+          "pancreatic",
+          "ducts",
+          "main",
+          "duct",
+          "unites",
+          "ampulla"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Five Sites of Porto-Systemic Anastomosis",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 56-year-old man with chronic liver cirrhosis develops portal hypertension.\n- (a) List all five (5) anatomical sites of porto-systemic venous anastomosis, specifying the exact portal vein tributary and systemic vein tributary at each site. (5 M)\n- (b) Name two (2) visible or endoscopic clinical signs of portal hypertension resulting from these anastomoses. (1 M)",
+    "totalMarks": 6.5,
+    "modelAnswer": "Part (a) — 5 Marks (1 M per site: 0.5 M site + 0.5 M exact portal & systemic veins):\n1. Lower 1/3 of oesophagus (1 M): Oesophageal tributaries of left gastric vein (portal) ↔ oesophageal tributaries of azygos vein (systemic).\n2. Anal canal (1 M): Superior rectal vein (portal, via IMV) ↔ middle and inferior rectal veins (systemic, via internal iliac/pudendal).\n3. Around the umbilicus (1 M): Paraumbilical veins (portal, in falciform ligament with ligamentum teres) ↔ superficial veins of anterior abdominal wall (systemic).\n4. Posterior abdominal wall (1 M): Colic veins (portal) ↔ renal and lumbar veins (systemic).\n5. Bare area of the liver (1 M): Twigs of hepatic portal veins (portal) ↔ phrenic veins of diaphragm (systemic).\nPart (b) — 1 Mark (0.5 M each; accept any two): Oesophageal varices, internal haemorrhoids, or caput medusae (\"Gut, Butt, Caput\").",
+    "rubric": [
+      {
+        "id": "git_ana_l7_8_seq_3_r1",
+        "label": "Part (a) — 5 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_3_r2",
+        "label": "1. Lower 1/3 of oesophagus : Oesophageal tributaries of left gastric vein (portal) ↔ oesophageal tributaries of azygos vein (systemic).",
+        "marks": 1,
+        "keywords": [
+          "lower",
+          "oesophagus",
+          "oesophageal",
+          "tributaries",
+          "left",
+          "gastric"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_3_r3",
+        "label": "2. Anal canal : Superior rectal vein (portal, via IMV) ↔ middle and inferior rectal veins (systemic, via internal iliac/pudendal).",
+        "marks": 1,
+        "keywords": [
+          "anal",
+          "canal",
+          "superior",
+          "rectal",
+          "vein",
+          "middle"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_3_r4",
+        "label": "3. Around the umbilicus : Paraumbilical veins (portal, in falciform ligament with ligamentum teres) ↔ superficial veins of anterior abdomina",
+        "marks": 1,
+        "keywords": [
+          "around",
+          "umbilicus",
+          "paraumbilical",
+          "veins",
+          "superficial",
+          "anterior"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_3_r5",
+        "label": "4. Posterior abdominal wall : Colic veins (portal) ↔ renal and lumbar veins (systemic).",
+        "marks": 1,
+        "keywords": [
+          "posterior",
+          "abdominal",
+          "wall",
+          "colic",
+          "veins",
+          "renal"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_3_r6",
+        "label": "5. Bare area of the liver : Twigs of hepatic portal veins (portal) ↔ phrenic veins of diaphragm (systemic).",
+        "marks": 1,
+        "keywords": [
+          "bare",
+          "area",
+          "liver",
+          "twigs",
+          "hepatic",
+          "portal"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_3_r7",
+        "label": "Part (b) — 1 Mark : Oesophageal varices, internal haemorrhoids, or caput medusae (\"Gut, Butt, Caput\").",
+        "marks": 0.5,
+        "keywords": [
+          "part",
+          "oesophageal",
+          "varices",
+          "internal",
+          "haemorrhoids",
+          "caput"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Liver Histology — Sinusoids, Specialized Cells & Lobule Models",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Describe the histological structure of hepatic sinusoids and the space of Disse, and state the exact location and primary function of Kupffer cells and hepatic stellate (Ito) cells. (3 M)\n- (b) Contrast the classic hepatic lobule, portal lobule, and hepatic acinus (including Zones I and III metabolic/oxygen differences). (3 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 3 Marks:\nSinusoids & Space of Disse (1 M): Sinusoids mix portal venous and hepatic arterial blood and are lined by discontinuous fenestrated endothelial cells (0.5 M), allowing plasma to enter the narrow perisinusoidal space of Disse and directly bathe hepatocyte microvilli (0.5 M).\nKupffer cells (1 M): Resident macrophages within the sinusoidal lining (0.5 M) that recognize/phagocytose aged erythrocytes and store iron (0.5 M).\nHepatic stellate (Ito) cells (1 M): Located in the perisinusoidal space of Disse (0.5 M); store vitamin A and other fat-soluble vitamins (0.5 M).\nPart (b) — 3 Marks (1 M per lobule concept):\nClassic hepatic lobule (1 M): Hepatocyte plates radiating around a central vein with 3–6 peripheral portal triads (blood flows portal → central); emphasizes endocrine function.\nPortal lobule (1 M): Roughly triangular with central venules at its angles and a portal triad/bile ductule at the center (bile flows opposite to blood); emphasizes exocrine function.\nHepatic acinus (1 M): Diamond/oval unit emphasizing O₂/nutrient gradient from hepatic arteriole to central vein — Zone I (periportal, most O₂/nutrients → oxidative metabolism) vs. Zone III (near central vein, least O₂/nutrients → glycolysis, lipid formation; Zone II intermediate).",
+    "rubric": [
+      {
+        "id": "git_ana_l7_8_seq_4_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r2",
+        "label": "Sinusoids & Space of Disse : Sinusoids mix portal venous and hepatic arterial blood and are lined by discontinuous fenestrated endothelial c",
+        "marks": 1,
+        "keywords": [
+          "sinusoids",
+          "space",
+          "disse",
+          "portal",
+          "venous",
+          "hepatic"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r3",
+        "label": "Kupffer cells : Resident macrophages within the sinusoidal lining that recognize/phagocytose aged erythrocytes and store iron",
+        "marks": 1,
+        "keywords": [
+          "kupffer",
+          "cells",
+          "resident",
+          "macrophages",
+          "within",
+          "sinusoidal"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r4",
+        "label": "Hepatic stellate (Ito) cells : Located in the perisinusoidal space of Disse ; store vitamin A and other fat-soluble vitamins",
+        "marks": 1,
+        "keywords": [
+          "hepatic",
+          "stellate",
+          "cells",
+          "located",
+          "perisinusoidal",
+          "space"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r5",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r6",
+        "label": "Classic hepatic lobule : Hepatocyte plates radiating around a central vein with 3–6 peripheral portal triads (blood flows portal → central);",
+        "marks": 1,
+        "keywords": [
+          "classic",
+          "hepatic",
+          "lobule",
+          "hepatocyte",
+          "plates",
+          "radiating"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r7",
+        "label": "Portal lobule : Roughly triangular with central venules at its angles and a portal triad/bile ductule at the center (bile flows opposite to ",
+        "marks": 1,
+        "keywords": [
+          "portal",
+          "lobule",
+          "roughly",
+          "triangular",
+          "central",
+          "venules"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_4_r8",
+        "label": "Hepatic acinus : Diamond/oval unit emphasizing O₂/nutrient gradient from hepatic arteriole to central vein — Zone I (periportal, most O₂/nut",
+        "marks": 1,
+        "keywords": [
+          "hepatic",
+          "acinus",
+          "diamond",
+          "oval",
+          "unit",
+          "emphasizing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l7_8_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-8-peritoneum-hepatobiliary-system-pancreas",
+    "lectureTitle": "LEC 7–8: Peritoneum, Hepatobiliary System & Pancreas",
+    "title": "Microscopic Anatomy of the Pancreas & Biliary Tract",
+    "sourceTag": "UiTM GIT · ANA/HISTO LEC 7–8",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Trace the epithelial lining along the biliary tree from bile canaliculi to the common bile duct, and briefly describe the wall layers of the gallbladder. (3 M)\n- (b) Differentiate the exocrine and endocrine portions of the pancreas histologically, and list three (3) microscopic features distinguishing the pancreas from the parotid salivary gland. (3 M)",
+    "totalMarks": 9.5,
+    "modelAnswer": "Part (a) — 3 Marks:\nBiliary tree lining (2 M): Bile canaliculi (minute channels between adjacent hepatocyte membranes sealed by tight junctions/desmosomes) (0.5 M) → Canal of Hering (simple cuboidal cholangiocytes) (0.5 M) → Bile ductule (simple cuboidal/columnar cholangiocytes) (0.5 M) → Hepatic, cystic & common bile ducts (simple columnar epithelium) (0.5 M).\nGallbladder wall (1 M): Folded simple columnar epithelium with microvilli + lamina propria (0.5 M), submucosa, smooth muscle muscularis externa, and adventitia (stores 30–50 mL bile) (0.5 M).\nPart (b) — 3 Marks:\nExocrine vs. endocrine pancreas (1.5 M): Exocrine = deeply basophilic serous secretory acini (abundant rER + apical zymogen granules) drained by ducts to duodenum (0.75 M); Endocrine = islets of Langerhans (alpha, beta, delta, PP cells in vascular stroma) that stain paler due to fewer rER (0.75 M).\nThree features distinguishing pancreas from parotid (1.5 M; 0.5 M each):\nPresence of pale centroacinar cells inside acinar lumens (unique to pancreas) (0.5 M).\nAbsence of striated ducts in pancreas (intercalated → intralobular → interlobular → main duct) (0.5 M).\nPresence of pale islets of Langerhans (and absence of typical parotid adipose cell spaces) (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l7_8_seq_5_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r2",
+        "label": "Biliary tree lining : Bile canaliculi (minute channels between adjacent hepatocyte membranes sealed by tight junctions/desmosomes) → Canal o",
+        "marks": 2,
+        "keywords": [
+          "biliary",
+          "tree",
+          "lining",
+          "bile",
+          "canaliculi",
+          "canal"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r3",
+        "label": "Gallbladder wall : Folded simple columnar epithelium with microvilli + lamina propria , submucosa, smooth muscle muscularis externa, and adv",
+        "marks": 1,
+        "keywords": [
+          "gallbladder",
+          "wall",
+          "folded",
+          "simple",
+          "columnar",
+          "epithelium"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r4",
+        "label": "Part (b) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r5",
+        "label": "Exocrine vs. endocrine pancreas : Exocrine = deeply basophilic serous secretory acini (abundant rER + apical zymogen granules) drained by du",
+        "marks": 1.5,
+        "keywords": [
+          "exocrine",
+          "endocrine",
+          "pancreas",
+          "deeply",
+          "basophilic",
+          "serous"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r6",
+        "label": "Three features distinguishing pancreas from parotid :",
+        "marks": 1.5,
+        "keywords": [
+          "three",
+          "features",
+          "distinguishing",
+          "pancreas",
+          "parotid"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r7",
+        "label": "Presence of pale centroacinar cells inside acinar lumens (unique to pancreas)",
+        "marks": 0.5,
+        "keywords": [
+          "presence",
+          "pale",
+          "centroacinar",
+          "cells",
+          "inside",
+          "acinar"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r8",
+        "label": "Absence of striated ducts in pancreas (intercalated → intralobular → interlobular → main duct)",
+        "marks": 0.5,
+        "keywords": [
+          "absence",
+          "striated",
+          "ducts",
+          "pancreas"
+        ]
+      },
+      {
+        "id": "git_ana_l7_8_seq_5_r9",
+        "label": "Presence of pale islets of Langerhans (and absence of typical parotid adipose cell spaces)",
+        "marks": 0.5,
+        "keywords": [
+          "presence",
+          "pale",
+          "islets",
+          "langerhans"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Abdominal Wall Layers, Fascia & Rectus Sheath",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the layers of the anterolateral abdominal wall and the rectus sheath:",
+    "statements": [
+      {
+        "id": "git_ana_l9_11_mtf_1_a",
+        "label": "A",
+        "text": "In the lower abdomen, the membranous layer of superficial fascia (Scarpa's fascia) continues into the perineum as Colles' fascia.",
+        "isTrue": true,
+        "rationale": "Superficial fascia splits into Camper's fatty layer (represented by dartos muscle in the scrotum) and Scarpa's membranous layer (continues into perineum as Colles' fascia)."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_1_b",
+        "label": "B",
+        "text": "Below the arcuate line, all three flat abdominal muscle aponeuroses pass anterior to the rectus abdominis muscle, leaving only transversalis fascia posteriorly.",
+        "isTrue": true,
+        "rationale": "Below the arcuate line, the external oblique, both laminae of internal oblique, and transversus abdominis aponeuroses all pass anteriorly; no aponeurotic posterior rectus sheath exists."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_1_c",
+        "label": "C",
+        "text": "The three tendinous intersections of the rectus abdominis adhere firmly to both the anterior and posterior walls of the rectus sheath.",
+        "isTrue": false,
+        "trapWord": "both the anterior and posterior walls",
+        "rationale": "Tendinous intersections adhere ONLY to the anterior wall of the rectus sheath, allowing the superior and inferior epigastric vessels to run unimpeded along the posterior surface of the muscle."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_1_d",
+        "label": "D",
+        "text": "The dermatome supplying the skin around the umbilicus is T10.",
+        "isTrue": true,
+        "rationale": "Anterior abdominal wall dermatomes: T7–T9 above umbilicus, T10 around umbilicus, T11–T12 & L1 below umbilicus."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_1_e",
+        "label": "E",
+        "text": "In the posterior abdominal wall, the quadratus lumborum muscle is enclosed between the anterior and middle layers of the thoracolumbar fascia.",
+        "isTrue": true,
+        "rationale": "The three-layered thoracolumbar fascia encloses quadratus lumborum between its anterior and middle layers, and deep back muscles between its middle and posterior layers."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Inguinal Canal, Hesselbach's Triangle & Inguinal Hernias",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the inguinal canal and inguinal hernias:",
+    "statements": [
+      {
+        "id": "git_ana_l9_11_mtf_2_a",
+        "label": "A",
+        "text": "The mid-inguinal point lies halfway between the ASIS and the pubic tubercle, directly overlying the deep inguinal ring.",
+        "isTrue": false,
+        "trapWord": "mid-inguinal point",
+        "rationale": "/ \"pubic tubercle\". Halfway between ASIS and pubic tubercle is the MIDPOINT OF THE INGUINAL LIGAMENT (1.5 cm below the deep inguinal ring); the mid-inguinal point is halfway between ASIS and pubic SYMPHYSIS (overlying the femoral artery)."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_2_b",
+        "label": "B",
+        "text": "The deep inguinal ring is an oval opening in the transversalis fascia situated immediately lateral to the inferior epigastric artery.",
+        "isTrue": true,
+        "rationale": "The deep ring lies in the transversalis fascia ½ inch (1.5 cm) above the midpoint of the inguinal ligament, immediately lateral to the inferior epigastric artery."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_2_c",
+        "label": "C",
+        "text": "The conjoint tendon is formed by the lowest tendinous fibres of the internal oblique and transversus abdominis muscles and reinforces the medial posterior wall of the inguinal canal.",
+        "isTrue": true,
+        "rationale": "The anterior wall is stronger laterally (internal oblique fibres), while the posterior wall is stronger medially (conjoint tendon)."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_2_d",
+        "label": "D",
+        "text": "The ilioinguinal nerve traverses the inguinal canal in both males and females.",
+        "isTrue": true,
+        "rationale": "Inguinal canal contents: spermatic cord (male) or round ligament of uterus (female), plus the ilioinguinal nerve in both sexes."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_2_e",
+        "label": "E",
+        "text": "A direct inguinal hernia protrudes through Hesselbach's triangle with its neck located lateral to the inferior epigastric vessels.",
+        "isTrue": false,
+        "trapWord": "lateral",
+        "rationale": "A direct inguinal hernia protrudes through Hesselbach's triangle MEDIAL to the inferior epigastric vessels; an INDIRECT hernia passes through the deep ring LATERAL to those vessels."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Primitive Gut Germ Layers & Foregut Development",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding embryonic germ layers and foregut development:",
+    "statements": [
+      {
+        "id": "git_ana_l9_11_mtf_3_a",
+        "label": "A",
+        "text": "The endodermal layer of the primitive gut tube forms the mucosal lining of the gut, whereas splanchnopleuric lateral plate mesoderm forms its musculature and serous coat.",
+        "isTrue": true,
+        "rationale": "Endoderm forms only the epithelial/mucosal lining and derived glands (liver, pancreas); splanchnopleuric mesoderm forms smooth muscle, fibro-areolar stroma, and serosa."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_3_b",
+        "label": "B",
+        "text": "During the 90° clockwise longitudinal rotation of the stomach, the left vagus nerve comes to lie on the anterior surface of the stomach.",
+        "isTrue": true,
+        "rationale": "90° clockwise rotation brings the left side (and left vagus nerve) anteriorly and the right side (and right vagus nerve) posteriorly."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_3_c",
+        "label": "C",
+        "text": "Failure of recanalization of the duodenal lumen causes duodenal atresia, which is associated with Down syndrome.",
+        "isTrue": true,
+        "rationale": "Complete failure of vacuole formation/recanalization in the 2nd month produces duodenal atresia (associated with autosomal recessive inheritance / Down syndrome), while incomplete recanalization causes duodenal stenosis."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_3_d",
+        "label": "D",
+        "text": "The spleen develops as an endodermal outgrowth from the dorsal wall of the stomach.",
+        "isTrue": false,
+        "trapWord": "endodermal outgrowth",
+        "rationale": "The spleen develops from mesenchymal condensation between the layers of the dorsal mesogastrium (mesoderm), NOT from gut tube endoderm."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_3_e",
+        "label": "E",
+        "text": "Extrahepatic biliary atresia results from failure of the embryonic biliary duct to recanalize.",
+        "isTrue": true,
+        "rationale": "Failure of biliary duct recanalization produces extrahepatic biliary atresia."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Pancreas & Midgut Development",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding pancreatic embryology and midgut rotation and malformations:",
+    "statements": [
+      {
+        "id": "git_ana_l9_11_mtf_4_a",
+        "label": "A",
+        "text": "The ventral pancreatic bud rotates posteriorly around the duodenum to fuse with the dorsal bud and forms the uncinate process and inferior part of the pancreatic head.",
+        "isTrue": true,
+        "rationale": "Ventral bud forms the uncinate process and inferior part of the head; dorsal bud forms the remainder of the head, neck, body, and tail."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_4_b",
+        "label": "B",
+        "text": "An annular pancreas encircling the duodenum results from a bifid ventral pancreatic bud.",
+        "isTrue": true,
+        "rationale": "A bifid ventral pancreatic bud wraps anteriorly and posteriorly around the duodenum, fusing with the dorsal bud to form an obstructing ring (annular pancreas)."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_4_c",
+        "label": "C",
+        "text": "During physiological umbilical herniation and retraction, the primary midgut loop undergoes a total 270° counterclockwise rotation around the axis of the superior mesenteric artery.",
+        "isTrue": true,
+        "rationale": "The primary intestinal loop rotates 90° counterclockwise during week-6 herniation and an additional 180° counterclockwise during week 10–11 retraction (270° total around SMA)."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_4_d",
+        "label": "D",
+        "text": "In gastroschisis, herniated bowel loops are always enclosed within a protective amniotic sac with the umbilical cord attached to the sac.",
+        "isTrue": false,
+        "trapWord": "gastroschisis",
+        "rationale": "/ \"always enclosed within a protective amniotic sac\". Gastroschisis NEVER has a sac (and cord is adjacent to the left of the defect); an amniotic sac with attached umbilical cord characterizes OMPHALOCELE."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_4_e",
+        "label": "E",
+        "text": "A patent vitelline fistula creates a direct communication between the ileum and umbilicus, presenting with faecal discharge from the umbilicus.",
+        "isTrue": true,
+        "rationale": "Complete persistence of the vitelline duct forms a vitelline fistula with umbilical faecal discharge (partial persistence forms Meckel's diverticulum or a vitelline cyst)."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Hindgut Development & Congenital Malformations",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding hindgut embryology and anorectal anomalies:",
+    "statements": [
+      {
+        "id": "git_ana_l9_11_mtf_5_a",
+        "label": "A",
+        "text": "The hindgut extends from the distal one-third of the transverse colon to the cloacal membrane and is supplied by the inferior mesenteric artery.",
+        "isTrue": true,
+        "rationale": "Hindgut derivatives (distal 1/3 transverse colon, descending colon, sigmoid colon, rectum, upper anal canal) are supplied by the IMA."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_5_b",
+        "label": "B",
+        "text": "Endoderm of the hindgut also contributes to the internal epithelial lining of the urinary bladder and urethra.",
+        "isTrue": true,
+        "rationale": "The anterior urogenital sinus derived from cloacal hindgut endoderm forms the internal lining of the urinary bladder and urethra."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_5_c",
+        "label": "C",
+        "text": "The urorectal septum divides the cloaca into an anterior primitive urogenital sinus and a posterior primitive anorectal canal.",
+        "isTrue": true,
+        "rationale": "Between weeks 5 and 7, the urorectal septum partitions the cloaca into anterior urogenital sinus and posterior anorectal canal."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_5_d",
+        "label": "D",
+        "text": "The caudal part of the anal canal below the pectinate line is derived from endoderm and supplied by the superior rectal artery.",
+        "isTrue": false,
+        "trapWord": "endoderm",
+        "rationale": "/ \"superior rectal artery\". The caudal anal canal (below the pectinate line) is derived from ECTODERM (proctodaeum) and supplied by the INFERIOR rectal artery; endoderm + superior rectal artery apply to the cranial part."
+      },
+      {
+        "id": "git_ana_l9_11_mtf_5_e",
+        "label": "E",
+        "text": "Incomplete separation of the cloaca by the urorectal septum results in a urorectal fistula.",
+        "isTrue": true,
+        "rationale": "Incomplete cloacal septation causes urorectal fistulae, while failure of the cranial endodermal canal to meet the caudal ectodermal proctodaeum causes imperforate anus."
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which structure directly covers the posterior aspect of  — Transversalis fascia",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 40-year-old woman undergoes a lower transverse abdominal surgery below the level of the arcuate line (midway between the umbilicus and pubic symphysis). After retracting the rectus abdominis muscle laterally, the surgeon observes that there is no aponeurotic layer behind the muscle.",
+    "question": "Which structure directly covers the posterior aspect of the rectus abdominis below the arcuate line?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Posterior lamina of internal oblique aponeurosis",
+        "rationale": "Contributes to the posterior rectus sheath ONLY above the arcuate line."
+      },
+      {
+        "letter": "B",
+        "text": "Aponeurosis of transversus abdominis",
+        "rationale": "Passes anterior to the rectus abdominis below the arcuate line."
+      },
+      {
+        "letter": "C",
+        "text": "Scarpa's membranous fascia",
+        "rationale": "Lies superficially in the subcutaneous layer, anterior to all abdominal wall muscles."
+      },
+      {
+        "letter": "D",
+        "text": "Transversalis fascia",
+        "rationale": "Below the arcuate line, all three lateral abdominal muscle aponeuroses pass anterior to the rectus abdominis, leaving only the transversalis fascia (plus extraperitoneal fat and parietal peritoneum) posteriorly."
+      }
+    ],
+    "clinicalPearl": "Above the arcuate line, the posterior rectus sheath is aponeurotic (posterior IO + TA + transversalis fascia); below it, only transversalis fascia lies behind rectus abdominis."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Select the SINGLE best answer. — Acute appendicitis",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 21-year-old man presents with right lower quadrant abdominal pain. When the examiner asks him to flex his right thigh at the hip against resistance, the patient experiences sharp worsening lower abdominal pain (a positive psoas sign). Irritation of the iliopsoas muscle by an inflamed retrocaecal organ MOST strongly suggests which diagnosis?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acute appendicitis",
+        "rationale": "The iliopsoas lies immediately posterior to the caecum and retrocaecal appendix; a positive right-sided psoas sign on hip flexion indicates iliopsoas irritation by an inflamed appendix."
+      },
+      {
+        "letter": "B",
+        "text": "Pyloric stenosis",
+        "rationale": "Presents in infants with projectile vomiting from pyloric narrowing."
+      },
+      {
+        "letter": "C",
+        "text": "Annular pancreas",
+        "rationale": "Causes neonatal/infantile duodenal obstruction, not a right-sided psoas sign."
+      },
+      {
+        "letter": "D",
+        "text": "Direct inguinal hernia",
+        "rationale": "Presents as a groin bulge through Hesselbach's triangle, not iliopsoas hip-flexion tenderness."
+      }
+    ],
+    "clinicalPearl": "A positive right-sided psoas sign (lower abdominal pain on hip flexion) reflects contact between a contracting iliopsoas and an inflamed appendix."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "What is the MOST accurate anatomical name of this surfac — Mid-inguinal point",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A junior house officer needs to perform a femoral arterial blood gas (ABG) puncture in the groin. To locate the femoral artery accurately, she identifies the bony landmark halfway between the anterior superior iliac spine (ASIS) and the pubic symphysis.",
+    "question": "What is the MOST accurate anatomical name of this surface landmark?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Linea semilunaris",
+        "rationale": "Curved lateral border of the rectus abdominis from the 9th costal cartilage to the pubic tubercle."
+      },
+      {
+        "letter": "B",
+        "text": "Mid-inguinal point",
+        "rationale": "Halfway between the ASIS and the pubic SYMPHYSIS — the femoral artery lies directly deep to this point (ideal site for ABG puncture)."
+      },
+      {
+        "letter": "C",
+        "text": "Midpoint of the inguinal ligament",
+        "rationale": "Halfway between the ASIS and the pubic TUBERCLE — lies 1.5 cm (½ inch) below the deep inguinal ring."
+      },
+      {
+        "letter": "D",
+        "text": "Superficial inguinal ring",
+        "rationale": "Triangular gap in external oblique aponeurosis located superolateral to the pubic tubercle."
+      }
+    ],
+    "clinicalPearl": "Mid-inguinal point (ASIS–pubic symphysis) = Femoral artery; Midpoint of inguinal ligament (ASIS–pubic tubercle) = 1.5 cm below Deep inguinal ring."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Select the SINGLE best answer. — Hesselbach's (inguinal) triangle",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 64-year-old man with chronic cough presents with a reducible swelling in his right groin just above the inguinal ligament. During open hernia repair, the surgeon finds the hernial sac bulging directly through the posterior wall of the inguinal canal, with its neck situated medial to the inferior epigastric vessels. Through which anatomical triangle has this hernia protruded?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Deep inguinal ring",
+        "rationale": "Lies lateral to the inferior epigastric vessels; herniation here is an INDIRECT inguinal hernia."
+      },
+      {
+        "letter": "B",
+        "text": "Femoral ring",
+        "rationale": "Lies below the inguinal ligament, medial to the femoral vein."
+      },
+      {
+        "letter": "C",
+        "text": "Hesselbach's (inguinal) triangle",
+        "rationale": "Bounded medially by the lateral border of rectus abdominis, laterally by the inferior epigastric artery, and inferiorly by the inguinal ligament; herniation here (medial to inferior epigastric vessels) is a DIRECT inguinal hernia."
+      },
+      {
+        "letter": "D",
+        "text": "Epiploic foramen",
+        "rationale": "Intra-abdominal opening into the lesser sac."
+      }
+    ],
+    "clinicalPearl": "Inferior epigastric vessels are the surgical compass: Medial = Direct hernia (Hesselbach's triangle); Lateral = Indirect hernia (deep inguinal ring)."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which named abdominal surgical incision is the surgeon p — Kocher incision",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 55-year-old man undergoes elective open gallbladder surgery using an oblique subcostal incision that begins inferior to the xiphoid process and extends inferolaterally parallel to the right costal margin.",
+    "question": "Which named abdominal surgical incision is the surgeon performing?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Midline incision",
+        "rationale": "Vertical incision made directly through the linea alba."
+      },
+      {
+        "letter": "B",
+        "text": "Paramedian incision",
+        "rationale": "Vertical incision made lateral to the linea alba."
+      },
+      {
+        "letter": "C",
+        "text": "McBurney incision",
+        "rationale": "Oblique right lower quadrant incision over McBurney's point for appendicectomy."
+      },
+      {
+        "letter": "D",
+        "text": "Kocher incision",
+        "rationale": "Begins inferior to the xiphoid process and runs inferolaterally parallel to the right costal margin (classic biliary/gallbladder access)."
+      }
+    ],
+    "clinicalPearl": "Midline = through linea alba; Paramedian = lateral to linea alba; Kocher = parallel to right costal margin; McBurney = right lower quadrant."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Select the SINGLE best answer. — Tracheoesophageal septum",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A newborn infant develops excessive frothy salivation, coughing, and cyanosis immediately upon her first feed. Attempts to pass a nasogastric tube meet firm resistance in the upper chest, and a chest radiograph shows the coiled tube in a blind upper oesophageal pouch with air present in the stomach. Failure of normal development of which embryonic structure BEST explains this anomaly?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tracheoesophageal septum",
+        "rationale": "Separates the ventral respiratory primordium (trachea) from the dorsal oesophagus during week 4; abnormal separation produces oesophageal atresia and tracheoesophageal fistula (often occurring together)."
+      },
+      {
+        "letter": "B",
+        "text": "Septum transversum",
+        "rationale": "Mesodermal mass penetrated by the hepatic diverticulum (later forms diaphragm)."
+      },
+      {
+        "letter": "C",
+        "text": "Urorectal septum",
+        "rationale": "Separates the cloaca into urogenital sinus and anorectal canal (failure causes urorectal fistula)."
+      },
+      {
+        "letter": "D",
+        "text": "Dorsal mesogastrium",
+        "rationale": "Site of mesenchymal condensation forming the spleen."
+      }
+    ],
+    "clinicalPearl": "Oesophageal atresia + tracheoesophageal fistula arise from abnormal partitioning of the foregut by the tracheoesophageal septum in week 4."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which embryological abnormality BEST accounts for congen — Incomplete recanalization with muscular th",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 3-week-old male infant presents with non-bilious projectile vomiting shortly after every feed and a palpable olive-shaped mass in the epigastrium. Ultrasound confirms marked muscular thickening and luminal narrowing at the gastric outlet.",
+    "question": "Which embryological abnormality BEST accounts for congenital pyloric stenosis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Failure of 90° clockwise rotation of the primitive stomach",
+        "rationale": "Alters stomach orientation and vagal positions, not pyloric muscular hypertrophy."
+      },
+      {
+        "letter": "B",
+        "text": "Incomplete recanalization with muscular thickening of the pyloric part",
+        "rationale": "Pyloric stenosis results from incomplete recanalization causing muscular hypertrophy/thickening of the pylorus that narrows and obstructs food passage."
+      },
+      {
+        "letter": "C",
+        "text": "Bifid ventral pancreatic bud encircling the gastric pylorus",
+        "rationale": "Causes annular pancreas obstructing the DUODENUM, not the pylorus."
+      },
+      {
+        "letter": "D",
+        "text": "Persistence of the vitelline duct at the gastric outlet",
+        "rationale": "Causes Meckel's diverticulum, vitelline cyst, or vitelline fistula in the ileum."
+      }
+    ],
+    "clinicalPearl": "Congenital pyloric stenosis = muscular thickening/incomplete recanalization of the pylorus blocking gastric emptying."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which embryological mechanism is the MOST likely cause o — Complete failure of vacuole formation and",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A newborn with Down syndrome (trisomy 21) develops bilious vomiting within hours of birth, and abdominal radiography reveals a distended stomach and proximal duodenum (\"double-bubble\" appearance) with complete occlusion of the duodenal lumen.",
+    "question": "Which embryological mechanism is the MOST likely cause of duodenal atresia?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Incomplete division of the cloaca by the urorectal septum",
+        "rationale": "Causes urorectal fistula."
+      },
+      {
+        "letter": "B",
+        "text": "Failure of fusion of the dorsal and ventral pancreatic buds",
+        "rationale": "Does not cause intrinsic duodenal luminal atresia (bifid ventral bud causes extrinsic annular pancreas)."
+      },
+      {
+        "letter": "C",
+        "text": "Complete failure of vacuole formation and recanalization of the solid duodenal stage",
+        "rationale": "The duodenum passes through a solid proliferation stage before recanalizing in the 2nd month; complete failure of vacuole formation causes duodenal atresia (linked to Down syndrome / autosomal recessive inheritance), while partial recanalization causes duodenal stenosis."
+      },
+      {
+        "letter": "D",
+        "text": "Failure of physiological umbilical herniation to retract",
+        "rationale": "Causes omphalocele."
+      }
+    ],
+    "clinicalPearl": "Duodenal solid-stage recanalization (2nd month): partial failure = duodenal stenosis; complete failure = duodenal atresia (classic association with Down syndrome). ### Section B: Single Best Answer Questions (SBAQ / BAQ) — Part 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which embryological anomaly is the MOST likely cause — Bifid ventral pancreatic bud encircling th",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-day-old infant presents with persistent bilious vomiting and feeding intolerance. Exploratory laparotomy reveals a complete ring of pancreatic tissue tightly encircling and obstructing the second part of the duodenum (annular pancreas).",
+    "question": "Which embryological anomaly is the MOST likely cause?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Persistent vitelline duct wrapped around the duodenum",
+        "rationale": "Affects the distal ileum, not the duodenum."
+      },
+      {
+        "letter": "B",
+        "text": "Failure of dorsal pancreatic bud development",
+        "rationale": "Would cause absence of the neck/body/tail of the pancreas, not an encircling duodenal ring."
+      },
+      {
+        "letter": "C",
+        "text": "Incomplete recanalization of the hepatic diverticulum",
+        "rationale": "Causes extrahepatic biliary atresia, not annular pancreas."
+      },
+      {
+        "letter": "D",
+        "text": "Bifid ventral pancreatic bud encircling the duodenum",
+        "rationale": "When the ventral pancreatic bud is bifid, its two limbs migrate anteriorly and posteriorly around the duodenum to fuse with the dorsal bud, forming a constricting ring (annular pancreas)."
+      }
+    ],
+    "clinicalPearl": "Annular pancreas = bifid ventral pancreatic bud wrapping around and obstructing the 2nd part of the duodenum."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which congenital anomaly and embryological mechanism BES — Omphalocele due to failure of retraction o",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A term newborn is delivered with a large 8 cm midline abdominal wall defect containing loops of normal-appearing small bowel, colon, and part of the liver, completely enclosed within a glistening transparent amniotic sac with the umbilical cord attached directly to the apex of the sac.",
+    "question": "Which congenital anomaly and embryological mechanism BEST describe this presentation?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Omphalocele due to failure of retraction of the primary intestinal loop",
+        "rationale": "Characterized by a large (2–15 cm) midline umbilical defect ALWAYS covered by an amniotic sac with the umbilical cord attached to the sac, frequently containing liver + bowel, normal bowel appearance, term delivery, and high rate (50%) of associated anomalies."
+      },
+      {
+        "letter": "B",
+        "text": "Gastroschisis due to herniation through a lateral abdominal wall defect",
+        "rationale": "Small (2–3 cm) lateral body wall defect, NEVER covered by a sac, cord adjacent on the left, inflammatory/edematous bowel without liver, and associated with prematurity."
+      },
+      {
+        "letter": "C",
+        "text": "Vitelline fistula due to persistence of the vitellointestinal duct",
+        "rationale": "Presents with umbilical faecal discharge, not herniated liver/bowel in an amniotic sac."
+      },
+      {
+        "letter": "D",
+        "text": "Direct inguinal hernia through Hesselbach's triangle",
+        "rationale": "Groin hernia medial to inferior epigastric vessels."
+      }
+    ],
+    "clinicalPearl": "Omphalocele = midline sac-covered herniation (cord on sac, may contain liver, 50% associated anomalies); Gastroschisis = lateral sacless herniation (cord on left, edematous bowel, no liver)."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which condition is MOST accurately diagnosed — Gastroschisis",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A premature newborn is delivered with exposed, swollen, inflamed loops of small bowel and colon protruding through a 2.5 cm defect to the right of an intact umbilical cord, with NO covering amniotic membrane and no herniated liver.",
+    "question": "Which condition is MOST accurately diagnosed?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Meckel's diverticulum",
+        "rationale": "Internal ileal outpocketing 40–60 cm from ileocaecal valve."
+      },
+      {
+        "letter": "B",
+        "text": "Gastroschisis",
+        "rationale": "Lateral body wall defect (2–3 cm), NEVER covered by an amniotic sac, umbilical cord adjacent on the left side, prematurity, inflammatory/edematous bowel, delayed enteral nutrition, and uncommon associated anomalies (10% atresia)."
+      },
+      {
+        "letter": "C",
+        "text": "Vitelline cyst",
+        "rationale": "Fluid-filled cyst along an obliterated vitelline ligament."
+      },
+      {
+        "letter": "D",
+        "text": "Omphalocele",
+        "rationale": "Midline umbilical ring defect ALWAYS covered by amnion with cord attached to the sac and normal bowel character."
+      }
+    ],
+    "clinicalPearl": "Premature infant + 2–3 cm sacless defect + cord to the left + inflamed edematous bowel = gastroschisis."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Which congenital vitelline duct anomaly is the MOST like — Vitelline fistula",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-week-old newborn is brought to the clinic because greenish-yellow faecal material is leaking directly from the umbilicus whenever the baby cries.",
+    "question": "Which congenital vitelline duct anomaly is the MOST likely diagnosis?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Omphalocele",
+        "rationale": "Midline amniotic-sac herniation of viscera through an enlarged umbilical ring."
+      },
+      {
+        "letter": "B",
+        "text": "Meckel's diverticulum",
+        "rationale": "Blind-ended ileal outpocketing without an external umbilical opening."
+      },
+      {
+        "letter": "C",
+        "text": "Vitelline fistula",
+        "rationale": "Complete persistence of the vitelline duct creates a patent direct channel between the ileum and umbilicus, presenting classically with umbilical faecal discharge."
+      },
+      {
+        "letter": "D",
+        "text": "Vitelline cyst",
+        "rationale": "Fluid-filled cyst trapped in situ along the fibrous vitelline ligament with no faecal leakage."
+      }
+    ],
+    "clinicalPearl": "Vitelline duct persistence spectrum: proximal end only = Meckel's diverticulum; middle segment = vitelline cyst; entire duct patent = vitelline fistula (faecal discharge at umbilicus)."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Select the SINGLE best answer. — Recanalization of the embryonic biliary du",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-week-old infant presents with persistent conjugated jaundice, pale acholic stools, and dark urine. Hepatobiliary imaging reveals an obliterated extrahepatic common bile duct with distended proximal hepatic ducts. Failure of which developmental process BEST explains extrahepatic biliary atresia?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Rotation of the ventral pancreatic bud",
+        "rationale": "Anomaly produces annular pancreas."
+      },
+      {
+        "letter": "B",
+        "text": "Migration of splenic mesenchyme into the dorsal mesogastrium",
+        "rationale": "Anomalies produce accessory spleen (splenule) or asplenia."
+      },
+      {
+        "letter": "C",
+        "text": "Partitioning of the tracheoesophageal septum",
+        "rationale": "Anomaly produces oesophageal atresia/TEF."
+      },
+      {
+        "letter": "D",
+        "text": "Recanalization of the embryonic biliary duct",
+        "rationale": "During weeks 6–10, rapid proliferation penetrates the septum transversum and the biliary ducts must recanalize; failure of recanalization causes extrahepatic biliary atresia."
+      }
+    ],
+    "clinicalPearl": "Failure of embryonic lumen recanalization underlies three major GI atresias: oesophageal/duodenal atresia and extrahepatic biliary atresia."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Select the SINGLE best answer. — Mesenchymal condensation within the dorsal",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During an abdominal CT scan for trauma, a 32-year-old man is incidentally found to have a small 1.5 cm rounded nodule of normal splenic tissue located near the splenic hilum (\"splenule\" / accessory spleen). From which embryonic layer and structure does normal splenic parenchyma develop?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mesenchymal condensation within the dorsal mesogastrium",
+        "rationale": "Unlike the liver and pancreas (which arise from gut endoderm), the spleen develops from mesenchymal (mesodermal) condensation between the layers of the dorsal mesogastrium at week 5 and is displaced to the left by stomach rotation."
+      },
+      {
+        "letter": "B",
+        "text": "Ectodermal invagination of the proctodaeum",
+        "rationale": "Forms the caudal anal canal below the pectinate line."
+      },
+      {
+        "letter": "C",
+        "text": "Endodermal budding from the hepatic diverticulum",
+        "rationale": "Forms hepatic cords and biliary apparatus."
+      },
+      {
+        "letter": "D",
+        "text": "Endodermal outgrowth of the distal foregut",
+        "rationale": "Forms the liver, gallbladder, and pancreas — explicitly NOT the spleen."
+      }
+    ],
+    "clinicalPearl": "High-yield embryology trap: Liver & Pancreas = gut ENDODERM; Spleen = MESENCHYME in the dorsal mesogastrium (NOT endoderm!)."
+  },
+  {
+    "id": "git_ana_l9_11_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Select the SINGLE best answer. — Incomplete separation of the cloaca by the",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During the routine newborn physical examination of a male infant, no anal opening is found at the perineum (imperforate anus), and meconium is noted passing through the urethra (urorectal fistula). Abnormal development of which embryonic partition BEST accounts for the urorectal fistula?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Failure of recanalization of the pyloric canal",
+        "rationale": "Causes pyloric stenosis."
+      },
+      {
+        "letter": "B",
+        "text": "Incomplete separation of the cloaca by the urorectal septum",
+        "rationale": "Between weeks 5 and 7, the urorectal septum divides the cloaca into anterior urogenital sinus and posterior anorectal canal; incomplete separation causes a urorectal fistula, while failure of the endodermal cranial anal canal to connect with the ectodermal caudal proctodaeum causes imperforate anus."
+      },
+      {
+        "letter": "C",
+        "text": "Failure of physiological midgut rotation around the SMA",
+        "rationale": "Causes malrotation, not cloacal/urorectal fistula."
+      },
+      {
+        "letter": "D",
+        "text": "Incomplete fusion of the dorsal and ventral mesenteries",
+        "rationale": "Does not cause urorectal fistula."
+      }
+    ],
+    "clinicalPearl": "Urorectal septum divides the cloaca (weeks 5–7): incomplete separation = urorectal fistula; failure of endodermal hindgut to meet ectodermal proctodaeum = imperforate anus. ---"
+  },
+  {
+    "id": "git_ana_l9_11_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Rectus Sheath & Anterolateral Abdominal Wall Fascia",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Contrast the composition of the anterior and posterior walls of the rectus sheath above versus below the arcuate line, and list four (4) contents of the rectus sheath. (4 M)\n- (b) Name the two (2) layers of superficial fascia in the lower abdomen, stating what each becomes in the scrotum/perineum, and state the anatomical significance of the tendinous intersections adhering only anteriorly. (2 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 4 Marks:\nAbove the arcuate line (1 M): Anterior wall = external oblique aponeurosis + anterior lamina of internal oblique aponeurosis (0.5 M). Posterior wall = posterior lamina of internal oblique aponeurosis + transversus abdominis aponeurosis + transversalis fascia (0.5 M).\nBelow the arcuate line (1 M): Anterior wall = external oblique + both laminae of internal oblique + transversus abdominis aponeuroses (0.5 M). Posterior wall = no aponeurotic layer — only transversalis fascia (and peritoneum) (0.5 M).\nFour contents of rectus sheath (2 M; 0.5 M each; accept any four): Rectus abdominis muscle, pyramidalis muscle, anastomosing superior & inferior epigastric arteries and veins, lymphatic vessels, or distal anterior rami of spinal nerves T7–T12.\nPart (b) — 2 Marks:\nTwo layers of superficial fascia (1 M): Fatty Camper's fascia → represented as dartos muscle in scrotum (0.5 M); Membranous Scarpa's fascia → continues into perineum as Colles' fascia (0.5 M).\nTendinous intersections (1 M): Adhere ONLY to the anterior wall of the rectus sheath, allowing the superior and inferior epigastric vessels to pass freely along the posterior surface of the rectus abdominis without encountering a barrier (1 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l9_11_seq_1_r1",
+        "label": "Part (a) — 4 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_1_r2",
+        "label": "Above the arcuate line : Anterior wall = external oblique aponeurosis + anterior lamina of internal oblique aponeurosis Posterior wall = pos",
+        "marks": 1,
+        "keywords": [
+          "above",
+          "arcuate",
+          "line",
+          "anterior",
+          "wall",
+          "external"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_1_r3",
+        "label": "Below the arcuate line : Anterior wall = external oblique + both laminae of internal oblique + transversus abdominis aponeuroses Posterior w",
+        "marks": 1,
+        "keywords": [
+          "below",
+          "arcuate",
+          "line",
+          "anterior",
+          "wall",
+          "external"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_1_r4",
+        "label": "Four contents of rectus sheath : Rectus abdominis muscle, pyramidalis muscle, anastomosing superior & inferior epigastric arteries and veins",
+        "marks": 2,
+        "keywords": [
+          "four",
+          "contents",
+          "rectus",
+          "sheath",
+          "abdominis",
+          "muscle"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_1_r5",
+        "label": "Part (b) — 2 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_1_r6",
+        "label": "Two layers of superficial fascia : Fatty Camper's fascia → represented as dartos muscle in scrotum ; Membranous Scarpa's fascia → continues ",
+        "marks": 1,
+        "keywords": [
+          "layers",
+          "superficial",
+          "fascia",
+          "fatty",
+          "camper",
+          "represented"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_1_r7",
+        "label": "Tendinous intersections : Adhere ONLY to the anterior wall of the rectus sheath, allowing the superior and inferior epigastric vessels to pa",
+        "marks": 1,
+        "keywords": [
+          "tendinous",
+          "intersections",
+          "adhere",
+          "anterior",
+          "wall",
+          "rectus"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Inguinal Canal Boundaries, Contents & Hernia Differentiation",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) State the four (4) walls/boundaries (anterior, posterior, roof, floor) and the contents of the inguinal canal. (4 M)\n- (b) State the three (3) borders of Hesselbach's (inguinal) triangle and differentiate direct versus indirect inguinal hernias relative to the inferior epigastric vessels. (2 M)",
+    "totalMarks": 11,
+    "modelAnswer": "Part (a) — 4 Marks:\nFour boundaries (3 M; 0.75 M each):\nAnterior wall: Skin, superficial fascia, external oblique aponeurosis, and fleshy fibres of internal oblique laterally (stronger laterally) (0.75 M).\nPosterior wall: Transversalis fascia, reinforced medially by conjoint tendon (stronger medially) (+ extraperitoneal tissue & parietal peritoneum) (0.75 M).\nRoof: Arched fibres of internal oblique and transversus abdominis (0.75 M).\nFloor: Inguinal ligament and lacunar ligament medially (0.75 M).\nContents (1 M): Spermatic cord (in male) OR round ligament of uterus (in female) (0.5 M) + ilioinguinal nerve (in both sexes) (0.5 M).\nPart (b) — 2 Marks:\nBorders of Hesselbach's triangle (1 M): Medial = lateral border of rectus abdominis; Lateral = inferior epigastric artery; Inferior = inguinal ligament (1 M for all three; 0.5 M for two).\nDirect vs. indirect hernia (1 M): Direct protrudes through Hesselbach's triangle MEDIAL to the inferior epigastric vessels (0.5 M); Indirect passes through the deep inguinal ring LATERAL to the inferior epigastric vessels (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l9_11_seq_2_r1",
+        "label": "Part (a) — 4 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r2",
+        "label": "Four boundaries :",
+        "marks": 3,
+        "keywords": [
+          "four",
+          "boundaries"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r3",
+        "label": "Anterior wall: Skin, superficial fascia, external oblique aponeurosis, and fleshy fibres of internal oblique laterally (stronger laterally)",
+        "marks": 0.75,
+        "keywords": [
+          "anterior",
+          "wall",
+          "skin",
+          "superficial",
+          "fascia",
+          "external"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r4",
+        "label": "Posterior wall: Transversalis fascia, reinforced medially by conjoint tendon (stronger medially) (+ extraperitoneal tissue & parietal perito",
+        "marks": 0.75,
+        "keywords": [
+          "posterior",
+          "wall",
+          "transversalis",
+          "fascia",
+          "reinforced",
+          "medially"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r5",
+        "label": "Roof: Arched fibres of internal oblique and transversus abdominis",
+        "marks": 0.75,
+        "keywords": [
+          "roof",
+          "arched",
+          "fibres",
+          "internal",
+          "oblique",
+          "transversus"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r6",
+        "label": "Floor: Inguinal ligament and lacunar ligament medially",
+        "marks": 0.75,
+        "keywords": [
+          "floor",
+          "inguinal",
+          "ligament",
+          "lacunar",
+          "medially"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r7",
+        "label": "Contents : Spermatic cord (in male) OR round ligament of uterus (in female) + ilioinguinal nerve (in both sexes)",
+        "marks": 1,
+        "keywords": [
+          "contents",
+          "spermatic",
+          "cord",
+          "round",
+          "ligament",
+          "uterus"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r8",
+        "label": "Part (b) — 2 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r9",
+        "label": "Borders of Hesselbach's triangle : Medial = lateral border of rectus abdominis; Lateral = inferior epigastric artery; Inferior = inguinal li",
+        "marks": 1,
+        "keywords": [
+          "borders",
+          "hesselbach",
+          "triangle",
+          "medial",
+          "lateral",
+          "border"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_2_r10",
+        "label": "Direct vs. indirect hernia : Direct protrudes through Hesselbach's triangle MEDIAL to the inferior epigastric vessels ; Indirect passes thro",
+        "marks": 1,
+        "keywords": [
+          "direct",
+          "indirect",
+          "hernia",
+          "protrudes",
+          "through",
+          "hesselbach"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Foregut Development — Stomach Rotation & Pancreas/Spleen Embryology",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Describe the 90° clockwise longitudinal rotation of the primitive stomach, specifying the final positions of the left and right vagus nerves and the formation of the greater and lesser curvatures. (3 M)\n- (b) Contrast the adult derivatives of the ventral versus dorsal pancreatic buds (including the cause of annular pancreas), and state the embryonic origin of the spleen. (3 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 3 Marks:\n90° clockwise longitudinal rotation (2 M): Original left side + left vagus nerve rotate to face anteriorly (1 M); original right side + right vagus nerve rotate to face posteriorly (1 M).\nCurvatures & AP rotation (1 M): Faster growth forms the greater curvature while slower growth forms the lesser curvature (0.5 M); smaller AP clockwise rotation moves the cardiac end left/downward and pyloric end right/upward (0.5 M).\nPart (b) — 3 Marks:\nPancreatic buds (2 M): Ventral bud rotates posteriorly around duodenum to fuse with dorsal bud and forms the uncinate process and inferior part of the head (0.75 M); Dorsal bud forms the rest of the head, neck, body, tail (and main/accessory duct components) (0.75 M); Annular pancreas results from a bifid ventral pancreatic bud completely encircling the duodenum (0.5 M).\nOrigin of spleen (1 M): Develops from mesenchymal condensation between layers of the dorsal mesogastrium (mesoderm, NOT gut endoderm) and is displaced left/anterior by stomach rotation (1 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l9_11_seq_3_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_3_r2",
+        "label": "90° clockwise longitudinal rotation : Original left side + left vagus nerve rotate to face anteriorly ; original right side + right vagus ne",
+        "marks": 2,
+        "keywords": [
+          "clockwise",
+          "longitudinal",
+          "rotation",
+          "original",
+          "left",
+          "side"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_3_r3",
+        "label": "Curvatures & AP rotation : Faster growth forms the greater curvature while slower growth forms the lesser curvature ; smaller AP clockwise r",
+        "marks": 1,
+        "keywords": [
+          "curvatures",
+          "rotation",
+          "faster",
+          "growth",
+          "forms",
+          "greater"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_3_r4",
+        "label": "Part (b) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_3_r5",
+        "label": "Pancreatic buds : Ventral bud rotates posteriorly around duodenum to fuse with dorsal bud and forms the uncinate process and inferior part o",
+        "marks": 2,
+        "keywords": [
+          "pancreatic",
+          "buds",
+          "ventral",
+          "rotates",
+          "posteriorly",
+          "around"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_3_r6",
+        "label": "Origin of spleen : Develops from mesenchymal condensation between layers of the dorsal mesogastrium (mesoderm, NOT gut endoderm) and is disp",
+        "marks": 1,
+        "keywords": [
+          "origin",
+          "spleen",
+          "develops",
+          "mesenchymal",
+          "condensation",
+          "between"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Midgut Rotation & Omphalocele vs. Gastroschisis",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Outline the three (3) key stages of midgut development (elongation/herniation, total degree and axis of rotation, and retraction), including the timing of herniation and retraction. (3 M)\n- (b) Compare omphalocele and gastroschisis across three (3) clinical or embryological features. (3 M)",
+    "totalMarks": 9,
+    "modelAnswer": "Part (a) — 3 Marks:\nElongation & physiological herniation (1 M): Rapid elongation of primary intestinal loop with physiological umbilical herniation at 6th week (communicating with yolk sac via vitelline duct) (1 M).\nRotation (1 M): Total 270° counterclockwise rotation around the axis of the superior mesenteric artery (SMA) — 90° during herniation (week 7) + 180° during retraction (1 M).\nRetraction (1 M): Primary intestinal loop retracts into abdomen at 10th–11th week (cephalic limb → distal duodenum, jejunum, ileum; caudal limb → lower ileum, caecum, appendix, ascending & proximal 2/3 transverse colon) (1 M).\nPart (b) — 3 Marks (1 M per complete paired comparison; accept any three):\nCovering sac (1 M): Omphalocele = ALWAYS covered by amniotic sac (may rupture) vs. Gastroschisis = NEVER covered by sac.\nUmbilical cord position (1 M): Omphalocele = cord attached to sac (midline defect, 2–15 cm) vs. Gastroschisis = cord adjacent on left side of lateral defect (2–3 cm).\nHerniated viscera & bowel character (1 M): Omphalocele = may include liver + bowel, normal bowel character vs. Gastroschisis = NO liver (bowel/stomach/colon only), inflammatory/edematous bowel.\nGestational age & associated anomalies (1 M): Omphalocele = term, common associated anomalies (50%) vs. Gastroschisis = prematurity, uncommon associated anomalies (10% atresia).",
+    "rubric": [
+      {
+        "id": "git_ana_l9_11_seq_4_r1",
+        "label": "Part (a) — 3 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r2",
+        "label": "Elongation & physiological herniation : Rapid elongation of primary intestinal loop with physiological umbilical herniation at 6th week (com",
+        "marks": 1,
+        "keywords": [
+          "elongation",
+          "physiological",
+          "herniation",
+          "rapid",
+          "primary",
+          "intestinal"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r3",
+        "label": "Rotation : Total 270° counterclockwise rotation around the axis of the superior mesenteric artery (SMA) — 90° during herniation (week 7) + 1",
+        "marks": 1,
+        "keywords": [
+          "rotation",
+          "counterclockwise",
+          "around",
+          "axis",
+          "superior",
+          "mesenteric"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r4",
+        "label": "Retraction : Primary intestinal loop retracts into abdomen at 10th–11th week (cephalic limb → distal duodenum, jejunum, ileum; caudal limb →",
+        "marks": 1,
+        "keywords": [
+          "retraction",
+          "primary",
+          "intestinal",
+          "loop",
+          "retracts",
+          "abdomen"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r5",
+        "label": "Part (b) — 3 Marks :",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r6",
+        "label": "Covering sac : Omphalocele = ALWAYS covered by amniotic sac (may rupture) vs. Gastroschisis = NEVER covered by sac.",
+        "marks": 1,
+        "keywords": [
+          "covering",
+          "omphalocele",
+          "always",
+          "covered",
+          "amniotic",
+          "gastroschisis"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r7",
+        "label": "Umbilical cord position : Omphalocele = cord attached to sac (midline defect, 2–15 cm) vs. Gastroschisis = cord adjacent on left side of lat",
+        "marks": 1,
+        "keywords": [
+          "umbilical",
+          "cord",
+          "position",
+          "omphalocele",
+          "attached",
+          "gastroschisis"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r8",
+        "label": "Herniated viscera & bowel character : Omphalocele = may include liver + bowel, normal bowel character vs. Gastroschisis = NO liver (bowel/st",
+        "marks": 1,
+        "keywords": [
+          "herniated",
+          "viscera",
+          "bowel",
+          "character",
+          "omphalocele",
+          "include"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_4_r9",
+        "label": "Gestational age & associated anomalies : Omphalocele = term, common associated anomalies (50%) vs. Gastroschisis = prematurity, uncommon ass",
+        "marks": 1,
+        "keywords": [
+          "gestational",
+          "associated",
+          "anomalies",
+          "omphalocele",
+          "term",
+          "common"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_ana_l9_11_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-11-abdominal-wall-inguinal-canal-git-devel",
+    "lectureTitle": "LEC 9–11: Abdominal Wall, Inguinal Canal & GIT Development",
+    "title": "Hindgut Cloacal Partitioning & Anal Canal Embryology",
+    "sourceTag": "UiTM GIT · ANA/EMB LEC 9–11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "- (a) Explain how the urorectal septum partitions the cloaca (weeks 5–7) and contrast the embryological origin and arterial supply of the cranial versus caudal parts of the anal canal relative to the pectinate line. (4 M)\n- (b) Differentiate the embryological causes of urorectal fistula and imperforate anus. (2 M)",
+    "totalMarks": 8,
+    "modelAnswer": "Part (a) — 4 Marks:\nCloacal partitioning (2 M): Cloaca (connected to allantois and hindgut) is divided by the urorectal septum (weeks 5–7) into an anterior primitive urogenital sinus (forms internal lining of urinary bladder & urethra) (1 M) and a posterior primitive anorectal canal (1 M).\nAnal canal dual origin (2 M): Cranial part (above pectinate line) = endoderm, supplied by superior rectal artery (IMA) (1 M); Caudal part (below pectinate line) = ectoderm (proctodaeum), supplied by inferior rectal artery (internal pudendal artery); junction delineated by the pectinate line (1 M).\nPart (b) — 2 Marks:\nUrorectal fistula (1 M): Caused by incomplete separation of the cloaca by the urorectal septum (1 M).\nImperforate anus (1 M): Caused by failure of the endoderm of the cranial part of the anal canal (hindgut) to connect with the ectoderm of the caudal part (proctodaeum) (1 M).",
+    "rubric": [
+      {
+        "id": "git_ana_l9_11_seq_5_r1",
+        "label": "Part (a) — 4 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_5_r2",
+        "label": "Cloacal partitioning : Cloaca (connected to allantois and hindgut) is divided by the urorectal septum (weeks 5–7) into an anterior primitive",
+        "marks": 2,
+        "keywords": [
+          "cloacal",
+          "partitioning",
+          "cloaca",
+          "divided",
+          "urorectal",
+          "septum"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_5_r3",
+        "label": "Anal canal dual origin : Cranial part (above pectinate line) = endoderm, supplied by superior rectal artery (IMA) ; Caudal part (below pecti",
+        "marks": 2,
+        "keywords": [
+          "anal",
+          "canal",
+          "dual",
+          "origin",
+          "cranial",
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_5_r4",
+        "label": "Part (b) — 2 Marks:",
+        "marks": 1,
+        "keywords": [
+          "part"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_5_r5",
+        "label": "Urorectal fistula : Caused by incomplete separation of the cloaca by the urorectal septum",
+        "marks": 1,
+        "keywords": [
+          "urorectal",
+          "fistula",
+          "caused",
+          "incomplete",
+          "separation",
+          "cloaca"
+        ]
+      },
+      {
+        "id": "git_ana_l9_11_seq_5_r6",
+        "label": "Imperforate anus : Caused by failure of the endoderm of the cranial part of the anal canal (hindgut) to connect with the ectoderm of the cau",
+        "marks": 1,
+        "keywords": [
+          "imperforate",
+          "anus",
+          "caused",
+          "failure",
+          "endoderm",
+          "cranial"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Diarrhoeal Definitions, Classification & Escherichia coli Pathotypes",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding bacterial diarrhoeal diseases and Escherichia coli pathotypes:",
+    "statements": [
+      {
+        "id": "git_mmp_l1_2_mtf_1_a",
+        "label": "A",
+        "text": "In adults, diarrhoea is defined as stool weight exceeding 300 g (10 oz) per day.",
+        "isTrue": true,
+        "rationale": "Adult diarrhoea is defined as >300 g (10 oz)/day (and >15 g/kg for <2 years, >200 g for ≥2 years)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_1_b",
+        "label": "B",
+        "text": "Persistent diarrhoea is defined as diarrhoea lasting more than 4 weeks.",
+        "isTrue": false,
+        "trapWord": "more than 4 weeks",
+        "rationale": "Persistent diarrhoea lasts 2–4 weeks; diarrhoea lasting more than 4 weeks is classified as chronic diarrhoea (acute is <2 weeks)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_1_c",
+        "label": "C",
+        "text": "Enteropathogenic E. coli (EPEC) causes attaching-effacing lesions with microvillus disruption in the small intestine.",
+        "isTrue": true,
+        "rationale": "EPEC colonizes the small intestine via bundle-forming pili (BFP) and causes attaching-effacing lesions that disrupt microvilli, producing profuse watery diarrhoea in children <5 years."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_1_d",
+        "label": "D",
+        "text": "Enterohemorrhagic E. coli (EHEC / O157:H7) typically presents with high fever and bloody diarrhoea.",
+        "isTrue": false,
+        "trapWord": "high fever",
+        "rationale": "EHEC (STEC/VTEC) causes bloody diarrhoea, haemorrhagic colitis, and HUS without fever (unlike EIEC and Shigella, which cause bloody diarrhoea with fever)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_1_e",
+        "label": "E",
+        "text": "Enteroaggregative E. coli (EAEC) adheres in a biofilm/mucous gel via plasmid-encoded fimbrial adhesins, causing persistent diarrhoea.",
+        "isTrue": true,
+        "rationale": "EAEC forms an aggregative biofilm in the mucous gel of the small intestine and colon via plasmid fimbrial adhesins, causing persistent diarrhoea in children and traveler's diarrhoea."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Salmonella (Non-Typhoidal & Typhoidal)",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Salmonella infections:",
+    "statements": [
+      {
+        "id": "git_mmp_l1_2_mtf_2_a",
+        "label": "A",
+        "text": "Non-typhoidal Salmonella (NTS) primarily has an animal reservoir, including poultry, eggs, beef, and reptiles.",
+        "isTrue": true,
+        "rationale": "NTS is a zoonotic infection transmitted via animal reservoirs (poultry, eggs, beef, reptiles, chicks, kittens) with an incubation period of 6–72 hours."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_2_b",
+        "label": "B",
+        "text": "Routine antibiotic therapy is recommended for uncomplicated NTS enterocolitis to shorten stool shedding.",
+        "isTrue": false,
+        "trapWord": "shorten stool shedding",
+        "rationale": "Antibiotics are NOT routinely indicated in uncomplicated NTS enterocolitis because they prolong bacterial excretion, increase the carrier state, and select resistant mutants; they are reserved for neonates or patients with chronic disease at risk of septicaemia."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_2_c",
+        "label": "C",
+        "text": "Humans are the only known host for Salmonella Typhi and Salmonella Paratyphi.",
+        "isTrue": true,
+        "rationale": "Typhoidal Salmonella (S. Typhi, S. Paratyphi A, B, C) is strictly human-adapted and spreads faecal-orally, including via chronic gallbladder carriers."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_2_d",
+        "label": "D",
+        "text": "In typhoid fever, rose spots typically appear during the second week of illness as a result of bacterial emboli in the dermis.",
+        "isTrue": true,
+        "rationale": "Week 1 features constipation and step-ladder fever; Week 2 features rose spots (dermal bacterial emboli) and splenomegaly; Weeks 3–4 feature green-yellow foul diarrhoea and multi-organ complications."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_2_e",
+        "label": "E",
+        "text": "Bone marrow aspirate culture has a sensitivity of approximately 90% for diagnosing typhoid fever.",
+        "isTrue": true,
+        "rationale": "Bone marrow aspirate culture achieves ~90% sensitivity, making it more sensitive than routine blood or stool culture, especially after antibiotic exposure or later in illness."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Vibrio cholerae & Vibrio parahaemolyticus",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Vibrio species:",
+    "statements": [
+      {
+        "id": "git_mmp_l1_2_mtf_3_a",
+        "label": "A",
+        "text": "Vibrio cholerae is acid-resistant and therefore requires only a very small infective dose to establish infection.",
+        "isTrue": false,
+        "trapWord": "acid-resistant\", \"very small infective dose",
+        "rationale": "V. cholerae is acid-sensitive and therefore requires a large infective dose to survive gastric acid (a lower dose suffices only in achlorhydric patients or those taking antacids)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_3_b",
+        "label": "B",
+        "text": "The B subunit of cholera toxin binds to ganglioside GM1 receptors on intestinal epithelial cells.",
+        "isTrue": true,
+        "rationale": "The B subunit binds ganglioside GM1 on enterocytes, enabling entry of the active A subunit."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_3_c",
+        "label": "C",
+        "text": "Cholera toxin increases intracellular cAMP via activation of adenylate cyclase without causing structural enterocyte necrosis.",
+        "isTrue": true,
+        "rationale": "The A subunit activates adenylate cyclase → ↑ cAMP → massive Cl⁻ and water/electrolyte secretion (rice-water stool) without enterocyte damage, blood, or faecal WBCs."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_3_d",
+        "label": "D",
+        "text": "On TCBS agar, Vibrio cholerae ferments sucrose to produce yellow colonies, whereas Vibrio parahaemolyticus produces green colonies.",
+        "isTrue": true,
+        "rationale": "Sucrose-fermenting V. cholerae yields yellow colonies on TCBS agar, while non-sucrose-fermenting V. parahaemolyticus yields green colonies."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_3_e",
+        "label": "E",
+        "text": "Single-dose doxycycline is recommended alongside prompt fluid and electrolyte replacement in cholera.",
+        "isTrue": true,
+        "rationale": "Rehydration is the cornerstone of management, supplemented by single-dose doxycycline (used in adults, pregnancy, and children per lecture guidance) to shorten illness and shedding."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Campylobacter, Shigella, Clostridium difficile & Yersinia enterocolitica",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding invasive and antibiotic-associated bacterial enteric pathogens:",
+    "statements": [
+      {
+        "id": "git_mmp_l1_2_mtf_4_a",
+        "label": "A",
+        "text": "Campylobacter jejuni is cultured optimally at 42°C under microaerophilic conditions (5% O₂, 10% CO₂) for 48 hours.",
+        "isTrue": true,
+        "rationale": "C. jejuni is thermophilic and microaerophilic (42°C, 5% O₂, 10% CO₂ for 48 hours), oxidase-positive, and does not grow well on MacConkey agar."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_4_b",
+        "label": "B",
+        "text": "Shigella species require a high infective dose and frequently invade the bloodstream to cause bacteraemia.",
+        "isTrue": false,
+        "trapWord": "high infective dose\", \"frequently invade the bloodstream",
+        "rationale": "Shigella has a very low infective dose (10–100 organisms) and rarely invades the bloodstream (unlike Salmonella)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_4_c",
+        "label": "C",
+        "text": "Both non-typhoidal Salmonella and Shigella are non-lactose fermenters, but only non-typhoidal Salmonella produces H₂S.",
+        "isTrue": true,
+        "rationale": "Both are non-lactose fermenters on MacConkey agar, whereas H₂S production is positive in NTS and negative in Shigella."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_4_d",
+        "label": "D",
+        "text": "Clostridium difficile produces exotoxins A and B, leading to enterocyte death and pseudomembranous colitis.",
+        "isTrue": true,
+        "rationale": "C. difficile exotoxins A and B induce enterocyte apoptosis/death and form characteristic yellow-white mucosal plaques (pseudomembranous colitis)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_4_e",
+        "label": "E",
+        "text": "Yersinia enterocolitica grows slowly at low temperatures and can cause mesenteric lymphadenitis that mimics acute appendicitis.",
+        "isTrue": true,
+        "rationale": "Cold enrichment exploits Y. enterocolitica's slow growth at low temperatures; terminal ileal invasion causes Peyer's patch necrosis and mesenteric lymphadenitis mimicking appendicitis."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Bacterial Food Poisoning Due to Preformed Toxins",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding bacterial food poisoning mediated by preformed toxins:",
+    "statements": [
+      {
+        "id": "git_mmp_l1_2_mtf_5_a",
+        "label": "A",
+        "text": "Staphylococcus aureus enterotoxin A is heat-labile and is easily destroyed by standard reheating of food.",
+        "isTrue": false,
+        "trapWord": "heat-labile",
+        "rationale": "S. aureus enterotoxin A is heat-stable and resists both reheating and gastrointestinal enzymes."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_5_b",
+        "label": "B",
+        "text": "The emetic syndrome of Bacillus cereus is linked to reheated fried rice and presents with rapid vomiting within 15 minutes to 4 hours.",
+        "isTrue": true,
+        "rationale": "Preformed heat-stable emetic toxin in reheated fried rice triggers rapid vomiting (15 min–4 hours / <6 hours)."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_5_c",
+        "label": "C",
+        "text": "The diarrhoeal form of Bacillus cereus is caused by a heat-labile toxin produced in the gut that increases intracellular cAMP.",
+        "isTrue": true,
+        "rationale": "The diarrhoeal form (8–18 hours / >6 hours, e.g. meatballs/various foods) involves a heat-labile toxin produced in vivo that activates adenylate cyclase → ↑ cAMP, similar to cholera toxin."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_5_d",
+        "label": "D",
+        "text": "Clostridium perfringens Type C β-toxin causes acute necrotizing enteritis (\"Pig-bel\") with up to 50% mortality from intestinal perforation.",
+        "isTrue": true,
+        "rationale": "Rare Type C β-toxin (trypsin-sensitive) in individuals on a low-protein diet produces acute necrotizing enteritis (\"Pig-bel\") with 50% mortality from perforation."
+      },
+      {
+        "id": "git_mmp_l1_2_mtf_5_e",
+        "label": "E",
+        "text": "Clostridium botulinum neurotoxin blocks acetylcholine (ACh) release at the peripheral neuromuscular junction, causing ascending flaccid paralysis.",
+        "isTrue": false,
+        "trapWord": "ascending",
+        "rationale": "Botulinum neurotoxin blocks peripheral NMJ ACh release, causing descending weakness and flaccid paralysis (not ascending, which is characteristic of Guillain-Barré syndrome)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely mechanism by which its heat-labile toxin — Activation of adenylate cyclase increasing",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old medical student returns from a rural backpacking trip with 2 days of profuse watery diarrhoea and mild abdominal cramps. He has no fever, no blood or mucus in his stool, and stool microscopy reveals no faecal leukocytes. Enterotoxigenic Escherichia coli (ETEC) is suspected.",
+    "question": "The MOST likely mechanism by which its heat-labile toxin (LT-I) causes diarrhoea is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct invasion and ulceration of colonic mucosa",
+        "rationale": "Colonic mucosal invasion and ulceration causing bloody mucoid diarrhoea with fever is characteristic of EIEC and Shigella, not ETEC."
+      },
+      {
+        "letter": "B",
+        "text": "Microvillus effacement via bundle-forming pili",
+        "rationale": "Attaching-effacing lesions with microvillus disruption via bundle-forming pili (BFP) define EPEC."
+      },
+      {
+        "letter": "C",
+        "text": "Activation of adenylate cyclase increasing intracellular cAMP",
+        "rationale": "ETEC produces heat-labile toxin (LT-I), which activates adenylate cyclase → ↑ cAMP (like cholera toxin), and heat-stable toxin (ST), which activates guanylate cyclase → ↑ cGMP, both driving watery secretion without fever."
+      },
+      {
+        "letter": "D",
+        "text": "Inhibition of protein synthesis in renal and colonic endothelium",
+        "rationale": "Shiga-like verotoxin targeting colonic and renal epithelium is the mechanism of EHEC (STEC/VTEC)."
+      }
+    ],
+    "clinicalPearl": "ETEC is the classic cause of watery traveler's diarrhoea without fever via LT-I (↑ cAMP) and ST (↑ cGMP)."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely causative organism is — Enterohemorrhagic Escherichia coli (EHEC O",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-year-old boy presents with 3 days of severe abdominal cramps and bright red bloody diarrhoea after eating undercooked beef burgers. He is afebrile throughout the illness. Two days later, he develops oliguria, pallor, and thrombocytopenia consistent with haemolytic-uraemic syndrome (HUS).",
+    "question": "The MOST likely causative organism is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enteropathogenic Escherichia coli (EPEC)",
+        "rationale": "EPEC causes profuse watery diarrhoea in young children without bloody stool or HUS."
+      },
+      {
+        "letter": "B",
+        "text": "Vibrio parahaemolyticus",
+        "rationale": "V. parahaemolyticus is linked to raw coastal seafood and produces self-limiting watery diarrhoea."
+      },
+      {
+        "letter": "C",
+        "text": "Enteroinvasive Escherichia coli (EIEC)",
+        "rationale": "EIEC causes Shigella-like bloody mucoid diarrhoea accompanied by fever and does not typically cause HUS."
+      },
+      {
+        "letter": "D",
+        "text": "Enterohemorrhagic Escherichia coli (EHEC O157:H7)",
+        "rationale": "EHEC/STEC (most commonly O157:H7) produces verotoxin (Shiga-like toxin) that binds receptors in colonic and renal epithelium, causing afebrile haemorrhagic colitis and HUS."
+      }
+    ],
+    "clinicalPearl": "Afebrile bloody diarrhoea progressing to HUS strongly points to EHEC (O157:H7) verotoxin binding renal epithelial receptors; management of HUS is supportive hydration."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST sensitive laboratory investigation to confirm t — Bone marrow aspirate culture",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 29-year-old food handler presents with a 10-day history of progressively rising \"step-ladder\" fever peaking at 40°C, frontal headache, and initial constipation during the first week. Examination reveals splenomegaly and faint pink maculopapular lesions on his trunk. Salmonella Typhi infection is suspected.",
+    "question": "The MOST sensitive laboratory investigation to confirm the diagnosis is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bone marrow aspirate culture",
+        "rationale": "Bone marrow aspirate culture demonstrates ~90% sensitivity in typhoid fever because S. Typhi replicates extensively within reticuloendothelial cells of the bone marrow."
+      },
+      {
+        "letter": "B",
+        "text": "Routine stool microscopy (FEME)",
+        "rationale": "Stool FEME is non-specific and cannot confirm S. Typhi."
+      },
+      {
+        "letter": "C",
+        "text": "Widal agglutination test",
+        "rationale": "Widal and ELISA serology suffer from significant sensitivity and specificity limitations."
+      },
+      {
+        "letter": "D",
+        "text": "Stool culture on MacConkey agar",
+        "rationale": "Stool culture is useful mainly in the first week or later during shedding, but has lower sensitivity than bone marrow culture."
+      }
+    ],
+    "clinicalPearl": "In typhoid fever (step-ladder fever, Week 1 constipation, Week 2 rose spots and splenomegaly), bone marrow aspirate culture offers the highest diagnostic sensitivity (~90%)."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The BEST management plan for this patient is — Oral rehydration and supportive care witho",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 32-year-old healthy man develops fever, abdominal cramps, and loose stools 18 hours after eating soft-boiled eggs at a roadside stall. He is haemodynamically stable with mild dehydration, and stool culture grows non-typhoidal Salmonella (NTS). He asks for oral antibiotics to recover faster.",
+    "question": "The BEST management plan for this patient is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Empirical oral ciprofloxacin for 7 days",
+        "rationale": "Antibiotics are reserved only for neonates or patients with chronic disease at high risk of septicaemia."
+      },
+      {
+        "letter": "B",
+        "text": "Oral rehydration and supportive care without antibiotics",
+        "rationale": "Uncomplicated NTS enterocolitis in healthy adults is self-limiting (3–7 days); routine antibiotics are contraindicated because they prolong bacterial excretion, increase the carrier state, and select resistant mutants."
+      },
+      {
+        "letter": "C",
+        "text": "Intravenous azithromycin for 5 days",
+        "rationale": "Azithromycin is used for MDR/XDR typhoidal Salmonella or severe Campylobacter, not uncomplicated NTS."
+      },
+      {
+        "letter": "D",
+        "text": "Oral vancomycin to prevent carrier state",
+        "rationale": "Oral vancomycin is used for Clostridium difficile colitis, not Salmonella."
+      }
+    ],
+    "clinicalPearl": "Avoid routine antibiotics in uncomplicated non-typhoidal Salmonella gastroenteritis, as they prolong faecal shedding and promote resistance."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely intestinal epithelial receptor bound by  — Ganglioside GM1 receptor",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 40-year-old man from a flood-affected settlement presents with sudden, painless, profuse watery stools resembling \"rice water\" without fever. He is severely dehydrated with sunken eyes, hypotension, metabolic acidosis, and hypokalaemia. Stool wet mount shows darting (\"shooting star\") motility.",
+    "question": "The MOST likely intestinal epithelial receptor bound by the B subunit of the responsible exotoxin is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Complement C3b receptor",
+        "rationale": "Complement C3b receptors are not the target of cholera toxin."
+      },
+      {
+        "letter": "B",
+        "text": "Fc gamma receptor",
+        "rationale": "Fc gamma receptors mediate immune complex/antibody binding, not cholera toxin entry."
+      },
+      {
+        "letter": "C",
+        "text": "Ganglioside GM1 receptor",
+        "rationale": "Vibrio cholerae exotoxin binds via its B subunit to ganglioside GM1 receptors on enterocytes, allowing its A subunit to activate adenylate cyclase (↑ cAMP) and drive massive Cl⁻ and water secretion."
+      },
+      {
+        "letter": "D",
+        "text": "Acetylcholine receptor",
+        "rationale": "Acetylcholine release at the neuromuscular junction is blocked by Clostridium botulinum neurotoxin, not cholera toxin."
+      }
+    ],
+    "clinicalPearl": "Cholera toxin's B subunit binds ganglioside GM1, driving painless rice-water diarrhoea complicated by metabolic acidosis (HCO₃⁻ loss), hypokalaemia, ATN, and hypovolaemic shock."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely colony appearance on TCBS agar is — Large yellow sucrose-fermenting colonies",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Stool specimens from an outbreak of painless, profuse rice-water diarrhoea are enriched in alkaline peptone water (APW) and plated onto thiosulphate-citrate-bile salts-sucrose (TCBS) agar. The isolate is a curved Gram-negative rod that is oxidase-positive.",
+    "question": "The MOST likely colony appearance on TCBS agar is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Metallic green sheen colonies",
+        "rationale": "Metallic green sheen on EMB agar is classic for E. coli."
+      },
+      {
+        "letter": "B",
+        "text": "Green non-sucrose-fermenting colonies",
+        "rationale": "Green (non-sucrose-fermenting) colonies on TCBS agar are characteristic of Vibrio parahaemolyticus."
+      },
+      {
+        "letter": "C",
+        "text": "Black-centred colonies from H₂S production",
+        "rationale": "Black-centred H₂S-producing colonies occur with non-typhoidal Salmonella on selective enteric agars (e.g., SS agar), not V. cholerae on TCBS."
+      },
+      {
+        "letter": "D",
+        "text": "Large yellow sucrose-fermenting colonies",
+        "rationale": "Vibrio cholerae ferments sucrose on TCBS agar to produce characteristic yellow colonies."
+      }
+    ],
+    "clinicalPearl": "On TCBS agar, sucrose-fermenting Vibrio cholerae forms yellow colonies, whereas non-sucrose-fermenting Vibrio parahaemolyticus forms green colonies."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely complication he has developed is — Guillain-Barré syndrome",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 27-year-old man develops crampy abdominal pain, fever, and bloody diarrhoea 4 days after eating undercooked barbecue chicken. Stool culture incubated at 42°C in 5% O₂ and 10% CO₂ yields curved, S-shaped, oxidase-positive Gram-negative rods. Two weeks after recovery, he presents with progressive bilateral leg weakness and areflexia.",
+    "question": "The MOST likely complication he has developed is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Guillain-Barré syndrome",
+        "rationale": "Campylobacter jejuni (poultry reservoir, 42°C microaerophilic growth) is classically associated with post-infectious autoimmune Guillain-Barré syndrome."
+      },
+      {
+        "letter": "B",
+        "text": "Haemolytic-uraemic syndrome",
+        "rationale": "Although HUS is listed as a rare complication, progressive bilateral weakness and areflexia specifically describe Guillain-Barré syndrome."
+      },
+      {
+        "letter": "C",
+        "text": "Pseudomembranous colitis",
+        "rationale": "Pseudomembranous colitis is caused by Clostridium difficile exotoxins A and B."
+      },
+      {
+        "letter": "D",
+        "text": "Toxic megacolon",
+        "rationale": "Toxic megacolon presents with severe abdominal distension and colonic dilatation, not ascending flaccid weakness and areflexia."
+      }
+    ],
+    "clinicalPearl": "Campylobacter jejuni grows at 42°C in 5% O₂/10% CO₂, triggers autoimmune Guillain-Barré syndrome and reactive arthritis, and is treated with azithromycin in severe cases due to high ciprofloxacin resistance."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST accurate microbiological feature distinguishing — Absence of hydrogen sulphide (H₂S) product",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 3-year-old child attending a daycare centre develops high fever, severe abdominal pain, tenesmus, and small-volume bloody mucoid stools. Several other children in the same classroom develop similar symptoms within 48 hours. Stool culture grows a non-lactose-fermenting Gram-negative rod identified as Shigella flexneri.",
+    "question": "The MOST accurate microbiological feature distinguishing this organism from non-typhoidal Salmonella is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Requirement for a high infective dose (ID₅₀)",
+        "rationale": "Shigella has a very low ID₅₀ (10–100 organisms), enabling easy person-to-person daycare spread, whereas NTS has a high ID₅₀."
+      },
+      {
+        "letter": "B",
+        "text": "Absence of hydrogen sulphide (H₂S) production",
+        "rationale": "Non-typhoidal Salmonella produces H₂S, whereas Shigella does NOT produce H₂S."
+      },
+      {
+        "letter": "C",
+        "text": "Frequent invasion into the bloodstream",
+        "rationale": "Shigella rarely invades the bloodstream, whereas NTS can cause bacteraemia (~5%)."
+      },
+      {
+        "letter": "D",
+        "text": "Lactose fermentation on MacConkey agar",
+        "rationale": "Both Shigella and non-typhoidal Salmonella are non-lactose fermenters."
+      }
+    ],
+    "clinicalPearl": "Differentiate Shigella from NTS by reservoir (humans vs. animals), ID₅₀ (low 10–100 vs. high), bloodstream invasion (no vs. yes), and H₂S production (no vs. yes). ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Select the SINGLE best answer. — Oral metronidazole",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old hospitalized woman develops profuse foul-smelling watery diarrhoea and fever 6 days after receiving broad-spectrum intravenous antibiotics for pneumonia. Sigmoidoscopy shows raised yellow-white plaques adherent to the colonic mucosa. Stool ELISA is positive for Clostridium difficile exotoxins A and B. Alongside stopping the offending antibiotic, the BEST preferred first-line antimicrobial therapy is:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oral ciprofloxacin",
+        "rationale": "Ciprofloxacin is used for severe Shigella or Yersinia bacteraemia, not C. difficile."
+      },
+      {
+        "letter": "B",
+        "text": "Intravenous ceftriaxone",
+        "rationale": "Broad-spectrum cephalosporins disrupt normal gut flora and predispose to C. difficile overgrowth rather than treating it."
+      },
+      {
+        "letter": "C",
+        "text": "Oral metronidazole",
+        "rationale": "Per the lecture, management of C. difficile pseudomembranous colitis consists of stopping the offending antibiotic and initiating oral metronidazole (preferred) or oral vancomycin (with faecal transplant for refractory/recurrent cases)."
+      },
+      {
+        "letter": "D",
+        "text": "Single-dose oral doxycycline",
+        "rationale": "Single-dose doxycycline is used for Vibrio cholerae, not C. difficile."
+      }
+    ],
+    "clinicalPearl": "Stop the offending antibiotic and treat C. difficile pseudomembranous colitis (yellow-white plaques from exotoxins A & B) with oral metronidazole (preferred) or oral vancomycin."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely causative organism is — Yersinia enterocolitica",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 15-year-old boy presents with 3 days of fever, right lower quadrant abdominal pain, and mild bloody diarrhoea after consuming undercooked pork and unpasteurized milk. Abdominal ultrasound shows enlarged mesenteric lymph nodes and terminal ileal wall thickening with a normal appendix. Stool culture isolated a non-lactose-fermenting Gram-negative rod using cold enrichment.",
+    "question": "The MOST likely causative organism is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Shigella sonnei",
+        "rationale": "Shigella sonnei is strictly human-transmitted, does not grow via cold enrichment, and classically causes dysentery rather than pseudo-appendicitis."
+      },
+      {
+        "letter": "B",
+        "text": "Campylobacter coli",
+        "rationale": "Campylobacter coli is thermophilic (42°C), not cold-enriched."
+      },
+      {
+        "letter": "C",
+        "text": "Vibrio parahaemolyticus",
+        "rationale": "V. parahaemolyticus is associated with raw coastal seafood and watery diarrhoea, not mesenteric lymphadenitis."
+      },
+      {
+        "letter": "D",
+        "text": "Yersinia enterocolitica",
+        "rationale": "Yersinia enterocolitica is zoonotic (pigs, milk, pets), grows slowly at low temperatures (cold enrichment), and invades the terminal ileum causing Peyer's patch necrosis and mesenteric lymphadenitis that mimics acute appendicitis."
+      }
+    ],
+    "clinicalPearl": "Think of Yersinia enterocolitica when bloody diarrhoea and right lower quadrant pain mimic acute appendicitis (mesenteric lymphadenitis) with cold-enrichment isolation."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely causative organism is — Staphylococcus aureus",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Four family members develop sudden, forceful vomiting and abdominal cramps 4 hours after eating reheated custard pastries and salty ham left at room temperature at a buffet. They have minimal diarrhoea and no fever, and all recover completely within 24 hours with supportive hydration. A food handler was later found to be a nasal carrier of Gram-positive cocci in clusters.",
+    "question": "The MOST likely causative organism is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Staphylococcus aureus",
+        "rationale": "Staphylococcus aureus (Gram-positive cocci in clusters; nasal/skin carriers contaminating high-salt/sugar foods) produces heat-stable Enterotoxin A that resists reheating and GI enzymes, acting on gut receptors → medullary vomiting center to cause severe vomiting within 3–6 hours (1–8 hours) and recovery in 24 hours."
+      },
+      {
+        "letter": "B",
+        "text": "Bacillus cereus (diarrhoeal form)",
+        "rationale": "The diarrhoeal form of B. cereus presents with watery diarrhoea after 8–18 hours (>6 hours) due to a heat-labile toxin produced in the gut."
+      },
+      {
+        "letter": "C",
+        "text": "Salmonella enterica",
+        "rationale": "Non-typhoidal Salmonella has an incubation period of 6–72 hours and causes febrile enterocolitis rather than rapid preformed-toxin vomiting."
+      },
+      {
+        "letter": "D",
+        "text": "Clostridium perfringens",
+        "rationale": "C. perfringens causes watery diarrhoea 8–16 hours after undercooked meat/poultry/legumes rather than predominant early vomiting."
+      }
+    ],
+    "clinicalPearl": "Rapid severe vomiting within 3–6 hours after improperly stored high-salt/sugar food points to heat-stable Staphylococcus aureus Enterotoxin A."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely toxin responsible for this illness is — Heat-stable preformed emetic toxin",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 21-year-old university student develops abrupt, severe nausea and vomiting 2 hours after eating reheated fried rice that had been left overnight on a kitchen counter. He has no fever and recovers with oral fluids by the next morning. Aerobic spore-forming Gram-positive rods are isolated from the leftover rice.",
+    "question": "The MOST likely toxin responsible for this illness is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Trypsin-sensitive Type C β-toxin",
+        "rationale": "Type C β-toxin is produced by Clostridium perfringens and causes acute necrotizing enteritis (\"Pig-bel\")."
+      },
+      {
+        "letter": "B",
+        "text": "Heat-stable preformed emetic toxin",
+        "rationale": "The emetic form of Bacillus cereus (aerobic spore-forming Gram-positive rod) is caused by a heat-stable preformed toxin in reheated fried rice, producing rapid vomiting within 15 minutes to 4 hours (<6 hours)."
+      },
+      {
+        "letter": "C",
+        "text": "Heat-labile diarrhoeal enterotoxin increasing cAMP",
+        "rationale": "The diarrhoeal form of B. cereus is caused by a heat-labile toxin produced in the gut (↑ cAMP) with an incubation period of 8–18 hours (>6 hours)."
+      },
+      {
+        "letter": "D",
+        "text": "Heat-labile verotoxin (Shiga-like toxin)",
+        "rationale": "Verotoxin is produced by EHEC (O157:H7), causing bloody diarrhoea and HUS."
+      }
+    ],
+    "clinicalPearl": "Distinguish Bacillus cereus syndromes by incubation and heat stability: emetic (<6 h, fried rice, heat-stable) vs. diarrhoeal (>6 h, meatballs/various foods, heat-labile ↑ cAMP)."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely toxin causing this fatal condition is — Clostridium perfringens Type C β-toxin",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A malnourished rural patient on a chronically low-protein diet attends a community feast and eats inadequately cooked pork. Within 24 hours, he develops severe abdominal pain, bloody diarrhoea, and signs of intestinal perforation with high mortality risk, diagnosed as acute necrotizing enteritis (\"Pig-bel\"). Anaerobic spore-forming Gram-positive rods are implicated.",
+    "question": "The MOST likely toxin causing this fatal condition is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Clostridium perfringens Type A enterotoxin",
+        "rationale": "C. perfringens Type A enterotoxin inhibits glucose transport and causes protein loss, resulting in milder watery diarrhoea within 8–16 hours."
+      },
+      {
+        "letter": "B",
+        "text": "Clostridium difficile exotoxin B",
+        "rationale": "C. difficile exotoxins A and B cause antibiotic-associated pseudomembranous colitis."
+      },
+      {
+        "letter": "C",
+        "text": "Clostridium perfringens Type C β-toxin",
+        "rationale": "Rare C. perfringens Type C β-toxin (normally degraded by trypsin, so toxicity is heightened in low-protein/low-trypsin states) causes acute necrotizing enteritis (\"Pig-bel\") with up to 50% mortality from intestinal perforation."
+      },
+      {
+        "letter": "D",
+        "text": "Clostridium botulinum neurotoxin",
+        "rationale": "C. botulinum neurotoxin causes descending flaccid paralysis without necrotizing enteritis."
+      }
+    ],
+    "clinicalPearl": "C. perfringens Type A causes self-limiting watery diarrhoea (8–16 h), whereas rare Type C β-toxin (trypsin-sensitive) causes fatal acute necrotizing enteritis (\"Pig-bel\")."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Select the SINGLE best answer. — Urgent intravenous trivalent (A, B, E) ant",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 45-year-old woman presents 24 hours after eating homemade canned vegetables with blurred vision, diplopia, dysphagia, constipation, and progressive descending symmetrical weakness of her upper limbs followed by respiratory difficulty. She is afebrile and fully alert. Foodborne botulism is diagnosed. Alongside immediate respiratory support, the BEST specific treatment is:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oral metronidazole for 10 days",
+        "rationale": "Oral metronidazole is used for C. difficile or severe C. perfringens, not foodborne botulism."
+      },
+      {
+        "letter": "B",
+        "text": "Single-dose oral doxycycline",
+        "rationale": "Single-dose doxycycline is used for cholera, not botulism."
+      },
+      {
+        "letter": "C",
+        "text": "High-dose intravenous penicillin G alone",
+        "rationale": "Antibiotics are NOT used in foodborne botulism (they are only indicated in infant or wound botulism)."
+      },
+      {
+        "letter": "D",
+        "text": "Urgent intravenous trivalent (A, B, E) antitoxin",
+        "rationale": "Foodborne Clostridium botulinum neurotoxin (30–100 ng) blocks peripheral NMJ acetylcholine release, causing descending flaccid paralysis (18–36 h; 1–4 days) with ~10% mortality; urgent treatment requires respiratory support plus IV trivalent (A, B, E) antitoxin."
+      }
+    ],
+    "clinicalPearl": "Descending flaccid paralysis 18–36 hours after homemade canned food is botulism (blocked NMJ ACh release); give respiratory support and urgent IV trivalent (A, B, E) antitoxin."
+  },
+  {
+    "id": "git_mmp_l1_2_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "The MOST likely causative organism is — Vibrio parahaemolyticus",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 35-year-old man develops watery diarrhoea, abdominal cramps, and mild nausea 16 hours after eating raw oysters at a coastal seafood restaurant. Stool culture plated on TCBS agar grows green (non-sucrose-fermenting) colonies of curved Gram-negative rods. Symptoms resolve spontaneously after 3 days of oral hydration.",
+    "question": "The MOST likely causative organism is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vibrio parahaemolyticus",
+        "rationale": "Vibrio parahaemolyticus is acquired from coastal/raw seafood, produces adhesins, haemolysins, and heat-stable cytotoxin, causes ~3 days of watery diarrhoea, and forms green colonies on TCBS agar."
+      },
+      {
+        "letter": "B",
+        "text": "Enteroaggregative Escherichia coli (EAEC)",
+        "rationale": "EAEC causes persistent watery diarrhoea via biofilm adherence, not acute raw-seafood gastroenteritis with green TCBS colonies."
+      },
+      {
+        "letter": "C",
+        "text": "Vibrio cholerae O1",
+        "rationale": "V. cholerae causes painless profuse rice-water stool and produces yellow (sucrose-fermenting) colonies on TCBS agar."
+      },
+      {
+        "letter": "D",
+        "text": "Yersinia enterocolitica",
+        "rationale": "Y. enterocolitica is acquired from pork/milk and causes terminal ileitis/mesenteric lymphadenitis."
+      }
+    ],
+    "clinicalPearl": "Raw coastal seafood + ~3-day watery diarrhoea + green colonies on TCBS agar = Vibrio parahaemolyticus (self-limiting, or doxycycline/tetracycline if needed)."
+  },
+  {
+    "id": "git_mmp_l1_2_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Escherichia coli Pathotypes",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Compare and contrast Enterotoxigenic E. coli (ETEC), Enterohemorrhagic E. coli (EHEC / STEC), and Enteroinvasive E. coli (EIEC) in terms of:\n(a) Primary site of infection (1.5 M)\n(b) Major virulence factor and pathogenic mechanism (2.5 M)\n(c) Characteristic clinical presentation (2 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) Primary site of infection (1.5 M — 0.5 M each):\nETEC: Small intestine (0.5 M)\nEHEC / STEC: Colon and/or distal ileum (0.5 M)\nEIEC: Colon (0.5 M)\n(b) Virulence factor & pathogenic mechanism (2.5 M):\nETEC: Heat-labile toxin (LT-I) activating adenylate cyclase (↑ cAMP) AND/OR heat-stable toxin (ST) activating guanylate cyclase (↑ cGMP) (1 M; 0.5 M for each toxin/pathway, max 1 M)\nEHEC: Attaching-effacing lesion + verotoxin / Shiga-like toxin (0.5 M) binding verotoxin receptors in colonic and renal epithelium (0.5 M)\nEIEC: Endocytosis into enterocytes → vacuole lysis → direct cell-to-cell spread causing mucosal necrosis/ulceration (0.5 M)\n(c) Clinical presentation (2 M):\nETEC: Traveler's diarrhoea / watery diarrhoea in children <5 years without fever (0.5 M)\nEHEC: Bloody diarrhoea / haemorrhagic colitis (HC) without fever (0.5 M) progressing to haemolytic-uraemic syndrome (HUS) (0.5 M)\nEIEC: Shigella-like bloody mucoid diarrhoea with fever (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l1_2_seq_1_r1",
+        "label": "ETEC: Small intestine",
+        "marks": 0.5,
+        "keywords": [
+          "etec",
+          "small",
+          "intestine"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r2",
+        "label": "EHEC / STEC: Colon and/or distal ileum",
+        "marks": 0.5,
+        "keywords": [
+          "ehec",
+          "stec",
+          "colon",
+          "distal",
+          "ileum"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r3",
+        "label": "EIEC: Colon",
+        "marks": 0.5,
+        "keywords": [
+          "eiec",
+          "colon"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r4",
+        "label": "ETEC: Heat-labile toxin (LT-I) activating adenylate cyclase (↑ cAMP) AND/OR heat-stable toxin (ST) activating guanylate cyclase (↑ cGMP)",
+        "marks": 1,
+        "keywords": [
+          "etec",
+          "heat-labile",
+          "toxin",
+          "activating",
+          "adenylate",
+          "cyclase"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r5",
+        "label": "EHEC: Attaching-effacing lesion + verotoxin / Shiga-like toxin binding verotoxin receptors in colonic and renal epithelium",
+        "marks": 0.5,
+        "keywords": [
+          "ehec",
+          "attaching-effacing",
+          "lesion",
+          "verotoxin",
+          "shiga-like",
+          "toxin"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r6",
+        "label": "EIEC: Endocytosis into enterocytes → vacuole lysis → direct cell-to-cell spread causing mucosal necrosis/ulceration",
+        "marks": 0.5,
+        "keywords": [
+          "eiec",
+          "endocytosis",
+          "enterocytes",
+          "vacuole",
+          "lysis",
+          "direct"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r7",
+        "label": "ETEC: Traveler's diarrhoea / watery diarrhoea in children <5 years without fever",
+        "marks": 0.5,
+        "keywords": [
+          "etec",
+          "traveler",
+          "diarrhoea",
+          "watery",
+          "children",
+          "years"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r8",
+        "label": "EHEC: Bloody diarrhoea / haemorrhagic colitis (HC) without fever progressing to haemolytic-uraemic syndrome (HUS)",
+        "marks": 0.5,
+        "keywords": [
+          "ehec",
+          "bloody",
+          "diarrhoea",
+          "haemorrhagic",
+          "colitis",
+          "without"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_1_r9",
+        "label": "EIEC: Shigella-like bloody mucoid diarrhoea with fever",
+        "marks": 0.5,
+        "keywords": [
+          "eiec",
+          "shigella-like",
+          "bloody",
+          "mucoid",
+          "diarrhoea",
+          "fever"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Typhoidal & Non-Typhoidal Salmonella",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 26-year-old man presents with a 2-week history of step-ladder fever, headache, splenomegaly, and rose spots on his abdomen, diagnosed as typhoid fever (Salmonella Typhi).\n(a) Outline the pathogenesis of Salmonella Typhi from ingestion to secondary bacteraemia and clinical manifestations across Weeks 1–3. (4 M)\n(b) Explain why routine antibiotics are NOT indicated in uncomplicated non-typhoidal Salmonella (NTS) enterocolitis, and state TWO patient groups in whom antibiotics ARE indicated. (2 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) Pathogenesis & weekly clinical progression of typhoid fever (4 M):\nFaecal-oral ingestion (human-only host; Vi antigen) → invades intestinal mucosa via M cells into Peyer's patches (0.5 M)\nSpreads via lymphatics/bloodstream causing primary bacteraemia → disseminates to reticuloendothelial system (RES: liver, spleen, gallbladder, bone marrow) (1 M)\nReplication in RES → secondary bacteraemia and re-entry into gut via bile (0.5 M)\nWeek 1: Step-ladder fever (peaking ~40°C), headache, and constipation (due to inflamed Peyer's patches) (0.5 M)\nWeek 2: Rose spots (bacterial emboli in dermis) and splenomegaly (1 M; 0.5 M each)\nWeeks 3–4: Green-yellow foul diarrhoea and multi-organ / neurological complications (0.5 M)\n(b) Antibiotics in uncomplicated NTS enterocolitis (2 M):\nWhy NOT routine (any 2 of 3, 0.5 M each, max 1 M): Prolongs bacterial excretion (0.5 M); increases carrier state (0.5 M); selects antibiotic-resistant mutants (0.5 M).\nTwo patient groups where indicated (0.5 M each, max 1 M): Neonates (0.5 M); patients with chronic disease at risk of septicaemia (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l1_2_seq_2_r1",
+        "label": "Faecal-oral ingestion (human-only host; Vi antigen) → invades intestinal mucosa via M cells into Peyer's patches",
+        "marks": 0.5,
+        "keywords": [
+          "faecal-oral",
+          "ingestion",
+          "invades",
+          "intestinal",
+          "mucosa",
+          "cells"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r2",
+        "label": "Spreads via lymphatics/bloodstream causing primary bacteraemia → disseminates to reticuloendothelial system (RES: liver, spleen, gallbladder",
+        "marks": 1,
+        "keywords": [
+          "spreads",
+          "lymphatics",
+          "bloodstream",
+          "causing",
+          "primary",
+          "bacteraemia"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r3",
+        "label": "Replication in RES → secondary bacteraemia and re-entry into gut via bile",
+        "marks": 0.5,
+        "keywords": [
+          "replication",
+          "secondary",
+          "bacteraemia",
+          "re-entry",
+          "bile"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r4",
+        "label": "Week 1: Step-ladder fever (peaking ~40°C), headache, and constipation (due to inflamed Peyer's patches)",
+        "marks": 0.5,
+        "keywords": [
+          "week",
+          "step-ladder",
+          "fever",
+          "headache",
+          "constipation"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r5",
+        "label": "Week 2: Rose spots (bacterial emboli in dermis) and splenomegaly",
+        "marks": 1,
+        "keywords": [
+          "week",
+          "rose",
+          "spots",
+          "splenomegaly"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r6",
+        "label": "Weeks 3–4: Green-yellow foul diarrhoea and multi-organ / neurological complications",
+        "marks": 0.5,
+        "keywords": [
+          "weeks",
+          "green-yellow",
+          "foul",
+          "diarrhoea",
+          "multi-organ",
+          "neurological"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r7",
+        "label": "Why NOT routine (any 2 of 3, 0.5 M each, max 1 M): Prolongs bacterial excretion ; increases carrier state ; selects antibiotic-resistant mut",
+        "marks": 0.5,
+        "keywords": [
+          "routine",
+          "prolongs",
+          "bacterial",
+          "excretion",
+          "increases",
+          "carrier"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_2_r8",
+        "label": "Two patient groups where indicated : Neonates ; patients with chronic disease at risk of septicaemia",
+        "marks": 0.5,
+        "keywords": [
+          "patient",
+          "groups",
+          "indicated",
+          "neonates",
+          "patients",
+          "chronic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Vibrio cholerae Pathogenesis, Complications & Lab Diagnosis",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "During a monsoon flood outbreak, an adult patient presents with sudden painless profuse rice-water diarrhoea and hypotension.\n(a) Explain the molecular mechanism of action of cholera toxin and why stool microscopy shows no blood or leukocytes. (3 M)\n(b) State TWO major metabolic or systemic complications of severe cholera and describe THREE key laboratory identification features of Vibrio cholerae. (3 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) Mechanism of cholera toxin & stool findings (3 M):\nB subunit binds ganglioside GM1 receptors on intestinal epithelial cells (1 M)\nA subunit enters enterocyte and activates adenylate cyclase → ↑ intracellular cAMP (1 M)\nCauses massive Cl⁻ and fluid/electrolyte secretion into intestinal lumen (\"rice-water stool\") (0.5 M)\nNo structural enterocyte damage/invasion occurs, explaining the absence of blood and faecal WBCs (0.5 M)\n(b) Complications & laboratory identification (3 M):\nComplications (any 2, 0.5 M each, max 1.5 M — award 0.75 M each or 0.5 M × 3; strict 1.5 M cap: 0.75 M each for 2 complications): Metabolic acidosis (from HCO₃⁻ loss), hypokalaemia, acute tubular necrosis (ATN) / renal failure, hypovolaemic shock (accept any 2 for 1.5 M total; 0.75 M each).\nLaboratory identification (0.5 M each, max 1.5 M):\nYellow (sucrose-fermenting) colonies on TCBS agar (after APW enrichment) (0.5 M)\nWet mount showing darting (\"shooting star\") motility (0.5 M)\nCurved/comma-shaped Gram-negative rod that is oxidase-positive (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l1_2_seq_3_r1",
+        "label": "B subunit binds ganglioside GM1 receptors on intestinal epithelial cells",
+        "marks": 1,
+        "keywords": [
+          "subunit",
+          "binds",
+          "ganglioside",
+          "receptors",
+          "intestinal",
+          "epithelial"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r2",
+        "label": "A subunit enters enterocyte and activates adenylate cyclase → ↑ intracellular cAMP",
+        "marks": 1,
+        "keywords": [
+          "subunit",
+          "enters",
+          "enterocyte",
+          "activates",
+          "adenylate",
+          "cyclase"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r3",
+        "label": "Causes massive Cl⁻ and fluid/electrolyte secretion into intestinal lumen (\"rice-water stool\")",
+        "marks": 0.5,
+        "keywords": [
+          "causes",
+          "massive",
+          "fluid",
+          "electrolyte",
+          "secretion",
+          "intestinal"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r4",
+        "label": "No structural enterocyte damage/invasion occurs, explaining the absence of blood and faecal WBCs",
+        "marks": 0.5,
+        "keywords": [
+          "structural",
+          "enterocyte",
+          "damage",
+          "invasion",
+          "occurs",
+          "explaining"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r5",
+        "label": "Complications (any 2, 0.5 M each, max 1.5 M — award 0.75 M each or 0.5 M × 3; strict 1.5 M cap: 0.75 M each for 2 complications): Metabolic ",
+        "marks": 1,
+        "keywords": [
+          "complications",
+          "metabolic",
+          "acidosis",
+          "hypokalaemia",
+          "acute",
+          "tubular"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r6",
+        "label": "Yellow (sucrose-fermenting) colonies on TCBS agar (after APW enrichment)",
+        "marks": 0.5,
+        "keywords": [
+          "yellow",
+          "colonies",
+          "tcbs",
+          "agar"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r7",
+        "label": "Wet mount showing darting (\"shooting star\") motility",
+        "marks": 0.5,
+        "keywords": [
+          "mount",
+          "showing",
+          "darting",
+          "motility"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_3_r8",
+        "label": "Curved/comma-shaped Gram-negative rod that is oxidase-positive",
+        "marks": 0.5,
+        "keywords": [
+          "curved",
+          "comma-shaped",
+          "gram-negative",
+          "oxidase-positive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Invasive & Antibiotic-Associated Enteric Pathogens",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Differentiate non-typhoidal Salmonella (NTS) from Shigella across FOUR microbiological or epidemiological features: reservoir, infective dose (ID₅₀), bloodstream invasion, and H₂S production. (2 M)\n(b) State the optimal stool culture conditions and the preferred antibiotic for severe Campylobacter jejuni infection. (2 M)\n(c) Outline the pathogenesis and preferred antimicrobial management of Clostridium difficile pseudomembranous colitis. (2 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) NTS vs. Shigella differentiation (2 M — 0.5 M per feature, both organisms must be correct):\nReservoir: NTS = Animals (poultry/eggs/beef/reptiles) vs. Shigella = Humans only (0.5 M)\nInfective dose (ID₅₀): NTS = High vs. Shigella = Very low (10–100 organisms) (0.5 M)\nBloodstream invasion: NTS = Yes (~5% bacteraemia) vs. Shigella = No / rarely invades bloodstream (0.5 M)\nH₂S production: NTS = Positive (Yes) vs. Shigella = Negative (No) (0.5 M)\n(b) Campylobacter jejuni culture & severe-case therapy (2 M):\nCulture conditions (1.5 M total): Incubated at 42°C (0.5 M), microaerophilic atmosphere — 5% O₂ and 10% CO₂ (0.5 M), for 48 hours (0.5 M).\nPreferred severe-case antibiotic: Azithromycin (0.5 M; due to high ciprofloxacin resistance).\n(c) Clostridium difficile pathogenesis & management (2 M):\nPathogenesis: Disruption of gut flora (hospitalized/antibiotic exposure) → C. difficile produces exotoxins A and B (0.5 M) → enterocyte apoptosis/death and formation of yellow-white colonic mucosal plaques / pseudomembranes (0.5 M).\nManagement: Stop offending antibiotic (0.5 M) + oral metronidazole (preferred) or oral vancomycin (0.5 M; faecal transplant also accepted for recurrent/refractory disease).",
+    "rubric": [
+      {
+        "id": "git_mmp_l1_2_seq_4_r1",
+        "label": "Reservoir: NTS = Animals (poultry/eggs/beef/reptiles) vs. Shigella = Humans only",
+        "marks": 0.5,
+        "keywords": [
+          "reservoir",
+          "animals",
+          "shigella",
+          "humans"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r2",
+        "label": "Infective dose (ID₅₀): NTS = High vs. Shigella = Very low (10–100 organisms)",
+        "marks": 0.5,
+        "keywords": [
+          "infective",
+          "dose",
+          "high",
+          "shigella",
+          "very"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r3",
+        "label": "Bloodstream invasion: NTS = Yes (~5% bacteraemia) vs. Shigella = No / rarely invades bloodstream",
+        "marks": 0.5,
+        "keywords": [
+          "bloodstream",
+          "invasion",
+          "shigella",
+          "rarely",
+          "invades"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r4",
+        "label": "H₂S production: NTS = Positive (Yes) vs. Shigella = Negative (No)",
+        "marks": 0.5,
+        "keywords": [
+          "production",
+          "positive",
+          "shigella",
+          "negative"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r5",
+        "label": "Culture conditions : Incubated at 42°C , microaerophilic atmosphere — 5% O₂ and 10% CO₂ , for 48 hours",
+        "marks": 1.5,
+        "keywords": [
+          "culture",
+          "conditions",
+          "incubated",
+          "microaerophilic",
+          "atmosphere",
+          "hours"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r6",
+        "label": "Preferred severe-case antibiotic: Azithromycin",
+        "marks": 0.5,
+        "keywords": [
+          "preferred",
+          "severe-case",
+          "antibiotic",
+          "azithromycin"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r7",
+        "label": "Pathogenesis: Disruption of gut flora (hospitalized/antibiotic exposure) → C. difficile produces exotoxins A and B → enterocyte apoptosis/de",
+        "marks": 0.5,
+        "keywords": [
+          "pathogenesis",
+          "disruption",
+          "flora",
+          "difficile",
+          "produces",
+          "exotoxins"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_4_r8",
+        "label": "Management: Stop offending antibiotic + oral metronidazole (preferred) or oral vancomycin",
+        "marks": 0.5,
+        "keywords": [
+          "management",
+          "stop",
+          "offending",
+          "antibiotic",
+          "oral",
+          "metronidazole"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l1_2_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-2-bacterial-diarrhoeal-diseases-preformed-",
+    "lectureTitle": "LEC 1–2: Bacterial Diarrhoeal Diseases & Preformed Toxin Food Poisoning",
+    "title": "Bacterial Food Poisoning Due to Preformed Toxins",
+    "sourceTag": "UiTM GIT · MMP LEC 1–2",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Contrast the emetic and diarrhoeal syndromes of Bacillus cereus across FOUR features: typical food vehicle, toxin heat stability, incubation period, and predominant symptom. (2 M)\n(b) Explain the mechanism of action of Clostridium botulinum neurotoxin, its classic clinical presentation (including incubation period and mortality risk), and the TWO pillars of urgent management in foodborne botulism. (4 M)",
+    "totalMarks": 3.5,
+    "modelAnswer": "(a) Bacillus cereus emetic vs. diarrhoeal form (2 M — 0.5 M per row, both columns correct):\nFood vehicle: Emetic = reheated fried rice vs. Diarrhoeal = meatballs / various foods (0.5 M)\nToxin heat stability: Emetic = heat-stable preformed toxin vs. Diarrhoeal = heat-labile toxin produced in gut (0.5 M)\nIncubation period: Emetic = 15 min–4 hours (<6 hours) vs. Diarrhoeal = 8–18 hours (>6 hours) (0.5 M)\nPredominant symptom: Emetic = rapid vomiting vs. Diarrhoeal = watery diarrhoea (via ↑ adenylate cyclase / cAMP) (0.5 M)\n(b) Clostridium botulinum neurotoxin, presentation & management (4 M):\nSource/potency & mechanism: Preformed neurotoxin (30–100 ng; homemade canned foods, smoked fish, honey) (0.5 M) blocks acetylcholine (ACh) release at the peripheral neuromuscular junction (1 M).\nClinical presentation: Incubation 1–4 days (typically 18–36 hours) (0.5 M); descending weakness and flaccid paralysis plus constipation (0.5 M); ~10% mortality (0.5 M).\nTwo pillars of urgent management: Respiratory support (0.5 M) + urgent IV trivalent (A, B, E) antitoxin (0.5 M) (Note: antibiotics are only used in infant/wound botulism).",
+    "rubric": [
+      {
+        "id": "git_mmp_l1_2_seq_5_r1",
+        "label": "Food vehicle: Emetic = reheated fried rice vs. Diarrhoeal = meatballs / various foods",
+        "marks": 0.5,
+        "keywords": [
+          "food",
+          "vehicle",
+          "emetic",
+          "reheated",
+          "fried",
+          "rice"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_5_r2",
+        "label": "Toxin heat stability: Emetic = heat-stable preformed toxin vs. Diarrhoeal = heat-labile toxin produced in gut",
+        "marks": 0.5,
+        "keywords": [
+          "toxin",
+          "heat",
+          "stability",
+          "emetic",
+          "heat-stable",
+          "preformed"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_5_r3",
+        "label": "Incubation period: Emetic = 15 min–4 hours (<6 hours) vs. Diarrhoeal = 8–18 hours (>6 hours)",
+        "marks": 0.5,
+        "keywords": [
+          "incubation",
+          "period",
+          "emetic",
+          "hours",
+          "diarrhoeal"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_5_r4",
+        "label": "Predominant symptom: Emetic = rapid vomiting vs. Diarrhoeal = watery diarrhoea (via ↑ adenylate cyclase / cAMP)",
+        "marks": 0.5,
+        "keywords": [
+          "predominant",
+          "symptom",
+          "emetic",
+          "rapid",
+          "vomiting",
+          "diarrhoeal"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_5_r5",
+        "label": "Source/potency & mechanism: Preformed neurotoxin (30–100 ng; homemade canned foods, smoked fish, honey) blocks acetylcholine (ACh) release a",
+        "marks": 0.5,
+        "keywords": [
+          "source",
+          "potency",
+          "mechanism",
+          "preformed",
+          "neurotoxin",
+          "blocks"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_5_r6",
+        "label": "Clinical presentation: Incubation 1–4 days (typically 18–36 hours) ; descending weakness and flaccid paralysis plus constipation ; ~10% mort",
+        "marks": 0.5,
+        "keywords": [
+          "clinical",
+          "presentation",
+          "incubation",
+          "days",
+          "descending",
+          "weakness"
+        ]
+      },
+      {
+        "id": "git_mmp_l1_2_seq_5_r7",
+        "label": "Two pillars of urgent management: Respiratory support + urgent IV trivalent (A, B, E) antitoxin (Note: antibiotics are only used in infant/w",
+        "marks": 0.5,
+        "keywords": [
+          "pillars",
+          "urgent",
+          "management",
+          "respiratory",
+          "support",
+          "trivalent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Small Intestinal Protozoa (Giardia lamblia & Cryptosporidium sp.)",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Giardia lamblia and Cryptosporidium sp.:",
+    "statements": [
+      {
+        "id": "git_mmp_l3_5_mtf_1_a",
+        "label": "A",
+        "text": "Giardia lamblia trophozoites penetrate the intestinal mucosa and spread via the bloodstream to extraintestinal organs.",
+        "isTrue": false,
+        "trapWord": "penetrate the intestinal mucosa\", \"spread via the bloodstream",
+        "rationale": "Giardia lamblia remains strictly confined to the lumen of the small intestine (duodenum and jejunum); it causes adhesion via its ventral sucking disc with NO mucosal penetration, tissue invasion, or bloodstream spread."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_1_b",
+        "label": "B",
+        "text": "Each mature Giardia lamblia cyst contains four nuclei and gives rise to two trophozoites upon excystation in the duodenum.",
+        "isTrue": true,
+        "rationale": "The infective mature cyst has 4 nuclei and 4 median bodies (immature cyst has 2 of each) and excysts in the duodenum into 2 active trophozoites."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_1_c",
+        "label": "C",
+        "text": "Both Giardia lamblia cysts and Cryptosporidium sp. oocysts are resistant to conventional water chlorination.",
+        "isTrue": true,
+        "rationale": "Both G. lamblia cysts and Cryptosporidium oocysts resist routine water chlorination; safe drinking water therefore requires boiling in addition to chlorination."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_1_d",
+        "label": "D",
+        "text": "Cryptosporidium sp. thick-walled oocysts excyst within the same host to cause autoinfection.",
+        "isTrue": false,
+        "trapWord": "thick-walled",
+        "rationale": "Thin-walled oocysts excyst within the same host to cause autoinfection; thick-walled oocysts are shed into the environment in faeces and are immediately infective."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_1_e",
+        "label": "E",
+        "text": "In immunocompromised hosts, Cryptosporidium sp. can involve the biliary tract and respiratory tract in addition to the gut.",
+        "isTrue": true,
+        "rationale": "While localized to the ileum in immunocompetent hosts, Cryptosporidium spreads throughout the gut, biliary tract, and respiratory tract (causing cough, wheezing, dyspnoea, hoarseness, croup) in immunocompromised hosts."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Entamoeba histolytica (Amoebiasis)",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Entamoeba histolytica infection:",
+    "statements": [
+      {
+        "id": "git_mmp_l3_5_mtf_2_a",
+        "label": "A",
+        "text": "Asymptomatic human carriers serve as reservoirs, and no animal reservoirs are involved in transmission.",
+        "isTrue": true,
+        "rationale": "E. histolytica is transmitted via the faecal-oral route (and anal-oral sexual contact or mechanical vectors such as flies/cockroaches/rodents) from human reservoirs, with no animal reservoirs involved."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_2_b",
+        "label": "B",
+        "text": "Excystation of a single mature quadrinucleate cyst ultimately produces eight new trophozoites.",
+        "isTrue": true,
+        "rationale": "In the small intestine, one quadrinucleate trophozoite emerges from the mature cyst, divides to an 8-nucleate stage, and then divides to yield 8 new trophozoites."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_2_c",
+        "label": "C",
+        "text": "The presence of ingested red blood cells inside trophozoites is pathognomonic for Entamoeba histolytica.",
+        "isTrue": true,
+        "rationale": "Haematophagous trophozoites containing ingested RBCs (with a single nucleus and central karyosome) are characteristic/pathognomonic of invasive E. histolytica."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_2_d",
+        "label": "D",
+        "text": "Entamoeba histolytica and Entamoeba dispar can be reliably distinguished by routine wet-mount stool microscopy alone.",
+        "isTrue": false,
+        "trapWord": "routine wet-mount stool microscopy alone",
+        "rationale": "E. histolytica (pathogenic) and E. dispar (non-pathogenic commensal) are morphologically indistinguishable on routine microscopy; ELISA or PCR is required to differentiate them."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_2_e",
+        "label": "E",
+        "text": "Approximately 90% of Entamoeba histolytica infections are asymptomatic luminal infections.",
+        "isTrue": true,
+        "rationale": "About 90% of infected individuals have asymptomatic luminal amoebiasis (treated with luminal amoebicides such as iodoquinol, diloxanide furoate, or paromomycin)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Small Intestinal Nematodes (Ascaris, Hookworm & Strongyloides)",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding small intestinal soil-transmitted nematodes:",
+    "statements": [
+      {
+        "id": "git_mmp_l3_5_mtf_3_a",
+        "label": "A",
+        "text": "Both fertilized and unfertilized eggs of Ascaris lumbricoides are infective to humans upon ingestion.",
+        "isTrue": false,
+        "trapWord": "Both fertilized and unfertilized",
+        "rationale": "Unfertilized eggs are non-infective; only embryonated fertilized eggs (containing a larva after 10–40 days in soil) are infective."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_3_b",
+        "label": "B",
+        "text": "Loeffler's syndrome (eosinophilic pneumonia) can occur during the larval lung migration phase of Ascaris lumbricoides, hookworms, and Strongyloides stercoralis.",
+        "isTrue": true,
+        "rationale": "Larval migration through the lungs in A. lumbricoides, hookworms, and S. stercoralis triggers an allergic eosinophilic pneumonia (Loeffler's syndrome), with sputum showing Charcot-Leyden crystals and larvae."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_3_c",
+        "label": "C",
+        "text": "Ancylostoma duodenale causes greater daily blood loss per worm than Necator americanus.",
+        "isTrue": true,
+        "rationale": "A. duodenale extracts ~0.2 mL of blood/day per worm compared with ~0.03 mL/day for N. americanus."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_3_d",
+        "label": "D",
+        "text": "When a patient with severe hookworm anaemia has a very low haemoglobin level, anthelminthic drugs should be administered immediately before correcting the anaemia.",
+        "isTrue": false,
+        "trapWord": "immediately before correcting",
+        "rationale": "Per lecture guidance, when the haemoglobin level is very low, anthelminthic drugs should NOT be given; severe anaemia must first be managed with iron, folic acid, vitamin B12, or blood transfusion."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_3_e",
+        "label": "E",
+        "text": "Strongyloides stercoralis parasitic females in the human small intestine are parthenogenetic and ovo-viviparous.",
+        "isTrue": true,
+        "rationale": "Only females exist in the human parasitic stage; they are parthenogenetic (produce eggs without male fertilization) and ovo-viviparous (eggs hatch immediately in mucosa to release rhabditiform L1 larvae)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Tapeworms (Taenia spp.) & Large Intestinal Nematodes (Trichuris & Enterobius)",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Taenia spp., Trichuris trichiura, and Enterobius vermicularis:",
+    "statements": [
+      {
+        "id": "git_mmp_l3_5_mtf_4_a",
+        "label": "A",
+        "text": "The scolex of Taenia saginata possesses four suckers and a rostellum armed with hooks.",
+        "isTrue": false,
+        "trapWord": "and a rostellum armed with hooks",
+        "rationale": "Taenia saginata has a large scolex with 4 suckers only (no hooks); Taenia solium has a small scolex with 4 suckers and hooks."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_4_b",
+        "label": "B",
+        "text": "Both Taenia solium and Taenia saginata can cause human neurocysticercosis if their eggs are ingested.",
+        "isTrue": false,
+        "trapWord": "Both",
+        "rationale": "Only Taenia solium (Cysticercus cellulosae) causes human cysticercosis/neurocysticercosis; Cysticercus bovis of T. saginata develops in cattle only."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_4_c",
+        "label": "C",
+        "text": "Trichuris trichiura is the leading cause of parasitic infection among children in Malaysia and resides primarily in the caecum.",
+        "isTrue": true,
+        "rationale": "T. trichiura (whipworm) is the leading parasitic infection among Malaysian children, with adult worms embedding their anterior end into the large intestinal mucosa (mainly caecum)."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_4_d",
+        "label": "D",
+        "text": "Trichuris trichiura eggs passed in faeces are unsegmented and require 3–4 weeks in warm, moist, shady soil to become infective.",
+        "isTrue": true,
+        "rationale": "Freshly passed barrel-shaped eggs with bipolar plugs contain an unsegmented ovum (not immediately infective) and embryonate in soil over 3–4 weeks."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_4_e",
+        "label": "E",
+        "text": "Enterobius vermicularis eggs deposited on the perianal skin become infective within 4–6 hours.",
+        "isTrue": true,
+        "rationale": "D-shaped Enterobius eggs laid at night on perianal skin become infectious within 4–6 hours (remaining viable for ~2 weeks), facilitating autoinfection and intra-family spread."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Viral Infections of the Gastrointestinal Tract",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding viral gastroenteritis agents:",
+    "statements": [
+      {
+        "id": "git_mmp_l3_5_mtf_5_a",
+        "label": "A",
+        "text": "Rotavirus is a Reoviridae member containing 11 segments of double-stranded RNA within a double-shelled capsid.",
+        "isTrue": true,
+        "rationale": "Rotavirus (Reoviridae) has 11 dsRNA segments, a double-shelled capsid (VP4 = P serotype, VP7 = G serotype, VP6 = subgroup antigen), and measures 65 nm in diameter."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_5_b",
+        "label": "B",
+        "text": "Rotavirus diarrhoea is typically accompanied by frank blood in the stool due to deep colonic ulceration.",
+        "isTrue": false,
+        "trapWord": "frank blood\", \"deep colonic ulceration",
+        "rationale": "Rotavirus causes watery non-bloody diarrhoea (\"no loss of blood\") via villous atrophy and osmotic malabsorption of sodium and glucose."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_5_c",
+        "label": "C",
+        "text": "Norovirus belongs to the Caliciviridae family and is the most common cause of diarrhoea worldwide, accounting for nearly 20% of all episodes.",
+        "isTrue": true,
+        "rationale": "Norovirus (Caliciviridae; 27 nm unenveloped ssRNA; formerly SRSV/Norwalk-like virus) causes \"winter vomiting disease\" and nearly 20% of all diarrhoea episodes globally."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_5_d",
+        "label": "D",
+        "text": "Enteric adenoviruses (types 40 and 41) are unenveloped double-stranded DNA viruses that are easily cultivated in standard cell culture.",
+        "isTrue": false,
+        "trapWord": "easily cultivated",
+        "rationale": "Enteric adenovirus types 40 and 41 (70–80 nm unenveloped dsDNA, 5–15% of infantile viral gastroenteritis) are very difficult to cultivate."
+      },
+      {
+        "id": "git_mmp_l3_5_mtf_5_e",
+        "label": "E",
+        "text": "Astroviruses are 28 nm single-stranded RNA viruses displaying a characteristic 5- or 6-pointed star pattern on electron microscopy.",
+        "isTrue": true,
+        "rationale": "Astroviruses (28 nm ssRNA) show a 5/6-pointed star-like appearance on EM and cause mild childhood gastroenteritis (~10% globally)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely pathogenic mechanism causing his steator — Bile salt uptake by the parasite inhibitin",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 28-year-old hiker returns from a camping trip where he drank untreated stream water. Two weeks later, he develops foul-smelling, greasy, floating stools (steatorrhea), abdominal bloating, flatulence, and new-onset milk intolerance. Stool wet mount demonstrates pear-shaped, bilaterally symmetrical, \"owl-face\" motile trophozoites with four pairs of flagella and a ventral sucking disc.",
+    "question": "The MOST likely pathogenic mechanism causing his steatorrhea is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Deep mucosal ulceration and lymphatic obstruction in the ileum",
+        "rationale": "Giardia lamblia does NOT penetrate mucosa or invade tissues; it adheres to the duodenal/jejunal epithelium via its ventral sucking disc."
+      },
+      {
+        "letter": "B",
+        "text": "Bile salt uptake by the parasite inhibiting pancreatic lipase activity",
+        "rationale": "In giardiasis, uptake of bile salts by Giardia lamblia inhibits normal pancreatic lipase activity, resulting in steatorrhea (fatty/greasy stool), while disaccharidase deficiency causes lactose intolerance and microvillus damage impairs absorption of carotene, folate, and vitamin B12."
+      },
+      {
+        "letter": "C",
+        "text": "Exotoxin-mediated activation of adenylate cyclase in crypt cells",
+        "rationale": "Activation of adenylate cyclase (↑ cAMP) is the mechanism of cholera toxin and ETEC LT-I, not Giardia lamblia."
+      },
+      {
+        "letter": "D",
+        "text": "Massive infiltration of neutrophils destroying colonic goblet cells",
+        "rationale": "Giardia inhabits the small intestine (duodenum/jejunum) and does not cause neutrophilic colonic destruction."
+      }
+    ],
+    "clinicalPearl": "Giardia lamblia (\"Beaver Fever\") causes non-invasive malabsorption—disaccharidase deficiency leads to lactose intolerance, and bile salt uptake inhibits pancreatic lipase causing steatorrhea."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST appropriate staining method to identify the 4–6 — Modified Ziehl-Neelsen (modified acid-fast",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 36-year-old man with advanced HIV infection presents with a 3-week history of profuse, watery, yellowish-green offensive diarrhoea, weight loss, and a new persistent cough with wheezing. Routine bacterial stool cultures are negative, and cryptosporidiosis is suspected.",
+    "question": "The MOST appropriate staining method to identify the 4–6 µm oocysts in his stool specimen is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "India ink stain",
+        "rationale": "India ink is used for encapsulated yeasts (Cryptococcus), not Cryptosporidium."
+      },
+      {
+        "letter": "B",
+        "text": "Lactophenol cotton blue stain",
+        "rationale": "Lactophenol cotton blue is used for fungal structures, not intestinal coccidian oocysts."
+      },
+      {
+        "letter": "C",
+        "text": "Modified Ziehl-Neelsen (modified acid-fast) stain",
+        "rationale": "Modified Ziehl-Neelsen (modified AFB) stain is the most appropriate staining method, demonstrating 4–6 µm Cryptosporidium oocysts as bright red spherical bodies against a blue-green background."
+      },
+      {
+        "letter": "D",
+        "text": "Gram stain",
+        "rationale": "Gram stain is for bacteria and does not reliably visualize Cryptosporidium oocysts."
+      }
+    ],
+    "clinicalPearl": "Modified Ziehl-Neelsen (modified AFB) stain is the gold-standard stain for Cryptosporidium oocysts (bright red, 4–6 µm), whereas H&E stains them blue."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST pathognomonic microscopic finding confirming in — Motile trophozoite containing ingested red",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 41-year-old traveller returning from a rural tropical region presents with cramping lower abdominal pain, tenesmus, and bloody diarrhoea mixed with mucus. Colonoscopy reveals multiple flask-shaped ulcers in the caecum and ascending colon. Fresh liquid stool is examined immediately under direct wet mount microscopy.",
+    "question": "The MOST pathognomonic microscopic finding confirming invasive Entamoeba histolytica is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Spherical cyst with eight nuclei and eccentric karyosome",
+        "rationale": "Mature E. histolytica cysts contain 4 nuclei (quadrinucleate) and a chromatoid body; 8-nucleate cysts are characteristic of non-pathogenic Entamoeba coli."
+      },
+      {
+        "letter": "B",
+        "text": "Pear-shaped binucleate trophozoite with a ventral sucking disc",
+        "rationale": "A pear-shaped binucleate trophozoite with a ventral sucking disc describes Giardia lamblia."
+      },
+      {
+        "letter": "C",
+        "text": "Barrel-shaped egg with prominent bipolar plugs",
+        "rationale": "Barrel-shaped eggs with bipolar plugs are diagnostic of Trichuris trichiura."
+      },
+      {
+        "letter": "D",
+        "text": "Motile trophozoite containing ingested red blood cells",
+        "rationale": "Invasive Entamoeba histolytica trophozoites (10–60 µm, actively motile via pseudopodia, single nucleus with central karyosome) containing ingested red blood cells are pathognomonic."
+      }
+    ],
+    "clinicalPearl": "Flask-shaped colonic ulcers (from histolysin, hyaluronidase, and protease) plus haematophagous trophozoites with ingested RBCs are pathognomonic for invasive Entamoeba histolytica."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The BEST complete antimicrobial regimen for this patient — Metronidazole followed immediately by a lu",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old man presents with right upper quadrant pain, high fever, and tender hepatomegaly 3 weeks after an episode of bloody mucoid diarrhoea. Abdominal ultrasound reveals a solitary liver abscess, and serum ELISA is strongly positive for Entamoeba histolytica.",
+    "question": "The BEST complete antimicrobial regimen for this patient is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Metronidazole followed immediately by a luminal amoebicide such as iodoquinol or paromomycin",
+        "rationale": "Symptomatic intestinal amoebiasis or extraintestinal amoebic liver abscess (ALA) requires metronidazole (500–750 mg PO TID for 5–10 days) as the drug of choice, immediately followed by a luminal amoebicide (iodoquinol, paromomycin, or diloxanide furoate) to eradicate luminal cysts."
+      },
+      {
+        "letter": "B",
+        "text": "Diloxanide furoate alone for 10 days",
+        "rationale": "Luminal amoebicides (iodoquinol, diloxanide furoate, paromomycin) alone are used only for asymptomatic luminal carriers and do not treat invasive tissue/liver disease."
+      },
+      {
+        "letter": "C",
+        "text": "Single-dose oral albendazole 400 mg",
+        "rationale": "Albendazole is an anthelminthic, not first-line therapy for amoebic liver abscess."
+      },
+      {
+        "letter": "D",
+        "text": "Oral ivermectin for 2 days",
+        "rationale": "Ivermectin is the drug of choice for Strongyloides stercoralis, not E. histolytica."
+      }
+    ],
+    "clinicalPearl": "Always follow tissue amoebicidal therapy (metronidazole) for invasive amoebiasis or ALA with a luminal amoebicide (iodoquinol, paromomycin, or diloxanide furoate) to clear cysts."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely pulmonary condition during the initial p — Loeffler's syndrome",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 7-year-old child from a rural village with poor sanitation presents with a 1-week history of low-grade fever, dry cough, wheezing, and dyspnoea. Full blood count shows marked transient eosinophilia, chest X-ray demonstrates patchy pulmonary infiltrates, and sputum microscopy reveals Charcot-Leyden crystals and migrating nematode larvae. Stool examination 6 weeks later shows ovoid mamillated eggs of Ascaris lumbricoides.",
+    "question": "The MOST likely pulmonary condition during the initial presentation is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Amoebic pleuropulmonary abscess",
+        "rationale": "Pleuropulmonary amoebiasis is an extraintestinal complication of Entamoeba histolytica, not migrating Ascaris larvae."
+      },
+      {
+        "letter": "B",
+        "text": "Loeffler's syndrome",
+        "rationale": "Loeffler's syndrome (eosinophilic pneumonia) is an allergic hypersensitivity reaction to migrating larvae of Ascaris lumbricoides (as well as hookworm and Strongyloides) in the lungs, presenting 1–2 weeks post-infection with cough, wheezing, transient eosinophilia, lung infiltrates, and sputum Charcot-Leyden crystals."
+      },
+      {
+        "letter": "C",
+        "text": "Acute necrotizing pneumonia",
+        "rationale": "Ascaris larval migration causes self-limiting allergic eosinophilic pneumonitis (resolving in 1–2 weeks), not acute necrotizing pneumonia."
+      },
+      {
+        "letter": "D",
+        "text": "Tropical pulmonary eosinophilia",
+        "rationale": "Tropical pulmonary eosinophilia is caused by filarial nematodes, not Ascaris larval migration."
+      }
+    ],
+    "clinicalPearl": "Migrating Ascaris, hookworm, and Strongyloides larvae trigger Loeffler's syndrome (eosinophilic pneumonia with transient infiltrates and sputum Charcot-Leyden crystals)."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST accurate morphological feature differentiating  — Four sharp tooth-like structures in the bu",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 19-year-old plantation worker who frequently walks barefoot presents with an itchy erythematous papular rash between his toes followed months later by fatigue, exertional dyspnoea, pallor, and black tarry stools (melaena). Stool Kato-Katz count shows 35 eggs/mg of thin-shelled colourless oval hookworm eggs, and blood investigations confirm severe iron-deficiency anaemia with hypoalbuminaemia.",
+    "question": "The MOST accurate morphological feature differentiating adult Ancylostoma duodenale from Necator americanus is the presence of:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A scolex armed with four suckers and hooks",
+        "rationale": "Four suckers and hooks describe the scolex of Taenia solium."
+      },
+      {
+        "letter": "B",
+        "text": "A pair of semilunar cutting plates in the buccal cavity",
+        "rationale": "A pair of cutting plates is the characteristic mouthpart of Necator americanus (the major hookworm species in Malaysia and worldwide)."
+      },
+      {
+        "letter": "C",
+        "text": "Four sharp tooth-like structures in the buccal cavity",
+        "rationale": "Adult Ancylostoma duodenale is differentiated from Necator americanus by its oral cavity containing four sharp tooth-like structures (extracting ~0.2 mL blood/day vs. 0.03 mL/day in N. americanus)."
+      },
+      {
+        "letter": "D",
+        "text": "A prominent ventral sucking disc",
+        "rationale": "A large ventral sucking disc is characteristic of Giardia lamblia trophozoites."
+      }
+    ],
+    "clinicalPearl": "Differentiate hookworm mouthparts cleanly: Ancylostoma duodenale has 4 sharp teeth (0.2 mL blood loss/day), while Necator americanus has a pair of cutting plates (0.03 mL/day)."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The BEST drug of choice for this patient is — Ivermectin (extended course of at least 5–",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 54-year-old man from Southeast Asia with severe asthma is started on high-dose systemic corticosteroids. Ten days later, he develops severe abdominal pain, mucoid diarrhoea, rapidly progressing linear serpiginous urticarial tracks around his perianal skin (larva currens), cough, and Gram-negative meningitis. Stool examination via the Baermann method reveals numerous rhabditiform and filariform larvae of Strongyloides stercoralis.",
+    "question": "The BEST drug of choice for this patient is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Single-dose praziquantel 10 mg/kg",
+        "rationale": "Praziquantel is the drug of choice for Taenia tapeworms, not Strongyloides."
+      },
+      {
+        "letter": "B",
+        "text": "Oral metronidazole for 5 days",
+        "rationale": "Metronidazole treats Giardia and E. histolytica, not nematodes."
+      },
+      {
+        "letter": "C",
+        "text": "Oral pyrantel pamoate single dose",
+        "rationale": "Pyrantel pamoate is the drug of choice for Enterobius vermicularis (and safe in pregnancy for Ascaris), not disseminated strongyloidiasis."
+      },
+      {
+        "letter": "D",
+        "text": "Ivermectin (extended course of at least 5–7 days)",
+        "rationale": "Ivermectin is the drug of choice for Strongyloides stercoralis (1–2 days for uncomplicated infection, extended to at least 5–7 days in disseminated strongyloidiasis / hyperinfection to kill adult parasites developing from autoinfection)."
+      }
+    ],
+    "clinicalPearl": "Always screen for Strongyloides stercoralis before starting steroids or immunosuppressants to prevent fatal hyperinfection (80% mortality); treat with extended-course ivermectin."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST reliable morphological feature identifying Stro — Long oesophagus and notched tail",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A fresh stool specimen from a patient with chronic mucoid diarrhoea and eosinophilia is cultured using the Harada-Mori technique to differentiate between hookworm and Strongyloides stercoralis third-stage filariform (L3) larvae.",
+    "question": "The MOST reliable morphological feature identifying Strongyloides stercoralis filariform (L3) larvae is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Long oesophagus and notched tail",
+        "rationale": "Strongyloides stercoralis filariform (L3) larvae lack prominent oesophageal bulbs and have a long oesophagus and a characteristic notched tail."
+      },
+      {
+        "letter": "B",
+        "text": "Long buccal cavity and small genital primordium",
+        "rationale": "A long buccal cavity and small genital primordium characterize the rhabditiform (L1) larva of hookworm (whereas S. stercoralis L1 has a short buccal cavity and large genital primordium)."
+      },
+      {
+        "letter": "C",
+        "text": "Bulbed oesophagus and thick mamillated shell",
+        "rationale": "Filariform larvae lack oesophageal bulbs, and a mamillated shell describes fertilized Ascaris eggs."
+      },
+      {
+        "letter": "D",
+        "text": "Short oesophagus and pointed tail",
+        "rationale": "A short oesophagus and pointed tail identify the filariform (L3) larva of hookworm."
+      }
+    ],
+    "clinicalPearl": "Remember the larval contrast: Strongyloides L1 = short buccal cavity + large genital primordium, L3 = long oesophagus + notched tail; Hookworm L1 = long buccal cavity + small genital primordium, L3 = short oesophagus + pointed tail. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely mode of transmission that caused this pa — Ingestion of Taenia solium eggs via contam",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 38-year-old man from a rural area presents with new-onset generalized tonic-clonic seizures, severe headache, and dizziness. Brain CT reveals multiple cystic and calcified parenchymal lesions, and serological ELISA confirms neurocysticercosis caused by the larval stage (Cysticercus cellulosae) of Taenia solium.",
+    "question": "The MOST likely mode of transmission that caused this patient's neurological condition is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Skin penetration by filariform larvae in contaminated soil",
+        "rationale": "Skin penetration by L3 filariform larvae transmits hookworms and Strongyloides, not Taenia."
+      },
+      {
+        "letter": "B",
+        "text": "Ingestion of Taenia solium eggs via contaminated food/water or autoinfection",
+        "rationale": "Human cysticercosis (including neurocysticercosis, the most common and most serious form and a major cause of adult-onset epilepsy) occurs when humans ingest Taenia solium eggs via faecal-oral contamination or autoinfection (retro-peristalsis or anus-to-mouth finger contamination)."
+      },
+      {
+        "letter": "C",
+        "text": "Ingestion of undercooked beef containing Cysticercus bovis",
+        "rationale": "Eating undercooked beef containing Cysticercus bovis causes intestinal Taenia saginata infection; T. saginata does not cause human cysticercosis."
+      },
+      {
+        "letter": "D",
+        "text": "Ingestion of undercooked pork containing Cysticercus cellulosae",
+        "rationale": "Eating raw or undercooked pork containing Cysticercus cellulosae causes intestinal taeniasis (adult tapeworm in the small intestine), NOT human cysticercosis."
+      }
+    ],
+    "clinicalPearl": "Eating undercooked pork causes intestinal T. solium taeniasis, whereas ingesting T. solium eggs (faecal-oral or autoinfection) causes human cysticercosis/neurocysticercosis."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST characteristic stool microscopy finding is — Barrel-shaped egg with bipolar plugs",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-year-old boy from a rural settlement presents with chronic mucoid bloody diarrhoea, abdominal pain, severe pallor, growth stunting, and a fleshy red mass protruding from his anus during defecation (rectal prolapse). Sigmoidoscopy shows whip-like adult worms embedded in the rectal mucosa, confirming Trichuris dysentery syndrome (TDS).",
+    "question": "The MOST characteristic stool microscopy finding is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Spherical egg with a thick brown radially striated wall",
+        "rationale": "Spherical eggs with thick brown radially striated walls are characteristic of Taenia spp. (morphologically indistinguishable between T. saginata and T. solium)."
+      },
+      {
+        "letter": "B",
+        "text": "D-shaped egg flattened on one side with a coiled embryo",
+        "rationale": "D-shaped eggs flattened on one side containing a fully formed coiled embryo are diagnostic of Enterobius vermicularis."
+      },
+      {
+        "letter": "C",
+        "text": "Barrel-shaped egg with bipolar plugs",
+        "rationale": "Trichuris trichiura (whipworm) produces characteristic barrel-shaped eggs (~50 µm long) with prominent bipolar plugs containing an unsegmented ovum when passed in faeces."
+      },
+      {
+        "letter": "D",
+        "text": "Ovoid egg with an outer mamillated coat",
+        "rationale": "Ovoid eggs with a thick mamillated coat are fertilized Ascaris lumbricoides eggs."
+      }
+    ],
+    "clinicalPearl": "Heavy Trichuris trichiura infection causes Trichuris dysentery syndrome (mucoid dysentery, iron-deficiency anaemia, growth stunting, and rectal prolapse) with barrel-shaped bipolar-plugged eggs in stool."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST appropriate diagnostic procedure to confirm thi — Early-morning perianal Scotch tape (cellop",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-year-old girl is brought to clinic because of intense nocturnal perianal itching (pruritus ani) causing restless sleep and perianal excoriation. Her mother reports that two younger siblings have begun experiencing similar night-time itching. Enterobius vermicularis (pinworm) infection is suspected.",
+    "question": "The MOST appropriate diagnostic procedure to confirm this infection is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Baermann larval migration method on fresh stool",
+        "rationale": "The Baermann method detects actively migrating Strongyloides stercoralis larvae."
+      },
+      {
+        "letter": "B",
+        "text": "Kato-Katz quantitative faecal egg count",
+        "rationale": "Kato-Katz is used to quantify soil-transmitted helminth eggs (such as Ascaris and hookworm) in stool, not pinworm."
+      },
+      {
+        "letter": "C",
+        "text": "Routine direct wet faecal smear for eggs in stool",
+        "rationale": "Enterobius eggs are laid on the perianal skin at night and are rarely seen in faeces, so routine stool examination is not useful."
+      },
+      {
+        "letter": "D",
+        "text": "Early-morning perianal Scotch tape (cellophane tape) swab before bathing or using the toilet",
+        "rationale": "The Scotch tape (adhesive transparent cellophane tape) technique applied to the perianal region early in the morning (before defecation or bathing) or at night before sleep detects the sticky D-shaped embryonated eggs or gravid female worms."
+      }
+    ],
+    "clinicalPearl": "Diagnose Enterobius vermicularis via the early-morning perianal Scotch tape test (D-shaped eggs) and treat the patient plus ALL household/family members (drug of choice: pyrantel pamoate)."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely appearance of this virus on electron mic — 65 nm wheel-like double-shelled capsid wit",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 10-month-old infant attending a group daycare centre develops acute projectile vomiting, fever, mild cough and coryza, and profuse watery non-bloody diarrhoea lasting 5 days, leading to moderate dehydration. Stool antigen ELISA is positive for Rotavirus.",
+    "question": "The MOST likely appearance of this virus on electron microscopy of the faecal specimen is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "65 nm wheel-like double-shelled capsid with radiating spokes",
+        "rationale": "Rotavirus particles measure 65 nm in diameter with a well-defined outer margin and capsomeres radiating from an inner core, giving a classic wheel-like (\"rota\") appearance on EM."
+      },
+      {
+        "letter": "B",
+        "text": "28 nm particle with a 5- or 6-pointed star pattern",
+        "rationale": "28 nm particles with a 5/6-pointed star-like appearance describe Astrovirus."
+      },
+      {
+        "letter": "C",
+        "text": "27 nm feathery particle with cup-shaped surface depressions",
+        "rationale": "27–35 nm particles with a feathery outline and cup-shaped depressions describe Norovirus (Caliciviridae)."
+      },
+      {
+        "letter": "D",
+        "text": "70–80 nm hexagonal unenveloped icosahedral particle",
+        "rationale": "70–80 nm unenveloped hexagonal particles describe enteric Adenoviruses (types 40 and 41)."
+      }
+    ],
+    "clinicalPearl": "Rotavirus (65 nm wheel-like Reoviridae, 11 dsRNA segments) is the leading global cause of severe watery diarrhoea in children <2 years; oral/IV fluid and salt replacement is life-saving."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely reason for the relative protection of in — Passively acquired maternal antibodies and",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During a community rotavirus outbreak affecting a daycare centre, almost all children aged 6 months to 2 years develop symptomatic acute gastroenteritis, whereas exposed infants younger than 6 months mostly experience asymptomatic infection.",
+    "question": "The MOST likely reason for the relative protection of infants under 6 months of age is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Absence of mature intestinal epithelial receptors for rotavirus before 6 months",
+        "rationale": "Infants under 6 months can be infected (asymptomatic infection is common), so receptors are not absent."
+      },
+      {
+        "letter": "B",
+        "text": "Passively acquired maternal antibodies and secretory IgA in colostrum",
+        "rationale": "Newborns passively acquire maternal antibodies and receive secretory IgA in colostrum (protecting during the first 6 months of life), making infection before 6 months commonly asymptomatic and protecting against severe disease."
+      },
+      {
+        "letter": "C",
+        "text": "Completion of the full live oral rotavirus vaccine schedule at birth",
+        "rationale": "Live oral rotavirus vaccination is not completed at birth."
+      },
+      {
+        "letter": "D",
+        "text": "High gastric acidity completely destroying ingested viral particles",
+        "rationale": "As few as 10 ingested rotavirus particles can establish infection."
+      }
+    ],
+    "clinicalPearl": "Passive maternal antibodies and colostrum secretory IgA protect infants under 6 months (asymptomatic infection), making 6 months–2 years the peak window for symptomatic rotavirus disease."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely causative virus is — Norovirus (Caliciviridae)",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "An explosive outbreak of acute projectile vomiting (\"winter vomiting disease\") and watery diarrhoea spreads rapidly among adult patients and staff across a hospital ward over 48 hours. Electron microscopy of vomitus and stool samples demonstrates 27–35 nm unenveloped single-stranded RNA viruses with a feathery outline and cup-shaped depressions, and RT-PCR confirms the outbreak.",
+    "question": "The MOST likely causative virus is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enteric Adenovirus type 40",
+        "rationale": "Enteric adenoviruses 40/41 are 70–80 nm hexagonal dsDNA viruses associated with infantile gastroenteritis."
+      },
+      {
+        "letter": "B",
+        "text": "Astrovirus",
+        "rationale": "Astroviruses are 28 nm star-like ssRNA viruses causing mild childhood gastroenteritis (~10% globally)."
+      },
+      {
+        "letter": "C",
+        "text": "Norovirus (Caliciviridae)",
+        "rationale": "Norovirus (Caliciviridae; 27 nm unenveloped ssRNA; formerly SRSV/Norwalk-like virus) causes \"winter vomiting disease,\" accounts for ~20% of all diarrhoea worldwide, predominantly affects older children and adults, spreads rapidly in nosocomial outbreaks, and is detected most widely by PCR."
+      },
+      {
+        "letter": "D",
+        "text": "Rotavirus",
+        "rationale": "Rotavirus predominantly causes severe gastroenteritis in infants and children <2 years and is a 65 nm dsRNA wheel-like virus."
+      }
+    ],
+    "clinicalPearl": "Rapid adult/nosocomial outbreaks of \"winter vomiting disease\" are classic for Norovirus (Caliciviridae, 27 nm unenveloped ssRNA, not yet cultured in vitro, diagnosed mainly by PCR)."
+  },
+  {
+    "id": "git_mmp_l3_5_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "The MOST likely causative organism is — Enteric Adenovirus",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 14-month-old toddler presents with 6 days of watery diarrhoea and mild dehydration. Stool antigen testing for rotavirus is negative, and the virus fails to grow in routine cell culture. Electron microscopy of the faecal extract reveals abundant 70–80 nm hexagonal, unenveloped double-stranded DNA viral particles, and PCR identifies serotypes 40 and 41.",
+    "question": "The MOST likely causative organism is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Astrovirus",
+        "rationale": "Astroviruses are 28 nm star-like ssRNA viruses."
+      },
+      {
+        "letter": "B",
+        "text": "Rotavirus",
+        "rationale": "Rotavirus is a 65 nm wheel-like dsRNA virus."
+      },
+      {
+        "letter": "C",
+        "text": "Norovirus",
+        "rationale": "Norovirus is a 27 nm cup-shaped ssRNA virus."
+      },
+      {
+        "letter": "D",
+        "text": "Enteric Adenovirus",
+        "rationale": "Enteric Adenoviruses (types 40 and 41) are 70–80 nm unenveloped hexagonal dsDNA viruses that are abundant in diarrhoeal stools, very difficult to cultivate, and account for 5–15% of viral gastroenteritis in young children."
+      }
+    ],
+    "clinicalPearl": "Enteric Adenovirus types 40 and 41 (70–80 nm hexagonal unenveloped dsDNA, difficult to cultivate) account for 5–15% of infantile viral gastroenteritis."
+  },
+  {
+    "id": "git_mmp_l3_5_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Small Intestinal Protozoa — Giardia lamblia & Cryptosporidium sp.",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the pathogenic mechanisms by which Giardia lamblia causes malabsorption, lactose intolerance, and steatorrhea despite remaining non-invasive. (3 M)\n(b) Explain how Cryptosporidium sp. causes autoinfection, why it is resistant to antimicrobial therapy, and state the most appropriate stool staining method with its expected colour. (3 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) Giardia lamblia pathogenesis (3 M):\nTrophozoites attach to duodenal/jejunal epithelium via large ventral sucking disc (NO mucosal penetration/tissue invasion) → cytopathic damage to microvilli and increased epithelial permeability (1 M)\nImpaired absorption of nutrients (carotene, folate, vitamin B12) → malabsorption syndrome (0.5 M)\nMarkedly reduced production of disaccharidases and mucosal enzymes (disaccharidase deficiency) → lactose intolerance (0.75 M)\nUptake of bile salts by G. lamblia inhibits normal pancreatic lipase activity → steatorrhea (fatty/greasy foul-smelling stool) (0.75 M)\n(b) Cryptosporidium sp. autoinfection, treatment difficulty & staining (3 M):\nAutoinfection: Zygotes differentiate into thin-walled oocysts (in addition to thick-walled oocysts shed in faeces); thin-walled oocysts excyst within the same host to release 4 sporozoites and repeat the cycle (1 M)\nTreatment resistance: Cryptosporidium resides in the intracellular compartment of the intestinal epithelium, causing resistance to therapy (no fully effective curative drug; nitazoxanide helps alleviate diarrhoea while paromomycin/azithromycin only reduce oocyst output temporarily) (1 M)\nBest staining method & colour: Modified Ziehl-Neelsen stain / modified acid-fast bacteria (AFB) stain (0.5 M) staining 4–6 µm oocysts bright red against a blue-green background (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l3_5_seq_1_r1",
+        "label": "Trophozoites attach to duodenal/jejunal epithelium via large ventral sucking disc (NO mucosal penetration/tissue invasion) → cytopathic dama",
+        "marks": 1,
+        "keywords": [
+          "trophozoites",
+          "attach",
+          "duodenal",
+          "jejunal",
+          "epithelium",
+          "large"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_1_r2",
+        "label": "Impaired absorption of nutrients (carotene, folate, vitamin B12) → malabsorption syndrome",
+        "marks": 0.5,
+        "keywords": [
+          "impaired",
+          "absorption",
+          "nutrients",
+          "malabsorption",
+          "syndrome"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_1_r3",
+        "label": "Markedly reduced production of disaccharidases and mucosal enzymes (disaccharidase deficiency) → lactose intolerance",
+        "marks": 0.75,
+        "keywords": [
+          "markedly",
+          "reduced",
+          "production",
+          "disaccharidases",
+          "mucosal",
+          "enzymes"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_1_r4",
+        "label": "Uptake of bile salts by G. lamblia inhibits normal pancreatic lipase activity → steatorrhea (fatty/greasy foul-smelling stool)",
+        "marks": 0.75,
+        "keywords": [
+          "uptake",
+          "bile",
+          "salts",
+          "lamblia",
+          "inhibits",
+          "normal"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_1_r5",
+        "label": "Autoinfection: Zygotes differentiate into thin-walled oocysts (in addition to thick-walled oocysts shed in faeces); thin-walled oocysts excy",
+        "marks": 1,
+        "keywords": [
+          "autoinfection",
+          "zygotes",
+          "differentiate",
+          "thin-walled",
+          "oocysts",
+          "excyst"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_1_r6",
+        "label": "Treatment resistance: Cryptosporidium resides in the intracellular compartment of the intestinal epithelium, causing resistance to therapy (",
+        "marks": 1,
+        "keywords": [
+          "treatment",
+          "resistance",
+          "cryptosporidium",
+          "resides",
+          "intracellular",
+          "compartment"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_1_r7",
+        "label": "Best staining method & colour: Modified Ziehl-Neelsen stain / modified acid-fast bacteria (AFB) stain staining 4–6 µm oocysts bright red aga",
+        "marks": 0.5,
+        "keywords": [
+          "best",
+          "staining",
+          "method",
+          "colour",
+          "modified",
+          "ziehl-neelsen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Entamoeba histolytica — Pathogenesis, Complications & Management",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe the pathogenesis of amoebic colitis and how flask-shaped ulcers are formed. (2 M)\n(b) List FOUR invasive extraintestinal complications of Entamoeba histolytica infection. (2 M)\n(c) State how Entamoeba histolytica is differentiated from non-pathogenic Entamoeba dispar in the laboratory, and outline the drug regimen for symptomatic or extraintestinal amoebiasis. (2 M)",
+    "totalMarks": 4.5,
+    "modelAnswer": "(a) Pathogenesis of amoebic colitis & flask-shaped ulcers (2 M):\nTrophozoites attach to colonic mucosa and secrete proteolytic enzymes (histolysin, hyaluronidase, protease) that digest mucosal lining and cause necrosis (1 M)\nTrophozoites penetrate into the submucosa and spread laterally, forming characteristic flask-shaped ulcers (0.5 M)\nGradual ulcer erosion destroys blood vessels causing bleeding, mucosal irritability, and acute bloody mucoid diarrhoea (dysentery) (0.5 M)\n(b) Four extraintestinal complications (2 M — 0.5 M each, max 2 M):\nAccept any 4: Amoebic liver abscess (ALA), amoebic peritonitis, amoebic pericarditis, pleuropulmonary abscess / pleuropulmonary amoebiasis, cerebral amoebiasis / brain abscess, cutaneous/genitourinary amoebic lesions, rectovaginal fistula.\n(c) Lab differentiation & treatment (2 M):\nDifferentiation from E. dispar: ELISA (antigen/antibody detection) and/or PCR (species differentiation), because both are morphologically indistinguishable on microscopy (1 M; 0.5 M for naming ELISA/PCR + 0.5 M for morphological similarity)\nTreatment of symptomatic/extraintestinal disease: Drug of choice = metronidazole (500–750 mg PO TID for 5–10 days) (0.5 M), immediately followed by a luminal amoebicide (iodoquinol, paromomycin, OR diloxanide furoate) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l3_5_seq_2_r1",
+        "label": "Trophozoites attach to colonic mucosa and secrete proteolytic enzymes (histolysin, hyaluronidase, protease) that digest mucosal lining and c",
+        "marks": 1,
+        "keywords": [
+          "trophozoites",
+          "attach",
+          "colonic",
+          "mucosa",
+          "secrete",
+          "proteolytic"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_2_r2",
+        "label": "Trophozoites penetrate into the submucosa and spread laterally, forming characteristic flask-shaped ulcers",
+        "marks": 0.5,
+        "keywords": [
+          "trophozoites",
+          "penetrate",
+          "submucosa",
+          "spread",
+          "laterally",
+          "forming"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_2_r3",
+        "label": "Gradual ulcer erosion destroys blood vessels causing bleeding, mucosal irritability, and acute bloody mucoid diarrhoea (dysentery)",
+        "marks": 0.5,
+        "keywords": [
+          "gradual",
+          "ulcer",
+          "erosion",
+          "destroys",
+          "blood",
+          "vessels"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_2_r4",
+        "label": "Accept any 4: Amoebic liver abscess (ALA), amoebic peritonitis, amoebic pericarditis, pleuropulmonary abscess / pleuropulmonary amoebiasis, ",
+        "marks": 1,
+        "keywords": [
+          "accept",
+          "amoebic",
+          "liver",
+          "abscess",
+          "peritonitis",
+          "pericarditis"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_2_r5",
+        "label": "Differentiation from E. dispar: ELISA (antigen/antibody detection) and/or PCR (species differentiation), because both are morphologically in",
+        "marks": 1,
+        "keywords": [
+          "differentiation",
+          "dispar",
+          "elisa",
+          "because",
+          "morphologically",
+          "indistinguishable"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_2_r6",
+        "label": "Treatment of symptomatic/extraintestinal disease: Drug of choice = metronidazole (500–750 mg PO TID for 5–10 days) , immediately followed by",
+        "marks": 0.5,
+        "keywords": [
+          "treatment",
+          "symptomatic",
+          "extraintestinal",
+          "disease",
+          "drug",
+          "choice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Soil-Transmitted Nematodes — Ascaris, Hookworm & Strongyloides",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe TWO mechanical or ectopic (\"wanderlust\") complications caused by adult Ascaris lumbricoides worms in the small intestine. (2 M)\n(b) Differentiate Strongyloides stercoralis from hookworm across FOUR larval morphological features: L1 buccal cavity, L1 genital primordium, L3 oesophagus length, and L3 tail shape. (2 M)\n(c) Explain why Strongyloides stercoralis must be ruled out prior to starting corticosteroid therapy, and state the drug of choice and duration for disseminated strongyloidiasis. (2 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) Adult Ascaris mechanical & ectopic complications (2 M — 1 M each, max 2 M):\nIntestinal obstruction: Mass/bolus of adult worms obstructing the bowel lumen leading to intussusception and/or volvulus (1 M)\nEctopic migration (\"wanderlust\" triggered by fever/mate-seeking): Migration into biliary or pancreatic ducts (acute biliary obstruction/pancreatitis), liver parenchyma (liver abscess), appendix (appendicitis), or ascending oesophagus to exit via mouth/nose (1 M)\n(b) Strongyloides vs. Hookworm larval differentiation (2 M — 0.5 M per row, both organisms correct):\nL1 (rhabditiform) buccal cavity: Strongyloides = short vs. Hookworm = long (0.5 M)\nL1 (rhabditiform) genital primordium: Strongyloides = large vs. Hookworm = small (0.5 M)\nL3 (filariform) oesophagus: Strongyloides = long vs. Hookworm = short (0.5 M)\nL3 (filariform) tail: Strongyloides = notched tail vs. Hookworm = pointed tail (0.5 M)\n(c) Corticosteroid risk & drug of choice (2 M):\nRisk: Corticosteroids/immunosuppressants impair cellular immunity and precipitate extensive internal autoinfection (L1 → L3 inside gut penetrating mucosa into circulation), causing hyperinfection / disseminated strongyloidiasis involving lungs, brain (meningitis/brain abscess), heart, liver, and kidneys with ~80% mortality (1 M)\nDrug of choice & duration: Ivermectin (0.5 M), extended for at least 5–7 days in disseminated strongyloidiasis to kill adult worms developing from autoinfection (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l3_5_seq_3_r1",
+        "label": "Intestinal obstruction: Mass/bolus of adult worms obstructing the bowel lumen leading to intussusception and/or volvulus",
+        "marks": 1,
+        "keywords": [
+          "intestinal",
+          "obstruction",
+          "mass",
+          "bolus",
+          "adult",
+          "worms"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r2",
+        "label": "Ectopic migration (\"wanderlust\" triggered by fever/mate-seeking): Migration into biliary or pancreatic ducts (acute biliary obstruction/panc",
+        "marks": 1,
+        "keywords": [
+          "ectopic",
+          "migration",
+          "biliary",
+          "pancreatic",
+          "ducts",
+          "liver"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r3",
+        "label": "L1 (rhabditiform) buccal cavity: Strongyloides = short vs. Hookworm = long",
+        "marks": 0.5,
+        "keywords": [
+          "buccal",
+          "cavity",
+          "strongyloides",
+          "short",
+          "hookworm",
+          "long"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r4",
+        "label": "L1 (rhabditiform) genital primordium: Strongyloides = large vs. Hookworm = small",
+        "marks": 0.5,
+        "keywords": [
+          "genital",
+          "primordium",
+          "strongyloides",
+          "large",
+          "hookworm",
+          "small"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r5",
+        "label": "L3 (filariform) oesophagus: Strongyloides = long vs. Hookworm = short",
+        "marks": 0.5,
+        "keywords": [
+          "oesophagus",
+          "strongyloides",
+          "long",
+          "hookworm",
+          "short"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r6",
+        "label": "L3 (filariform) tail: Strongyloides = notched tail vs. Hookworm = pointed tail",
+        "marks": 0.5,
+        "keywords": [
+          "tail",
+          "strongyloides",
+          "notched",
+          "hookworm",
+          "pointed"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r7",
+        "label": "Risk: Corticosteroids/immunosuppressants impair cellular immunity and precipitate extensive internal autoinfection (L1 → L3 inside gut penet",
+        "marks": 1,
+        "keywords": [
+          "risk",
+          "corticosteroids",
+          "immunosuppressants",
+          "impair",
+          "cellular",
+          "immunity"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_3_r8",
+        "label": "Drug of choice & duration: Ivermectin , extended for at least 5–7 days in disseminated strongyloidiasis to kill adult worms developing from ",
+        "marks": 0.5,
+        "keywords": [
+          "drug",
+          "choice",
+          "duration",
+          "ivermectin",
+          "extended",
+          "least"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Taenia spp., Trichuris trichiura & Enterobius vermicularis",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Contrast Taenia saginata and Taenia solium across THREE features: scolex morphology, larval stage & intermediate host, and ability to cause human cysticercosis. (2 M)\n(b) Explain the mechanism of rectal prolapse in severe Trichuris trichiura infection and list TWO other clinical features of Trichuris dysentery syndrome (TDS). (2 M)\n(c) Outline the optimal diagnostic technique and TWO key treatment/control measures for Enterobius vermicularis infection. (2 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) T. saginata vs. T. solium (2 M):\nScolex: T. saginata = large with 4 suckers only (no hooks) vs. T. solium = small with 4 suckers AND hooks (0.5 M)\nLarva & intermediate host: T. saginata = Cysticercus bovis (cow/cattle only) vs. T. solium = Cysticercus cellulosae (pig and may also develop in human) (1 M)\nHuman cysticercosis: T. saginata = No vs. T. solium = Yes (following ingestion of T. solium eggs / autoinfection) (0.5 M)\n(b) Trichuris dysentery syndrome & rectal prolapse (2 M):\nMechanism of rectal prolapse: In heavy infection reaching the rectum, adult worms bury their anterior heads into the intestinal lining, loosening the elastic epithelium and weakening surrounding muscles so the rectum loses internal support and protrudes outside the anus (1 M)\nTwo other TDS features (0.5 M each, max 1 M): Mucoid diarrhoea/dysentery, abdominal pain, iron-deficiency anaemia, growth retardation / impaired cognitive development in children.\n(c) Enterobius vermicularis diagnosis & treatment/control (2 M):\nDiagnosis: Scotch tape (adhesive transparent cellophane tape) swab of perianal skin collected early morning before toilet/bathing (or at night before sleep) to detect D-shaped embryonated eggs or adult females; routine stool exam is not useful (1 M)\nTreatment & control (0.5 M each, max 1 M): Pyrantel pamoate (drug of choice, single dose 5 mg/kg; or mebendazole/albendazole) (0.5 M) AND treating ALL family/household or institutional members + daily washing of bed linens/nightclothes / keeping fingernails short (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l3_5_seq_4_r1",
+        "label": "Scolex: T. saginata = large with 4 suckers only (no hooks) vs. T. solium = small with 4 suckers AND hooks",
+        "marks": 0.5,
+        "keywords": [
+          "scolex",
+          "saginata",
+          "large",
+          "suckers",
+          "solium",
+          "small"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_4_r2",
+        "label": "Larva & intermediate host: T. saginata = Cysticercus bovis (cow/cattle only) vs. T. solium = Cysticercus cellulosae (pig and may also develo",
+        "marks": 1,
+        "keywords": [
+          "larva",
+          "intermediate",
+          "host",
+          "saginata",
+          "cysticercus",
+          "bovis"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_4_r3",
+        "label": "Human cysticercosis: T. saginata = No vs. T. solium = Yes (following ingestion of T. solium eggs / autoinfection)",
+        "marks": 0.5,
+        "keywords": [
+          "human",
+          "cysticercosis",
+          "saginata",
+          "solium"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_4_r4",
+        "label": "Mechanism of rectal prolapse: In heavy infection reaching the rectum, adult worms bury their anterior heads into the intestinal lining, loos",
+        "marks": 1,
+        "keywords": [
+          "mechanism",
+          "rectal",
+          "prolapse",
+          "heavy",
+          "infection",
+          "reaching"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_4_r5",
+        "label": "Two other TDS features : Mucoid diarrhoea/dysentery, abdominal pain, iron-deficiency anaemia, growth retardation / impaired cognitive develo",
+        "marks": 0.5,
+        "keywords": [
+          "other",
+          "features",
+          "mucoid",
+          "diarrhoea",
+          "dysentery",
+          "abdominal"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_4_r6",
+        "label": "Diagnosis: Scotch tape (adhesive transparent cellophane tape) swab of perianal skin collected early morning before toilet/bathing (or at nig",
+        "marks": 1,
+        "keywords": [
+          "diagnosis",
+          "scotch",
+          "tape",
+          "swab",
+          "perianal",
+          "skin"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_4_r7",
+        "label": "Treatment & control : Pyrantel pamoate (drug of choice, single dose 5 mg/kg; or mebendazole/albendazole) AND treating ALL family/household o",
+        "marks": 0.5,
+        "keywords": [
+          "treatment",
+          "control",
+          "pyrantel",
+          "pamoate",
+          "treating",
+          "family"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l3_5_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-3-5-protozoal-helminthic-viral-git-infection",
+    "lectureTitle": "LEC 3–5: Protozoal, Helminthic & Viral GIT Infections",
+    "title": "Viral Infections of the Gastrointestinal Tract",
+    "sourceTag": "UiTM GIT · MMP LEC 3–5",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the pathogenesis of rotavirus diarrhoea and state its cornerstone management and vaccine type. (3 M)\n(b) Contrast Norovirus, Enteric Adenovirus (types 40 & 41), and Astrovirus in terms of nucleic acid type, electron microscopy appearance, and one key epidemiological feature each. (3 M)",
+    "totalMarks": 3.75,
+    "modelAnswer": "(a) Rotavirus pathogenesis, management & vaccine (3 M):\nPathogenesis (2 M): Virus replicates in and destroys mature intestinal epithelial cells → villous atrophy (flattening of villi) (0.5 M) → loss of absorptive surface area and impaired digestive enzyme activity (0.5 M) → replacement by non-absorbing immature crypt cells impairing sodium and glucose absorption (0.5 M) → raised luminal osmotic pressure causing watery non-bloody diarrhoea (takes 3–8 weeks to restore normal function) (0.5 M).\nCornerstone management: Symptomatic therapy with life-saving fluid and salt (electrolyte) replacement; no antiviral agents available (0.5 M).\nVaccine type: Live, oral FDA-approved rotavirus vaccine (0.5 M).\n(b) Norovirus vs. Enteric Adenovirus 40/41 vs. Astrovirus (3 M — 1 M per virus):\nNorovirus: Unenveloped ssRNA (Caliciviridae) (0.25 M); 27–35 nm feathery outline with cup-shaped depressions (0.25 M); most common cause of diarrhoea worldwide (~20%), \"winter vomiting disease\" in older children/adults, rapid nosocomial outbreaks (0.5 M).\nEnteric Adenovirus (40 & 41): Unenveloped dsDNA (0.25 M); 70–80 nm hexagonal shape (0.25 M); causes 5–15% of viral gastroenteritis in infants/young children and is very difficult to cultivate (0.5 M).\nAstrovirus: ssRNA (0.25 M); 28 nm with 5- or 6-pointed star-like appearance (0.25 M); accounts for ~10% of gastroenteritis globally, mostly mild infections in childhood (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l3_5_seq_5_r1",
+        "label": "Pathogenesis : Virus replicates in and destroys mature intestinal epithelial cells → villous atrophy (flattening of villi) → loss of absorpt",
+        "marks": 2,
+        "keywords": [
+          "pathogenesis",
+          "virus",
+          "replicates",
+          "destroys",
+          "mature",
+          "intestinal"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_5_r2",
+        "label": "Cornerstone management: Symptomatic therapy with life-saving fluid and salt (electrolyte) replacement; no antiviral agents available",
+        "marks": 0.5,
+        "keywords": [
+          "cornerstone",
+          "management",
+          "symptomatic",
+          "therapy",
+          "life-saving",
+          "fluid"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_5_r3",
+        "label": "Vaccine type: Live, oral FDA-approved rotavirus vaccine",
+        "marks": 0.5,
+        "keywords": [
+          "vaccine",
+          "type",
+          "live",
+          "oral",
+          "fda-approved",
+          "rotavirus"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_5_r4",
+        "label": "Norovirus: Unenveloped ssRNA (Caliciviridae) ; 27–35 nm feathery outline with cup-shaped depressions ; most common cause of diarrhoea worldw",
+        "marks": 0.25,
+        "keywords": [
+          "norovirus",
+          "unenveloped",
+          "ssrna",
+          "feathery",
+          "outline",
+          "cup-shaped"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_5_r5",
+        "label": "Enteric Adenovirus (40 & 41): Unenveloped dsDNA ; 70–80 nm hexagonal shape ; causes 5–15% of viral gastroenteritis in infants/young children",
+        "marks": 0.25,
+        "keywords": [
+          "enteric",
+          "adenovirus",
+          "unenveloped",
+          "dsdna",
+          "hexagonal",
+          "shape"
+        ]
+      },
+      {
+        "id": "git_mmp_l3_5_seq_5_r6",
+        "label": "Astrovirus: ssRNA ; 28 nm with 5- or 6-pointed star-like appearance ; accounts for ~10% of gastroenteritis globally, mostly mild infections ",
+        "marks": 0.25,
+        "keywords": [
+          "astrovirus",
+          "ssrna",
+          "6-pointed",
+          "star-like",
+          "appearance",
+          "accounts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis A Virus (HAV)",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Hepatitis A virus infection:",
+    "statements": [
+      {
+        "id": "git_mmp_l6_mtf_1_a",
+        "label": "A",
+        "text": "Hepatitis A virus is a single-stranded RNA virus belonging to the family Picornaviridae with only one serotype.",
+        "isTrue": true,
+        "rationale": "HAV is an ssRNA virus in the family Picornaviridae, genus Hepatovirus, with a single serotype endemic worldwide."
+      },
+      {
+        "id": "git_mmp_l6_mtf_1_b",
+        "label": "B",
+        "text": "Peak faecal viral titres occur during the 2 weeks after the onset of jaundice.",
+        "isTrue": false,
+        "trapWord": "after",
+        "rationale": "Peak viral titres in stool occur during the 2 weeks BEFORE the onset of illness, making patients most infectious before symptoms appear."
+      },
+      {
+        "id": "git_mmp_l6_mtf_1_c",
+        "label": "C",
+        "text": "Over 90% of Hepatitis A infections are asymptomatic, and disease severity increases with age.",
+        "isTrue": true,
+        "rationale": "Over 90% of HAV infections are asymptomatic, while severity increases with age (causing more severe hepatitis in the elderly)."
+      },
+      {
+        "id": "git_mmp_l6_mtf_1_d",
+        "label": "D",
+        "text": "Approximately 10% of patients with acute Hepatitis A progress to a chronic carrier state.",
+        "isTrue": false,
+        "trapWord": "10%\", \"chronic carrier state",
+        "rationale": "Hepatitis A has NO chronic or carrier state; 99% achieve complete spontaneous recovery in 2–4 weeks with lifelong immunity."
+      },
+      {
+        "id": "git_mmp_l6_mtf_1_e",
+        "label": "E",
+        "text": "Acute Hepatitis A infection is diagnosed using liver function tests (ALT/AST) together with serum IgM anti-HAV.",
+        "isTrue": true,
+        "rationale": "Acute HAV is confirmed biochemically by elevated serum ALT/AST combined with serological detection of IgM anti-HAV (via ELISA/haemagglutination)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis B Virus (HBV) Structure, Replication & Clinical Outcomes",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Hepatitis B virus:",
+    "statements": [
+      {
+        "id": "git_mmp_l6_mtf_2_a",
+        "label": "A",
+        "text": "HBV is an enveloped, partially double-stranded DNA virus in the family Hepadnaviridae that replicates via a reverse transcriptase enzyme.",
+        "isTrue": true,
+        "rationale": "HBV (Hepadnaviridae, genus Orthohepadnavirus, Baltimore Group VII dsDNA-RT) converts its partially dsDNA into nuclear cccDNA and uses viral polymerase (reverse transcriptase) for DNA synthesis."
+      },
+      {
+        "id": "git_mmp_l6_mtf_2_b",
+        "label": "B",
+        "text": "The Dane particle is a 40 nm spherical enveloped virion representing the infectious form of HBV on electron microscopy.",
+        "isTrue": true,
+        "rationale": "Electron microscopy shows three forms: the infectious 40 nm Dane particle (large spherical enveloped virion), non-infectious spherical particles, and tubular/filamentous particles (up to 200 nm long)."
+      },
+      {
+        "id": "git_mmp_l6_mtf_2_c",
+        "label": "C",
+        "text": "Following adult-acquired acute HBV infection, approximately 95% progress to chronic hepatitis.",
+        "isTrue": false,
+        "trapWord": "adult-acquired\", \"95% progress to chronic",
+        "rationale": "In adults, ~95% resolve spontaneously and only 3–5% progress to chronic hepatitis; it is in infants/children that 95% progress to chronic hepatitis (and only 5% resolve)."
+      },
+      {
+        "id": "git_mmp_l6_mtf_2_d",
+        "label": "D",
+        "text": "Chronic hepatitis B is defined by persistence of HBsAg in serum for 6 months or longer.",
+        "isTrue": true,
+        "rationale": "Persistence of HBsAg for ≥6 months defines chronic HBV infection."
+      },
+      {
+        "id": "git_mmp_l6_mtf_2_e",
+        "label": "E",
+        "text": "Chronic persistent hepatitis (CPH) preserves lobular architecture and carries a favourable prognosis compared with chronic active hepatitis (CAH).",
+        "isTrue": true,
+        "rationale": "CPH shows preserved lobular architecture, sporadic abnormal aminotransferases, and a favourable prognosis, whereas CAH features inflammation and necrosis with a poor prognosis."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis B Serological Markers & Immunoprophylaxis",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Hepatitis B serological markers and prevention:",
+    "statements": [
+      {
+        "id": "git_mmp_l6_mtf_3_a",
+        "label": "A",
+        "text": "HBsAg is the first serological marker to appear in serum during acute HBV infection.",
+        "isTrue": true,
+        "rationale": "HBsAg appears first in acute infection, persists >6 months in chronic infection, and disappears as acute infection resolves."
+      },
+      {
+        "id": "git_mmp_l6_mtf_3_b",
+        "label": "B",
+        "text": "IgM anti-HBc is the only serological marker detectable during the \"window period\" of acute HBV infection.",
+        "isTrue": true,
+        "rationale": "Anti-HBc is the first antibody to appear; IgM anti-HBc is present in high titre during acute infection and is the sole marker present during the window period (after HBsAg disappears and before anti-HBs appears)."
+      },
+      {
+        "id": "git_mmp_l6_mtf_3_c",
+        "label": "C",
+        "text": "The presence of HBeAg in serum indicates decreased viral infectivity and resolving infection.",
+        "isTrue": false,
+        "trapWord": "decreased viral infectivity",
+        "rationale": "HBeAg (soluble core-derived antigen) indicates high infectivity/transmissibility; it is anti-HBe (replacing HBeAg) that indicates decreased infectivity."
+      },
+      {
+        "id": "git_mmp_l6_mtf_3_d",
+        "label": "D",
+        "text": "A protective serum anti-HBs antibody level following Hepatitis B vaccination is 10 IU/L or higher.",
+        "isTrue": true,
+        "rationale": "Active immunization with the HBV vaccine aims for a protective anti-HBs level of 10 IU/L."
+      },
+      {
+        "id": "git_mmp_l6_mtf_3_e",
+        "label": "E",
+        "text": "Hepatitis B immunoglobulin (HBIG) is ideally administered within 12 hours of exposure and is probably not effective if given more than 7 days post-exposure.",
+        "isTrue": true,
+        "rationale": "Passive immunization with HBIG (for needle-stick injury or newborns of HBsAg-positive mothers) should be given ideally within 12 hours and is probably ineffective after 7 days."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis D Virus (HDV / Delta Hepatitis)",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Hepatitis D virus:",
+    "statements": [
+      {
+        "id": "git_mmp_l6_mtf_4_a",
+        "label": "A",
+        "text": "Hepatitis D virus is a defective RNA virus that can only replicate in a host infected with Hepatitis B virus.",
+        "isTrue": true,
+        "rationale": "HDV (family Deltaviridae, genus Deltavirus) is a defective RNA virus dependent on concurrent HBV infection."
+      },
+      {
+        "id": "git_mmp_l6_mtf_4_b",
+        "label": "B",
+        "text": "HDV acquires an HBsAg envelope upon budding from hepatocytes, which enables it to attach to liver cells.",
+        "isTrue": true,
+        "rationale": "HDV acquires the HBV surface antigen (HBsAg) coat when budding from hepatocytes, which mediates attachment and infectivity."
+      },
+      {
+        "id": "git_mmp_l6_mtf_4_c",
+        "label": "C",
+        "text": "HDV is primarily transmitted via the faecal-oral route in developing countries.",
+        "isTrue": false,
+        "trapWord": "faecal-oral",
+        "rationale": "HDV is transmitted via the parenteral route (not faecal-oral)."
+      },
+      {
+        "id": "git_mmp_l6_mtf_4_d",
+        "label": "D",
+        "text": "HBV-HDV coinfection carries a higher risk of chronic HDV infection and fulminant hepatitis than HDV superinfection.",
+        "isTrue": false,
+        "trapWord": "coinfection carries a higher risk ... than HDV superinfection",
+        "rationale": "Superinfection (HDV acquired by a chronic HBV carrier) carries a much higher risk of chronic HDV (10–40%), severe/fulminant hepatitis (7–10%), cirrhosis, and HCC, whereas coinfection resolves in ~90% with low chronicity (6–7%) and 2–4% fulminant risk."
+      },
+      {
+        "id": "git_mmp_l6_mtf_4_e",
+        "label": "E",
+        "text": "Pre- or post-exposure prophylaxis against Hepatitis B also prevents HBV-HDV coinfection.",
+        "isTrue": true,
+        "rationale": "Preventing HBV infection via vaccination or prophylaxis automatically prevents HBV-HDV coinfection (whereas preventing superinfection in chronic HBV carriers relies on risk-behaviour education)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis C Virus (HCV) & Hepatitis E Virus (HEV)",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Hepatitis C and Hepatitis E viruses:",
+    "statements": [
+      {
+        "id": "git_mmp_l6_mtf_5_a",
+        "label": "A",
+        "text": "Hepatitis C virus is an enveloped single-stranded RNA virus belonging to the family Flaviviridae with 6 genotypes.",
+        "isTrue": true,
+        "rationale": "HCV (Flaviviridae, genus Hepacivirus) is an enveloped ssRNA virus with 6 genotypes and multiple subtypes driven by high envelope glycoprotein mutation rates."
+      },
+      {
+        "id": "git_mmp_l6_mtf_5_b",
+        "label": "B",
+        "text": "The majority (70–90%) of patients infected with Hepatitis C virus develop chronic hepatitis.",
+        "isTrue": true,
+        "rationale": "Over 80% of acute HCV cases are asymptomatic, and 70–90% (~85%) progress to persistent/chronic hepatitis, with risks of cirrhosis (10–20%) and HCC (5–25%)."
+      },
+      {
+        "id": "git_mmp_l6_mtf_5_c",
+        "label": "C",
+        "text": "A positive anti-HCV ELISA screening test reliably distinguishes acute from chronic HCV infection.",
+        "isTrue": false,
+        "trapWord": "reliably distinguishes acute from chronic",
+        "rationale": "Anti-HCV ELISA is a screening test that does NOT distinguish between acute, chronic, and resolved infections; active viraemia must be confirmed by NAT HCV RNA or HCV core antigen."
+      },
+      {
+        "id": "git_mmp_l6_mtf_5_d",
+        "label": "D",
+        "text": "Hepatitis E virus belongs to the family Hepeviridae and is transmitted primarily via the faecal-oral route.",
+        "isTrue": true,
+        "rationale": "HEV (Hepeviridae, genus Hepevirus; domestic animal reservoirs) spreads via faecal-oral contamination of drinking water with an incubation period of 6–8 weeks and no chronic sequelae."
+      },
+      {
+        "id": "git_mmp_l6_mtf_5_e",
+        "label": "E",
+        "text": "Hepatitis E infection carries a high case-fatality rate of 15–25% in pregnant women, especially when acquired in the third trimester.",
+        "isTrue": true,
+        "rationale": "While overall HEV mortality is 1–3%, pregnant women (particularly in the 3rd trimester) face a 15–25% case-fatality rate from fulminant hepatitis."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST accurate statement regarding infectious viral s — During the 2 weeks before the onset of cli",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 9-year-old boy presents with abrupt-onset fever, nausea, vomiting, severe anorexia, and jaundice 3 weeks after a school camping trip. Serum ALT and AST are markedly elevated, and serum IgM anti-HAV is positive. Public health authorities investigate potential transmission to his classmates.",
+    "question": "The MOST accurate statement regarding infectious viral shedding in this patient's stool is that peak faecal HAV titres occur:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "During the 2 weeks before the onset of clinical illness",
+        "rationale": "After faecal-oral ingestion and hepatic replication, HAV appears in blood and is excreted via the biliary system into faeces after 10–12 days, with peak stool viral titres occurring during the 2 weeks before symptom onset."
+      },
+      {
+        "letter": "B",
+        "text": "During the 2 weeks after jaundice resolves",
+        "rationale": "Faecal viral shedding declines rapidly once clinical illness and jaundice appear."
+      },
+      {
+        "letter": "C",
+        "text": "Continuously for more than 6 months as a chronic carrier",
+        "rationale": "Hepatitis A has no chronic or carrier state."
+      },
+      {
+        "letter": "D",
+        "text": "Only after serum IgG anti-HAV becomes positive",
+        "rationale": "IgG anti-HAV rises during convalescence and confers lifelong immunity after shedding has ceased."
+      }
+    ],
+    "clinicalPearl": "Hepatitis A patients are most infectious during the 2 weeks BEFORE clinical symptoms appear, making outbreak containment reliant on hygiene and vaccination."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST likely clinical outcome for this patient is — Complete spontaneous recovery within 2–4 w",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 22-year-old college student develops acute fever, anorexia, dark urine, and scleral icterus after eating raw shellfish from a street vendor. Laboratory tests show markedly raised ALT/AST, positive IgM anti-HAV, negative HBsAg, and negative anti-HCV. She receives supportive hydration and rest with no antiviral medication.",
+    "question": "The MOST likely clinical outcome for this patient is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Development of an asymptomatic chronic carrier state for life",
+        "rationale": "HAV does not establish a chronic or carrier state."
+      },
+      {
+        "letter": "B",
+        "text": "Complete spontaneous recovery within 2–4 weeks with lifelong immunity",
+        "rationale": "Acute HAV is managed supportively (no specific antiviral therapy); 99% achieve complete spontaneous recovery within 2–4 weeks and develop lifelong immunity."
+      },
+      {
+        "letter": "C",
+        "text": "Progression to cirrhosis and hepatocellular carcinoma within 5 years",
+        "rationale": "Cirrhosis and HCC are long-term sequelae of chronic HBV and HCV, not HAV."
+      },
+      {
+        "letter": "D",
+        "text": "Progression to chronic active hepatitis in 70–90% of cases",
+        "rationale": "A 70–90% chronicity rate is characteristic of Hepatitis C, not Hepatitis A."
+      }
+    ],
+    "clinicalPearl": "Acute Hepatitis A resolves spontaneously in 99% of cases within 2–4 weeks with lifelong immunity and zero risk of chronic carriage."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST accurate name for the 40 nm infectious virion i — Dane particle",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A serum sample from a patient with acute Hepatitis B is examined under an electron microscope. Three distinct morphological particles are observed: small spherical particles, long tubular/filamentous particles up to 200 nm in length, and larger 40 nm spherical enveloped particles containing a viral core and DNA.",
+    "question": "The MOST accurate name for the 40 nm infectious virion is the:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inclusion body",
+        "rationale": "Inclusion bodies are intracellular histological aggregates, not the infectious HBV virion."
+      },
+      {
+        "letter": "B",
+        "text": "Negri body",
+        "rationale": "Negri bodies are cytoplasmic inclusions in rabies virus infection, not HBV."
+      },
+      {
+        "letter": "C",
+        "text": "Dane particle",
+        "rationale": "The Dane particle is the 40 nm large spherical enveloped virion that represents the complete, infectious form of Hepatitis B virus (while the spherical and filamentous forms up to 200 nm are non-infectious excess HBsAg structures)."
+      },
+      {
+        "letter": "D",
+        "text": "Councilman body",
+        "rationale": "Councilman bodies are apoptotic hepatocytes on liver histology, not an EM viral particle."
+      }
+    ],
+    "clinicalPearl": "On electron microscopy, HBV displays three forms—only the 40 nm enveloped Dane particle is the complete infectious virion."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST critical nuclear template formed during HBV rep — Covalently closed circular DNA (cccDNA)",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Hepatitis B virus is a partially double-stranded DNA virus (Baltimore Group VII) that enters hepatocytes, uncoats in the cytoplasm, and transports its genome into the host nucleus. Before viral mRNA transcription and reverse transcription can proceed, the viral genome undergoes a crucial nuclear conversion.",
+    "question": "The MOST critical nuclear template formed during HBV replication is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Double-stranded RNA replicative intermediate",
+        "rationale": "dsRNA intermediates occur in RNA virus replication, not HBV's nuclear template."
+      },
+      {
+        "letter": "B",
+        "text": "Linear single-stranded negative-sense RNA",
+        "rationale": "HBV is a DNA virus, not a negative-sense ssRNA virus."
+      },
+      {
+        "letter": "C",
+        "text": "Proviral DNA integrated by integrase alone",
+        "rationale": "Per the lecture replication pathway, nuclear conversion to cccDNA—not integrase-mediated proviral insertion—is the key template step."
+      },
+      {
+        "letter": "D",
+        "text": "Covalently closed circular DNA (cccDNA)",
+        "rationale": "Upon entering the hepatocyte nucleus, HBV's partially dsDNA genome is converted into covalently closed circular DNA (cccDNA), which serves as the template for mRNA transcription; viral polymerase then acts as a reverse transcriptase to synthesize new DNA strands."
+      }
+    ],
+    "clinicalPearl": "HBV replicates uniquely among DNA viruses by converting partially dsDNA into nuclear cccDNA and synthesizing new DNA strands using viral reverse transcriptase."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST reliable serological marker to confirm acute HB — IgM anti-HBc",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 30-year-old healthcare worker who suffered a needle-stick injury 4 months ago develops fatigue and mild jaundice. Routine HBV screening shows that HBsAg is negative and anti-HBs is also negative, yet acute resolving Hepatitis B in the \"window period\" is strongly suspected.",
+    "question": "The MOST reliable serological marker to confirm acute HBV infection during this window period is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IgM anti-HBc",
+        "rationale": "IgM anti-HBc is the first antibody to appear in high titre during acute HBV infection and is the only serological marker present during the \"window period\" (when HBsAg has cleared and anti-HBs has not yet risen)."
+      },
+      {
+        "letter": "B",
+        "text": "Anti-HBe",
+        "rationale": "Anti-HBe indicates decreased infectivity after HBeAg clearance, not the definitive window-period diagnostic marker."
+      },
+      {
+        "letter": "C",
+        "text": "Total anti-HAV",
+        "rationale": "Anti-HAV tests for Hepatitis A, not Hepatitis B."
+      },
+      {
+        "letter": "D",
+        "text": "HBeAg",
+        "rationale": "HBeAg disappears before or alongside HBsAg and is not the window-period marker."
+      }
+    ],
+    "clinicalPearl": "During the HBV \"window period\" (HBsAg negative, anti-HBs negative), IgM anti-HBc is the sole positive serological marker diagnosing acute infection."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST likely interpretation of this serological profi — Immunity due to Hepatitis B vaccination",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 21-year-old medical student undergoes routine pre-clinical blood screening prior to hospital posting. Her Hepatitis B serological panel shows: HBsAg negative, Total anti-HBc negative, IgM anti-HBc negative, HBeAg negative, anti-HBe negative, and anti-HBs positive (titre 120 IU/L).",
+    "question": "The MOST likely interpretation of this serological profile is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Past resolved Hepatitis B infection",
+        "rationale": "Past natural infection shows BOTH Total anti-HBc positive (IgG anti-HBc persists for life) AND anti-HBs positive."
+      },
+      {
+        "letter": "B",
+        "text": "Immunity due to Hepatitis B vaccination",
+        "rationale": "Isolated anti-HBs positivity (≥10 IU/L protective level) with negative HBsAg and negative Total anti-HBc confirms vaccine-induced immunity (since the vaccine contains only HBsAg, never HBcAg)."
+      },
+      {
+        "letter": "C",
+        "text": "Acute Hepatitis B infection",
+        "rationale": "Acute HBV would show positive HBsAg and positive IgM anti-HBc."
+      },
+      {
+        "letter": "D",
+        "text": "Chronic Hepatitis B carrier state",
+        "rationale": "A chronic carrier shows persistent HBsAg (≥6 months) and positive Total anti-HBc."
+      }
+    ],
+    "clinicalPearl": "Differentiate HBV immunity cleanly: isolated anti-HBs (+) = vaccination, whereas anti-HBs (+) plus Total anti-HBc (+) = past resolved natural infection."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST accurate interpretation of the positive HBeAg r — High viral replication and high transmissi",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 42-year-old man has tested HBsAg-positive for the past 3 years. His current serological panel reveals: HBsAg positive, Total anti-HBc positive, IgM anti-HBc negative, anti-HBs negative, and HBeAg positive. His wife asks about the risk of transmission.",
+    "question": "The MOST accurate interpretation of the positive HBeAg result is that it indicates:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Immunity to future HBV reinfection",
+        "rationale": "Immunity is indicated by anti-HBs, not HBeAg."
+      },
+      {
+        "letter": "B",
+        "text": "Resolution of acute infection with low infectivity",
+        "rationale": "Decreased infectivity as infection resolves is indicated by anti-HBe replacing HBeAg."
+      },
+      {
+        "letter": "C",
+        "text": "High viral replication and high transmissibility",
+        "rationale": "HBeAg is a soluble core-derived antigen whose presence in serum indicates active viral replication and relatively high infectivity/transmissibility (monitored alongside HBV DNA assays for infectivity and treatment response)."
+      },
+      {
+        "letter": "D",
+        "text": "Concurrent Hepatitis D virus superinfection",
+        "rationale": "HDV superinfection is diagnosed by total anti-HDV, not HBeAg."
+      }
+    ],
+    "clinicalPearl": "In chronic HBV (HBsAg ≥6 months), HBeAg positivity signals high infectivity, whereas seroconversion to anti-HBe signals decreased infectivity."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The BEST immediate intervention for this newborn is — Hepatitis B vaccine AND Hepatitis B immuno",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A pregnant woman tests HBsAg-positive during antenatal screening and delivers a healthy term newborn vaginally. To prevent vertical transmission and subsequent chronic neonatal Hepatitis B, the hospital team prepares immediate post-exposure immunoprophylaxis.",
+    "question": "The BEST immediate intervention for this newborn is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oral lamivudine monotherapy starting on day 1 of life",
+        "rationale": "Lamivudine is a nucleoside analogue for treating chronic HBV, not standard newborn immunoprophylaxis."
+      },
+      {
+        "letter": "B",
+        "text": "Watchful waiting and checking infant HBsAg at 6 months before vaccinating",
+        "rationale": "Delaying prophylaxis misses the critical 12-hour window (HBIG is probably ineffective >7 days post-exposure) and risks a 95% chance of chronic HBV."
+      },
+      {
+        "letter": "C",
+        "text": "Hepatitis B vaccine alone at birth, 1–2 months, and 6–18 months",
+        "rationale": "Vaccine alone (at birth, 1–2 m, 6–18 m) is the schedule for infants of HBsAg-negative mothers."
+      },
+      {
+        "letter": "D",
+        "text": "Hepatitis B vaccine AND Hepatitis B immunoglobulin (HBIG) within 12 hours of birth",
+        "rationale": "Infants born to HBsAg-positive mothers must receive BOTH the Hepatitis B vaccine AND Hepatitis B immunoglobulin (HBIG) within 12 hours of birth (followed by subsequent vaccine doses at 1–2 months and <6 months)."
+      }
+    ],
+    "clinicalPearl": "Newborns of HBsAg-positive mothers require active-passive immunoprophylaxis—HBV vaccine PLUS HBIG ideally within 12 hours of birth. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_mmp_l6_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST likely natural outcome of untreated infant-acqu — 95% progression to chronic hepatitis and 5",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A newborn infant who missed perinatal immunoprophylaxis acquires Hepatitis B virus vertically from his HBsAg-positive mother. Compared with an immunocompetent adult who acquires acute Hepatitis B parenterally, the infant's long-term risk of persistent infection is markedly different.",
+    "question": "The MOST likely natural outcome of untreated infant-acquired HBV infection is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "95% progression to chronic hepatitis and 5% spontaneous resolution",
+        "rationale": "In infants and children, ~95% progress to chronic HBV infection and only ~5% resolve spontaneously, putting them at long-term risk of chronic hepatitis, cirrhosis (12–25% in 5 years), and hepatocellular carcinoma (6–15% in 5 years)."
+      },
+      {
+        "letter": "B",
+        "text": "100% spontaneous clearance with lifelong immunity",
+        "rationale": "Infant-acquired HBV has the highest chronicity rate, not 100% clearance."
+      },
+      {
+        "letter": "C",
+        "text": "95% spontaneous resolution and 5% chronic hepatitis",
+        "rationale": "95% spontaneous resolution and 3–5% chronicity is the pattern seen in adult-acquired acute HBV infection."
+      },
+      {
+        "letter": "D",
+        "text": "50% fulminant hepatic failure within 2 weeks of birth",
+        "rationale": "Fulminant hepatitis is rare in isolated acute HBV (more common with HDV superinfection/coinfection)."
+      }
+    ],
+    "clinicalPearl": "Remember the mirror-image HBV chronicity rule: 95% of adults clear HBV (3–5% chronic), whereas 95% of infants/children become chronic carriers (5% clear)."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST essential HBV-derived component required by HDV — Hepatitis B surface antigen (HBsAg) envelo",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A patient with chronic Hepatitis B is found to be newly infected with Hepatitis D virus (delta agent). Although HDV carries its own RNA genome and delta antigen, it is a defective virus that cannot complete an infectious cycle on its own.",
+    "question": "The MOST essential HBV-derived component required by HDV to become infectious and attach to hepatocytes is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepatitis B core antigen (HBcAg)",
+        "rationale": "HBcAg forms the HBV nucleocapsid core, not the outer coat acquired by HDV."
+      },
+      {
+        "letter": "B",
+        "text": "Hepatitis B surface antigen (HBsAg) envelope",
+        "rationale": "HDV is a defective RNA virus (family Deltaviridae, genus Deltavirus) that acquires an HBsAg envelope upon budding from infected hepatocytes; this HBsAg coat enables attachment to liver cells and makes HDV infectious."
+      },
+      {
+        "letter": "C",
+        "text": "Hepatitis B viral reverse transcriptase",
+        "rationale": "HBV reverse transcriptase replicates HBV DNA, not HDV attachment."
+      },
+      {
+        "letter": "D",
+        "text": "Hepatitis B covalently closed circular DNA (cccDNA)",
+        "rationale": "cccDNA is HBV's nuclear transcription template, not the envelope coat of HDV."
+      }
+    ],
+    "clinicalPearl": "HDV is a defective RNA virus that borrows HBV's HBsAg envelope during budding to attach to hepatocytes and establish infectivity."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST likely clinical pattern and prognosis of this H — HDV superinfection with high risk of chron",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 37-year-old man with known chronic HBsAg-positive Hepatitis B for 8 years continues sharing intravenous needles. He suddenly presents with severe jaundice, coagulopathy, hepatic encephalopathy, and rapidly deteriorating liver function tests. Serum total anti-HDV is newly positive.",
+    "question": "The MOST likely clinical pattern and prognosis of this HBV-HDV interaction is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Benign self-limiting acute hepatitis requiring no follow-up",
+        "rationale": "HDV superinfection is associated with the most severe form of hepatitis in HBsAg-positive patients, not a benign self-limiting course."
+      },
+      {
+        "letter": "B",
+        "text": "Spontaneous clearance of both HBV and HDV within 4 weeks",
+        "rationale": "Superinfection usually progresses to chronic HDV rather than clearing both viruses."
+      },
+      {
+        "letter": "C",
+        "text": "HDV superinfection with high risk of chronic HDV, fulminant hepatitis, cirrhosis, and HCC",
+        "rationale": "Acquiring HDV on top of pre-existing chronic HBV is HDV superinfection, which exacerbates underlying liver disease and carries a high risk of chronic HDV (10–40%), severe/fulminant hepatitis (7–10%), cirrhosis, and hepatocellular carcinoma."
+      },
+      {
+        "letter": "D",
+        "text": "HBV-HDV coinfection with >90% chance of complete recovery",
+        "rationale": "Coinfection occurs when a susceptible (HBV-negative) host acquires HBV and HDV simultaneously (~90% recover, 6–7% chronic, 2–4% fulminant)."
+      }
+    ],
+    "clinicalPearl": "HDV superinfection on chronic HBV is far worse than simultaneous coinfection, driving acute-on-chronic fulminant hepatitis, chronic HDV, cirrhosis, and HCC."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST likely primary mechanism mediating hepatocellul — Host immune-mediated injury primarily driv",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 35-year-old man with a history of intravenous drug use presents with mild fatigue, anorexia, dark urine, and elevated serum ALT and AST. Serology and molecular testing confirm Hepatitis C virus (HCV) infection. Although over 80% of acute HCV infections are asymptomatic, 70–90% progress to chronic hepatitis.",
+    "question": "The MOST likely primary mechanism mediating hepatocellular damage in HCV infection is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Preformed bacterial-like exotoxin secreted into the portal vein",
+        "rationale": "Viruses do not secrete bacterial-like exotoxins."
+      },
+      {
+        "letter": "B",
+        "text": "Direct rapid lytic cytopathic destruction of all hepatocytes by viral capsid proteins",
+        "rationale": "HCV liver damage and clinical illness are caused much more by the host immune response than by direct viral cytopathic effect."
+      },
+      {
+        "letter": "C",
+        "text": "Complement-mediated lysis of biliary epithelial cells alone",
+        "rationale": "HCV infects hepatocytes and does not act primarily via complement lysis of biliary epithelium."
+      },
+      {
+        "letter": "D",
+        "text": "Host immune-mediated injury primarily driven by cytotoxic T cells",
+        "rationale": "In HCV (enveloped ssRNA Flaviviridae), hepatocellular damage and clinical illness are primarily immune-mediated, most likely driven by cytotoxic T cells attacking infected hepatocytes."
+      }
+    ],
+    "clinicalPearl": "HCV causes immune-mediated (cytotoxic T-cell) liver injury and progresses to chronicity in 70–90% (~85%), accelerated by alcohol, age >40, male gender, HIV, and chronic HBV."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST appropriate confirmatory laboratory test is — Nucleic acid testing (NAT) for HCV RNA or",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 44-year-old man who received an unscreened blood transfusion abroad 5 years ago tests positive on a routine anti-HCV ELISA screening test. Because anti-HCV antibodies do not distinguish between acute, chronic, and resolved infection, the clinician orders a confirmatory test to verify active viraemia before genotype testing and antiviral therapy.",
+    "question": "The MOST appropriate confirmatory laboratory test is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nucleic acid testing (NAT) for HCV RNA or HCV core antigen",
+        "rationale": "Active HCV viraemia is confirmed using NAT for HCV RNA or HCV core antigen, followed by HCV genotype testing when treatment is anticipated."
+      },
+      {
+        "letter": "B",
+        "text": "Repeat anti-HCV ELISA alone",
+        "rationale": "Anti-HCV ELISA is a screening test (positive within 2–5 months) that cannot differentiate active viraemia from past resolved infection."
+      },
+      {
+        "letter": "C",
+        "text": "Serum IgM anti-HAV",
+        "rationale": "IgM anti-HAV diagnoses acute Hepatitis A, not HCV."
+      },
+      {
+        "letter": "D",
+        "text": "Widal agglutination assay",
+        "rationale": "Widal agglutination is a serological test for typhoid fever, not viral hepatitis."
+      }
+    ],
+    "clinicalPearl": "Anti-HCV ELISA only screens for exposure—always confirm active viraemia with NAT HCV RNA or HCV core antigen, then determine genotype prior to treatment."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The BEST laboratory definition of cure—known as Sustaine — Undetectable serum HCV RNA after completio",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 49-year-old man with chronic Hepatitis C (genotype 1) completes a course of direct-acting antiviral (DAA) therapy. Unlike Hepatitis B, chronic Hepatitis C is considered curable with modern antiviral therapy.",
+    "question": "The BEST laboratory definition of cure—known as Sustained Virological Response (SVR)—in this patient is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Development of protective anti-HBs titre ≥10 IU/L",
+        "rationale": "Anti-HBs ≥10 IU/L measures HBV vaccine immunity, not HCV cure."
+      },
+      {
+        "letter": "B",
+        "text": "Undetectable serum HCV RNA after completion of treatment",
+        "rationale": "The goal of HCV therapy (DAAs, interferon-alpha, ribavirin/triple therapy) is achieving Sustained Virological Response (SVR), defined as undetectable HCV RNA after treatment."
+      },
+      {
+        "letter": "C",
+        "text": "Seroconversion from HBeAg to anti-HBe",
+        "rationale": "HBeAg-to-anti-HBe seroconversion applies to HBV, not HCV."
+      },
+      {
+        "letter": "D",
+        "text": "Disappearance of anti-HCV antibodies from serum",
+        "rationale": "Anti-HCV antibodies persist even after cure and do not define SVR."
+      }
+    ],
+    "clinicalPearl": "Hepatitis C is curable (goal = SVR: undetectable HCV RNA post-treatment with DAAs), but has NO vaccine due to high envelope glycoprotein mutation rates across its 6 genotypes."
+  },
+  {
+    "id": "git_mmp_l6_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "The MOST accurate expected case-fatality rate for this p — 15–25%",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 29-year-old woman in her 32nd week of pregnancy returns from a flood-affected developing region where she drank untreated water. Seven weeks later, she presents with abrupt fever, severe jaundice, vomiting, and rapidly worsening hepatic encephalopathy. Serum IgM anti-HEV is positive by ELISA, while HAV, HBV, and HCV markers are negative.",
+    "question": "The MOST accurate expected case-fatality rate for this pregnant patient is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "80–90%",
+        "rationale": "80% mortality is characteristic of disseminated strongyloidiasis, not HEV."
+      },
+      {
+        "letter": "B",
+        "text": "Less than 0.1%",
+        "rationale": "Fulminant HEV in pregnancy carries substantial mortality, far exceeding 0.1%."
+      },
+      {
+        "letter": "C",
+        "text": "15–25%",
+        "rationale": "Hepatitis E virus (family Hepeviridae, genus Hepevirus; faecal-oral; IP 6–8 weeks; no chronic sequelae) has a remarkably high 15–25% case-fatality rate in pregnant women, particularly when acquired in the third trimester."
+      },
+      {
+        "letter": "D",
+        "text": "1–3%",
+        "rationale": "1–3% is the overall case-fatality rate of HEV in the general population, not in pregnant women."
+      }
+    ],
+    "clinicalPearl": "Hepatitis E mirrors HAV (faecal-oral, no carrier state) except for its longer incubation (6–8 weeks), domestic animal reservoir, and 15–25% mortality in 3rd-trimester pregnant women."
+  },
+  {
+    "id": "git_mmp_l6_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Clinical Approach to Viral Hepatitis & Hepatitis A Virus",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 35-year-old man with a history of intravenous drug use (IVDU) presents with yellowish discolouration of the skin and sclera, dark urine, anorexia, and elevated serum AST and ALT. (a) State the clinical term for yellowish sclera, explain the significance of his IVDU history, and list TWO viral differential diagnoses linked to this risk factor. (2 M) (b) Describe the pathogenesis (including peak faecal shedding timing), acute laboratory diagnosis, and active immunization schedule for Hepatitis A virus. (4 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) Case interpretation (2 M):\nClinical term for yellowish sclera: Jaundice / icterus (scleral icterus) (0.5 M)\nSignificance of IVDU history: Indicates parenteral / blood-borne transmission risk via needle sharing (0.5 M)\nTwo viral differential diagnoses (0.5 M each, max 1 M): Hepatitis B virus (HBV), Hepatitis C virus (HCV), Hepatitis D virus (HDV) (accept any 2).\n(b) Hepatitis A pathogenesis, diagnosis & vaccination (4 M):\nPathogenesis & peak shedding (1.5 M): Acquired via faecal-oral route (contaminated food/water) → replicates in the liver (0.5 M) → enters blood after 10–12 days and is excreted via biliary system into faeces (0.5 M) → peak stool viral titres occur during the 2 weeks BEFORE onset of clinical illness (0.5 M).\nAcute laboratory diagnosis (1.5 M): Biochemical liver function tests showing elevated serum ALT and AST (0.5 M) combined with serological detection of IgM anti-HAV via ELISA or haemagglutination (1 M).\nActive immunization schedule (1 M): Inactivated Hepatitis A vaccine (0.5 M) given as 2 doses — 1st dose at time 0 and 2nd dose 6–12 months later (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l6_seq_1_r1",
+        "label": "Clinical term for yellowish sclera: Jaundice / icterus (scleral icterus)",
+        "marks": 0.5,
+        "keywords": [
+          "clinical",
+          "term",
+          "yellowish",
+          "sclera",
+          "jaundice",
+          "icterus"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_1_r2",
+        "label": "Significance of IVDU history: Indicates parenteral / blood-borne transmission risk via needle sharing",
+        "marks": 0.5,
+        "keywords": [
+          "significance",
+          "ivdu",
+          "history",
+          "indicates",
+          "parenteral",
+          "blood-borne"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_1_r3",
+        "label": "Two viral differential diagnoses : Hepatitis B virus (HBV), Hepatitis C virus (HCV), Hepatitis D virus (HDV) (accept any 2).",
+        "marks": 0.5,
+        "keywords": [
+          "viral",
+          "differential",
+          "diagnoses",
+          "hepatitis",
+          "virus"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_1_r4",
+        "label": "Pathogenesis & peak shedding : Acquired via faecal-oral route (contaminated food/water) → replicates in the liver → enters blood after 10–12",
+        "marks": 1.5,
+        "keywords": [
+          "pathogenesis",
+          "peak",
+          "shedding",
+          "acquired",
+          "faecal-oral",
+          "route"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_1_r5",
+        "label": "Acute laboratory diagnosis : Biochemical liver function tests showing elevated serum ALT and AST combined with serological detection of IgM ",
+        "marks": 1.5,
+        "keywords": [
+          "acute",
+          "laboratory",
+          "diagnosis",
+          "biochemical",
+          "liver",
+          "function"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_1_r6",
+        "label": "Active immunization schedule : Inactivated Hepatitis A vaccine given as 2 doses — 1st dose at time 0 and 2nd dose 6–12 months later",
+        "marks": 1,
+        "keywords": [
+          "active",
+          "immunization",
+          "schedule",
+          "inactivated",
+          "hepatitis",
+          "vaccine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis B Virus Structure, Replication & Natural History",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Name the THREE morphological forms of Hepatitis B virus seen on electron microscopy (indicating which is infectious) and list its THREE important antigens with the clinical significance of HBeAg. (3 M) (b) Outline the key steps of HBV replication inside the hepatocyte and contrast the rate of progression to chronic hepatitis in adults versus infants/children. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) EM morphology & antigens (3 M):\nThree EM forms (1.5 M): (1) Dane particle — 40 nm large spherical enveloped virion, the infectious form (0.5 M); (2) small spherical particles (0.5 M); (3) tubular / filamentous forms up to 200 nm long (0.5 M).\nThree important antigens & HBeAg significance (1.5 M): Surface antigen (HBsAg — envelope), core antigen (HBcAg — viral core), and e antigen (HBeAg — soluble core-derived) (1 M for all 3; 0.5 M for 2); HBeAg indicates high transmissibility / high infectivity (0.5 M).\n(b) Replication & age-dependent chronicity (3 M):\nReplication steps (2 M): Partially double-stranded DNA virus attaches and uncoats in cytoplasm → enters nucleus and is converted to covalently closed circular DNA (cccDNA) (0.5 M) → cccDNA serves as template for mRNA transcription → mRNA translated in cytoplasm into structural proteins and viral polymerase (0.5 M) → viral polymerase acts as reverse transcriptase to synthesize DNA strands (0.5 M) → packaged with structural proteins and buds out as new virions (0.5 M).\nAdult vs. infant/child progression (1 M): Adults = ~95% resolve spontaneously, only 3–5% progress to chronic hepatitis (0.5 M); Infants/children = ~95% progress to chronic hepatitis, only 5% resolve (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l6_seq_2_r1",
+        "label": "Three EM forms : (1) Dane particle — 40 nm large spherical enveloped virion, the infectious form ; (2) small spherical particles ; (3) tubul",
+        "marks": 1.5,
+        "keywords": [
+          "three",
+          "forms",
+          "dane",
+          "particle",
+          "large",
+          "spherical"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_2_r2",
+        "label": "Three important antigens & HBeAg significance : Surface antigen (HBsAg — envelope), core antigen (HBcAg — viral core), and e antigen (HBeAg ",
+        "marks": 1.5,
+        "keywords": [
+          "three",
+          "important",
+          "antigens",
+          "hbeag",
+          "significance",
+          "surface"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_2_r3",
+        "label": "Replication steps : Partially double-stranded DNA virus attaches and uncoats in cytoplasm → enters nucleus and is converted to covalently cl",
+        "marks": 2,
+        "keywords": [
+          "replication",
+          "steps",
+          "partially",
+          "double-stranded",
+          "virus",
+          "attaches"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_2_r4",
+        "label": "Adult vs. infant/child progression : Adults = ~95% resolve spontaneously, only 3–5% progress to chronic hepatitis ; Infants/children = ~95% ",
+        "marks": 1,
+        "keywords": [
+          "adult",
+          "infant",
+          "child",
+          "progression",
+          "adults",
+          "resolve"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis B Serological Interpretation & Immunoprophylaxis",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) State the expected status (+ or −) of HBsAg, Total anti-HBc, IgM anti-HBc, and anti-HBs for EACH of the following four states: (i) Acute HBV infection, (ii) Window period, (iii) Past resolved infection, and (iv) Vaccine-induced immunity. (4 M) (b) Outline the immunoprophylaxis regimen for a newborn of an HBsAg-positive mother, and state the timing window for HBIG efficacy and the protective serum anti-HBs level. (2 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) HBV serological profiles (4 M — 1 M per complete row):\n(i) Acute HBV infection: HBsAg (+), Total anti-HBc (+), IgM anti-HBc (+), anti-HBs (−) (1 M)\n(ii) Window period: HBsAg (−), Total anti-HBc (+), IgM anti-HBc (+) [the ONLY acute marker present], anti-HBs (−) (1 M)\n(iii) Past resolved infection: HBsAg (−), Total anti-HBc (+) [IgG persists for life], IgM anti-HBc (−), anti-HBs (+) (1 M)\n(iv) Vaccine-induced immunity: HBsAg (−), Total anti-HBc (−), IgM anti-HBc (−), anti-HBs (+) (1 M)\n(b) Newborn prophylaxis, HBIG timing & protective titre (2 M):\nNewborn of HBsAg-positive mother: Administer BOTH Hepatitis B vaccine AND Hepatitis B immunoglobulin (HBIG) within 12 hours of birth (0.5 M), followed by vaccine doses at 1–2 months and <6 months (0.5 M).\nHBIG timing window: Ideally within 12 hours of exposure; probably NOT effective >7 days post-exposure (0.5 M).\nProtective anti-HBs threshold: ≥10 IU/L (10 IU/L) (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l6_seq_3_r1",
+        "label": "(i) Acute HBV infection: HBsAg (+), Total anti-HBc (+), IgM anti-HBc (+), anti-HBs (−)",
+        "marks": 1,
+        "keywords": [
+          "acute",
+          "infection",
+          "hbsag",
+          "anti-hbc",
+          "anti-hbs"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_3_r2",
+        "label": "(ii) Window period: HBsAg (−), Total anti-HBc (+), IgM anti-HBc (+) [the ONLY acute marker present], anti-HBs (−)",
+        "marks": 1,
+        "keywords": [
+          "window",
+          "period",
+          "hbsag",
+          "anti-hbc",
+          "acute",
+          "marker"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_3_r3",
+        "label": "(iii) Past resolved infection: HBsAg (−), Total anti-HBc (+) [IgG persists for life], IgM anti-HBc (−), anti-HBs (+)",
+        "marks": 1,
+        "keywords": [
+          "past",
+          "resolved",
+          "infection",
+          "hbsag",
+          "anti-hbc",
+          "persists"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_3_r4",
+        "label": "(iv) Vaccine-induced immunity: HBsAg (−), Total anti-HBc (−), IgM anti-HBc (−), anti-HBs (+)",
+        "marks": 1,
+        "keywords": [
+          "vaccine-induced",
+          "immunity",
+          "hbsag",
+          "anti-hbc",
+          "anti-hbs"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_3_r5",
+        "label": "Newborn of HBsAg-positive mother: Administer BOTH Hepatitis B vaccine AND Hepatitis B immunoglobulin (HBIG) within 12 hours of birth , follo",
+        "marks": 0.5,
+        "keywords": [
+          "newborn",
+          "hbsag-positive",
+          "mother",
+          "administer",
+          "hepatitis",
+          "vaccine"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_3_r6",
+        "label": "HBIG timing window: Ideally within 12 hours of exposure; probably NOT effective >7 days post-exposure",
+        "marks": 0.5,
+        "keywords": [
+          "hbig",
+          "timing",
+          "window",
+          "ideally",
+          "within",
+          "hours"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_3_r7",
+        "label": "Protective anti-HBs threshold: ≥10 IU/L (10 IU/L)",
+        "marks": 0.5,
+        "keywords": [
+          "protective",
+          "anti-hbs",
+          "threshold"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis D & Hepatitis C Viruses",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Contrast HBV-HDV coinfection and HDV superinfection across THREE aspects: host's prior HBV status, risk of chronic HDV infection, and risk of severe/fulminant hepatitis, cirrhosis, or HCC. (3 M) (b) Outline the two-step laboratory diagnostic strategy for Hepatitis C virus, list TWO host/lifestyle factors that accelerate progression of chronic HCV, and state the treatment goal (SVR). (3 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) HDV coinfection vs. superinfection (3 M — 1 M per aspect, both columns correct):\nPrior HBV status: Coinfection = simultaneous HBV and HDV infection in a susceptible host vs. Superinfection = acquisition of HDV in a patient with pre-existing chronic HBV (1 M)\nChronic HDV risk: Coinfection = low risk (6–7%; ~90% complete recovery) vs. Superinfection = high risk / usually develops chronic HDV (10–40%) (1 M)\nFulminant / severe sequelae: Coinfection = lower fulminant risk (2–4%) vs. Superinfection = exacerbates pre-existing liver disease with high risk of severe/fulminant hepatitis (7–10%), cirrhosis, and HCC (1 M)\n(b) HCV lab diagnosis, progression factors & SVR (3 M):\nTwo-step lab diagnosis (1.5 M): Screening with anti-HCV ELISA (positive in 2–5 months; does NOT distinguish acute, chronic, or resolved infection) (0.5 M) → confirmatory testing for active viraemia with NAT HCV RNA or HCV core antigen (0.5 M) + genotype testing prior to treatment (0.5 M).\nTwo factors promoting chronic HCV progression (0.5 M each, max 1 M): Increased alcohol intake, age >40 years at infection, HIV co-infection, male gender, chronic HBV co-infection (accept any 2).\nTreatment goal: Achieve Sustained Virological Response (SVR) — undetectable HCV RNA after treatment (curable with DAAs / interferon-α / ribavirin) (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_mmp_l6_seq_4_r1",
+        "label": "Prior HBV status: Coinfection = simultaneous HBV and HDV infection in a susceptible host vs. Superinfection = acquisition of HDV in a patien",
+        "marks": 1,
+        "keywords": [
+          "prior",
+          "status",
+          "coinfection",
+          "simultaneous",
+          "infection",
+          "susceptible"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_4_r2",
+        "label": "Chronic HDV risk: Coinfection = low risk (6–7%; ~90% complete recovery) vs. Superinfection = high risk / usually develops chronic HDV (10–40",
+        "marks": 1,
+        "keywords": [
+          "chronic",
+          "risk",
+          "coinfection",
+          "superinfection",
+          "high",
+          "usually"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_4_r3",
+        "label": "Fulminant / severe sequelae: Coinfection = lower fulminant risk (2–4%) vs. Superinfection = exacerbates pre-existing liver disease with high",
+        "marks": 1,
+        "keywords": [
+          "fulminant",
+          "severe",
+          "sequelae",
+          "coinfection",
+          "lower",
+          "risk"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_4_r4",
+        "label": "Two-step lab diagnosis : Screening with anti-HCV ELISA (positive in 2–5 months; does NOT distinguish acute, chronic, or resolved infection) ",
+        "marks": 1.5,
+        "keywords": [
+          "two-step",
+          "diagnosis",
+          "screening",
+          "anti-hcv",
+          "elisa",
+          "confirmatory"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_4_r5",
+        "label": "Two factors promoting chronic HCV progression : Increased alcohol intake, age >40 years at infection, HIV co-infection, male gender, chronic",
+        "marks": 0.5,
+        "keywords": [
+          "factors",
+          "promoting",
+          "chronic",
+          "progression",
+          "increased",
+          "alcohol"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_4_r6",
+        "label": "Treatment goal: Achieve Sustained Virological Response (SVR) — undetectable HCV RNA after treatment (curable with DAAs / interferon-α / riba",
+        "marks": 0.5,
+        "keywords": [
+          "treatment",
+          "goal",
+          "achieve",
+          "sustained",
+          "virological",
+          "response"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l6_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-6-viral-hepatitis-a-b-c-d-e",
+    "lectureTitle": "LEC 6: Viral Hepatitis A, B, C, D & E",
+    "title": "Hepatitis E Virus & Comparative Viral Hepatitis Summary",
+    "sourceTag": "UiTM GIT · MMP LEC 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe Hepatitis E virus in terms of its viral family, main reservoir, mode of transmission, incubation period, chronic sequelae, and maternal case-fatality rate. (3 M) (b) Construct a concise comparison of Hepatitis A, B, C, D, and E across viral family, chronic carrier potential, and vaccine availability. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Hepatitis E virus profile (3 M — 0.5 M per point):\nViral family: Hepeviridae (genus Hepevirus) (0.5 M)\nMain reservoir: Domestic animals (0.5 M)\nMode of transmission: Faecal-oral (contaminated drinking water) (0.5 M)\nIncubation period: 6–8 weeks (0.5 M)\nChronic sequelae: None identified / no carrier state (0.5 M)\nMaternal case-fatality rate: 15–25% in pregnant women (especially in 3rd trimester; vs. 1–3% overall) (0.5 M)\n(b) Comparative summary of HAV–HEV (3 M — 0.6 M per virus, or 0.5 M × 5 + 0.5 M for complete vaccine/carrier accuracy; award 0.5 M per virus for Family + Carrier/Vaccine + 0.5 M bonus for all 5 complete):\nHAV: Picornaviridae; No carrier state; Vaccine available (0.5 M)\nHBV: Hepadnaviridae; Chronic carrier state (associated with HCC); Vaccine available (0.5 M)\nHCV: Flaviviridae; Chronic carrier state (associated with HCC); No vaccine (0.5 M)\nHDV: Deltaviridae; Chronic carrier state (needs concurrent HBV); Prevented by HBV vaccine (for coinfection) (0.5 M)\nHEV: Hepeviridae; No carrier state (fulminant in pregnancy); No standard vaccine mentioned in lecture (0.5 M)\nFull accuracy across all 5 viral families and carrier/vaccine contrasts (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l6_seq_5_r1",
+        "label": "Viral family: Hepeviridae (genus Hepevirus)",
+        "marks": 0.5,
+        "keywords": [
+          "viral",
+          "family",
+          "hepeviridae"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r2",
+        "label": "Main reservoir: Domestic animals",
+        "marks": 0.5,
+        "keywords": [
+          "main",
+          "reservoir",
+          "domestic",
+          "animals"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r3",
+        "label": "Mode of transmission: Faecal-oral (contaminated drinking water)",
+        "marks": 0.5,
+        "keywords": [
+          "mode",
+          "transmission",
+          "faecal-oral"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r4",
+        "label": "Incubation period: 6–8 weeks",
+        "marks": 0.5,
+        "keywords": [
+          "incubation",
+          "period",
+          "weeks"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r5",
+        "label": "Chronic sequelae: None identified / no carrier state",
+        "marks": 0.5,
+        "keywords": [
+          "chronic",
+          "sequelae",
+          "none",
+          "identified",
+          "carrier"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r6",
+        "label": "Maternal case-fatality rate: 15–25% in pregnant women (especially in 3rd trimester; vs. 1–3% overall)",
+        "marks": 0.5,
+        "keywords": [
+          "maternal",
+          "case-fatality",
+          "rate",
+          "pregnant",
+          "women"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r7",
+        "label": "HAV: Picornaviridae; No carrier state; Vaccine available",
+        "marks": 0.5,
+        "keywords": [
+          "picornaviridae",
+          "carrier",
+          "vaccine",
+          "available"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r8",
+        "label": "HBV: Hepadnaviridae; Chronic carrier state (associated with HCC); Vaccine available",
+        "marks": 0.5,
+        "keywords": [
+          "hepadnaviridae",
+          "chronic",
+          "carrier",
+          "vaccine",
+          "available"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r9",
+        "label": "HCV: Flaviviridae; Chronic carrier state (associated with HCC); No vaccine",
+        "marks": 0.5,
+        "keywords": [
+          "flaviviridae",
+          "chronic",
+          "carrier",
+          "vaccine"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r10",
+        "label": "HDV: Deltaviridae; Chronic carrier state (needs concurrent HBV); Prevented by HBV vaccine (for coinfection)",
+        "marks": 0.5,
+        "keywords": [
+          "deltaviridae",
+          "chronic",
+          "carrier",
+          "prevented",
+          "vaccine"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r11",
+        "label": "HEV: Hepeviridae; No carrier state (fulminant in pregnancy); No standard vaccine mentioned in lecture",
+        "marks": 0.5,
+        "keywords": [
+          "hepeviridae",
+          "carrier",
+          "standard",
+          "vaccine",
+          "mentioned",
+          "lecture"
+        ]
+      },
+      {
+        "id": "git_mmp_l6_seq_5_r12",
+        "label": "Full accuracy across all 5 viral families and carrier/vaccine contrasts",
+        "marks": 0.5,
+        "keywords": [
+          "full",
+          "accuracy",
+          "across",
+          "viral",
+          "families",
+          "carrier"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Enteric Fever (Typhoid & Paratyphoid Fever)",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding enteric fever:",
+    "statements": [
+      {
+        "id": "git_mmp_l7_mtf_1_a",
+        "label": "A",
+        "text": "Salmonella Typhi is a Gram-negative motile rod that ferments glucose and mannose but does not ferment lactose or sucrose.",
+        "isTrue": true,
+        "rationale": "Salmonellae are Gram-negative motile rods, non-lactose/non-sucrose fermenters (NLF on MacConkey/SS agar), ferment glucose and mannose, and mostly produce H₂S."
+      },
+      {
+        "id": "git_mmp_l7_mtf_1_b",
+        "label": "B",
+        "text": "The Vi antigen of Salmonella Typhi is a flagellar protein antigen responsible for motility.",
+        "isTrue": false,
+        "trapWord": "flagellar protein antigen",
+        "rationale": "The Vi antigen is a capsular polysaccharide antigen that protects the bacterium from antibodies; the H antigen is the flagellar antigen (and O is somatic)."
+      },
+      {
+        "id": "git_mmp_l7_mtf_1_c",
+        "label": "C",
+        "text": "Permanent typhoid carriers commonly harbour Salmonella Typhi in the gallbladder and biliary tract by forming biofilms.",
+        "isTrue": true,
+        "rationale": "Asymptomatic chronic carriers harbour S. Typhi in the gallbladder/biliary tract via biofilm formation (rarely intestine or urinary tract) and shed organisms in stool."
+      },
+      {
+        "id": "git_mmp_l7_mtf_1_d",
+        "label": "D",
+        "text": "Blood culture is most frequently positive in the first week of typhoid fever, whereas stool and urine cultures become positive after the second week.",
+        "isTrue": true,
+        "rationale": "Culture is the gold standard: repeated blood cultures are often positive in Week 1, whereas urine and stool cultures become positive after Week 2."
+      },
+      {
+        "id": "git_mmp_l7_mtf_1_e",
+        "label": "E",
+        "text": "An effective vaccine is widely available for both typhoid fever and paratyphoid fever.",
+        "isTrue": false,
+        "trapWord": "both typhoid fever and paratyphoid fever",
+        "rationale": "Typhoid vaccine is effective and recommended for travellers and food handlers, but NO vaccine is available for paratyphoid fever (S. Paratyphi A, B, C)."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Clinical Progression & Complications of Typhoid Fever",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the clinical course of untreated typhoid fever:",
+    "statements": [
+      {
+        "id": "git_mmp_l7_mtf_2_a",
+        "label": "A",
+        "text": "Relative bradycardia, splenomegaly, and salmon-coloured blanching truncal rose spots typically appear during the second week.",
+        "isTrue": true,
+        "rationale": "Week 1 presents with stepladder fever, abdominal pain, malaise, and constipation; Week 2 features rose spots, abdominal distension, splenomegaly, and relative bradycardia."
+      },
+      {
+        "id": "git_mmp_l7_mtf_2_b",
+        "label": "B",
+        "text": "Rose spots result from bacterial emboli to the dermis and generally resolve within 2–5 days.",
+        "isTrue": true,
+        "rationale": "Rose spots are salmon-coloured, blanching, truncal maculopapular lesions (1–4 cm wide) caused by dermal bacterial emboli, resolving in 2–5 days."
+      },
+      {
+        "id": "git_mmp_l7_mtf_2_c",
+        "label": "C",
+        "text": "Necrosis of Peyer's patches during the third week can lead to bowel perforation and peritonitis.",
+        "isTrue": true,
+        "rationale": "During Week 3, patients become toxic/anorexic (\"typhoid state\" with apathy, confusion, psychosis) and necrotic Peyer's patches risk intestinal haemorrhage, bowel perforation, and peritonitis."
+      },
+      {
+        "id": "git_mmp_l7_mtf_2_d",
+        "label": "D",
+        "text": "The Widal agglutination test detects antibodies against O and H antigens with high sensitivity and specificity.",
+        "isTrue": false,
+        "trapWord": "high sensitivity and specificity",
+        "rationale": "Widal serology detects O and H agglutinins (rising in Weeks 2–3) but has poor sensitivity and specificity and is not very useful compared with culture."
+      },
+      {
+        "id": "git_mmp_l7_mtf_2_e",
+        "label": "E",
+        "text": "In most chronic typhoid carriers, cholecystectomy combined with antibiotic therapy is required for eradication.",
+        "isTrue": true,
+        "rationale": "Although some carriers may be cured by ampicillin alone, in most cases cholecystectomy must be combined with drug therapy because organisms persist in gallbladder biofilms."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Listeriosis (Listeria monocytogenes)",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Listeria monocytogenes infection:",
+    "statements": [
+      {
+        "id": "git_mmp_l7_mtf_3_a",
+        "label": "A",
+        "text": "Listeria monocytogenes is a motile, facultatively anaerobic Gram-positive rod that produces a small zone of haemolysis on 5% sheep blood agar.",
+        "isTrue": true,
+        "rationale": "L. monocytogenes is a pleomorphic motile Gram-positive facultative anaerobic rod showing a small zone of haemolysis on 5% sheep blood agar."
+      },
+      {
+        "id": "git_mmp_l7_mtf_3_b",
+        "label": "B",
+        "text": "Listeriolysin allows Listeria monocytogenes to escape from the phagolysosome into the host cell cytoplasm.",
+        "isTrue": true,
+        "rationale": "After invading enterocytes via surface internalins, listeriolysin lyses the phagolysosome so Listeria escapes into the cytoplasm to multiply freely."
+      },
+      {
+        "id": "git_mmp_l7_mtf_3_c",
+        "label": "C",
+        "text": "ActA-driven actin tails enable direct cell-to-cell spread of Listeria, helping it evade extracellular antibodies.",
+        "isTrue": true,
+        "rationale": "ActA-mediated actin polymerization propels Listeria directly into adjacent cells, enabling antibody evasion and crossing of intestinal, blood-brain, and placental barriers."
+      },
+      {
+        "id": "git_mmp_l7_mtf_3_d",
+        "label": "D",
+        "text": "Early-onset neonatal listeriosis (<5 days) typically presents as isolated purulent meningitis without systemic involvement.",
+        "isTrue": false,
+        "trapWord": "Early-onset\", \"isolated purulent meningitis",
+        "rationale": "Early-onset neonatal listeriosis (<5 days) presents as sepsis/meningitis and granulomatosis infantisepticum (disseminated pale granulomatous nodules in multiple organs); late-onset (>5 days) presents as purulent meningitis."
+      },
+      {
+        "id": "git_mmp_l7_mtf_3_e",
+        "label": "E",
+        "text": "Uncomplicated Listeria febrile gastroenteritis in immunocompetent adults generally requires prolonged combination intravenous antibiotics.",
+        "isTrue": false,
+        "trapWord": "prolonged combination intravenous antibiotics",
+        "rationale": "Non-invasive Listeria gastroenteritis in immunocompetent hosts is mild, self-limiting (1–3 days), and typically does NOT require antibiotic treatment."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Peptic Ulcer Disease & Helicobacter pylori",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Helicobacter pylori and peptic ulcer disease:",
+    "statements": [
+      {
+        "id": "git_mmp_l7_mtf_4_a",
+        "label": "A",
+        "text": "Helicobacter pylori is a spiral-shaped Gram-negative rod present in approximately 50% of the global population.",
+        "isTrue": true,
+        "rationale": "H. pylori is a spiral Gram-negative rod colonizing the stomach in ~50% of the world's population (>80% asymptomatic/chronic gastritis; 15–20% gastric/duodenal ulcer)."
+      },
+      {
+        "id": "git_mmp_l7_mtf_4_b",
+        "label": "B",
+        "text": "Less than 1% of individuals infected with H. pylori develop gastric cancer or MALT lymphoma.",
+        "isTrue": true,
+        "rationale": "Fewer than 1% of H. pylori-infected individuals progress to gastric cancer or MALT lymphoma."
+      },
+      {
+        "id": "git_mmp_l7_mtf_4_c",
+        "label": "C",
+        "text": "Ammonia generated by H. pylori urease activity directly damages gastric mucosal epithelial cells.",
+        "isTrue": true,
+        "rationale": "Pathogenesis involves limited surface invasion, mucosal injury by toxins and LPS, and direct epithelial damage by ammonia produced via urease activity."
+      },
+      {
+        "id": "git_mmp_l7_mtf_4_d",
+        "label": "D",
+        "text": "In the rapid urease (CLO) test, hydrolysis of urea lowers the gel pH and changes the colour from pink/red to yellow.",
+        "isTrue": false,
+        "trapWord": "lowers the gel pH\", \"pink/red to yellow",
+        "rationale": "Ammonia released by H. pylori urease INCREASES pH, changing the CLO gel colour from Yellow → Pink/Red."
+      },
+      {
+        "id": "git_mmp_l7_mtf_4_e",
+        "label": "E",
+        "text": "Standard quadruple therapy for H. pylori eradication consists of a PPI, metronidazole, tetracycline, and bismuth.",
+        "isTrue": true,
+        "rationale": "Triple therapy = PPI + amoxicillin + clarithromycin; Quadruple therapy = PPI + metronidazole + tetracycline + bismuth."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Liver Abscess, Biliary Tract Infections & Peritonitis",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding other conditions initiated by gastrointestinal tract infections:",
+    "statements": [
+      {
+        "id": "git_mmp_l7_mtf_5_a",
+        "label": "A",
+        "text": "Pyogenic liver abscesses are commonly caused by Enterobacterales (such as E. coli and Klebsiella pneumoniae) and anaerobes.",
+        "isTrue": true,
+        "rationale": "Pyogenic liver abscess is caused by Enterobacterales (E. coli, Klebsiella pneumoniae) and anaerobes, whereas amoebic liver abscess is caused by Entamoeba histolytica."
+      },
+      {
+        "id": "git_mmp_l7_mtf_5_b",
+        "label": "B",
+        "text": "Biliary tract infections (cholangitis and cholecystitis) are predominantly caused by Gram-positive cocci.",
+        "isTrue": false,
+        "trapWord": "Gram-positive cocci",
+        "rationale": "Biliary tract infections (cholangitis/cholecystitis) are predominantly caused by Gram-negative bacteria (Enterobacterales, especially E. coli)."
+      },
+      {
+        "id": "git_mmp_l7_mtf_5_c",
+        "label": "C",
+        "text": "Spontaneous bacterial peritonitis (SBP) is typically monomicrobial, most commonly caused by E. coli.",
+        "isTrue": true,
+        "rationale": "SBP is classically monomicrobial and most commonly caused by Gram-negative E. coli."
+      },
+      {
+        "id": "git_mmp_l7_mtf_5_d",
+        "label": "D",
+        "text": "Secondary bacterial peritonitis is characteristically polymicrobial, involving Gram-negative bacilli and anaerobes.",
+        "isTrue": true,
+        "rationale": "Secondary bacterial peritonitis is polymicrobial, involving Gram-negative rods (Klebsiella, E. coli, Proteus) together with anaerobes."
+      },
+      {
+        "id": "git_mmp_l7_mtf_5_e",
+        "label": "E",
+        "text": "Tertiary bacterial peritonitis represents persistent or recurrent infection after adequate initial therapy and commonly involves organisms such as Enterococcus, Candida, Staphylococcus epidermidis, and Enterobacter.",
+        "isTrue": true,
+        "rationale": "Tertiary bacterial peritonitis occurs in the absence of original visceral pathology (persistent/recurrent infection after adequate initial therapy) and features Enterococcus, Candida, Staphylococcus epidermidis, and Enterobacter."
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely anatomical site and persistence mechanis — Gallbladder and biliary tract via biofilm",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 34-year-old food handler who recovered from typhoid fever 2 years ago is implicated in a local outbreak despite feeling completely well. Duodenal drainage and stool cultures repeatedly isolate Salmonella Typhi.",
+    "question": "The MOST likely anatomical site and persistence mechanism maintaining his chronic asymptomatic carrier state is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gastric antrum via urease-mediated acid neutralization",
+        "rationale": "Urease-mediated gastric colonization describes Helicobacter pylori, not S. Typhi."
+      },
+      {
+        "letter": "B",
+        "text": "Mesenteric lymph nodes via ActA actin-tail motility",
+        "rationale": "ActA actin-tail motility is a virulence mechanism of Listeria monocytogenes, not S. Typhi."
+      },
+      {
+        "letter": "C",
+        "text": "Colonic crypts via flask-shaped mucosal ulceration",
+        "rationale": "Flask-shaped colonic ulcers are characteristic of Entamoeba histolytica, not chronic S. Typhi carriage."
+      },
+      {
+        "letter": "D",
+        "text": "Gallbladder and biliary tract via biofilm formation",
+        "rationale": "Permanent asymptomatic typhoid carriers harbour S. Typhi in the gallbladder and biliary tract by forming biofilms (and rarely in the intestine or urinary tract), continuously shedding organisms into stool."
+      }
+    ],
+    "clinicalPearl": "Chronic asymptomatic typhoid carriers (especially food handlers) harbour S. Typhi in gallbladder biofilms and often require cholecystectomy plus antibiotics to eradicate carriage."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely underlying mechanism producing these tru — Bacterial emboli lodging in the dermis",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 25-year-old traveller develops an insidious \"step-ladder\" fever, malaise, abdominal pain, and constipation 10 days after returning from an endemic region. During the second week, he develops relative bradycardia, splenomegaly, and faint 2 cm salmon-coloured blanching maculopapular spots on his trunk.",
+    "question": "The MOST likely underlying mechanism producing these truncal skin lesions is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bacterial emboli lodging in the dermis",
+        "rationale": "Rose spots (salmon-coloured, blanching, truncal maculopapules 1–4 cm wide resolving in 2–5 days) appear in Week 2 of typhoid fever due to bacterial emboli to the dermis."
+      },
+      {
+        "letter": "B",
+        "text": "IgE-mediated mast cell degranulation in subcutaneous tissue",
+        "rationale": "Rose spots are infectious dermal emboli, not allergic urticaria."
+      },
+      {
+        "letter": "C",
+        "text": "Granulomatous abscesses from intracellular Gram-positive rods",
+        "rationale": "Disseminated pale granulomatous nodules describe neonatal granulomatosis infantisepticum (Listeria monocytogenes)."
+      },
+      {
+        "letter": "D",
+        "text": "Direct cutaneous penetration by migrating filariform larvae",
+        "rationale": "Cutaneous larval penetration causes ground itch or cutaneous larva migrans (hookworms/Strongyloides), not truncal rose spots."
+      }
+    ],
+    "clinicalPearl": "Week 2 of typhoid fever features relative bradycardia, splenomegaly, and blanching truncal rose spots caused by bacterial emboli to the dermis."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The BEST specimen to collect for culture at this stage i — Repeated blood cultures",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 28-year-old man presents on Day 4 of high step-ladder fever, headache, and constipation with suspected acute typhoid fever. The clinician wants the gold-standard laboratory test with the highest yield during the first week of illness without performing an invasive bone marrow procedure.",
+    "question": "The BEST specimen to collect for culture at this stage is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Single acute-phase Widal test",
+        "rationale": "Widal serology rises during Weeks 2–3 and has poor sensitivity and specificity."
+      },
+      {
+        "letter": "B",
+        "text": "Repeated blood cultures",
+        "rationale": "Culture is the gold standard for typhoid fever, and repeated blood cultures are most often positive in the first week of illness (bone marrow is useful but invasive)."
+      },
+      {
+        "letter": "C",
+        "text": "Routine urine culture alone",
+        "rationale": "Urine culture typically becomes positive only after the 2nd week."
+      },
+      {
+        "letter": "D",
+        "text": "Stool culture on MacConkey agar alone",
+        "rationale": "Stool culture typically becomes positive after the 2nd week."
+      }
+    ],
+    "clinicalPearl": "Remember typhoid culture timing: Blood culture (repeated) = Week 1; Stool and Urine cultures = after Week 2; Widal = Weeks 2–3 (poor sensitivity/specificity)."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST accurate statement regarding Salmonella Paratyp — No vaccine is currently available to preve",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 30-year-old woman develops enteric fever after travelling abroad, with fever, malaise, and abdominal pain clinically indistinguishable from typhoid fever, though slightly milder. Blood culture isolates a motile, non-lactose-fermenting Gram-negative rod identified by serotyping as Salmonella Paratyphi A. She asks whether her family can receive a specific vaccine against this organism before travelling.",
+    "question": "The MOST accurate statement regarding Salmonella Paratyphi A is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It is the least common cause of paratyphoid fever worldwide",
+        "rationale": "Salmonella Paratyphi A is the most common cause of paratyphoid fever worldwide."
+      },
+      {
+        "letter": "B",
+        "text": "It is effectively prevented by the standard typhoid vaccine",
+        "rationale": "Standard typhoid vaccine protects against S. Typhi, not paratyphoid fever."
+      },
+      {
+        "letter": "C",
+        "text": "No vaccine is currently available to prevent paratyphoid fever",
+        "rationale": "Although paratyphoid fever shares transmission, pathogenesis, diagnosis, and treatment with typhoid fever (generally less severe), no vaccine is available for paratyphoid fever."
+      },
+      {
+        "letter": "D",
+        "text": "It never establishes a chronic carrier state",
+        "rationale": "A chronic carrier stage has been described mainly in Paratyphi A."
+      }
+    ],
+    "clinicalPearl": "Salmonella Paratyphi A is the commonest cause of paratyphoid fever worldwide, can cause a carrier state, and has NO available vaccine."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely causative organism is — Listeria monocytogenes",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 31-year-old woman at 28 weeks' gestation develops fever, myalgia, back pain, and diarrhoea 10 days after consuming unpasteurized soft cheese. She goes into premature labour and delivers a critically ill neonate on Day 2 of life who displays sepsis and a disseminated rash with small pale granulomatous nodules across multiple organs (granulomatosis infantisepticum). Blood culture grows motile Gram-positive rods with a small zone of haemolysis on 5% sheep blood agar.",
+    "question": "The MOST likely causative organism is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Helicobacter pylori",
+        "rationale": "H. pylori is a spiral Gram-negative rod causing peptic ulcer disease."
+      },
+      {
+        "letter": "B",
+        "text": "Escherichia coli",
+        "rationale": "E. coli is a Gram-negative rod and does not produce granulomatosis infantisepticum."
+      },
+      {
+        "letter": "C",
+        "text": "Salmonella Typhi",
+        "rationale": "S. Typhi is a Gram-negative rod and does not cause granulomatosis infantisepticum."
+      },
+      {
+        "letter": "D",
+        "text": "Listeria monocytogenes",
+        "rationale": "Listeria monocytogenes (unpasteurized dairy, pleomorphic motile Gram-positive rod, small zone of haemolysis on 5% sheep blood agar) crosses the placenta to cause chorioamnionitis, premature labour, stillbirth, and early-onset (<5 days) neonatal sepsis with granulomatosis infantisepticum."
+      }
+    ],
+    "clinicalPearl": "Unpasteurized dairy in pregnancy + early-onset (<5 days) neonatal sepsis with granulomatosis infantisepticum = Listeria monocytogenes (Gram-positive motile rod, small haemolysis zone)."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST accurate pair of virulence factors mediating ph — Listeriolysin and ActA",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During cellular invasion, Listeria monocytogenes binds intestinal epithelial cells via surface internalins and is internalized into a phagolysosome. To survive, replicate in the host cytoplasm, and spread directly from cell to cell while evading circulating antibodies, it relies on two sequential virulence factors.",
+    "question": "The MOST accurate pair of virulence factors mediating phagolysosomal escape and intracellular actin-based motility respectively is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Listeriolysin and ActA",
+        "rationale": "Listeriolysin allows L. monocytogenes to escape from the phagolysosome into the cytoplasm, and ActA drives actin-tail polymerization for intracellular motility and direct cell-to-cell spread (evading antibodies)."
+      },
+      {
+        "letter": "B",
+        "text": "Cholera toxin and bundle-forming pili",
+        "rationale": "Cholera toxin and BFP belong to Vibrio cholerae and EPEC respectively."
+      },
+      {
+        "letter": "C",
+        "text": "Vi antigen and H antigen",
+        "rationale": "Vi (capsular) and H (flagellar) antigens belong to Salmonella Typhi."
+      },
+      {
+        "letter": "D",
+        "text": "Urease and lipopolysaccharide (LPS)",
+        "rationale": "Urease and LPS are virulence mechanisms of Helicobacter pylori."
+      }
+    ],
+    "clinicalPearl": "Listeria monocytogenes intracellular sequence: Internalins (entry) → Listeriolysin (phagolysosomal escape) → ActA actin tails (cell-to-cell spread evading antibodies)."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The BEST antimicrobial regimen for invasive listeriosis  — Ampicillin combined with gentamicin",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 10-day-old full-term neonate presents with fever, irritability, poor feeding, and a bulging anterior fontanelle. Lumbar puncture yields cloudy CSF with elevated neutrophils, and CSF culture grows facultatively anaerobic, motile Gram-positive rods identified as Listeria monocytogenes (late-onset neonatal listeriosis).",
+    "question": "The BEST antimicrobial regimen for invasive listeriosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oral clarithromycin monotherapy",
+        "rationale": "Clarithromycin is used in H. pylori triple therapy, not invasive listeriosis."
+      },
+      {
+        "letter": "B",
+        "text": "Ampicillin combined with gentamicin",
+        "rationale": "Invasive listeriosis (sepsis, neonatal purulent meningitis, adult meningoencephalitis) is treated with ampicillin (or penicillin / TMP-SMX), frequently in combination as ampicillin + gentamicin (or ampicillin + TMP-SMX)."
+      },
+      {
+        "letter": "C",
+        "text": "Third-generation cephalosporin alone",
+        "rationale": "Cephalosporins are not listed for listeriosis (they are used for typhoid fever)."
+      },
+      {
+        "letter": "D",
+        "text": "Single-dose oral albendazole",
+        "rationale": "Albendazole is an anthelminthic, not an antibacterial agent."
+      }
+    ],
+    "clinicalPearl": "Late-onset neonatal listeriosis (>5 days) presents as purulent meningitis; treat invasive Listeria with ampicillin (often combined with gentamicin or TMP-SMX)."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely biochemical reaction responsible for thi — Hydrolysis of urea by H. pylori urease rel",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 52-year-old man presents with a 3-month history of burning epigastric pain, nausea, heartburn, and dark tarry stools (melaena). Upper GI endoscopy demonstrates a gastric ulcer, and an antral biopsy is placed into a CLO (Campylobacter-like organism) rapid urease gel containing urea and a pH indicator. Within 1 hour, the gel changes from yellow to bright pink/red.",
+    "question": "The MOST likely biochemical reaction responsible for this colour change is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Reduction of nitrate releasing hydrogen sulphide gas",
+        "rationale": "H₂S production turns selective media black (e.g., Salmonella on SS agar), not a pink/red pH shift in CLO gel."
+      },
+      {
+        "letter": "B",
+        "text": "Secretion of listeriolysin lysing red blood cells in the gel",
+        "rationale": "Listeriolysin is a virulence factor of Listeria monocytogenes."
+      },
+      {
+        "letter": "C",
+        "text": "Hydrolysis of urea by H. pylori urease releasing ammonia and increasing pH",
+        "rationale": "In the CLO (rapid urease) test, H. pylori urease splits urea into ammonia, which increases pH and triggers the pH indicator to shift from Yellow → Pink/Red."
+      },
+      {
+        "letter": "D",
+        "text": "Fermentation of glucose producing lactic acid and lowering pH",
+        "rationale": "Acid production lowers pH, which would keep the indicator yellow rather than turning it pink/red."
+      }
+    ],
+    "clinicalPearl": "Both the invasive CLO test (urea → NH₃ → ↑ pH → Yellow to Pink/Red) and non-invasive Urea Breath Test (¹³C/¹⁴C urea → labeled CO₂ exhaled) exploit H. pylori urease activity. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_mmp_l7_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST accurate statement regarding this Urea Breath T — H. pylori urease breaks down labeled urea",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 46-year-old woman with dyspepsia undergoes a non-invasive diagnostic test for active Helicobacter pylori infection. She swallows a solution containing ¹³C-labeled urea, and breath samples collected 30 minutes later show a marked increase in exhaled ¹³CO₂.",
+    "question": "The MOST accurate statement regarding this Urea Breath Test (UBT) is that:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It detects serum IgG antibodies against H. pylori lipopolysaccharide",
+        "rationale": "Detecting antibodies is the role of serology/ELISA, not UBT."
+      },
+      {
+        "letter": "B",
+        "text": "It requires endoscopic gastric biopsy before swallowing the labeled urea",
+        "rationale": "UBT is a non-invasive test (alongside stool antigen testing and serology) and does not require endoscopy."
+      },
+      {
+        "letter": "C",
+        "text": "It cannot distinguish active infection from past resolved H. pylori exposure",
+        "rationale": "UBT directly detects active urease activity and confirms active H. pylori infection (unlike serology)."
+      },
+      {
+        "letter": "D",
+        "text": "H. pylori urease breaks down labeled urea into ammonia and labeled CO₂, which enters the blood and is exhaled via the lungs",
+        "rationale": "In the UBT, swallowed ¹³C- or ¹⁴C-labeled urea is cleaved by H. pylori urease into ammonia + labeled CO₂; the labeled CO₂ is absorbed into the bloodstream, transported to the lungs, and exhaled in breath, confirming active infection."
+      }
+    ],
+    "clinicalPearl": "The non-invasive Urea Breath Test confirms active H. pylori infection by detecting exhaled ¹³CO₂/¹⁴CO₂ generated when bacterial urease hydrolyzes swallowed labeled urea."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The BEST combination of drugs constituting standard trip — Proton pump inhibitor (PPI) + amoxicillin",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with a confirmed Helicobacter pylori-positive duodenal ulcer is prescribed standard first-line triple therapy alongside NSAID avoidance and smoking cessation.",
+    "question": "The BEST combination of drugs constituting standard triple therapy for H. pylori eradication is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Proton pump inhibitor (PPI) + amoxicillin + clarithromycin",
+        "rationale": "Standard triple therapy for H. pylori eradication consists of a PPI (e.g. omeprazole) + amoxicillin + clarithromycin."
+      },
+      {
+        "letter": "B",
+        "text": "Proton pump inhibitor (PPI) + metronidazole + tetracycline + bismuth",
+        "rationale": "PPI + metronidazole + tetracycline + bismuth is the quadruple regimen, not triple therapy."
+      },
+      {
+        "letter": "C",
+        "text": "Ampicillin + gentamicin + trimethoprim-sulfamethoxazole",
+        "rationale": "Ampicillin + gentamicin or TMP-SMX is used for invasive listeriosis."
+      },
+      {
+        "letter": "D",
+        "text": "Ciprofloxacin + third-generation cephalosporin + omeprazole",
+        "rationale": "Ciprofloxacin and 3rd-generation cephalosporins are used for enteric fever (typhoid/paratyphoid)."
+      }
+    ],
+    "clinicalPearl": "Know both H. pylori regimens cold: Triple therapy = PPI + amoxicillin + clarithromycin; Quadruple therapy = PPI + metronidazole + tetracycline + bismuth."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Select the SINGLE best answer. — Enterobacterales (such as E. coli and Kleb",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 60-year-old diabetic man presents with high fever, chills, right upper quadrant pain, and tender hepatomegaly. Abdominal CT reveals a multiloculated pyogenic liver abscess, and blood/pus cultures are sent. Unlike an amoebic liver abscess (caused by Entamoeba histolytica), the MOST likely causative pathogens of a pyogenic liver abscess are:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Salmonella Paratyphi A and B exclusively",
+        "rationale": "S. Paratyphi causes paratyphoid fever, not the primary cause of pyogenic liver abscess."
+      },
+      {
+        "letter": "B",
+        "text": "Enterobacterales (such as E. coli and Klebsiella pneumoniae) and anaerobes",
+        "rationale": "Pyogenic liver abscesses initiated from the GIT are classically caused by Enterobacterales (Enterobacteriaceae) such as E. coli and Klebsiella pneumoniae, together with anaerobes."
+      },
+      {
+        "letter": "C",
+        "text": "Staphylococcus epidermidis and Candida albicans exclusively",
+        "rationale": "S. epidermidis and Candida are classic agents of tertiary bacterial peritonitis, not primary pyogenic liver abscess."
+      },
+      {
+        "letter": "D",
+        "text": "Listeria monocytogenes and Helicobacter pylori",
+        "rationale": "L. monocytogenes causes sepsis/meningoencephalitis and H. pylori causes peptic ulcer disease, not typical pyogenic liver abscess."
+      }
+    ],
+    "clinicalPearl": "Differentiate liver abscesses cleanly: Pyogenic = Enterobacterales (E. coli, K. pneumoniae) + anaerobes; Amoebic = Entamoeba histolytica."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely predominant causative organisms in bilia — Gram-negative bacilli of Enterobacterales,",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 65-year-old woman with gallstones presents with right upper quadrant pain, high fever, and jaundice, diagnosed as acute ascending cholangitis (biliary tract infection). Bile and blood cultures are obtained before starting empirical intravenous antibiotics.",
+    "question": "The MOST likely predominant causative organisms in biliary tract infections are:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pure fungal isolates (Candida species)",
+        "rationale": "Candida is associated with tertiary bacterial peritonitis, not typical acute biliary tract infection."
+      },
+      {
+        "letter": "B",
+        "text": "Motile Gram-positive rods (Listeria monocytogenes)",
+        "rationale": "L. monocytogenes is not the typical causative agent of acute cholangitis/cholecystitis."
+      },
+      {
+        "letter": "C",
+        "text": "Gram-negative bacilli of Enterobacterales, especially Escherichia coli",
+        "rationale": "Biliary tract infections (cholangitis and cholecystitis) are predominantly caused by Gram-negative bacteria (Enterobacterales, especially E. coli)."
+      },
+      {
+        "letter": "D",
+        "text": "Spiral microaerophilic Gram-negative rods (Helicobacter pylori)",
+        "rationale": "H. pylori colonizes gastric mucosa, not the biliary tree in acute cholangitis."
+      }
+    ],
+    "clinicalPearl": "Acute biliary tract infections (cholangitis and cholecystitis) are predominantly caused by Gram-negative Enterobacterales, especially E. coli."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely microbiological pattern isolated from hi — Monomicrobial Gram-negative infection, mos",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 56-year-old man with decompensated liver cirrhosis and tense ascites presents with fever, diffuse abdominal tenderness, and worsening encephalopathy, with no evidence of bowel perforation on CT. Diagnostic paracentesis confirms spontaneous bacterial peritonitis (SBP).",
+    "question": "The MOST likely microbiological pattern isolated from his ascitic fluid is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Polymicrobial infection with Proteus, Klebsiella, and anaerobes",
+        "rationale": "Polymicrobial Gram-negatives (Klebsiella, E. coli, Proteus) + anaerobes define secondary bacterial peritonitis (e.g., from bowel perforation)."
+      },
+      {
+        "letter": "B",
+        "text": "Persistent nosocomial infection with Candida and Staphylococcus epidermidis",
+        "rationale": "Enterococcus, Candida, Staphylococcus epidermidis, and Enterobacter characterize tertiary bacterial peritonitis."
+      },
+      {
+        "letter": "C",
+        "text": "Pure growth of Helicobacter pylori",
+        "rationale": "H. pylori does not cause SBP."
+      },
+      {
+        "letter": "D",
+        "text": "Monomicrobial Gram-negative infection, most commonly E. coli",
+        "rationale": "Spontaneous bacterial peritonitis (SBP) is characteristically monomicrobial, caused by Gram-negative bacteria — most commonly E. coli."
+      }
+    ],
+    "clinicalPearl": "Contrast peritonitis microbiology: SBP = monomicrobial (E. coli); Secondary = polymicrobial (Enterobacterales + anaerobes); Tertiary = Enterococcus, Candida, S. epidermidis, Enterobacter."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely microbiological profile of secondary bac — Polymicrobial Gram-negative bacilli (E. co",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old man undergoes emergency laparotomy for a perforated appendix with faecal contamination of the peritoneal cavity (secondary bacterial peritonitis). Peritoneal fluid is sent for aerobic and anaerobic culture.",
+    "question": "The MOST likely microbiological profile of secondary bacterial peritonitis is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Polymicrobial Gram-negative bacilli (E. coli, Klebsiella, Proteus) plus anaerobes",
+        "rationale": "Secondary bacterial peritonitis following visceral perforation is polymicrobial, involving Gram-negative enteric bacilli (Klebsiella, E. coli, Proteus) together with anaerobes."
+      },
+      {
+        "letter": "B",
+        "text": "Monomicrobial Staphylococcus epidermidis",
+        "rationale": "S. epidermidis is associated with tertiary bacterial peritonitis."
+      },
+      {
+        "letter": "C",
+        "text": "Pure Salmonella Typhi",
+        "rationale": "While S. Typhi can cause Week 3 bowel perforation, standard secondary bacterial peritonitis from visceral perforation is polymicrobial enteric Gram-negatives + anaerobes."
+      },
+      {
+        "letter": "D",
+        "text": "Monomicrobial Escherichia coli alone",
+        "rationale": "Monomicrobial E. coli characterizes spontaneous bacterial peritonitis (SBP), not bowel perforation."
+      }
+    ],
+    "clinicalPearl": "Secondary bacterial peritonitis is always polymicrobial (Gram-negative enteric rods like E. coli/Klebsiella/Proteus plus anaerobes), requiring broad-spectrum coverage."
+  },
+  {
+    "id": "git_mmp_l7_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "The MOST likely group of organisms isolated from his per — Enterococcus, Candida, Staphylococcus epid",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old ICU patient who underwent surgical repair and broad-spectrum antimicrobial therapy for perforated diverticulitis develops persistent, recurrent peritonitis 10 days later despite absence of any remaining original visceral organ pathology on repeat imaging. Tertiary bacterial peritonitis is diagnosed.",
+    "question": "The MOST likely group of organisms isolated from his peritoneal fluid includes:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Entamoeba histolytica alone",
+        "rationale": "E. histolytica causes amoebic liver abscess and amoebic colitis, not tertiary bacterial peritonitis."
+      },
+      {
+        "letter": "B",
+        "text": "Enterococcus, Candida, Staphylococcus epidermidis, and Enterobacter",
+        "rationale": "Tertiary bacterial peritonitis (persistent/recurrent peritonitis in the absence of original visceral pathology after adequate initial therapy) typically involves opportunistic/nosocomial flora: Enterococcus, Candida, Staphylococcus epidermidis, and Enterobacter."
+      },
+      {
+        "letter": "C",
+        "text": "Salmonella Typhi and Salmonella Paratyphi A",
+        "rationale": "S. Typhi/Paratyphi cause enteric fever, not tertiary peritonitis."
+      },
+      {
+        "letter": "D",
+        "text": "Listeria monocytogenes and Helicobacter pylori",
+        "rationale": "L. monocytogenes and H. pylori do not cause tertiary bacterial peritonitis."
+      }
+    ],
+    "clinicalPearl": "Persistent/recurrent peritonitis after adequate initial therapy without residual visceral pathology = Tertiary bacterial peritonitis (Enterococcus, Candida, S. epidermidis, Enterobacter)."
+  },
+  {
+    "id": "git_mmp_l7_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Enteric Fever — Pathogenesis, Weekly Clinical Course & Lab Diagnosis",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Outline the pathogenesis of typhoid fever (Salmonella Typhi) from ingestion to Peyer's patch ulceration/perforation. (2.5 M)\n(b) State TWO clinical features typical of Week 2 and TWO clinical features/complications typical of Week 3 of untreated typhoid fever. (2 M)\n(c) State the optimal timing for blood culture versus stool/urine culture in typhoid fever, and note ONE limitation of the Widal test. (1.5 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) Pathogenesis of S. Typhi (2.5 M — 0.5 M per step):\nIngestion → penetrates small intestinal mucosa via Peyer's patches and multiplies within macrophages (0.5 M)\nTransported via mesenteric lymph nodes and thoracic duct into bloodstream (0.5 M)\nSeeds reticuloendothelial (RE) system and reinvades bloodstream (symptomatic bacteraemia) (0.5 M)\nInfects gallbladder from blood or liver via biliary tract (0.5 M)\nRe-enters intestine causing strong inflammatory response in Peyer's patches → ulceration and perforation (0.5 M)\n(b) Week 2 & Week 3 clinical features (2 M — 0.5 M each):\nWeek 2 (any 2, max 1 M): Rose spots (salmon-coloured blanching truncal maculopapules from dermal bacterial emboli), abdominal distension, splenomegaly, relative bradycardia.\nWeek 3 (any 2, max 1 M): Toxic/anorexic state with severe weight loss, severe abdominal distension, typhoid state (apathy, confusion, psychosis), necrotic Peyer's patches causing bowel perforation / peritonitis / intestinal haemorrhage.\n(c) Culture timing & Widal limitation (1.5 M):\nRepeated blood cultures: positive in 1st week (0.5 M); Stool & urine cultures: positive after 2nd week (0.5 M)\nWidal test limitation: Poor sensitivity and specificity / rises only in 2nd–3rd week (not very useful compared with culture) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l7_seq_1_r1",
+        "label": "Ingestion → penetrates small intestinal mucosa via Peyer's patches and multiplies within macrophages",
+        "marks": 0.5,
+        "keywords": [
+          "ingestion",
+          "penetrates",
+          "small",
+          "intestinal",
+          "mucosa",
+          "peyer"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r2",
+        "label": "Transported via mesenteric lymph nodes and thoracic duct into bloodstream",
+        "marks": 0.5,
+        "keywords": [
+          "transported",
+          "mesenteric",
+          "lymph",
+          "nodes",
+          "thoracic",
+          "duct"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r3",
+        "label": "Seeds reticuloendothelial (RE) system and reinvades bloodstream (symptomatic bacteraemia)",
+        "marks": 0.5,
+        "keywords": [
+          "seeds",
+          "reticuloendothelial",
+          "system",
+          "reinvades",
+          "bloodstream"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r4",
+        "label": "Infects gallbladder from blood or liver via biliary tract",
+        "marks": 0.5,
+        "keywords": [
+          "infects",
+          "gallbladder",
+          "blood",
+          "liver",
+          "biliary",
+          "tract"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r5",
+        "label": "Re-enters intestine causing strong inflammatory response in Peyer's patches → ulceration and perforation",
+        "marks": 0.5,
+        "keywords": [
+          "re-enters",
+          "intestine",
+          "causing",
+          "strong",
+          "inflammatory",
+          "response"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r6",
+        "label": "Week 2 (any 2, max 1 M): Rose spots (salmon-coloured blanching truncal maculopapules from dermal bacterial emboli), abdominal distension, sp",
+        "marks": 1,
+        "keywords": [
+          "week",
+          "rose",
+          "spots",
+          "abdominal",
+          "distension",
+          "splenomegaly"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r7",
+        "label": "Week 3 (any 2, max 1 M): Toxic/anorexic state with severe weight loss, severe abdominal distension, typhoid state (apathy, confusion, psycho",
+        "marks": 1,
+        "keywords": [
+          "week",
+          "toxic",
+          "anorexic",
+          "severe",
+          "weight",
+          "loss"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r8",
+        "label": "Repeated blood cultures: positive in 1st week ; Stool & urine cultures: positive after 2nd week",
+        "marks": 0.5,
+        "keywords": [
+          "repeated",
+          "blood",
+          "cultures",
+          "positive",
+          "week",
+          "stool"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_1_r9",
+        "label": "Widal test limitation: Poor sensitivity and specificity / rises only in 2nd–3rd week (not very useful compared with culture)",
+        "marks": 0.5,
+        "keywords": [
+          "widal",
+          "test",
+          "limitation",
+          "poor",
+          "sensitivity",
+          "specificity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Typhoid Carriers vs. Paratyphoid Fever",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe the antigenic structure of Salmonella Typhi (O, H, and Vi antigens) and explain the role of the Vi antigen. (2 M)\n(b) Explain how permanent asymptomatic typhoid carriers harbour Salmonella Typhi, their epidemiological significance, and how chronic carriage is treated. (2.5 M)\n(c) State THREE similarities or differences between typhoid fever (S. Typhi) and paratyphoid fever (S. Paratyphi A, B, C). (1.5 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) Antigenic structure (2 M):\nO antigen = somatic antigen (0.5 M); H antigen = flagellar antigen (0.5 M); Vi antigen = capsular polysaccharide antigen (notably in S. Typhi) (0.5 M)\nRole of Vi antigen: Protects the bacterium from host antibodies (0.5 M)\n(b) Chronic typhoid carriers (2.5 M):\nPersistence site & mechanism: Harboured in the gallbladder and biliary tract by forming biofilms (rarely intestine/urinary tract) (1 M)\nEpidemiological significance: Asymptomatic carriers (especially food handlers) shed organisms in faeces and are a more important source of transmission than frank clinical cases; must NOT be allowed to work as food handlers (0.75 M)\nTreatment of carriers: Ampicillin alone can cure some, but in most cases cholecystectomy must be combined with antibiotic treatment (0.75 M)\n(c) Typhoid vs. Paratyphoid comparison (1.5 M — 0.5 M each, max 1.5 M):\nParatyphi A is the most common paratyphoid species worldwide (less prevalent overall than typhoid) (0.5 M)\nClinically indistinguishable from typhoid, though generally less severe with fewer complications (0.5 M)\nSimilar transmission, pathogenesis, lab diagnosis, and treatment, EXCEPT no vaccine is available for paratyphoid fever (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l7_seq_2_r1",
+        "label": "O antigen = somatic antigen ; H antigen = flagellar antigen ; Vi antigen = capsular polysaccharide antigen (notably in S. Typhi)",
+        "marks": 0.5,
+        "keywords": [
+          "antigen",
+          "somatic",
+          "flagellar",
+          "capsular",
+          "polysaccharide"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r2",
+        "label": "Role of Vi antigen: Protects the bacterium from host antibodies",
+        "marks": 0.5,
+        "keywords": [
+          "role",
+          "antigen",
+          "protects",
+          "bacterium",
+          "host",
+          "antibodies"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r3",
+        "label": "Persistence site & mechanism: Harboured in the gallbladder and biliary tract by forming biofilms (rarely intestine/urinary tract)",
+        "marks": 1,
+        "keywords": [
+          "persistence",
+          "site",
+          "mechanism",
+          "harboured",
+          "gallbladder",
+          "biliary"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r4",
+        "label": "Epidemiological significance: Asymptomatic carriers (especially food handlers) shed organisms in faeces and are a more important source of t",
+        "marks": 0.75,
+        "keywords": [
+          "epidemiological",
+          "significance",
+          "asymptomatic",
+          "carriers",
+          "shed",
+          "organisms"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r5",
+        "label": "Treatment of carriers: Ampicillin alone can cure some, but in most cases cholecystectomy must be combined with antibiotic treatment",
+        "marks": 0.75,
+        "keywords": [
+          "treatment",
+          "carriers",
+          "ampicillin",
+          "alone",
+          "cure",
+          "some"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r6",
+        "label": "Paratyphi A is the most common paratyphoid species worldwide (less prevalent overall than typhoid)",
+        "marks": 0.5,
+        "keywords": [
+          "paratyphi",
+          "most",
+          "common",
+          "paratyphoid",
+          "species",
+          "worldwide"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r7",
+        "label": "Clinically indistinguishable from typhoid, though generally less severe with fewer complications",
+        "marks": 0.5,
+        "keywords": [
+          "clinically",
+          "indistinguishable",
+          "typhoid",
+          "though",
+          "generally",
+          "less"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_2_r8",
+        "label": "Similar transmission, pathogenesis, lab diagnosis, and treatment, EXCEPT no vaccine is available for paratyphoid fever",
+        "marks": 0.5,
+        "keywords": [
+          "similar",
+          "transmission",
+          "pathogenesis",
+          "diagnosis",
+          "treatment",
+          "except"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Listeriosis — Pathogenesis, Risk Groups & Clinical Syndromes",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Outline the intracellular pathogenesis of Listeria monocytogenes from gut epithelial invasion to crossing the blood-brain and placental barriers (naming internalins, listeriolysin, and ActA). (3 M)\n(b) Contrast the clinical presentations of listeriosis in: (i) Immunocompetent adults, (ii) Pregnant women, and (iii) Early-onset (<5 days) versus Late-onset (>5 days) neonates. (2 M)\n(c) State the gold-standard laboratory method, characteristic blood agar finding, and preferred antibiotic treatment for invasive listeriosis. (1 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Intracellular pathogenesis (3 M):\nEnters GIT via contaminated food (unpasteurized dairy, undercooked meat, raw vegetables) and invades intestinal epithelial cells using surface internalins, promoting phagocytosis (0.75 M)\nProduces listeriolysin to escape from the phagolysosome into host cell cytoplasm (0.75 M)\nMultiplies freely in cytoplasm and uses ActA-driven actin tails for intracellular motility and direct cell-to-cell spread, evading extracellular antibodies (0.75 M)\nInfected phagocytes transport Listeria in bloodstream across intestinal, blood-brain, and placental barriers → septicaemia, meningoencephalitis, and fetal infection/abortion (0.75 M)\n(b) Clinical presentations (2 M — 0.5 M each):\nImmunocompetent adults: Mild self-limiting febrile gastroenteritis (1–3 days; no treatment needed) (0.5 M)\nPregnant women: Flu-like/GI symptoms or asymptomatic carriage → chorioamnionitis, premature labour, spontaneous abortion, or stillbirth (0.5 M)\nEarly-onset neonate (<5 days): Sepsis/meningitis + granulomatosis infantisepticum (disseminated pale granulomatous nodules in multiple organs) (0.5 M)\nLate-onset neonate (>5 days): Purulent meningitis (0.5 M)\n(c) Lab diagnosis & treatment (1 M):\nGold-standard culture (blood/CSF/stool) showing pleomorphic Gram-positive rods with a small zone of haemolysis on 5% sheep blood agar (0.5 M)\nTreatment: Ampicillin, penicillin, or TMP-SMX (or combinations: ampicillin + gentamicin / ampicillin + TMP-SMX) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l7_seq_3_r1",
+        "label": "Enters GIT via contaminated food (unpasteurized dairy, undercooked meat, raw vegetables) and invades intestinal epithelial cells using surfa",
+        "marks": 0.75,
+        "keywords": [
+          "enters",
+          "contaminated",
+          "food",
+          "invades",
+          "intestinal",
+          "epithelial"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r2",
+        "label": "Produces listeriolysin to escape from the phagolysosome into host cell cytoplasm",
+        "marks": 0.75,
+        "keywords": [
+          "produces",
+          "listeriolysin",
+          "escape",
+          "phagolysosome",
+          "host",
+          "cell"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r3",
+        "label": "Multiplies freely in cytoplasm and uses ActA-driven actin tails for intracellular motility and direct cell-to-cell spread, evading extracell",
+        "marks": 0.75,
+        "keywords": [
+          "multiplies",
+          "freely",
+          "cytoplasm",
+          "uses",
+          "acta-driven",
+          "actin"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r4",
+        "label": "Infected phagocytes transport Listeria in bloodstream across intestinal, blood-brain, and placental barriers → septicaemia, meningoencephali",
+        "marks": 0.75,
+        "keywords": [
+          "infected",
+          "phagocytes",
+          "transport",
+          "listeria",
+          "bloodstream",
+          "across"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r5",
+        "label": "Immunocompetent adults: Mild self-limiting febrile gastroenteritis (1–3 days; no treatment needed)",
+        "marks": 0.5,
+        "keywords": [
+          "immunocompetent",
+          "adults",
+          "mild",
+          "self-limiting",
+          "febrile",
+          "gastroenteritis"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r6",
+        "label": "Pregnant women: Flu-like/GI symptoms or asymptomatic carriage → chorioamnionitis, premature labour, spontaneous abortion, or stillbirth",
+        "marks": 0.5,
+        "keywords": [
+          "pregnant",
+          "women",
+          "flu-like",
+          "symptoms",
+          "asymptomatic",
+          "carriage"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r7",
+        "label": "Early-onset neonate (<5 days): Sepsis/meningitis + granulomatosis infantisepticum (disseminated pale granulomatous nodules in multiple organ",
+        "marks": 0.5,
+        "keywords": [
+          "early-onset",
+          "neonate",
+          "sepsis",
+          "meningitis",
+          "granulomatosis",
+          "infantisepticum"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r8",
+        "label": "Late-onset neonate (>5 days): Purulent meningitis",
+        "marks": 0.5,
+        "keywords": [
+          "late-onset",
+          "neonate",
+          "purulent",
+          "meningitis"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r9",
+        "label": "Gold-standard culture (blood/CSF/stool) showing pleomorphic Gram-positive rods with a small zone of haemolysis on 5% sheep blood agar",
+        "marks": 0.5,
+        "keywords": [
+          "gold-standard",
+          "culture",
+          "showing",
+          "pleomorphic",
+          "gram-positive",
+          "rods"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_3_r10",
+        "label": "Treatment: Ampicillin, penicillin, or TMP-SMX (or combinations: ampicillin + gentamicin / ampicillin + TMP-SMX)",
+        "marks": 0.5,
+        "keywords": [
+          "treatment",
+          "ampicillin",
+          "penicillin",
+          "tmp-smx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Peptic Ulcer Disease & Helicobacter pylori",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Describe the organism morphology, global prevalence, disease spectrum (with approximate percentages), and mucosal injury mechanisms of Helicobacter pylori. (2 M)\n(b) Classify the diagnostic tests for H. pylori into INVASIVE and NON-INVASIVE methods, and explain the biochemical principle of BOTH the CLO (rapid urease) test and the Urea Breath Test (UBT). (2.5 M)\n(c) State the drug components of BOTH standard triple therapy and quadruple therapy for H. pylori eradication. (1.5 M)",
+    "totalMarks": 5.5,
+    "modelAnswer": "(a) Morphology, epidemiology & pathogenesis (2 M):\nSpiral-shaped Gram-negative rod present in ~50% of global population (0.5 M)\nSpectrum: >80% asymptomatic/chronic gastritis; 15–20% gastric/duodenal ulcer; <1% gastric cancer / MALT lymphoma (also chronic atrophic gastritis/intestinal metaplasia) (0.75 M)\nPathogenesis: Limited epithelial surface invasion + toxins & LPS + ammonia produced by urease activity directly damaging mucosal cells (0.75 M)\n(b) Diagnostic classification & principles (2.5 M):\nInvasive (endoscopy + biopsy: HPE, culture, rapid urease/CLO test — also confirms ulcer & excludes malignancy) (0.5 M) vs. Non-invasive (stool antigen test, Urea Breath Test, serology/ELISA) (0.5 M)\nCLO test principle: Gastric biopsy placed in urea + pH indicator gel → H. pylori urease splits urea releasing ammonia → pH increases → colour changes Yellow → Pink/Red (0.75 M)\nUBT principle: Patient swallows ¹³C- or ¹⁴C-labeled urea → urease breaks urea into NH₃ + labeled CO₂ → labeled CO₂ absorbed into blood → transported to lungs and exhaled in breath (↑ labeled CO₂ = active infection) (0.75 M)\n(c) Eradication regimens (1.5 M):\nTriple therapy: PPI (e.g. omeprazole) + amoxicillin + clarithromycin (0.75 M)\nQuadruple therapy: PPI + metronidazole + tetracycline + bismuth (0.75 M)",
+    "rubric": [
+      {
+        "id": "git_mmp_l7_seq_4_r1",
+        "label": "Spiral-shaped Gram-negative rod present in ~50% of global population",
+        "marks": 0.5,
+        "keywords": [
+          "spiral-shaped",
+          "gram-negative",
+          "present",
+          "global",
+          "population"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r2",
+        "label": "Spectrum: >80% asymptomatic/chronic gastritis; 15–20% gastric/duodenal ulcer; <1% gastric cancer / MALT lymphoma (also chronic atrophic gast",
+        "marks": 0.75,
+        "keywords": [
+          "spectrum",
+          "asymptomatic",
+          "chronic",
+          "gastritis",
+          "gastric",
+          "duodenal"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r3",
+        "label": "Pathogenesis: Limited epithelial surface invasion + toxins & LPS + ammonia produced by urease activity directly damaging mucosal cells",
+        "marks": 0.75,
+        "keywords": [
+          "pathogenesis",
+          "limited",
+          "epithelial",
+          "surface",
+          "invasion",
+          "toxins"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r4",
+        "label": "Invasive (endoscopy + biopsy: HPE, culture, rapid urease/CLO test — also confirms ulcer & excludes malignancy) vs. Non-invasive (stool antig",
+        "marks": 0.5,
+        "keywords": [
+          "invasive",
+          "non-invasive"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r5",
+        "label": "CLO test principle: Gastric biopsy placed in urea + pH indicator gel → H. pylori urease splits urea releasing ammonia → pH increases → colou",
+        "marks": 0.75,
+        "keywords": [
+          "test",
+          "principle",
+          "gastric",
+          "biopsy",
+          "placed",
+          "urea"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r6",
+        "label": "UBT principle: Patient swallows ¹³C- or ¹⁴C-labeled urea → urease breaks urea into NH₃ + labeled CO₂ → labeled CO₂ absorbed into blood → tra",
+        "marks": 0.75,
+        "keywords": [
+          "principle",
+          "patient",
+          "swallows",
+          "c-labeled",
+          "urea",
+          "urease"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r7",
+        "label": "Triple therapy: PPI (e.g. omeprazole) + amoxicillin + clarithromycin",
+        "marks": 0.75,
+        "keywords": [
+          "triple",
+          "therapy",
+          "amoxicillin",
+          "clarithromycin"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_4_r8",
+        "label": "Quadruple therapy: PPI + metronidazole + tetracycline + bismuth",
+        "marks": 0.75,
+        "keywords": [
+          "quadruple",
+          "therapy",
+          "metronidazole",
+          "tetracycline",
+          "bismuth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_mmp_l7_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "MMP",
+    "semester": 3,
+    "lectureId": "lec-git-lec-7-enteric-fever-listeriosis-pud-git-initiate",
+    "lectureTitle": "LEC 7: Enteric Fever, Listeriosis, PUD & GIT-Initiated Infections",
+    "title": "Liver Abscess, Biliary Tract Infections & Peritonitis",
+    "sourceTag": "UiTM GIT · MMP LEC 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Differentiate the two main types of liver abscess by their causative agents, and state the predominant causative organisms of biliary tract infections (cholangitis/cholecystitis). (2 M)\n(b) Contrast Spontaneous, Secondary, and Tertiary bacterial peritonitis in terms of underlying clinical context and typical causative organisms. (4 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) Liver abscess & biliary tract infections (2 M):\nPyogenic liver abscess: Enterobacterales (E. coli, Klebsiella pneumoniae) and anaerobes (0.75 M)\nAmoebic liver abscess: Entamoeba histolytica (0.5 M)\nBiliary tract infections (cholangitis/cholecystitis): Gram-negative bacilli — Enterobacterales, especially E. coli (0.75 M)\n(b) Peritonitis classification & microbiology (4 M):\nSpontaneous bacterial peritonitis (SBP): Monomicrobial Gram-negative infection, most commonly E. coli (1 M)\nSecondary bacterial peritonitis: Polymicrobial infection involving Gram-negative bacilli (Klebsiella, E. coli, Proteus) AND anaerobes (1.5 M)\nTertiary bacterial peritonitis: Absence of original visceral organ pathology (persistent or recurrent infection after adequate initial therapy) (0.5 M); causative organisms = Enterococcus, Candida, Staphylococcus epidermidis, and Enterobacter (1 M; 0.25 M each)",
+    "rubric": [
+      {
+        "id": "git_mmp_l7_seq_5_r1",
+        "label": "Pyogenic liver abscess: Enterobacterales (E. coli, Klebsiella pneumoniae) and anaerobes",
+        "marks": 0.75,
+        "keywords": [
+          "pyogenic",
+          "liver",
+          "abscess",
+          "enterobacterales",
+          "anaerobes"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_5_r2",
+        "label": "Amoebic liver abscess: Entamoeba histolytica",
+        "marks": 0.5,
+        "keywords": [
+          "amoebic",
+          "liver",
+          "abscess",
+          "entamoeba",
+          "histolytica"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_5_r3",
+        "label": "Biliary tract infections (cholangitis/cholecystitis): Gram-negative bacilli — Enterobacterales, especially E. coli",
+        "marks": 0.75,
+        "keywords": [
+          "biliary",
+          "tract",
+          "infections",
+          "gram-negative",
+          "bacilli",
+          "enterobacterales"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_5_r4",
+        "label": "Spontaneous bacterial peritonitis (SBP): Monomicrobial Gram-negative infection, most commonly E. coli",
+        "marks": 1,
+        "keywords": [
+          "spontaneous",
+          "bacterial",
+          "peritonitis",
+          "monomicrobial",
+          "gram-negative",
+          "infection"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_5_r5",
+        "label": "Secondary bacterial peritonitis: Polymicrobial infection involving Gram-negative bacilli (Klebsiella, E. coli, Proteus) AND anaerobes",
+        "marks": 1.5,
+        "keywords": [
+          "secondary",
+          "bacterial",
+          "peritonitis",
+          "polymicrobial",
+          "infection",
+          "involving"
+        ]
+      },
+      {
+        "id": "git_mmp_l7_seq_5_r6",
+        "label": "Tertiary bacterial peritonitis: Absence of original visceral organ pathology (persistent or recurrent infection after adequate initial thera",
+        "marks": 0.5,
+        "keywords": [
+          "tertiary",
+          "bacterial",
+          "peritonitis",
+          "absence",
+          "original",
+          "visceral"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Energy Balance, Caloric Values & Basal Metabolic Rate (BMR)",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding energy balance and Basal Metabolic Rate (BMR):",
+    "statements": [
+      {
+        "id": "git_bmm_l1_mtf_1_a",
+        "label": "A",
+        "text": "Fats yield 9 kcal/g, whereas both carbohydrates and proteins yield 4 kcal/g, and alcohol yields 7 kcal/g.",
+        "isTrue": true,
+        "rationale": "Dietary energy input values are: Carbohydrates 4 kcal/g, Proteins 4 kcal/g, Fats 9 kcal/g, and Alcohol 7 kcal/g."
+      },
+      {
+        "id": "git_bmm_l1_mtf_1_b",
+        "label": "B",
+        "text": "Resting Metabolic Rate (RMR) is typically 10–20% lower than Basal Metabolic Rate (BMR).",
+        "isTrue": false,
+        "trapWord": "lower",
+        "rationale": "For practical reasons RMR is measured instead of strict BMR, and RMR is 10–20% HIGHER than BMR."
+      },
+      {
+        "id": "git_bmm_l1_mtf_1_c",
+        "label": "C",
+        "text": "Basal metabolic rate is higher in men (1 kcal/kg/hour) than in women (0.9 kcal/kg/hour).",
+        "isTrue": true,
+        "rationale": "Standard BMR reference values are 1 kcal/kg/hour in men and 0.9 kcal/kg/hour in women."
+      },
+      {
+        "id": "git_bmm_l1_mtf_1_d",
+        "label": "D",
+        "text": "Exposure to a cold environment, fever, and hyperthyroidism all increase BMR.",
+        "isTrue": true,
+        "rationale": "Cold exposure, elevated body temperature (+7% per 0.5°C rise), and hyperthyroidism (plus Cushing syndrome, acromegaly, epinephrine/norepinephrine, GH, caffeine, nicotine) increase BMR."
+      },
+      {
+        "id": "git_bmm_l1_mtf_1_e",
+        "label": "E",
+        "text": "BMR is highest during the first and second years of life and decreases with advancing age.",
+        "isTrue": true,
+        "rationale": "BMR peaks during rapid growth in the first 2 years of life and declines in the elderly."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Regulation of Hunger, Appetite & Satiety",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the physiological regulation of hunger, appetite, and satiety:",
+    "statements": [
+      {
+        "id": "git_bmm_l1_mtf_2_a",
+        "label": "A",
+        "text": "Hunger is the external psychological desire to eat specific foods, whereas appetite is the internal physiological drive to find food.",
+        "isTrue": false,
+        "trapWord": "reversed definitions",
+        "rationale": "The definitions are reversed: Hunger is the internal physiological drive to find and eat food, whereas Appetite refers to external/psychological influences (mood, appearance, flavour) that encourage eating even without hunger."
+      },
+      {
+        "id": "git_bmm_l1_mtf_2_b",
+        "label": "B",
+        "text": "The lateral hypothalamus functions as the hunger centre, while the ventromedial hypothalamic nucleus functions as the satiety centre.",
+        "isTrue": true,
+        "rationale": "Lateral hypothalamus = hunger centre; ventromedial hypothalamic nucleus = satiety centre."
+      },
+      {
+        "id": "git_bmm_l1_mtf_2_c",
+        "label": "C",
+        "text": "Ghrelin is produced by endocrine cells in the stomach and upper GI tract and rises when the stomach is empty to stimulate food intake.",
+        "isTrue": true,
+        "rationale": "Ghrelin (\"hunger hormone\") rises in an empty stomach and stimulates food intake."
+      },
+      {
+        "id": "git_bmm_l1_mtf_2_d",
+        "label": "D",
+        "text": "Short-term meal-related food intake is regulated by ghrelin, cholecystokinin (CCK), and glucagon-like peptide-1 (GLP-1).",
+        "isTrue": true,
+        "rationale": "Short-term = ghrelin, CCK, GLP-1; Medium-term = Peptide YY₃₋₃₆; Long-term = leptin and insulin."
+      },
+      {
+        "id": "git_bmm_l1_mtf_2_e",
+        "label": "E",
+        "text": "Long-term food intake regulation depends on leptin and insulin, both of which inhibit food intake and increase energy expenditure via the CNS.",
+        "isTrue": true,
+        "rationale": "Leptin (from adipocytes) and insulin (from pancreatic β-cells) act via the CNS to inhibit food intake and increase energy expenditure (likely by activating the sympathetic nervous system)."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Malnutrition, Nutritional Biochemistry Tests & Non-Nutrient Components",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding malnutrition assessment and non-nutrient food components:",
+    "statements": [
+      {
+        "id": "git_bmm_l1_mtf_3_a",
+        "label": "A",
+        "text": "Obesity is defined as a Body Mass Index (BMI) greater than 30, and involves an increase in both the number and size of adipocytes.",
+        "isTrue": true,
+        "rationale": "Obesity is defined as BMI >30 (or weight ≥20% [25% in women] over maximum desirable weight) with increased adipocyte number and size."
+      },
+      {
+        "id": "git_bmm_l1_mtf_3_b",
+        "label": "B",
+        "text": "Serum retinol-binding protein increases markedly in patients with protein-energy malnutrition (PEM).",
+        "isTrue": false,
+        "trapWord": "increases",
+        "rationale": "Serum retinol-binding protein DECREASES in protein-energy malnutrition (PEM), alongside total protein, albumin, and prealbumin."
+      },
+      {
+        "id": "git_bmm_l1_mtf_3_c",
+        "label": "C",
+        "text": "Phytochemicals, probiotics, and dietary fibre are active non-nutrient components of food that provide health benefits without supplying calories.",
+        "isTrue": true,
+        "rationale": "Active non-nutrients do not provide calories but confer special physiological benefits; key examples are phytochemicals, probiotics, and fibre."
+      },
+      {
+        "id": "git_bmm_l1_mtf_3_d",
+        "label": "D",
+        "text": "Phytosterols found in seeds, oats, soy, and nuts reduce heart disease risk by lowering blood cholesterol and contributing to increased HDL cholesterol.",
+        "isTrue": true,
+        "rationale": "Phytosterols (corn, oats, rice, soy, wheat, nuts) lower blood cholesterol and help increase HDL cholesterol."
+      },
+      {
+        "id": "git_bmm_l1_mtf_3_e",
+        "label": "E",
+        "text": "Monosodium glutamate (MSG) acts as a flavour enhancer, while butylated hydroxyanisole (BHA) and butylated hydroxytoluene (BHT) act as preservatives.",
+        "isTrue": true,
+        "rationale": "Among non-nutrient additives with no special health benefit, MSG is a flavour enhancer and BHA/BHT preserve cereals, chips, and vegetable oils."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Carbohydrates, Glycaemic Index & Dietary Fibres",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding carbohydrates and dietary fibres:",
+    "statements": [
+      {
+        "id": "git_bmm_l1_mtf_4_a",
+        "label": "A",
+        "text": "Lactose consists of β-D-galactose and β-D-glucose joined by a β(1→4) glycosidic linkage.",
+        "isTrue": true,
+        "rationale": "Lactose (2–8% of milk solids) is β-D-galactose + β-D-glucose in a β(1→4) bond (sucrose = α1→2; maltose = α1→4)."
+      },
+      {
+        "id": "git_bmm_l1_mtf_4_b",
+        "label": "B",
+        "text": "Glycogen is more highly branched than amylopectin, with α(1→6) branch points occurring approximately every 12 glucose residues.",
+        "isTrue": true,
+        "rationale": "Glycogen branches via α(1→6) bonds every ~12 glucose residues, compared with every 24–30 glucose units in plant amylopectin."
+      },
+      {
+        "id": "git_bmm_l1_mtf_4_c",
+        "label": "C",
+        "text": "Insoluble fibres such as cellulose, hemicellulose, and lignin slow gastric emptying and lower blood cholesterol by forming a viscous gel.",
+        "isTrue": false,
+        "trapWord": "Insoluble",
+        "rationale": "Forming a viscous gel, delaying gastric emptying, slowing glucose absorption, and lowering blood cholesterol are functions of SOLUBLE (viscous) fibres (gum, pectin, mucilage, oatmeal, psyllium); insoluble fibres increase faecal bulk and speed intestinal transit."
+      },
+      {
+        "id": "git_bmm_l1_mtf_4_d",
+        "label": "D",
+        "text": "Bacterial fermentation of soluble fibres in the large intestine yields short-chain fatty acids that enhance colonic mucosal health.",
+        "isTrue": true,
+        "rationale": "Colonic bacterial fermentation of soluble fibres produces short-chain fatty acids (and gases), serving as fuel for bacteria, enhancing large intestinal cell health, and yielding energy upon absorption."
+      },
+      {
+        "id": "git_bmm_l1_mtf_4_e",
+        "label": "E",
+        "text": "Glycaemic load accounts for both a food's glycaemic index and the amount of carbohydrate present in the serving.",
+        "isTrue": true,
+        "rationale": "Glycaemic load = Glycaemic Index × amount of carbohydrate, reflecting the overall impact of a food serving on blood glucose."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Proteins, Fatty Acids (ω-3, ω-6, ω-9), Trans Fats & High-Protein Diets",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding dietary proteins and lipids:",
+    "statements": [
+      {
+        "id": "git_bmm_l1_mtf_5_a",
+        "label": "A",
+        "text": "The Recommended Dietary Allowance (RDA) for protein in healthy adults is 0.8 g per kg of healthy body weight.",
+        "isTrue": true,
+        "rationale": "Adult protein RDA is 0.8 g/kg of healthy body weight to replace daily losses (the body cannot store protein/amino acids)."
+      },
+      {
+        "id": "git_bmm_l1_mtf_5_b",
+        "label": "B",
+        "text": "Omega-9 fatty acids such as oleic acid are essential fatty acids that cannot be synthesized by the human body.",
+        "isTrue": false,
+        "trapWord": "essential",
+        "rationale": "Omega-9 fatty acids (MUFA, e.g. oleic acid 18:1 ω-9) are NON-ESSENTIAL because the human body can synthesize them from palmitic/stearic acid via stearoyl-CoA (Δ9) desaturase; only ω-3 and ω-6 are essential."
+      },
+      {
+        "id": "git_bmm_l1_mtf_5_c",
+        "label": "C",
+        "text": "Arachidonic acid is an omega-6 polyunsaturated fatty acid that serves as a precursor for prostaglandins, thromboxanes, and leukotrienes.",
+        "isTrue": true,
+        "rationale": "Arachidonic acid (20:4 n-6, derived from linoleic acid) in membrane phospholipids is the precursor for eicosanoids (prostaglandins, thromboxanes, leukotrienes)."
+      },
+      {
+        "id": "git_bmm_l1_mtf_5_d",
+        "label": "D",
+        "text": "Industrial trans fatty acids are formed by partial hydrogenation of vegetable oils to make them solid at room temperature.",
+        "isTrue": true,
+        "rationale": "Partial hydrogenation adds hydrogen to vegetable oil, producing solid industrial trans fats (up to 45% of fat in fast/fried/baked foods) linked to cancer, diabetes, obesity, and liver dysfunction."
+      },
+      {
+        "id": "git_bmm_l1_mtf_5_e",
+        "label": "E",
+        "text": "Excess dietary protein increases urinary calcium excretion alongside urinary nitrogen, raising the risk of nephrolithiasis and osteoporosis.",
+        "isTrue": true,
+        "rationale": "Excess protein excretion as urinary nitrogen is accompanied by increased urinary calcium, increasing the risk of kidney stones (nephrolithiasis) and osteoporosis."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Select the SINGLE best answer. — 14%",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 35-year-old man admitted with acute lobar pneumonia develops a sustained fever of 38.0°C (1.0°C above his normal baseline of 37.0°C). Because elevated body temperature accelerates cellular metabolic reactions, his Basal Metabolic Rate (BMR) increases significantly. Based on the lecture rule for body temperature and BMR, the MOST accurate predicted percentage increase in this patient's BMR is:",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3.5%",
+        "rationale": "3.5% corresponds to a 0.25°C rise, not a 1.0°C rise."
+      },
+      {
+        "letter": "B",
+        "text": "7%",
+        "rationale": "A 7% rise in BMR occurs for every 0.5°C increase in body temperature."
+      },
+      {
+        "letter": "C",
+        "text": "14%",
+        "rationale": "Since every 0.5°C rise in body temperature increases BMR by 7%, a 1.0°C rise increases BMR by 14%."
+      },
+      {
+        "letter": "D",
+        "text": "33%",
+        "rationale": ">33% higher BMR is cited in the lecture for racial/environmental variation in Eskimos, not a 1.0°C fever."
+      }
+    ],
+    "clinicalPearl": "Every 0.5°C rise in body temperature increases BMR by 7%; thyroid hormone is the primary endocrine regulator of BMR."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST accurate quantitative relationship between RMR  — 10–20% higher than BMR",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A clinical nutritionist explains to a Year 2 medical student why Resting Metabolic Rate (RMR) is routinely measured in outpatient clinics instead of strict Basal Metabolic Rate (BMR), which requires early-morning measurement 10–12 hours after food, drinks, or nicotine in a warm, quiet room before any physical activity.",
+    "question": "The MOST accurate quantitative relationship between RMR and BMR is that RMR is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Exactly equal to BMR plus physical exercise",
+        "rationale": "RMR does not include active physical exercise."
+      },
+      {
+        "letter": "B",
+        "text": "50% higher than BMR",
+        "rationale": "The difference between RMR and BMR is 10–20%, not 50%."
+      },
+      {
+        "letter": "C",
+        "text": "10–20% lower than BMR",
+        "rationale": "RMR is higher, not lower, than BMR because conditions are slightly less stringent than strict basal fasting/resting criteria."
+      },
+      {
+        "letter": "D",
+        "text": "10–20% higher than BMR",
+        "rationale": "For practical clinical reasons RMR is measured instead of strict BMR, and RMR is 10–20% higher than BMR."
+      }
+    ],
+    "clinicalPearl": "Strict BMR requires a 10–12 h fast, awake rest, early morning, and warm quiet room; clinically measured RMR is 10–20% higher than BMR."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely hypothalamic region damaged in this pati — Ventromedial hypothalamic nucleus",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 42-year-old patient with a craniopharyngioma compressing a specific region of the hypothalamus develops uncontrollable hyperphagia (excessive eating) and rapid weight gain due to loss of the normal post-meal feeling of fullness.",
+    "question": "The MOST likely hypothalamic region damaged in this patient is the:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ventromedial hypothalamic nucleus",
+        "rationale": "The ventromedial hypothalamic nucleus is the satiety centre; damage removes satiety signalling, resulting in hyperphagia and obesity."
+      },
+      {
+        "letter": "B",
+        "text": "Posterior pituitary lobe",
+        "rationale": "The posterior pituitary is not the hypothalamic satiety centre."
+      },
+      {
+        "letter": "C",
+        "text": "Lateral hypothalamus",
+        "rationale": "The lateral hypothalamus is the hunger centre; its destruction would abolish hunger rather than cause uncontrollable overeating."
+      },
+      {
+        "letter": "D",
+        "text": "Supraoptic nucleus",
+        "rationale": "The supraoptic nucleus is not the hypothalamic satiety centre."
+      }
+    ],
+    "clinicalPearl": "Lateral hypothalamus = Hunger centre; Ventromedial hypothalamus = Satiety centre."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely hormone described is — Peptide YY₃₋₃₆ (PYY₃₋₃₆)",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "After a mixed lunch, neuroendocrine cells in the ileum and colon secrete a specific peptide hormone that inhibits gastric motility, reduces appetite, and decreases subsequent food intake over the next several hours. Unlike ghrelin, CCK, and GLP-1 (short-term) or leptin and insulin (long-term), this hormone mediates medium-term appetite regulation.",
+    "question": "The MOST likely hormone described is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ghrelin",
+        "rationale": "Ghrelin is secreted by the stomach/upper GI in an empty stomach and stimulates short-term food intake."
+      },
+      {
+        "letter": "B",
+        "text": "Peptide YY₃₋₃₆ (PYY₃₋₃₆)",
+        "rationale": "Peptide YY₃₋₃₆ is secreted by neuroendocrine cells of the ileum and colon in response to a meal, inhibits gastric motility, reduces appetite, and regulates medium-term food intake."
+      },
+      {
+        "letter": "C",
+        "text": "Agouti-related protein (AgRP)",
+        "rationale": "AgRP is a hypothalamic neuropeptide that increases appetite and decreases metabolism/energy expenditure."
+      },
+      {
+        "letter": "D",
+        "text": "Orexin-A",
+        "rationale": "Orexin-A increases food intake rather than promoting satiety."
+      }
+    ],
+    "clinicalPearl": "Appetite regulation timeline: Short-term = Ghrelin, CCK, GLP-1; Medium-term = Peptide YY₃₋₃₆ (ileum/colon); Long-term = Leptin and Insulin."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely orexigenic neuropeptide counteracted by  — Neuropeptide Y (NPY)",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "An adipocyte-derived hormone circulates in proportion to body fat stores and recent food intake, acting on the hypothalamus to stimulate the satiety centre, increase energy expenditure via the sympathetic nervous system, and counteract a potent orexigenic hypothalamic neuropeptide.",
+    "question": "The MOST likely orexigenic neuropeptide counteracted by leptin is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glucagon-like peptide-1 (GLP-1)",
+        "rationale": "GLP-1 is a GI satiety hormone that decreases food intake."
+      },
+      {
+        "letter": "B",
+        "text": "Melanocortin (α-MSH)",
+        "rationale": "Melanocortin / melanocyte-stimulating hormone decreases food intake."
+      },
+      {
+        "letter": "C",
+        "text": "Neuropeptide Y (NPY)",
+        "rationale": "Leptin stimulates the satiety centre and inhibits hunger specifically by counteracting the effects of Neuropeptide Y (NPY)."
+      },
+      {
+        "letter": "D",
+        "text": "Cholecystokinin (CCK)",
+        "rationale": "CCK is a GI satiety hormone that decreases food intake."
+      }
+    ],
+    "clinicalPearl": "Leptin (adipocytes) inhibits hunger by counteracting Neuropeptide Y (NPY) and teams with insulin for long-term energy balance."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST appropriate biochemical test for assessing musc — Serum creatinine",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old malnourished nursing-home resident undergoes a comprehensive nutritional biochemistry workup to assess visceral protein stores, micronutrient deficiencies, and skeletal muscle protein mass. While serum albumin, prealbumin, and retinol-binding protein evaluate undernutrition/PEM, the clinician selects a specific routine blood test to assess overall muscle protein status.",
+    "question": "The MOST appropriate biochemical test for assessing muscle protein status is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Total iron-binding capacity (TIBC)",
+        "rationale": "TIBC (alongside Hb, haematocrit, serum iron, transferrin, ferritin) evaluates anaemia."
+      },
+      {
+        "letter": "B",
+        "text": "Serum homocysteine",
+        "rationale": "Serum homocysteine evaluates vitamin B12/folic acid deficiency and cardiovascular disease risk."
+      },
+      {
+        "letter": "C",
+        "text": "C-reactive protein (CRP)",
+        "rationale": "CRP assesses infection, inflammation, or malignancy."
+      },
+      {
+        "letter": "D",
+        "text": "Serum creatinine",
+        "rationale": "Per the lecture's nutritional biochemistry panel, serum creatinine is used to assess muscle protein status."
+      }
+    ],
+    "clinicalPearl": "Nutritional biochemistry markers: Albumin/prealbumin/retinol-binding protein → PEM; Creatinine → muscle protein status; Homocysteine → B12/folate/CVD."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely active non-nutrient compounds responsibl — Isoflavones (phyto-oestrogens)",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 54-year-old postmenopausal woman incorporates soy milk, tofu, and legumes into her daily diet to help relieve hot flushes, reduce her risk of osteoporosis, and support cardiovascular and breast health. These benefits are attributed to a subclass of phenolic phytochemicals that resemble endogenous oestrogen structurally but exert weaker oestrogenic activity.",
+    "question": "The MOST likely active non-nutrient compounds responsible are:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Isoflavones (phyto-oestrogens)",
+        "rationale": "Isoflavones (a type of phenol, also called phyto-oestrogens) are abundant in legumes and soy products, resemble oestrogen with weaker action, relieve menstrual/menopausal symptoms, reduce osteoporosis risk, and protect against heart disease and breast cancer."
+      },
+      {
+        "letter": "B",
+        "text": "Organosulphur thiosulphonates",
+        "rationale": "Organosulphur compounds (e.g., thiosulphonate in garlic, cabbage, broccoli, onion) lower cholesterol, reduce arterial plaque, and destroy harmful microorganisms."
+      },
+      {
+        "letter": "C",
+        "text": "Phytosterols",
+        "rationale": "Phytosterols (seeds, oats, nuts, corn) lower blood cholesterol and raise HDL, but are not phyto-oestrogens."
+      },
+      {
+        "letter": "D",
+        "text": "Terpenes (carotenoids)",
+        "rationale": "Terpenes (carotene, lutein, lycopene) are antioxidant hydrocarbons protecting DNA and lowering cataract/age-related blindness risk."
+      }
+    ],
+    "clinicalPearl": "Active non-nutrient phytochemicals: Phytosterols (↓ cholesterol/↑ HDL), Terpenes (antioxidants/eye protection), Organosulphurs (garlic thiosulphonate), Phenols/Isoflavones (soy phyto-oestrogens)."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely mechanism causing his diarrhoea is — Osmotic diarrhoea due to poor small-intest",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 26-year-old diabetic patient switches from sucrose to large daily quantities of sugar-free chewing gum and candies sweetened with xylitol (a sugar alcohol). Although xylitol reduces tooth decay and has insulin-independent metabolism, he soon develops frequent watery stools and abdominal cramping.",
+    "question": "The MOST likely mechanism causing his diarrhoea is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Steatorrhea from inhibition of pancreatic lipase",
+        "rationale": "Sugar alcohols do not inhibit pancreatic lipase."
+      },
+      {
+        "letter": "B",
+        "text": "Osmotic diarrhoea due to poor small-intestinal absorption of sugar alcohols",
+        "rationale": "Sugar alcohols (polyhydric alcohols/polyols such as xylitol) are sweeter than sucrose and insulin-independent, but are not absorbed in the small intestine; therefore, large amounts draw water into the lumen and provoke osmotic diarrhoea."
+      },
+      {
+        "letter": "C",
+        "text": "Inflammatory colitis from bacterial invasion of colonic mucosa",
+        "rationale": "Xylitol does not cause invasive inflammatory colitis."
+      },
+      {
+        "letter": "D",
+        "text": "Secretory diarrhoea from activation of intestinal adenylate cyclase",
+        "rationale": "Xylitol does not activate adenylate cyclase."
+      }
+    ],
+    "clinicalPearl": "Sugar alcohols (e.g., xylitol) are tooth-friendly, insulin-independent sweeteners, but because they are unabsorbed in the small intestine, excess intake triggers osmotic diarrhoea. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_bmm_l1_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST accurate statement describing the branching str — 12 glucose residues (versus every 24–30 re",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A biochemistry student compares the chemical structures of digestible storage polysaccharides in plants (starch: amylose and amylopectin) and animals/humans (glycogen). All three consist of glucose monomers linked linearly by α(1→4) glycosidic bonds, yet they differ significantly in branching frequency.",
+    "question": "The MOST accurate statement describing the branching structure of glycogen compared with amylopectin is that glycogen contains α(1→6) branch points approximately every:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2 glucose residues in an unbranched linear chain",
+        "rationale": "Glycogen is highly branched, not an unbranched chain."
+      },
+      {
+        "letter": "B",
+        "text": "24–30 glucose residues (versus every 12 residues in amylopectin)",
+        "rationale": "This reverses glycogen and amylopectin branching frequencies."
+      },
+      {
+        "letter": "C",
+        "text": "12 glucose residues (versus every 24–30 residues in amylopectin)",
+        "rationale": "Glycogen is a highly branched animal storage polymer with α(1→4) chains and α(1→6) branch points approximately every 12 glucose residues, whereas plant amylopectin branches via α(1→6) bonds every 24–30 glucose units (and amylose is linear α1→4)."
+      },
+      {
+        "letter": "D",
+        "text": "100 glucose residues with β(1→4) linkages",
+        "rationale": "β(1→4) linkages belong to indigestible cellulose, not glycogen."
+      }
+    ],
+    "clinicalPearl": "Digestible glucose polymers: Amylose = linear α(1→4); Amylopectin = α(1→6) branch every 24–30 units; Glycogen = α(1→6) branch every ~12 units."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely dietary cause contributing to his divert — Low dietary fibre intake",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 64-year-old man with chronic constipation undergoes colonoscopy and is diagnosed with colonic diverticular disease, caused by chronically elevated intracolonic pressure during defecation. His diet consists mainly of refined white rice, white bread, and meats with minimal whole grains or vegetables.",
+    "question": "The MOST likely dietary cause contributing to his diverticular disease is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Low dietary iron intake",
+        "rationale": "Low iron intake causes iron-deficiency anaemia, not diverticular disease."
+      },
+      {
+        "letter": "B",
+        "text": "High dietary protein consumption",
+        "rationale": "High protein intake increases urinary nitrogen/calcium (nephrolithiasis/osteoporosis), not diverticular disease."
+      },
+      {
+        "letter": "C",
+        "text": "Low saturated fat consumption",
+        "rationale": "Low saturated fat does not cause diverticular disease."
+      },
+      {
+        "letter": "D",
+        "text": "Low dietary fibre intake",
+        "rationale": "Low fibre intake (specifically insoluble fibres such as cellulose, hemicellulose, lignin, and wheat bran) reduces faecal bulk and slows intestinal transit, causing constipation, raised intracolonic pressure, haemorrhoids, and diverticular disease."
+      }
+    ],
+    "clinicalPearl": "Insoluble fibre (whole grains, wheat bran, vegetables) increases stool bulk, speeds transit, and protects against constipation, haemorrhoids, diverticulitis, and colon carcinoma."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST accurate formula determining a food's Glycaemic — Glycaemic Index × amount of carbohydrate",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A dietitian counsels a patient with type 2 diabetes on carbohydrate quality versus quantity. While Glycaemic Index (GI) measures how fast and how far blood glucose rises after a carbohydrate food (lower in a raw apple than in a baked potato or apple juice), the dietitian emphasizes Glycaemic Load (GL) to reflect the true blood glucose impact of a typical serving.",
+    "question": "The MOST accurate formula determining a food's Glycaemic Load (GL) is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glycaemic Index × amount of carbohydrate",
+        "rationale": "Per the lecture, Glycaemic Load = Glycaemic Index × amount of carbohydrate, combining both carbohydrate quality (GI) and quantity in the food."
+      },
+      {
+        "letter": "B",
+        "text": "Total calories × 4 kcal/g",
+        "rationale": "4 kcal/g is the caloric density of carbohydrates/proteins, not the GL formula."
+      },
+      {
+        "letter": "C",
+        "text": "Body weight (kg) × 0.8 g/kg",
+        "rationale": "0.8 g/kg is the adult protein RDA."
+      },
+      {
+        "letter": "D",
+        "text": "Glycaemic Index ÷ amount of dietary fibre",
+        "rationale": "Although fibre content influences GI, GL is not calculated by dividing GI by fibre."
+      }
+    ],
+    "clinicalPearl": "Glycaemic Index measures the speed and height of blood glucose rise (affected by fibre, ripeness, starch type, fat, physical form); Glycaemic Load = GI × amount of carbohydrate."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST accurate biochemical reason these two PUFAs are — Insert a cis double bond at the n-3 or n-6",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A patient on prolonged fat-free total parenteral nutrition develops flaky itchy skin, poor wound healing, recurrent infections, and anaemia consistent with essential fatty acid (EFA) deficiency. While the human body can synthesize omega-9 oleic acid (18:1 ω-9) from stearic acid via stearoyl-CoA (Δ9) desaturase, it cannot synthesize α-linolenic acid (ω-3) or linoleic acid (ω-6).",
+    "question": "The MOST accurate biochemical reason these two PUFAs are essential in humans is that humans lack the enzymes required to:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hydrolyze triglycerides into glycerol and free fatty acids",
+        "rationale": "Humans readily hydrolyze dietary triglycerides using lipases."
+      },
+      {
+        "letter": "B",
+        "text": "Insert a cis double bond at the n-3 or n-6 position of a fatty acid",
+        "rationale": "Humans cannot synthesize α-linolenic acid (ω-3) or linoleic acid (ω-6) because they lack the enzymes necessary to insert a cis double bond at the n-6 or n-3 position of a fatty acid chain."
+      },
+      {
+        "letter": "C",
+        "text": "Elongate palmitic acid (16:0) to stearic acid (18:0)",
+        "rationale": "Humans possess elongase to convert palmitic acid (16:0) to stearic acid (18:0)."
+      },
+      {
+        "letter": "D",
+        "text": "Convert acetyl-CoA to palmitic acid via fatty acid synthase",
+        "rationale": "Humans synthesize palmitic acid from acetyl-CoA via acetyl-CoA carboxylase and fatty acid synthase."
+      }
+    ],
+    "clinicalPearl": "Humans can synthesize ω-9 oleic acid via Δ9-desaturase, but lack n-3 and n-6 desaturases—making ω-3 (ALA) and ω-6 (linoleic acid) essential fatty acids."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely clinical complication of excessive omega — Inhibition of blood clotting leading to ha",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 59-year-old man starts taking high-dose over-the-counter fish oil capsules supplying 6 g/day of omega-3 polyunsaturated fatty acids (EPA and DHA) in hopes of preventing coronary heart disease. Although moderate DHA/EPA intake supports retinal membranes, neuronal function, and cardiovascular health, excessive daily dosing (>3 g/day) carries a well-documented adverse risk highlighted in Eskimo populations.",
+    "question": "The MOST likely clinical complication of excessive omega-3 fatty acid intake (>3 g/day) is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Severe hypercholesterolaemia and coronary thrombosis",
+        "rationale": "ω-3 fatty acids benefit cardiovascular health rather than causing thrombosis."
+      },
+      {
+        "letter": "B",
+        "text": "Acute osmotic diarrhoea and lactose intolerance",
+        "rationale": "Osmotic diarrhoea is associated with excessive sugar alcohol intake, not ω-3 fatty acids."
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of blood clotting leading to haemorrhagic stroke",
+        "rationale": "Excessive intake of ω-3 fatty acids (>3 g/day) inhibits blood clotting and may lead to haemorrhagic stroke, as observed in Eskimo populations."
+      },
+      {
+        "letter": "D",
+        "text": "Flaky itchy skin and retarded growth",
+        "rationale": "Flaky itchy skin and retarded growth are signs of essential fatty acid deficiency, not excess."
+      }
+    ],
+    "clinicalPearl": "Moderate ω-3 (EPA/DHA) supports retinal/fetal brain development and CHD protection, but excessive intake (>3 g/day) impairs clotting and risks haemorrhagic stroke."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST accurate industrial process that generates thes — Partial hydrogenation of liquid vegetable",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 40-year-old office worker eats fast-food fried chicken, commercial pastries, and stick margarine daily, exposing himself to large quantities of industrial trans fatty acids (up to 45% of fat content), which are associated with cancer, diabetes, obesity, and liver dysfunction.",
+    "question": "The MOST accurate industrial process that generates these non-conjugated trans fatty acids is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bacterial fermentation of soluble dietary fibre in the colon",
+        "rationale": "Colonic fermentation of soluble fibre produces beneficial short-chain fatty acids."
+      },
+      {
+        "letter": "B",
+        "text": "Thermal heating of starch with digestive enzymes",
+        "rationale": "Heating starch with enzymes produces resistant dextrins (a functional fibre)."
+      },
+      {
+        "letter": "C",
+        "text": "Enzymatic deacetylation of crustacean chitin",
+        "rationale": "Deacetylation of chitin produces chitosan, a functional fibre."
+      },
+      {
+        "letter": "D",
+        "text": "Partial hydrogenation of liquid vegetable oils, converting them to solids at room temperature",
+        "rationale": "Industrial trans fatty acids (TFA) are produced by adding hydrogen to liquid vegetable oils (partial hydrogenation), turning them solid at room temperature (found in fast/fried/baked foods and margarine)."
+      }
+    ],
+    "clinicalPearl": "Partial hydrogenation of vegetable oils creates solid industrial trans fats (up to 45% of fat in fast/baked foods), linked to cancer, diabetes, obesity, and liver dysfunction."
+  },
+  {
+    "id": "git_bmm_l1_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "The MOST likely combined renal and skeletal complication — Nephrolithiasis (kidney stones) and osteop",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 32-year-old healthy bodybuilder follows an extreme high-protein, zero-carbohydrate diet for 2 years, far exceeding the adult protein RDA of 0.8 g/kg/day. Because the body cannot store excess protein or amino acids, surplus amino acids undergo deamination and excess nitrogen is excreted in urine.",
+    "question": "The MOST likely combined renal and skeletal complication caused by accompanying increased urinary calcium excretion is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nephrolithiasis (kidney stones) and osteoporosis",
+        "rationale": "Excess protein excretion as urinary nitrogen is accompanied by increased urinary calcium, raising the risk of nephrolithiasis (kidney stones) and osteoporosis (and imposing extra renal burden in children and renal failure patients)."
+      },
+      {
+        "letter": "B",
+        "text": "Vitamin A toxicity and night blindness",
+        "rationale": "Vitamin A toxicity is unrelated to excess protein urinary calcium excretion."
+      },
+      {
+        "letter": "C",
+        "text": "Iron-deficiency anaemia and glossitis",
+        "rationale": "High protein intake does not cause iron-deficiency anaemia or glossitis."
+      },
+      {
+        "letter": "D",
+        "text": "Hypokalaemia and metabolic alkalosis",
+        "rationale": "Excess protein does not cause hypokalaemia/metabolic alkalosis via urinary calcium loss."
+      }
+    ],
+    "clinicalPearl": "Excess protein cannot be stored—it is deaminated (carbon skeletons → energy/fatty acids) and raises urinary nitrogen plus urinary calcium, increasing nephrolithiasis and osteoporosis risk."
+  },
+  {
+    "id": "git_bmm_l1_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Energy Balance & Basal Metabolic Rate (BMR)",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) List the FOUR dietary energy sources with their exact caloric values (kcal/g) and state the FOUR processes through which energy output occurs. (2 M) (b) Define Basal Metabolic Rate (BMR), state the reference values for men and women, and explain FOUR factors (physiological, hormonal, or pathological) that influence BMR, indicating the direction of change for each. (4 M)",
+    "totalMarks": 9.5,
+    "modelAnswer": "(a) Energy input & output (2 M):\nEnergy input values (1 M — 0.25 M each): Carbohydrates = 4 kcal/g; Proteins = 4 kcal/g; Fats = 9 kcal/g; Alcohol = 7 kcal/g.\nEnergy output processes (1 M — 0.25 M each): Basal metabolism; Physical activity; Thermic Effect of Food (TEF — energy to digest/absorb/metabolize food); Thermogenesis (regulating body temperature).\n(b) BMR definition, reference values & factors (4 M):\nDefinition: Minimum energy used in a fasting state to keep a resting, awake person alive (heartbeat, respiration, organ activity) in a warm, quiet environment (1 M).\nReference values: Men = 1 kcal/kg/hour; Women = 0.9 kcal/kg/hour (0.5 M for both; plus RMR is 10–20% higher if mentioned).\nFour factors with direction of change (2.5 M — 0.5 M each for 4 factors + 0.5 M for accurate mechanism/quantification, max 2.5 M; accept any 4):\nHormones: Thyroid hormone ↑ BMR (hyperthyroidism ↑, hypothyroidism ↓); epinephrine/norepinephrine, GH, male sex hormones ↑ BMR\nBody temperature: Fever ↑ BMR (7% increase per 0.5°C rise)\nAge: Highest in 1st–2nd year of life, ↓ with advancing age (elderly)\nEnvironmental temperature: Cold ↑ BMR; hot ↓ BMR\nDiseases: Cushing syndrome / acromegaly ↑ BMR; starvation/undernutrition ↓ BMR\nDrugs/others: Caffeine/nicotine/alcohol ↑ BMR; anaesthetics ↓ BMR; pregnancy (>6 months)/lactation/exercise/stress ↑ BMR.",
+    "rubric": [
+      {
+        "id": "git_bmm_l1_seq_1_r1",
+        "label": "Energy input values : Carbohydrates = 4 kcal/g; Proteins = 4 kcal/g; Fats = 9 kcal/g; Alcohol = 7 kcal/g.",
+        "marks": 1,
+        "keywords": [
+          "energy",
+          "input",
+          "values",
+          "carbohydrates",
+          "kcal",
+          "proteins"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r2",
+        "label": "Energy output processes : Basal metabolism; Physical activity; Thermic Effect of Food (TEF — energy to digest/absorb/metabolize food); Therm",
+        "marks": 1,
+        "keywords": [
+          "energy",
+          "output",
+          "processes",
+          "basal",
+          "metabolism",
+          "physical"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r3",
+        "label": "Definition: Minimum energy used in a fasting state to keep a resting, awake person alive (heartbeat, respiration, organ activity) in a warm,",
+        "marks": 1,
+        "keywords": [
+          "definition",
+          "minimum",
+          "energy",
+          "used",
+          "fasting",
+          "keep"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r4",
+        "label": "Reference values: Men = 1 kcal/kg/hour; Women = 0.9 kcal/kg/hour",
+        "marks": 0.5,
+        "keywords": [
+          "reference",
+          "values",
+          "kcal",
+          "hour",
+          "women"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r5",
+        "label": "Hormones: Thyroid hormone ↑ BMR (hyperthyroidism ↑, hypothyroidism ↓); epinephrine/norepinephrine, GH, male sex hormones ↑ BMR",
+        "marks": 1,
+        "keywords": [
+          "hormones",
+          "thyroid",
+          "hormone",
+          "epinephrine",
+          "norepinephrine",
+          "male"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r6",
+        "label": "Body temperature: Fever ↑ BMR (7% increase per 0.5°C rise)",
+        "marks": 1,
+        "keywords": [
+          "body",
+          "temperature",
+          "fever"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r7",
+        "label": "Age: Highest in 1st–2nd year of life, ↓ with advancing age (elderly)",
+        "marks": 1,
+        "keywords": [
+          "highest",
+          "year",
+          "life",
+          "advancing"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r8",
+        "label": "Environmental temperature: Cold ↑ BMR; hot ↓ BMR",
+        "marks": 1,
+        "keywords": [
+          "environmental",
+          "temperature",
+          "cold"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r9",
+        "label": "Diseases: Cushing syndrome / acromegaly ↑ BMR; starvation/undernutrition ↓ BMR",
+        "marks": 1,
+        "keywords": [
+          "diseases",
+          "cushing",
+          "syndrome",
+          "acromegaly",
+          "starvation",
+          "undernutrition"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_1_r10",
+        "label": "Drugs/others: Caffeine/nicotine/alcohol ↑ BMR; anaesthetics ↓ BMR; pregnancy (>6 months)/lactation/exercise/stress ↑ BMR.",
+        "marks": 1,
+        "keywords": [
+          "drugs",
+          "others",
+          "caffeine",
+          "nicotine",
+          "alcohol",
+          "anaesthetics"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Regulation of Hunger, Appetite & Satiety",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Differentiate between hunger, appetite, and satiety, and identify the TWO hypothalamic centres involved in their regulation. (2 M) (b) Outline the short-term, medium-term, and long-term hormonal/neuropeptide regulators of food intake, stating their site of secretion and main action. (4 M)",
+    "totalMarks": 10,
+    "modelAnswer": "(a) Definitions & hypothalamic centres (2 M):\nHunger = internal/physiological drive to find & eat food; Appetite = external/psychological influences (mood, appearance, flavour) encouraging eating even without hunger; Satiety = physiological state with no longer a desire to eat (1 M total for all 3; 0.5 M for 2).\nHypothalamic centres (1 M — 0.5 M each): Lateral hypothalamus = hunger centre; Ventromedial hypothalamic nucleus = satiety centre.\n(b) Short-, medium-, and long-term regulators (4 M):\nShort-term / meal-related (1.5 M):\nGhrelin (stomach & upper GI endocrine cells; rises in empty stomach → stimulates food intake) (0.75 M)\nCholecystokinin (CCK) & Glucagon-like peptide-1 (GLP-1) (GI tract; released after meal → promote satiety) (0.75 M)\nMedium-term (1 M):\nPeptide YY₃₋₃₆ (PYY₃₋₃₆) (neuroendocrine cells of ileum & colon in response to meal → inhibits gastric motility, reduces appetite, decreases food intake) (1 M)\nLong-term (1.5 M):\nLeptin (adipocytes; proportional to fat stores/recent intake → stimulates satiety centre, counteracts Neuropeptide Y) (0.75 M)\nInsulin (pancreatic β-cells in response to blood glucose → regulates hypothalamic neuropeptides to inhibit energy intake; both leptin and insulin activate SNS to increase energy expenditure) (0.75 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l1_seq_2_r1",
+        "label": "Hunger = internal/physiological drive to find & eat food; Appetite = external/psychological influences (mood, appearance, flavour) encouragi",
+        "marks": 1,
+        "keywords": [
+          "hunger",
+          "internal",
+          "physiological",
+          "drive",
+          "find",
+          "food"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r2",
+        "label": "Hypothalamic centres : Lateral hypothalamus = hunger centre; Ventromedial hypothalamic nucleus = satiety centre.",
+        "marks": 1,
+        "keywords": [
+          "hypothalamic",
+          "centres",
+          "lateral",
+          "hypothalamus",
+          "hunger",
+          "centre"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r3",
+        "label": "Short-term / meal-related :",
+        "marks": 1.5,
+        "keywords": [
+          "short-term",
+          "meal-related"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r4",
+        "label": "Ghrelin (stomach & upper GI endocrine cells; rises in empty stomach → stimulates food intake)",
+        "marks": 0.75,
+        "keywords": [
+          "ghrelin"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r5",
+        "label": "Cholecystokinin (CCK) & Glucagon-like peptide-1 (GLP-1) (GI tract; released after meal → promote satiety)",
+        "marks": 0.75,
+        "keywords": [
+          "cholecystokinin",
+          "glucagon-like",
+          "peptide-1"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r6",
+        "label": "Medium-term :",
+        "marks": 1,
+        "keywords": [
+          "medium-term"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r7",
+        "label": "Peptide YY₃₋₃₆ (PYY₃₋₃₆) (neuroendocrine cells of ileum & colon in response to meal → inhibits gastric motility, reduces appetite, decreases",
+        "marks": 1,
+        "keywords": [
+          "peptide"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r8",
+        "label": "Long-term :",
+        "marks": 1.5,
+        "keywords": [
+          "long-term"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r9",
+        "label": "Leptin (adipocytes; proportional to fat stores/recent intake → stimulates satiety centre, counteracts Neuropeptide Y)",
+        "marks": 0.75,
+        "keywords": [
+          "leptin"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_2_r10",
+        "label": "Insulin (pancreatic β-cells in response to blood glucose → regulates hypothalamic neuropeptides to inhibit energy intake; both leptin and in",
+        "marks": 0.75,
+        "keywords": [
+          "insulin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Nutritional Biochemistry Tests & Non-Nutrient Food Components",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Name FOUR common nutritional biochemistry tests and state the specific nutritional or clinical condition each assesses. (2 M) (b) Define \"active non-nutrient components\" of food and describe the FOUR major classes of phytochemicals (phytosterols, terpenes, organosulphur compounds, and phenols), giving ONE dietary source and ONE health benefit for each. (4 M)",
+    "totalMarks": 10.5,
+    "modelAnswer": "(a) Nutritional biochemistry tests (2 M — 0.5 M per test + condition, max 2 M; accept any 4):\nSerum total protein / albumin / prealbumin / retinol-binding protein → undernutrition / protein-energy malnutrition (PEM)\nHb / haematocrit / serum iron / transferrin / ferritin / TIBC → anaemia\nSerum creatinine → muscle protein status\nSerum homocysteine → vitamin B12 / folic acid deficiency & CVD\nLDL / HDL / cholesterol / triglycerides → cardiovascular disease\nCRP → infection, inflammation, malignancy; Electrolytes → diarrhoea/vomiting/renal disease/TPN; Blood glucose → diabetes mellitus.\n(b) Active non-nutrients & 4 phytochemical classes (4 M):\nDefinition: Chemical compounds in food that do NOT provide calories but confer special health benefits (phytochemicals, probiotics, fibre) (0.5 M).\nFour phytochemical classes (3.5 M — 0.875 M each, or 0.5 M source/name + 0.5 M benefit capped at 3.5 M):\nPhytosterols: Seeds (corn, oats, rice, soy, wheat, nuts) → lower blood cholesterol & increase HDL, reducing heart disease risk.\nTerpenes (carotene, lutein, lycopene, zeaxanthin): Tomato, carrot, mango, spinach, berries → powerful antioxidants protecting DNA against cancer & lowering risk of cataracts/age-related blindness.\nOrganosulphur compounds (e.g. thiosulphonate): Garlic, onion, broccoli, cabbage, mustard → lower cholesterol, reduce arterial plaque, destroy harmful microorganisms.\nPhenols (polyphenols & isoflavones/phyto-oestrogens): Beetroot, berries, tea, grapes, soy/legumes → antioxidants/anti-inflammatory/anti-cancer; soy isoflavones relieve menopausal symptoms, reduce osteoporosis & breast cancer risk.",
+    "rubric": [
+      {
+        "id": "git_bmm_l1_seq_3_r1",
+        "label": "Serum total protein / albumin / prealbumin / retinol-binding protein → undernutrition / protein-energy malnutrition (PEM)",
+        "marks": 1,
+        "keywords": [
+          "serum",
+          "protein",
+          "albumin",
+          "prealbumin",
+          "retinol-binding",
+          "undernutrition"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r2",
+        "label": "Hb / haematocrit / serum iron / transferrin / ferritin / TIBC → anaemia",
+        "marks": 1,
+        "keywords": [
+          "haematocrit",
+          "serum",
+          "iron",
+          "transferrin",
+          "ferritin",
+          "tibc"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r3",
+        "label": "Serum creatinine → muscle protein status",
+        "marks": 1,
+        "keywords": [
+          "serum",
+          "creatinine",
+          "muscle",
+          "protein",
+          "status"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r4",
+        "label": "Serum homocysteine → vitamin B12 / folic acid deficiency & CVD",
+        "marks": 1,
+        "keywords": [
+          "serum",
+          "homocysteine",
+          "vitamin",
+          "folic",
+          "acid",
+          "deficiency"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r5",
+        "label": "LDL / HDL / cholesterol / triglycerides → cardiovascular disease",
+        "marks": 1,
+        "keywords": [
+          "cholesterol",
+          "triglycerides",
+          "cardiovascular",
+          "disease"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r6",
+        "label": "CRP → infection, inflammation, malignancy; Electrolytes → diarrhoea/vomiting/renal disease/TPN; Blood glucose → diabetes mellitus.",
+        "marks": 1,
+        "keywords": [
+          "infection",
+          "inflammation",
+          "malignancy",
+          "electrolytes",
+          "diarrhoea",
+          "vomiting"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r7",
+        "label": "Definition: Chemical compounds in food that do NOT provide calories but confer special health benefits (phytochemicals, probiotics, fibre)",
+        "marks": 0.5,
+        "keywords": [
+          "definition",
+          "chemical",
+          "compounds",
+          "food",
+          "provide",
+          "calories"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r8",
+        "label": "Phytosterols: Seeds (corn, oats, rice, soy, wheat, nuts) → lower blood cholesterol & increase HDL, reducing heart disease risk.",
+        "marks": 1,
+        "keywords": [
+          "phytosterols",
+          "seeds",
+          "lower",
+          "blood",
+          "cholesterol",
+          "increase"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r9",
+        "label": "Terpenes (carotene, lutein, lycopene, zeaxanthin): Tomato, carrot, mango, spinach, berries → powerful antioxidants protecting DNA against ca",
+        "marks": 1,
+        "keywords": [
+          "terpenes",
+          "tomato",
+          "carrot",
+          "mango",
+          "spinach",
+          "berries"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r10",
+        "label": "Organosulphur compounds (e.g. thiosulphonate): Garlic, onion, broccoli, cabbage, mustard → lower cholesterol, reduce arterial plaque, destro",
+        "marks": 1,
+        "keywords": [
+          "organosulphur",
+          "compounds",
+          "garlic",
+          "onion",
+          "broccoli",
+          "cabbage"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_3_r11",
+        "label": "Phenols (polyphenols & isoflavones/phyto-oestrogens): Beetroot, berries, tea, grapes, soy/legumes → antioxidants/anti-inflammatory/anti-canc",
+        "marks": 1,
+        "keywords": [
+          "phenols",
+          "beetroot",
+          "berries",
+          "grapes",
+          "legumes",
+          "antioxidants"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Carbohydrates, Dietary Fibres & Glycaemic Index",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare insoluble (non-fermentable) and soluble (viscous) dietary fibres in terms of TWO examples, main GI/metabolic functions, and clinical health benefits. (3 M) (b) Differentiate Glycaemic Index (GI) from Glycaemic Load (GL), list FOUR factors influencing GI, and state TWO metabolic consequences of complete absence of dietary carbohydrates. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Insoluble vs. Soluble fibre (3 M — 1.5 M each):\nInsoluble (non-fermentable) fibre (1.5 M): Examples = cellulose, hemicellulose, lignin (whole grains, wheat bran, vegetables, chia/flax) (0.5 M); Functions = increases faecal bulk, mechanically stimulates water/mucus secretion, speeds intestinal transit (0.5 M); Benefits = prevents constipation, reduces haemorrhoids, diverticula/diverticulitis, and colon carcinoma (0.5 M).\nSoluble (viscous) fibre (1.5 M): Examples = gum, pectin, mucilage (oatmeal, fruits, rice bran, psyllium seed) (0.5 M); Functions = absorbs water to form gel, delays gastric emptying, slows glucose absorption, fermented by colonic bacteria to short-chain fatty acids (0.5 M); Benefits = decreases blood cholesterol, reduces heart disease, enhances colonic cell health and gut microbiota (0.5 M).\n(b) GI vs. GL, GI factors & CHO absence (3 M):\nGI vs. GL (1 M): GI measures how fast and how far blood sugar rises after a CHO meal (0.5 M); GL accounts for both GI and carbohydrate quantity (GL = GI × amount of CHO) (0.5 M).\nFour factors influencing GI (1 M — 0.25 M each; accept any 4 of 5): Fibre content, ripeness, type of starch, fat content, physical form.\nTwo consequences of absence of dietary CHO (1 M — 0.5 M each): Ketone body formation (0.5 M); degradation of body proteins/amino acids to supply carbon skeletons for gluconeogenesis (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l1_seq_4_r1",
+        "label": "Insoluble (non-fermentable) fibre : Examples = cellulose, hemicellulose, lignin (whole grains, wheat bran, vegetables, chia/flax) ; Function",
+        "marks": 1.5,
+        "keywords": [
+          "insoluble",
+          "fibre",
+          "examples",
+          "cellulose",
+          "hemicellulose",
+          "lignin"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_4_r2",
+        "label": "Soluble (viscous) fibre : Examples = gum, pectin, mucilage (oatmeal, fruits, rice bran, psyllium seed) ; Functions = absorbs water to form g",
+        "marks": 1.5,
+        "keywords": [
+          "soluble",
+          "fibre",
+          "examples",
+          "pectin",
+          "mucilage",
+          "functions"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_4_r3",
+        "label": "GI vs. GL : GI measures how fast and how far blood sugar rises after a CHO meal ; GL accounts for both GI and carbohydrate quantity (GL = GI",
+        "marks": 1,
+        "keywords": [
+          "measures",
+          "fast",
+          "blood",
+          "sugar",
+          "rises",
+          "after"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_4_r4",
+        "label": "Four factors influencing GI : Fibre content, ripeness, type of starch, fat content, physical form.",
+        "marks": 1,
+        "keywords": [
+          "four",
+          "factors",
+          "influencing",
+          "fibre",
+          "content",
+          "ripeness"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_4_r5",
+        "label": "Two consequences of absence of dietary CHO : Ketone body formation ; degradation of body proteins/amino acids to supply carbon skeletons for",
+        "marks": 1,
+        "keywords": [
+          "consequences",
+          "absence",
+          "dietary",
+          "ketone",
+          "body",
+          "formation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l1_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-nutritional-biochemistry-nutritional-value",
+    "lectureTitle": "LEC 1: Nutritional Biochemistry & Nutritional Value of CHO, Lipids & Proteins",
+    "title": "Fatty Acids (ω-3, ω-6, ω-9), Trans Fats & High-Protein Diets",
+    "sourceTag": "UiTM GIT · BMM LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Differentiate ω-3, ω-6, and ω-9 fatty acids in terms of essentiality, primary dietary/biochemical precursor, biological importance, and the risk of excessive ω-3 intake (>3 g/day). (3 M) (b) Explain how industrial trans fatty acids are formed and list THREE associated health risks. (1.5 M) (c) Explain the metabolic fate of excess dietary protein and TWO adverse health risks of chronic high-protein diets. (1.5 M)",
+    "totalMarks": 5,
+    "modelAnswer": "(a) ω-3, ω-6 & ω-9 fatty acids (3 M):\nω-9 (MUFA): Non-essential (synthesized via Δ9-desaturase); oleic acid (olive oil, avocado, nuts); benefits CVD health, inflammation, immune function (0.75 M).\nω-3 (PUFA): Essential (humans lack n-3 cis-desaturase); precursor = α-linolenic acid (ALA) → EPA & DHA; membrane fluidity, DHA essential for retinal/neuronal membranes & fetal brain development (0.75 M); excessive intake (>3 g/day) inhibits blood clotting → haemorrhagic stroke (0.5 M).\nω-6 (PUFA): Essential (humans lack n-6 cis-desaturase); precursor = linoleic acid → arachidonic acid (precursor of prostaglandins, thromboxanes, leukotrienes); reduces CVD/osteoporosis/RA symptoms (ideal ω-6:ω-3 ratio 2:1) (1 M).\n(b) Trans fatty acids (1.5 M):\nIndustrial formation: Adding hydrogen to liquid vegetable oil (partial hydrogenation) making it solid at room temperature (up to 45% of fat in fast/fried/baked foods) (0.75 M).\nThree health risks (0.25 M each, max 0.75 M; accept any 3): Cancer, diabetes, obesity, liver dysfunction.\n(c) High-protein diet fate & risks (1.5 M):\nMetabolic fate: Body cannot store excess protein/amino acids → deamination → carbon skeletons used for energy or acetyl-CoA for fatty acid synthesis (0.75 M).\nTwo adverse risks (0.75 M): Excess urinary nitrogen accompanied by increased urinary calcium → nephrolithiasis (kidney stones) and osteoporosis (0.5 M); extra burden on kidneys in children / must be restricted in renal failure (0.25 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l1_seq_5_r1",
+        "label": "ω-9 (MUFA): Non-essential (synthesized via Δ9-desaturase); oleic acid (olive oil, avocado, nuts); benefits CVD health, inflammation, immune ",
+        "marks": 0.75,
+        "keywords": [
+          "non-essential",
+          "oleic",
+          "acid",
+          "benefits",
+          "health",
+          "inflammation"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_5_r2",
+        "label": "ω-3 (PUFA): Essential (humans lack n-3 cis-desaturase); precursor = α-linolenic acid (ALA) → EPA & DHA; membrane fluidity, DHA essential for",
+        "marks": 0.75,
+        "keywords": [
+          "essential",
+          "precursor",
+          "-linolenic",
+          "acid",
+          "membrane",
+          "fluidity"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_5_r3",
+        "label": "ω-6 (PUFA): Essential (humans lack n-6 cis-desaturase); precursor = linoleic acid → arachidonic acid (precursor of prostaglandins, thromboxa",
+        "marks": 1,
+        "keywords": [
+          "essential",
+          "precursor",
+          "linoleic",
+          "acid",
+          "arachidonic",
+          "reduces"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_5_r4",
+        "label": "Industrial formation: Adding hydrogen to liquid vegetable oil (partial hydrogenation) making it solid at room temperature (up to 45% of fat ",
+        "marks": 0.75,
+        "keywords": [
+          "industrial",
+          "formation",
+          "adding",
+          "hydrogen",
+          "liquid",
+          "vegetable"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_5_r5",
+        "label": "Three health risks : Cancer, diabetes, obesity, liver dysfunction.",
+        "marks": 0.25,
+        "keywords": [
+          "three",
+          "health",
+          "risks",
+          "cancer",
+          "diabetes",
+          "obesity"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_5_r6",
+        "label": "Metabolic fate: Body cannot store excess protein/amino acids → deamination → carbon skeletons used for energy or acetyl-CoA for fatty acid s",
+        "marks": 0.75,
+        "keywords": [
+          "metabolic",
+          "fate",
+          "body",
+          "cannot",
+          "store",
+          "excess"
+        ]
+      },
+      {
+        "id": "git_bmm_l1_seq_5_r7",
+        "label": "Two adverse risks : Excess urinary nitrogen accompanied by increased urinary calcium → nephrolithiasis (kidney stones) and osteoporosis ; ex",
+        "marks": 0.75,
+        "keywords": [
+          "adverse",
+          "risks",
+          "excess",
+          "urinary",
+          "nitrogen",
+          "accompanied"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Water-Soluble Vitamins — Absorption, Transport & Deficiencies",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding water-soluble vitamins:",
+    "statements": [
+      {
+        "id": "git_bmm_l4_7_mtf_1_a",
+        "label": "A",
+        "text": "Most water-soluble vitamins are absorbed in the duodenum and jejunum, whereas vitamin B12 is absorbed in the ileum.",
+        "isTrue": true,
+        "rationale": "Water-soluble vitamins are released from food proteins in the stomach/duodenum and absorbed mainly in the duodenum and jejunum, except vitamin B12 which is absorbed via intrinsic factor receptors in the ileum."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_1_b",
+        "label": "B",
+        "text": "Vitamin B12 synthesized by microorganisms in the human colon is efficiently absorbed into the portal circulation.",
+        "isTrue": false,
+        "trapWord": "efficiently absorbed",
+        "rationale": "Vitamin B12 synthesized by colonic microorganisms CANNOT be absorbed in the colon."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_1_c",
+        "label": "C",
+        "text": "Vitamin C shares a glucose transporter to enter cells, so hyperglycaemia can cause cellular vitamin C deficiency.",
+        "isTrue": true,
+        "rationale": "In addition to its specific transporter, vitamin C uses a glucose transporter (stimulated by insulin and inhibited by glucose), causing cellular vitamin C deficiency during hyperglycaemia."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_1_d",
+        "label": "D",
+        "text": "Avidin present in raw egg white binds biotin (vitamin B7) and impairs its intestinal absorption.",
+        "isTrue": true,
+        "rationale": "Avidin in raw egg whites binds biotin tightly, preventing its absorption (biotin acts as a cofactor for carboxylase enzymes)."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_1_e",
+        "label": "E",
+        "text": "Niacin (vitamin B3) deficiency presents classically as pellagra, characterized by diarrhoea, dermatitis, and dementia.",
+        "isTrue": true,
+        "rationale": "Niacin (coenzymes NAD and NADP) deficiency produces the classic 3Ds of pellagra: diarrhoea, dermatitis, and dementia."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Minerals — Classification, Absorption & Functions",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding dietary minerals:",
+    "statements": [
+      {
+        "id": "git_bmm_l4_7_mtf_2_a",
+        "label": "A",
+        "text": "Macro-minerals are required in amounts exceeding 100 mg/day and include calcium, phosphorus, potassium, sodium, chloride, sulfur, and magnesium.",
+        "isTrue": true,
+        "rationale": "Macro-minerals (>100 mg/day) include Ca, P, K, Na, Cl, S, and Mg; micro-minerals (<100 mg/day) include Fe, Cu, Zn, Co, Mo, Se, Mn, I, Cr, and F."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_2_b",
+        "label": "B",
+        "text": "Active transcellular calcium absorption occurs exclusively in the duodenum when dietary calcium intake is low and is stimulated by vitamin D (calcitriol).",
+        "isTrue": true,
+        "rationale": "Active transcellular Ca²⁺ absorption (via calcitriol-induced calbindin) occurs only in the duodenum during low intake, while passive paracellular absorption occurs in jejunum/ileum during moderate/high intake."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_2_c",
+        "label": "C",
+        "text": "Ferroportin on intestinal enterocytes is positively stimulated by hepatic hepcidin when body iron stores are high.",
+        "isTrue": false,
+        "trapWord": "positively stimulated",
+        "rationale": "Hepcidin released from the liver when body iron levels are high NEGATIVELY regulates (inhibits) ferroportin to block further iron export into plasma."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_2_d",
+        "label": "D",
+        "text": "Copper absorbed in the duodenum is transported to the liver bound to albumin and then released into blood incorporated into ceruloplasmin.",
+        "isTrue": true,
+        "rationale": "Absorbed copper binds albumin → liver → incorporated into ceruloplasmin for systemic circulation (part of cytochrome C oxidase and superoxide dismutase)."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_2_e",
+        "label": "E",
+        "text": "Selenium serves as a prosthetic group for glutathione peroxidase and thioredoxin reductase.",
+        "isTrue": true,
+        "rationale": "Selenium is an essential prosthetic group for antioxidant enzymes glutathione peroxidase and thioredoxin reductase."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin A — Active Forms, Metabolism & Deficiency",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Vitamin A:",
+    "statements": [
+      {
+        "id": "git_bmm_l4_7_mtf_3_a",
+        "label": "A",
+        "text": "Retinoic acid can be reversibly reduced back to retinal and retinol in human tissues.",
+        "isTrue": false,
+        "trapWord": "reversibly reduced back",
+        "rationale": "While retinol and retinal are interconvertible, oxidation of retinal to retinoic acid is IRREVERSIBLE; retinoic acid cannot be converted back to retinal or retinol."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_3_b",
+        "label": "B",
+        "text": "Plant-derived β-carotene has approximately 1/12 the vitamin A activity of animal-source retinol due to inefficient intestinal conversion.",
+        "isTrue": true,
+        "rationale": "Although β-carotene 15,15′-dioxygenase cleaves β-carotene into two retinal molecules, human conversion is inefficient (~1/12 the activity of animal retinol)."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_3_c",
+        "label": "C",
+        "text": "Vitamin A is stored mainly in the liver as retinyl esters (such as retinyl palmitate) and released into blood bound to retinol-binding protein (RBP).",
+        "isTrue": true,
+        "rationale": "Hepatic retinyl ester stores (sufficient for 2–4 months) are mobilized as free retinol bound to RBP to bind target cell receptors."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_3_d",
+        "label": "D",
+        "text": "Night blindness is one of the earliest clinical manifestations of vitamin A deficiency.",
+        "isTrue": true,
+        "rationale": "Early vitamin A deficiency prolongs dark adaptation time (impaired rhodopsin/11-cis-retinal), causing night blindness."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_3_e",
+        "label": "E",
+        "text": "Persistent xerophthalmia can progress to corneal ulceration and softening (keratomalacia), causing total blindness.",
+        "isTrue": true,
+        "rationale": "Severe deficiency causes xerophthalmia (dry conjunctiva/cornea, Bitot's spots, lacrimal keratinization), advancing to corneal ulceration and keratomalacia (total blindness)."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin D & Vitamin E",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Vitamins D and E:",
+    "statements": [
+      {
+        "id": "git_bmm_l4_7_mtf_4_a",
+        "label": "A",
+        "text": "Vitamin D₂ (ergocalciferol) differs structurally from vitamin D₃ (cholecalciferol) by possessing an additional methyl group and an extra double bond.",
+        "isTrue": true,
+        "rationale": "Ergocalciferol (D₂, plant ergosterol) has an extra methyl group and an extra double bond compared with cholecalciferol (D₃, animal/skin 7-dehydrocholesterol)."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_4_b",
+        "label": "B",
+        "text": "1,25-dihydroxycholecalciferol (calcitriol) is the most predominant circulating form of vitamin D in plasma and its major storage form in the liver.",
+        "isTrue": false,
+        "trapWord": "most predominant circulating form ... major storage form",
+        "rationale": "25-hydroxycholecalciferol [25(OH)D₃] is the most predominant plasma form and major hepatic storage form; calcitriol [1,25(OH)₂D₃] is the most active metabolite."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_4_c",
+        "label": "C",
+        "text": "Low plasma calcium increases parathyroid hormone (PTH), which stimulates renal 1α-hydroxylase to produce calcitriol.",
+        "isTrue": true,
+        "rationale": "Low Ca²⁺ → ↑ PTH → ↑ renal 1α-hydroxylase → ↑ 1,25(OH)₂D₃; excess calcitriol inhibits 1α-hydroxylase via end-product inhibition."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_4_d",
+        "label": "D",
+        "text": "α-Tocopherol is the most abundant and active vitamer of vitamin E and neutralizes free radicals by donating an electron from the OH group of its chromane ring.",
+        "isTrue": true,
+        "rationale": "Vitamin E exists as 8 vitamers (4 tocopherols, 4 tocotrienols); α-tocopherol donates an electron from its chromane ring OH group to halt PUFA lipid peroxidation in cell membranes."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_4_e",
+        "label": "E",
+        "text": "A genetic defect in hepatic α-tocopherol transfer protein (α-TTP) impairs vitamin E utilization and causes neurological ataxia.",
+        "isTrue": true,
+        "rationale": "Hepatic α-TTP selectively loads α-tocopherol into VLDL; genetic α-TTP deficiency causes ataxia, premature aging, and infertility."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin K — Vitamers, Coagulation & Newborn Deficiency",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Vitamin K:",
+    "statements": [
+      {
+        "id": "git_bmm_l4_7_mtf_5_a",
+        "label": "A",
+        "text": "Vitamin K₁ (phylloquinone) is absorbed at the brush border via an energy-dependent process, whereas K₂ (menaquinone) and K₃ (menadione) are absorbed by passive diffusion.",
+        "isTrue": true,
+        "rationale": "Fat, bile salts, and pancreatic enzymes are required; K₁ uses energy-dependent brush-border transport, while K₂ and K₃ use passive diffusion."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_5_b",
+        "label": "B",
+        "text": "Reduced vitamin K (vitamin KH₂) acts as a cofactor for γ-carboxylation of glutamate residues on clotting factors II, VII, IX, and X.",
+        "isTrue": true,
+        "rationale": "γ-Carboxyglutamate (Gla) residues on factors II, VII, IX, and X (and Proteins C, S, Z) chelate Ca²⁺ to form Ca²⁺ bridges binding platelet membrane phospholipids."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_5_c",
+        "label": "C",
+        "text": "Vitamin K is also required for γ-carboxylation of osteocalcin, a calcium-binding protein synthesized by osteoblasts for bone mineralization.",
+        "isTrue": true,
+        "rationale": "Osteocalcin requires vitamin K-dependent γ-carboxylation for bone-building, mineralization, and calcium homeostasis (deficiency increases hip fracture risk in older adults)."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_5_d",
+        "label": "D",
+        "text": "Warfarin and dicumarol inhibit the vitamin K cycle, preventing regeneration of active vitamin K hydroquinone.",
+        "isTrue": true,
+        "rationale": "Warfarin and dicumarol act as vitamin K antagonists inhibiting the vitamin K epoxide → hydroquinone cycle."
+      },
+      {
+        "id": "git_bmm_l4_7_mtf_5_e",
+        "label": "E",
+        "text": "Exclusively breastfed newborns are protected from vitamin K deficiency because human breast milk contains five times the daily infant requirement of vitamin K.",
+        "isTrue": false,
+        "trapWord": "five times the daily infant requirement",
+        "rationale": "Human milk is low in vitamin K (only ONE-FIFTH of the daily requirement), and newborn intestines are sterile with an immature vitamin K cycle—hence routine newborn vitamin K injection to prevent intracranial haemorrhage."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely pancreatic enzyme responsible for releas — Trypsin",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 60-year-old man undergoes total gastrectomy for gastric carcinoma and fails to receive regular vitamin B12 injections. Three years later, he presents with megaloblastic anaemia, peripheral neuropathy, and homocystinuria. Under normal physiological conditions, vitamin B12 released from food in the stomach first binds salivary R-protein before being transferred to gastric parietal-cell intrinsic factor (IF) in the duodenum.",
+    "question": "The MOST likely pancreatic enzyme responsible for releasing R-protein so that vitamin B12 can bind intrinsic factor is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pancreatic lipase",
+        "rationale": "Pancreatic lipase digests dietary triglycerides, not R-protein."
+      },
+      {
+        "letter": "B",
+        "text": "Trypsin",
+        "rationale": "In the acidic stomach, salivary R-protein binds and protects vitamin B12 from bacteria; in the small intestine, pancreatic trypsin releases R-protein so vitamin B12 can bind intrinsic factor for ileal absorption and transport via transcobalamin II."
+      },
+      {
+        "letter": "C",
+        "text": "Pancreatic amylase",
+        "rationale": "Pancreatic amylase hydrolyzes starch, not R-protein."
+      },
+      {
+        "letter": "D",
+        "text": "Phospholipase A2",
+        "rationale": "Phospholipase A2 hydrolyzes phospholipids, not R-protein."
+      }
+    ],
+    "clinicalPearl": "Vitamin B12 absorption sequence: Acid/pepsin releases B12 → binds salivary R-protein → pancreatic trypsin cleaves R-protein → binds parietal-cell IF → absorbed in ileum → transcobalamin II → 50–90% stored in liver."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely deficient vitamin is — Vitamin C (Ascorbic acid)",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old man with chronic alcoholism and a severely restricted diet of refined cereals presents with bleeding gums, perifollicular skin bruising, poor wound healing after a minor laceration, frequent infections, and mild anaemia. In addition to maintaining collagen metabolism and capillary integrity, the deficient vitamin also enhances non-haem iron absorption (reducing Fe³⁺ to Fe²⁺) and acts as a coenzyme in norepinephrine synthesis.",
+    "question": "The MOST likely deficient vitamin is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vitamin B9 (Folic acid)",
+        "rationale": "Folate (THF) deficiency causes megaloblastic anaemia and neural tube defects (spina bifida), not scurvy."
+      },
+      {
+        "letter": "B",
+        "text": "Vitamin K (Phylloquinone)",
+        "rationale": "Vitamin K deficiency impairs clotting factors II, VII, IX, and X, but does not impair collagen synthesis or fibroblast wound healing."
+      },
+      {
+        "letter": "C",
+        "text": "Vitamin C (Ascorbic acid)",
+        "rationale": "Vitamin C (ascorbic acid) deficiency causes scurvy (impaired fibroblastic activity/delayed wound healing, defective collagen metabolism, bleeding gums/bruising, weak immunity, reduced norepinephrine synthesis, and anaemia due to reduced non-haem iron absorption)."
+      },
+      {
+        "letter": "D",
+        "text": "Vitamin B1 (Thiamine)",
+        "rationale": "Thiamine (TPP) deficiency causes peripheral nerve damage (beriberi), not bleeding gums and impaired collagen synthesis."
+      }
+    ],
+    "clinicalPearl": "Vitamin C maintains collagen/capillary integrity, acts as an antioxidant and coenzyme for norepinephrine synthesis, and reduces Fe³⁺ → Fe²⁺ to enhance non-haem iron absorption."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely active coenzyme form of this deficient v — Tetrahydrofolate (THF)",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 27-year-old pregnant woman who took no antenatal supplements gives birth to a newborn with spina bifida (a neural tube defect). Her antenatal blood film showed macrocytic megaloblastic anaemia with normal neurological examination. The deficient water-soluble vitamin functions in its active form as a coenzyme for single-carbon unit transfer in nucleic acid and amino acid metabolism, especially during early fetal life.",
+    "question": "The MOST likely active coenzyme form of this deficient vitamin is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Flavin adenine dinucleotide (FAD)",
+        "rationale": "FAD/FMN are active forms of vitamin B2 (riboflavin), whose deficiency causes stomatitis in rapidly turning-over cells."
+      },
+      {
+        "letter": "B",
+        "text": "Thiamine pyrophosphate (TPP)",
+        "rationale": "TPP is the active form of vitamin B1 (thiamine) used in carbohydrate metabolism and nerve conduction."
+      },
+      {
+        "letter": "C",
+        "text": "Pyridoxal phosphate (PLP)",
+        "rationale": "PLP is the active form of vitamin B6 (pyridoxine), a coenzyme for >60 enzymes (amino acid, haem, neurotransmitter, and myelin sphingolipid synthesis)."
+      },
+      {
+        "letter": "D",
+        "text": "Tetrahydrofolate (THF)",
+        "rationale": "Tetrahydrofolate (THF) is the active form of vitamin B9 (folic acid), transferring single-carbon units for nucleic acid synthesis (especially in early fetal life) and RBC maturation; deficiency causes megaloblastic anaemia and spina bifida."
+      }
+    ],
+    "clinicalPearl": "Folic acid (active form: tetrahydrofolate / THF) transfers single-carbon units for nucleic acid synthesis; maternal deficiency causes megaloblastic anaemia and fetal spina bifida."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely hepatic hormone suppressed in iron defic — Hepcidin",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 30-year-old woman with heavy menstrual bleeding is diagnosed with iron-deficiency anaemia (pale, fatigued, breathless, low ferritin). Because 75% of body iron resides in functional proteins (haemoglobin, myoglobin, cytochromes) and 25% in ferritin stores, her liver suppresses a key regulatory peptide hormone to maximize basolateral iron export from duodenal enterocytes into plasma.",
+    "question": "The MOST likely hepatic hormone suppressed in iron deficiency to increase ferroportin-mediated iron export is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepcidin",
+        "rationale": "Hepcidin is released by the liver when body iron levels are high and negatively regulates ferroportin (the major control point of intestinal iron absorption); when iron stores are low, hepcidin decreases so ferroportin exports more Fe²⁺ onto transferrin."
+      },
+      {
+        "letter": "B",
+        "text": "Calcitriol",
+        "rationale": "Calcitriol regulates intestinal active calcium absorption via calbindin, not iron ferroportin."
+      },
+      {
+        "letter": "C",
+        "text": "Ceruloplasmin",
+        "rationale": "Ceruloplasmin is the hepatic copper transport protein in plasma."
+      },
+      {
+        "letter": "D",
+        "text": "Metallothionein",
+        "rationale": "Metallothionein binds zinc inside intestinal epithelial cells."
+      }
+    ],
+    "clinicalPearl": "Iron absorption (duodenum/upper jejunum via DMT1 and haem carrier protein 1) is governed mainly by hepatic hepcidin negatively regulating basolateral ferroportin."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely deficient mineral is — Magnesium",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 55-year-old man with chronic diarrhoea and alcoholism presents with numbness, tingling, muscle cramps, seizures, personality changes, and ventricular arrhythmias. Laboratory testing reveals refractory hypocalcaemia and hypokalaemia that fail to correct until a specific intracellular macro-mineral—a cofactor for over 300 enzymes involved in DNA/RNA/glutathione synthesis and active transmembrane Ca²⁺ and K⁺ transport—is replaced.",
+    "question": "The MOST likely deficient mineral is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Molybdenum",
+        "rationale": "Molybdenum (cofactor for xanthine oxidase and aldehyde oxidase) deficiency causes encephalopathy."
+      },
+      {
+        "letter": "B",
+        "text": "Magnesium",
+        "rationale": "Magnesium is a cofactor in >300 enzymes (protein, DNA, RNA, glutathione synthesis; active transport of Ca²⁺ and K⁺ across membranes); severe deficiency causes numbness, tingling, cramps, seizures, personality changes, arrhythmias, coronary spasms, and hypocalcaemia/hypokalaemia."
+      },
+      {
+        "letter": "C",
+        "text": "Fluoride",
+        "rationale": "Fluoride hardens tooth enamel; deficiency causes dental caries and toxicity causes skeletal fluorosis."
+      },
+      {
+        "letter": "D",
+        "text": "Zinc",
+        "rationale": "Zinc (>300 enzymes, zinc fingers, wound healing) deficiency classically causes dwarfism and diarrhoea."
+      }
+    ],
+    "clinicalPearl": "Severe magnesium deficiency disrupts transmembrane Ca²⁺/K⁺ active transport, producing neuromuscular irritability, arrhythmias, coronary spasms, and refractory hypocalcaemia/hypokalaemia."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST accurate medical term for this advanced corneal — Keratomalacia",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 4-year-old child from a resource-limited region presents with difficulty seeing at dusk (night blindness), dry conjunctiva with triangular white foamy patches (Bitot's spots), and dry, rough, hyperkeratotic skin. Without prompt supplementation, persistent xerophthalmia risks corneal softening and destruction leading to permanent total blindness.",
+    "question": "The MOST accurate medical term for this advanced corneal destruction is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Skeletal fluorosis",
+        "rationale": "Skeletal fluorosis is caused by chronic fluoride toxicity."
+      },
+      {
+        "letter": "B",
+        "text": "Osteomalacia",
+        "rationale": "Osteomalacia is adult bone demineralization caused by severe vitamin D deficiency."
+      },
+      {
+        "letter": "C",
+        "text": "Keratomalacia",
+        "rationale": "Advanced vitamin A deficiency progresses from night blindness → xerophthalmia (Bitot's spots, lacrimal gland keratinization) → corneal ulceration and softening/destruction termed keratomalacia, causing total blindness."
+      },
+      {
+        "letter": "D",
+        "text": "Myeloneuropathy",
+        "rationale": "Myeloneuropathy is a clinical manifestation of copper deficiency."
+      }
+    ],
+    "clinicalPearl": "Vitamin A ocular deficiency progression: Night blindness (earliest) → Xerophthalmia & Bitot's spots → Corneal ulceration & Keratomalacia (total blindness)."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely primary mechanism causing the bowed, sof — Secondary hyperparathyroidism mobilizing b",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 3-year-old exclusively breastfed toddler who lives indoors in a densely shaded urban apartment and always wears SPF 30 sunscreen outdoors presents with progressive bowing of both legs and delayed walking. Biochemical investigations show low serum calcium, elevated parathyroid hormone (PTH), and severely reduced plasma 25-hydroxycholecalciferol [25(OH)D₃].",
+    "question": "The MOST likely primary mechanism causing the bowed, soft bones in this child is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Defective γ-carboxylation of osteocalcin due to sterile colonic flora",
+        "rationale": "Defective osteocalcin carboxylation relates to vitamin K deficiency, not classic bowed-leg rickets with low 25(OH)D₃."
+      },
+      {
+        "letter": "B",
+        "text": "Direct toxicity of excess retinyl palmitate on osteoblasts",
+        "rationale": "Retinyl palmitate is hepatic storage vitamin A, not the cause of rickets."
+      },
+      {
+        "letter": "C",
+        "text": "Impaired intestinal copper incorporation into ceruloplasmin",
+        "rationale": "Copper deficiency causes myeloneuropathy and bone abnormalities, not low 25(OH)D₃ rickets."
+      },
+      {
+        "letter": "D",
+        "text": "Secondary hyperparathyroidism mobilizing bone calcium with failure of bone matrix mineralization (rickets)",
+        "rationale": "Lack of UVB sunlight (SPF 15+ sunscreen blocks 99% of skin synthesis) and low dietary vitamin D (human milk has little vitamin D) impair gut Ca²⁺ absorption; PTH rises to maintain plasma Ca²⁺ at the expense of bone resorption, leaving bone matrix unmineralized, soft, and deformed (rickets in children; osteomalacia in adults)."
+      }
+    ],
+    "clinicalPearl": "Sunscreen (SPF 15+) blocks 99% of UVB skin vitamin D synthesis; severe deficiency causes PTH-driven bone demineralization manifesting as rickets (children) or osteomalacia (adults)."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely defective protein is — α-Tocopherol transfer protein (α-TTP)",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 12-year-old boy presents with progressive spinocerebellar ataxia (difficulty coordinating movements) and very low serum vitamin E levels despite normal dietary intake and normal intestinal fat absorption. Genetic testing reveals an autosomal recessive mutation in the hepatic protein responsible for selectively incorporating α-tocopherol into VLDL for redistribution to peripheral tissues.",
+    "question": "The MOST likely defective protein is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "α-Tocopherol transfer protein (α-TTP)",
+        "rationale": "Hepatic α-tocopherol transfer protein (α-TTP) selectively incorporates α-tocopherol into VLDL for peripheral delivery (adipose tissue and skeletal muscle); genetic defects in α-TTP cause vitamin E deficiency with ataxia, premature aging, and infertility."
+      },
+      {
+        "letter": "B",
+        "text": "Vitamin D-binding protein (DBP)",
+        "rationale": "DBP transports free vitamin D in blood and liver."
+      },
+      {
+        "letter": "C",
+        "text": "Transcobalamin II",
+        "rationale": "Transcobalamin II transports absorbed vitamin B12 from the ileum to liver, bone marrow, and RBCs."
+      },
+      {
+        "letter": "D",
+        "text": "Retinol-binding protein (RBP)",
+        "rationale": "RBP transports free retinol from the liver to peripheral tissues."
+      }
+    ],
+    "clinicalPearl": "Hepatic α-TTP loads α-tocopherol into VLDL; genetic α-TTP deficiency causes severe neurological ataxia even with normal fat absorption. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST accurate biochemical role of vitamin K that is  — γ-Carboxylation of glutamate residues to γ",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-day-old exclusively breastfed newborn who did not receive routine neonatal prophylaxis at a home birth develops sudden seizures and intracranial haemorrhage. Coagulation studies reveal markedly prolonged prothrombin time due to inactive precursors of clotting factors II, VII, IX, and X.",
+    "question": "The MOST accurate biochemical role of vitamin K that is impaired in this infant is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct activation of renal 1α-hydroxylase to increase plasma Ca²⁺",
+        "rationale": "Renal 1α-hydroxylase is stimulated by PTH in vitamin D activation, not vitamin K."
+      },
+      {
+        "letter": "B",
+        "text": "γ-Carboxylation of glutamate residues to γ-carboxyglutamate (Gla) allowing Ca²⁺-mediated binding to platelet phospholipids",
+        "rationale": "Reduced vitamin K (vitamin KH₂) is a cofactor for γ-glutamyl carboxylase, converting glutamate residues on factors II, VII, IX, and X (and Proteins C, S, Z) into γ-carboxyglutamate (Gla) residues that chelate Ca²⁺ ions to bind platelet membrane phospholipids and initiate clotting."
+      },
+      {
+        "letter": "C",
+        "text": "Donation of electrons from a chromane ring to halt membrane PUFA peroxidation",
+        "rationale": "Donating electrons from the chromane ring OH group is the antioxidant mechanism of vitamin E (α-tocopherol)."
+      },
+      {
+        "letter": "D",
+        "text": "Transfer of single-carbon methyl groups in hepatic nucleotide synthesis",
+        "rationale": "Single-carbon unit transfer is the coenzyme role of tetrahydrofolate (vitamin B9)."
+      }
+    ],
+    "clinicalPearl": "Exclusively breastfed newborns lack gut vitamin K₂ flora, receive only 1/5 of daily K from breast milk, and have an immature K cycle—making routine newborn vitamin K injection essential to prevent intracranial haemorrhage."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST accurate enzymatic pathway directly inhibited b — The vitamin K cycle (conversion of vitamin",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 66-year-old man with atrial fibrillation takes warfarin (a vitamin K antagonist) to prevent thromboembolism. Warfarin works by blocking regeneration of the reduced cofactor form of vitamin K inside the liver.",
+    "question": "The MOST accurate enzymatic pathway directly inhibited by warfarin and dicumarol is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cleavage of β-carotene by β-carotene 15,15′-dioxygenase",
+        "rationale": "β-carotene 15,15′-dioxygenase converts provitamin A to retinal and is unaffected by warfarin."
+      },
+      {
+        "letter": "B",
+        "text": "Hepatic 25-hydroxylation of cholecalciferol",
+        "rationale": "Hepatic 25-hydroxylase acts in vitamin D metabolism, not coagulation."
+      },
+      {
+        "letter": "C",
+        "text": "The vitamin K cycle (conversion of vitamin K epoxide back to vitamin K hydroquinone)",
+        "rationale": "During γ-carboxylation, vitamin K hydroquinone is oxidized to vitamin K epoxide; warfarin and dicumarol inhibit the vitamin K cycle, preventing regeneration of active vitamin K hydroquinone needed to activate factors II, VII, IX, X (and Proteins C, S, Z)."
+      },
+      {
+        "letter": "D",
+        "text": "Intestinal binding of zinc to metallothionein",
+        "rationale": "Metallothionein regulates intracellular zinc handling in enterocytes."
+      }
+    ],
+    "clinicalPearl": "Warfarin and dicumarol inhibit the vitamin K cycle, blocking recycling of vitamin K epoxide back to active vitamin K hydroquinone."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST accurate anti-atherosclerotic mechanism of vita — Preventing LDL oxidation and repressing ma",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 38-year-old man with severe hypercholesterolaemia and high oxidative stress takes vitamin E (α-tocopherol) to help reduce atherosclerotic risk. Beyond scavenging free radicals in cell membrane polyunsaturated fatty acids, α-tocopherol exerts a direct anti-atherosclerotic mechanism on macrophages and lipoproteins.",
+    "question": "The MOST accurate anti-atherosclerotic mechanism of vitamin E is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chelating dietary cholesterol with intestinal bile salts for faecal excretion",
+        "rationale": "Bile-salt cholesterol chelation is not the mechanism of vitamin E."
+      },
+      {
+        "letter": "B",
+        "text": "Activating cyclooxygenase-2 and protein kinase C in vascular smooth muscle",
+        "rationale": "Vitamin E inhibits (not activates) protein kinase C (PKC) and cyclooxygenase-2 (COX-2)."
+      },
+      {
+        "letter": "C",
+        "text": "Converting LDL directly into chylomicron remnants in the lymphatic system",
+        "rationale": "Vitamin E does not convert LDL into chylomicrons."
+      },
+      {
+        "letter": "D",
+        "text": "Preventing LDL oxidation and repressing macrophage LDL scavenger receptor expression to reduce oxLDL uptake",
+        "rationale": "Vitamin E reduces atherosclerosis risk by preventing oxidation of LDL and repressing expression of LDL scavenger receptors in macrophages, reducing uptake of oxidized LDL (oxLDL); it also inhibits PKC and COX-2 to reduce inflammation."
+      }
+    ],
+    "clinicalPearl": "Vitamin E protects against atherosclerosis by preventing LDL oxidation, downregulating macrophage oxLDL scavenger receptors, and inhibiting PKC and COX-2."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST important copper-dependent mitochondrial electr — Cytochrome C oxidase",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 45-year-old patient with chronic fat malabsorption develops a combined deficiency of iron and copper, presenting with microcytic anaemia, progressive gait instability from myeloneuropathy, and bone abnormalities. Copper is absorbed mainly in the duodenum and incorporated in the liver into ceruloplasmin.",
+    "question": "The MOST important copper-dependent mitochondrial electron transport chain enzyme impaired in copper deficiency is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cytochrome C oxidase",
+        "rationale": "Copper is an essential component of cytochrome C oxidase (ETC) and superoxide dismutase (SOD); deficiency causes myeloneuropathy, bone abnormalities, and complications in premature infants."
+      },
+      {
+        "letter": "B",
+        "text": "Phosphoenolpyruvate carboxykinase (PEPCK)",
+        "rationale": "PEPCK (gluconeogenesis) and arginase (urea cycle) are activated by manganese."
+      },
+      {
+        "letter": "C",
+        "text": "Glutathione peroxidase",
+        "rationale": "Glutathione peroxidase (and thioredoxin reductase) requires selenium as a prosthetic group."
+      },
+      {
+        "letter": "D",
+        "text": "Xanthine oxidase",
+        "rationale": "Xanthine oxidase (and aldehyde oxidase) requires molybdenum as a cofactor."
+      }
+    ],
+    "clinicalPearl": "Match key micro-minerals to signature enzymes: Copper → Cytochrome C oxidase & SOD; Selenium → Glutathione peroxidase; Manganese → PEPCK & Arginase; Molybdenum → Xanthine & Aldehyde oxidase."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST accurate route by which excess unabsorbed/unnee — Shedding of intestinal epithelial cells in",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 10-year-old boy from a rural village presents with stunted growth (dwarfism), chronic diarrhoea, and delayed wound healing after skin abrasions. Serum zinc levels are markedly reduced. Inside small intestinal enterocytes, excess zinc is normally sequestered by intracellular binding proteins and eliminated from the body when not needed.",
+    "question": "The MOST accurate route by which excess unabsorbed/unneeded enterocyte zinc is excreted is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Conversion to ceruloplasmin and biliary excretion",
+        "rationale": "Ceruloplasmin incorporation and biliary excretion describe copper, not zinc."
+      },
+      {
+        "letter": "B",
+        "text": "Shedding of intestinal epithelial cells into the gut lumen",
+        "rationale": "Inside enterocytes, zinc binds metallothionein, cysteine-rich intestinal protein (CRIP), or nonspecific zinc receptors; when needed it is released into plasma bound to albumin, and when not needed, zinc is excreted via shedding of intestinal epithelial cells."
+      },
+      {
+        "letter": "C",
+        "text": "Renal excretion as free zinc in urine representing 95% of intake",
+        "rationale": "90–95% urinary excretion applies to iodine, not zinc."
+      },
+      {
+        "letter": "D",
+        "text": "Exhalation through the lungs as volatile zinc",
+        "rationale": "Only pantothenic acid (B5) is noted to have partial lung excretion (15% as CO₂), not zinc."
+      }
+    ],
+    "clinicalPearl": "Zinc (>300 enzymes, zinc finger gene regulation, wound healing) is stored in enterocyte metallothionein/CRIP, excreted by epithelial cell shedding, and its deficiency causes dwarfism and diarrhoea."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely diagnosis is — Skeletal fluorosis",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 50-year-old resident of a region with naturally high groundwater fluoride concentrations presents with chronic bone pain, progressive joint stiffness, and radiographically dense, damaged bones and joints. While low-dose fluoride hardens tooth enamel, stabilizes bone mineral, and prevents dental caries, chronic excess intake produces a classic skeletal toxicity.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Beriberi",
+        "rationale": "Beriberi is peripheral neuropathy due to thiamine (B1) deficiency."
+      },
+      {
+        "letter": "B",
+        "text": "Pellagra",
+        "rationale": "Pellagra (3Ds) is caused by niacin (B3) deficiency."
+      },
+      {
+        "letter": "C",
+        "text": "Skeletal fluorosis",
+        "rationale": "Chronic fluoride toxicity causes skeletal fluorosis, manifesting as pain, stiffness, and structural damage to bones and joints."
+      },
+      {
+        "letter": "D",
+        "text": "Osteomalacia",
+        "rationale": "Osteomalacia is adult bone softening due to severe vitamin D deficiency."
+      }
+    ],
+    "clinicalPearl": "Low-dose fluoride hardens tooth enamel and has osteogenic effects (deficiency → dental caries), whereas excess fluoride causes skeletal fluorosis (pain, stiffness, bone/joint damage)."
+  },
+  {
+    "id": "git_bmm_l4_7_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "The MOST likely deficient vitamin and binding protein ar — Biotin (Vitamin B7) bound by avidin",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 33-year-old man who eats 8 raw egg whites daily as part of a bodybuilding regimen develops progressive dermatitis and fatigue linked to impaired carboxylase enzyme activity in carbohydrate and fat metabolism. Cooking the eggs denatures the egg-white protein responsible for blocking absorption of this B vitamin.",
+    "question": "The MOST likely deficient vitamin and binding protein are:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Thiamine (Vitamin B1) bound by metallothionein",
+        "rationale": "Metallothionein binds zinc in enterocytes, not thiamine."
+      },
+      {
+        "letter": "B",
+        "text": "Riboflavin (Vitamin B2) bound by R-protein",
+        "rationale": "Salivary R-protein binds vitamin B12, not riboflavin."
+      },
+      {
+        "letter": "C",
+        "text": "Pyridoxine (Vitamin B6) bound by intrinsic factor",
+        "rationale": "Gastric intrinsic factor binds vitamin B12, not pyridoxine."
+      },
+      {
+        "letter": "D",
+        "text": "Biotin (Vitamin B7) bound by avidin",
+        "rationale": "Avidin in raw egg white binds biotin (vitamin B7) — a cofactor for carboxylase enzymes in carbohydrate and fat metabolism — impairing its intestinal absorption."
+      }
+    ],
+    "clinicalPearl": "Raw egg white contains avidin, which binds biotin (B7) and impairs carboxylase-dependent carbohydrate and fat metabolism."
+  },
+  {
+    "id": "git_bmm_l4_7_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin B12 Absorption & Water-Soluble Vitamin Deficiencies",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Outline the sequential steps of vitamin B12 digestion, absorption, transport, and storage from the mouth to the liver (naming R-protein, parietal cells, intrinsic factor, trypsin, ileum, and transcobalamin II). (3 M)\n(b) State the active coenzyme form AND classic deficiency syndrome for EACH of the following three water-soluble vitamins: (i) Vitamin B1 (Thiamine), (ii) Vitamin B3 (Niacin), and (iii) Vitamin B9 (Folic acid). (3 M)",
+    "totalMarks": 4.5,
+    "modelAnswer": "(a) Vitamin B12 absorption & transport (3 M — 0.5 M per step):\nSalivary glands produce R-protein; in acidic stomach, acid and pepsin release B12 from food protein → B12 binds R-protein (protecting B12 from gut bacteria) (0.5 M)\nGastric parietal cells secrete intrinsic factor (IF) (0.5 M)\nIn duodenum/small intestine, pancreatic trypsin releases R-protein so B12 binds IF (0.5 M)\nB12–IF complex binds receptors in the ileum for active absorption (colonic bacterial B12 cannot be absorbed) (0.5 M)\nIn blood, B12 binds transcobalamin II for delivery to liver, bone marrow, and RBCs (0.5 M)\n50–90% stored in the liver (excreted in bile and reabsorbed via enterohepatic circulation) (0.5 M)\n(b) Active forms & deficiencies (3 M — 1 M each: 0.5 M active form + 0.5 M deficiency):\n(i) Vitamin B1 (Thiamine): Active form = Thiamine pyrophosphate (TPP) (0.5 M); Deficiency = Beriberi / peripheral nerve damage (0.5 M)\n(ii) Vitamin B3 (Niacin): Active form = NAD and NADP (0.5 M); Deficiency = Pellagra (3Ds: diarrhoea, dermatitis, dementia) (0.5 M)\n(iii) Vitamin B9 (Folic acid): Active form = Tetrahydrofolate (THF) (0.5 M); Deficiency = Megaloblastic anaemia and spina bifida in newborns if maternal deficiency occurs in pregnancy (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l4_7_seq_1_r1",
+        "label": "Salivary glands produce R-protein; in acidic stomach, acid and pepsin release B12 from food protein → B12 binds R-protein (protecting B12 fr",
+        "marks": 0.5,
+        "keywords": [
+          "salivary",
+          "glands",
+          "produce",
+          "r-protein",
+          "acidic",
+          "stomach"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r2",
+        "label": "Gastric parietal cells secrete intrinsic factor (IF)",
+        "marks": 0.5,
+        "keywords": [
+          "gastric",
+          "parietal",
+          "cells",
+          "secrete",
+          "intrinsic",
+          "factor"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r3",
+        "label": "In duodenum/small intestine, pancreatic trypsin releases R-protein so B12 binds IF",
+        "marks": 0.5,
+        "keywords": [
+          "duodenum",
+          "small",
+          "intestine",
+          "pancreatic",
+          "trypsin",
+          "releases"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r4",
+        "label": "B12–IF complex binds receptors in the ileum for active absorption (colonic bacterial B12 cannot be absorbed)",
+        "marks": 0.5,
+        "keywords": [
+          "complex",
+          "binds",
+          "receptors",
+          "ileum",
+          "active",
+          "absorption"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r5",
+        "label": "In blood, B12 binds transcobalamin II for delivery to liver, bone marrow, and RBCs",
+        "marks": 0.5,
+        "keywords": [
+          "blood",
+          "binds",
+          "transcobalamin",
+          "delivery",
+          "liver",
+          "bone"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r6",
+        "label": "50–90% stored in the liver (excreted in bile and reabsorbed via enterohepatic circulation)",
+        "marks": 0.5,
+        "keywords": [
+          "stored",
+          "liver"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r7",
+        "label": "(i) Vitamin B1 (Thiamine): Active form = Thiamine pyrophosphate (TPP) ; Deficiency = Beriberi / peripheral nerve damage",
+        "marks": 0.5,
+        "keywords": [
+          "vitamin",
+          "active",
+          "form",
+          "thiamine",
+          "pyrophosphate",
+          "deficiency"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r8",
+        "label": "(ii) Vitamin B3 (Niacin): Active form = NAD and NADP ; Deficiency = Pellagra (3Ds: diarrhoea, dermatitis, dementia)",
+        "marks": 0.5,
+        "keywords": [
+          "vitamin",
+          "active",
+          "form",
+          "nadp",
+          "deficiency",
+          "pellagra"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_1_r9",
+        "label": "(iii) Vitamin B9 (Folic acid): Active form = Tetrahydrofolate (THF) ; Deficiency = Megaloblastic anaemia and spina bifida in newborns if mat",
+        "marks": 0.5,
+        "keywords": [
+          "vitamin",
+          "active",
+          "form",
+          "tetrahydrofolate",
+          "deficiency",
+          "megaloblastic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Intestinal Absorption of Calcium & Iron",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare the TWO mechanisms of intestinal calcium (Ca²⁺) absorption in terms of anatomical site, dietary intake level, energy requirement, and hormonal regulation (including calbindin). (3 M)\n(b) Explain the distribution of body iron (functional vs. storage) and the mechanism by which hepatic hepcidin regulates intestinal iron absorption via ferroportin (also noting the role of vitamin C and DMT1). (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Intestinal Ca²⁺ absorption (3 M — 1.5 M per mechanism):\nActive transcellular absorption (1.5 M): Occurs ONLY in duodenum (0.5 M) when dietary Ca²⁺ intake is low (0.5 M); stimulated by vitamin D (calcitriol), which induces synthesis of intracellular Ca-binding protein calbindin (acting as an intracellular Ca²⁺ sink) (0.5 M).\nPassive paracellular absorption (1.5 M): Occurs between cells in jejunum and ileum (0.5 M) when dietary Ca²⁺ intake is moderate or high (0.5 M); passive/energy-independent and quantitatively significant at high intake (0.5 M).\n(b) Body iron distribution & hepcidin regulation (3 M):\nBody iron distribution (1 M): 75% in functional proteins (haemoglobin, myoglobin, cytochromes) (0.5 M); 25% stored in liver, spleen, and bone marrow as ferritin (0.5 M).\nIntestinal uptake & vitamin C (1 M): Absorbed mainly in duodenum and upper jejunum (3–10% of 12–15 mg ingested); Vitamin C reduces Fe³⁺ → Fe²⁺ for uptake via DMT1 (and haem enters via haem carrier protein 1 / haem oxidase) (1 M).\nHepcidin regulation (1 M): Basolateral export via ferroportin onto plasma transferrin is the major control point (0.5 M); hepcidin released from the liver when body iron levels are high negatively regulates (inhibits) ferroportin to limit absorption (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l4_7_seq_2_r1",
+        "label": "Active transcellular absorption : Occurs ONLY in duodenum when dietary Ca²⁺ intake is low ; stimulated by vitamin D (calcitriol), which indu",
+        "marks": 1.5,
+        "keywords": [
+          "active",
+          "transcellular",
+          "absorption",
+          "occurs",
+          "duodenum",
+          "dietary"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_2_r2",
+        "label": "Passive paracellular absorption : Occurs between cells in jejunum and ileum when dietary Ca²⁺ intake is moderate or high ; passive/energy-in",
+        "marks": 1.5,
+        "keywords": [
+          "passive",
+          "paracellular",
+          "absorption",
+          "occurs",
+          "between",
+          "cells"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_2_r3",
+        "label": "Body iron distribution : 75% in functional proteins (haemoglobin, myoglobin, cytochromes) ; 25% stored in liver, spleen, and bone marrow as ",
+        "marks": 1,
+        "keywords": [
+          "body",
+          "iron",
+          "distribution",
+          "functional",
+          "proteins",
+          "stored"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_2_r4",
+        "label": "Intestinal uptake & vitamin C : Absorbed mainly in duodenum and upper jejunum (3–10% of 12–15 mg ingested); Vitamin C reduces Fe³⁺ → Fe²⁺ fo",
+        "marks": 1,
+        "keywords": [
+          "intestinal",
+          "uptake",
+          "vitamin",
+          "absorbed",
+          "mainly",
+          "duodenum"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_2_r5",
+        "label": "Hepcidin regulation : Basolateral export via ferroportin onto plasma transferrin is the major control point ; hepcidin released from the liv",
+        "marks": 1,
+        "keywords": [
+          "hepcidin",
+          "regulation",
+          "basolateral",
+          "export",
+          "ferroportin",
+          "onto"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin A — Active Forms, Functions & Deficiency Progression",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Name the THREE active forms of vitamin A, state which conversion is irreversible, and state the main biochemical role of each form. (3 M)\n(b) Outline the progressive ocular manifestations of vitamin A deficiency from earliest symptom to total blindness, and state TWO extra-ocular effects of vitamin A deficiency. (3 M)",
+    "totalMarks": 7.5,
+    "modelAnswer": "(a) Three active forms of Vitamin A (3 M — 1 M each):\nRetinol (vitamin A alcohol): Storage form (stored in liver as retinyl esters e.g. retinyl palmitate; interconvertible with retinal) and essential for reproduction (spermatogenesis/fetal development) (1 M).\nRetinal (vitamin A aldehyde; 11-cis-retinal): Component of rhodopsin in photoreceptors, essential for vision (especially dim light) (1 M).\nRetinoic acid (vitamin A acid): Formed by irreversible oxidation of retinal (cannot revert to retinal/retinol) (0.5 M); regulates gene expression and cell differentiation/turnover analogous to a steroid hormone (0.5 M).\n(b) Ocular progression & extra-ocular effects (3 M):\nOcular progression (2 M — 0.5 M per stage):\nEarly: Night blindness (prolonged dark adaptation time) (0.5 M)\nSevere (xerophthalmia): Dryness of conjunctiva and cornea + lacrimal gland keratinization (↓ tear secretion) (0.5 M)\nBitot's spots: White, foamy, triangular patches on the conjunctiva (0.5 M)\nAdvanced: Corneal ulceration and softening/destruction (keratomalacia) → total blindness (0.5 M)\nTwo extra-ocular effects (1 M — 0.5 M each; accept any 2): Degeneration of male germinal epithelium → male sterility; rough/dry skin (abnormal keratinization); keratinization of GI, urinary, and respiratory epithelia with loss of mucus-secreting cells → increased susceptibility to infections.",
+    "rubric": [
+      {
+        "id": "git_bmm_l4_7_seq_3_r1",
+        "label": "Retinol (vitamin A alcohol): Storage form (stored in liver as retinyl esters e.g. retinyl palmitate; interconvertible with retinal) and esse",
+        "marks": 1,
+        "keywords": [
+          "retinol",
+          "storage",
+          "form",
+          "essential",
+          "reproduction"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r2",
+        "label": "Retinal (vitamin A aldehyde; 11-cis-retinal): Component of rhodopsin in photoreceptors, essential for vision (especially dim light)",
+        "marks": 1,
+        "keywords": [
+          "retinal",
+          "component",
+          "rhodopsin",
+          "photoreceptors",
+          "essential",
+          "vision"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r3",
+        "label": "Retinoic acid (vitamin A acid): Formed by irreversible oxidation of retinal (cannot revert to retinal/retinol) ; regulates gene expression a",
+        "marks": 0.5,
+        "keywords": [
+          "retinoic",
+          "acid",
+          "formed",
+          "irreversible",
+          "oxidation",
+          "retinal"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r4",
+        "label": "Ocular progression :",
+        "marks": 2,
+        "keywords": [
+          "ocular",
+          "progression"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r5",
+        "label": "Early: Night blindness (prolonged dark adaptation time)",
+        "marks": 0.5,
+        "keywords": [
+          "early",
+          "night",
+          "blindness"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r6",
+        "label": "Severe (xerophthalmia): Dryness of conjunctiva and cornea + lacrimal gland keratinization (↓ tear secretion)",
+        "marks": 0.5,
+        "keywords": [
+          "severe",
+          "dryness",
+          "conjunctiva",
+          "cornea",
+          "lacrimal",
+          "gland"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r7",
+        "label": "Bitot's spots: White, foamy, triangular patches on the conjunctiva",
+        "marks": 0.5,
+        "keywords": [
+          "bitot",
+          "spots",
+          "white",
+          "foamy",
+          "triangular",
+          "patches"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r8",
+        "label": "Advanced: Corneal ulceration and softening/destruction (keratomalacia) → total blindness",
+        "marks": 0.5,
+        "keywords": [
+          "advanced",
+          "corneal",
+          "ulceration",
+          "softening",
+          "destruction",
+          "blindness"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_3_r9",
+        "label": "Two extra-ocular effects : Degeneration of male germinal epithelium → male sterility; rough/dry skin (abnormal keratinization); keratinizati",
+        "marks": 1,
+        "keywords": [
+          "extra-ocular",
+          "effects",
+          "degeneration",
+          "male",
+          "germinal",
+          "epithelium"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin D Activation, Calcium Homeostasis & Deficiency",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Name the TWO vitamers of vitamin D (stating their source and structural difference) and trace the enzymatic activation pathway from skin 7-dehydrocholesterol to active calcitriol [1,25(OH)₂D₃], identifying the predominant plasma/storage form and how PTH regulates renal activation. (3 M)\n(b) Explain the effects of calcitriol on the intestine, bone, and kidney to maintain plasma calcium homeostasis, and briefly explain how vitamin D deficiency leads to rickets or osteomalacia. (3 M)",
+    "totalMarks": 8,
+    "modelAnswer": "(a) Vitamers & activation pathway (3 M):\nVitamers (1 M): Vitamin D₂ (ergocalciferol, from plant ergosterol; has an extra methyl group and extra double bond) vs. Vitamin D₃ (cholecalciferol, from animal/skin 7-dehydrocholesterol) (1 M).\nActivation & regulation (2 M): Skin 7-dehydrocholesterol + UVB → cholecalciferol (D₃) (0.5 M) → Liver 25-hydroxylase → 25(OH)D₃ (most predominant plasma form & major liver storage form) (0.5 M) → Kidney 1α-hydroxylase → 1,25(OH)₂D₃ (calcitriol) (0.5 M); low plasma Ca²⁺ → ↑ PTH → stimulates renal 1α-hydroxylase (inhibited by excess calcitriol via end-product inhibition) (0.5 M).\n(b) Target organ actions & deficiency bone disease (3 M):\nTarget organ actions (2 M):\nIntestine: Stimulates Ca²⁺ and PO₄ absorption via synthesis of Ca-binding protein calbindin (0.75 M)\nBone: Increases responsiveness of bone to PTH → mobilization of Ca²⁺ and PO₄ from bone into plasma (0.75 M)\nKidney: Increases renal tubular reabsorption of Ca²⁺ and PO₄, reducing urinary loss (0.5 M)\nDeficiency mechanism (1 M): ↓ gut Ca²⁺ absorption → ↑ PTH increases bone resorption to maintain plasma Ca²⁺ → bone matrix is not properly mineralized → soft, deformed bones (bowed legs) causing rickets in children and osteomalacia in adults (1 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l4_7_seq_4_r1",
+        "label": "Vitamers : Vitamin D₂ (ergocalciferol, from plant ergosterol; has an extra methyl group and extra double bond) vs. Vitamin D₃ (cholecalcifer",
+        "marks": 1,
+        "keywords": [
+          "vitamers",
+          "vitamin"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_4_r2",
+        "label": "Activation & regulation : Skin 7-dehydrocholesterol + UVB → cholecalciferol (D₃) → Liver 25-hydroxylase → 25(OH)D₃ (most predominant plasma ",
+        "marks": 2,
+        "keywords": [
+          "activation",
+          "regulation",
+          "skin",
+          "7-dehydrocholesterol",
+          "cholecalciferol",
+          "liver"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_4_r3",
+        "label": "Target organ actions :",
+        "marks": 2,
+        "keywords": [
+          "target",
+          "organ",
+          "actions"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_4_r4",
+        "label": "Intestine: Stimulates Ca²⁺ and PO₄ absorption via synthesis of Ca-binding protein calbindin",
+        "marks": 0.75,
+        "keywords": [
+          "intestine",
+          "stimulates",
+          "absorption",
+          "synthesis",
+          "ca-binding",
+          "protein"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_4_r5",
+        "label": "Bone: Increases responsiveness of bone to PTH → mobilization of Ca²⁺ and PO₄ from bone into plasma",
+        "marks": 0.75,
+        "keywords": [
+          "bone",
+          "increases",
+          "responsiveness",
+          "mobilization",
+          "plasma"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_4_r6",
+        "label": "Kidney: Increases renal tubular reabsorption of Ca²⁺ and PO₄, reducing urinary loss",
+        "marks": 0.5,
+        "keywords": [
+          "kidney",
+          "increases",
+          "renal",
+          "tubular",
+          "reabsorption",
+          "reducing"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_4_r7",
+        "label": "Deficiency mechanism : ↓ gut Ca²⁺ absorption → ↑ PTH increases bone resorption to maintain plasma Ca²⁺ → bone matrix is not properly mineral",
+        "marks": 1,
+        "keywords": [
+          "deficiency",
+          "mechanism",
+          "absorption",
+          "increases",
+          "bone",
+          "resorption"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l4_7_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-water-soluble-vitamins-minerals-fat-solu",
+    "lectureTitle": "LEC 4 & 7: Water-Soluble Vitamins, Minerals & Fat-Soluble Vitamins",
+    "title": "Vitamin E Antioxidant Mechanism & Vitamin K Coagulation / Newborn Deficiency",
+    "sourceTag": "UiTM GIT · BMM LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the exact antioxidant mechanism by which α-tocopherol (vitamin E) protects cell membranes from free-radical damage, and state ONE additional anti-atherosclerotic or anti-inflammatory mechanism. (2.5 M)\n(b) Name the THREE vitamers of vitamin K, explain its biochemical role in blood coagulation and bone mineralization, and give THREE reasons why exclusively breastfed newborns are at high risk of vitamin K deficiency. (3.5 M)",
+    "totalMarks": 7.5,
+    "modelAnswer": "(a) Vitamin E antioxidant & anti-atherosclerotic/anti-inflammatory mechanisms (2.5 M):\nAntioxidant mechanism (1.5 M): Metabolic free radicals (unpaired electrons) snatch electrons from membrane polyunsaturated fatty acids (PUFAs), initiating a destructive lipid peroxidation chain (hydroxy/peroxy radicals → membrane damage/cell death) (0.75 M); α-tocopherol donates an electron from the OH group of its chromane ring to neutralize free radicals and stop peroxidation (0.75 M).\nAdditional mechanism (1 M; accept any 1): Prevents LDL oxidation and represses macrophage LDL scavenger receptor expression (reducing oxLDL uptake / atherosclerosis); OR inhibits protein kinase C (PKC) / cyclooxygenase-2 (COX-2) / modulates phospholipase A2 to reduce inflammation.\n(b) Vitamin K vitamers, functions & newborn deficiency (3.5 M):\nThree vitamers (0.5 M for all 3): K₁ (phylloquinone), K₂ (menaquinone), K₃ (menadione).\nCoagulation & bone mineralization (1.5 M): Reduced vitamin KH₂ acts as cofactor for γ-glutamyl carboxylase converting glutamate → γ-carboxyglutamate (Gla) on clotting factors II, VII, IX, and X (so Gla chelates Ca²⁺ to bind platelet phospholipids) (1 M); also γ-carboxylates osteocalcin (osteoblast Ca-binding protein) for bone mineralization (0.5 M).\nThree reasons exclusively breastfed newborns are at risk (1.5 M — 0.5 M each):\nHuman breast milk is low in vitamin K (only 1/5 of daily requirement) (0.5 M)\nNewborn intestines are sterile and lack bacteria that synthesize vitamin K₂ (0.5 M)\nThe newborn vitamin K cycle may not be fully functional (0.5 M) (hence routine vitamin K injection to prevent intracranial haemorrhage).",
+    "rubric": [
+      {
+        "id": "git_bmm_l4_7_seq_5_r1",
+        "label": "Antioxidant mechanism : Metabolic free radicals (unpaired electrons) snatch electrons from membrane polyunsaturated fatty acids (PUFAs), ini",
+        "marks": 1.5,
+        "keywords": [
+          "antioxidant",
+          "mechanism",
+          "metabolic",
+          "free",
+          "radicals",
+          "snatch"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r2",
+        "label": "Additional mechanism : Prevents LDL oxidation and represses macrophage LDL scavenger receptor expression (reducing oxLDL uptake / atheroscle",
+        "marks": 1,
+        "keywords": [
+          "additional",
+          "mechanism",
+          "prevents",
+          "oxidation",
+          "represses",
+          "macrophage"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r3",
+        "label": "Three vitamers : K₁ (phylloquinone), K₂ (menaquinone), K₃ (menadione).",
+        "marks": 0.5,
+        "keywords": [
+          "three",
+          "vitamers"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r4",
+        "label": "Coagulation & bone mineralization : Reduced vitamin KH₂ acts as cofactor for γ-glutamyl carboxylase converting glutamate → γ-carboxyglutamat",
+        "marks": 1.5,
+        "keywords": [
+          "coagulation",
+          "bone",
+          "mineralization",
+          "reduced",
+          "vitamin",
+          "acts"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r5",
+        "label": "Three reasons exclusively breastfed newborns are at risk :",
+        "marks": 1.5,
+        "keywords": [
+          "three",
+          "reasons",
+          "exclusively",
+          "breastfed",
+          "newborns",
+          "risk"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r6",
+        "label": "Human breast milk is low in vitamin K (only 1/5 of daily requirement)",
+        "marks": 0.5,
+        "keywords": [
+          "human",
+          "breast",
+          "milk",
+          "vitamin"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r7",
+        "label": "Newborn intestines are sterile and lack bacteria that synthesize vitamin K₂",
+        "marks": 0.5,
+        "keywords": [
+          "newborn",
+          "intestines",
+          "sterile",
+          "lack",
+          "bacteria",
+          "synthesize"
+        ]
+      },
+      {
+        "id": "git_bmm_l4_7_seq_5_r8",
+        "label": "The newborn vitamin K cycle may not be fully functional (hence routine vitamin K injection to prevent intracranial haemorrhage).",
+        "marks": 0.5,
+        "keywords": [
+          "newborn",
+          "vitamin",
+          "cycle",
+          "fully",
+          "functional"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Carbohydrate Digestion & Colonic Fibre Fermentation",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding carbohydrate digestion and colonic fibre metabolism:",
+    "statements": [
+      {
+        "id": "git_bmm_l5_6_mtf_1_a",
+        "label": "A",
+        "text": "Salivary α-amylase hydrolyzes internal α(1→4) glycosidic bonds of starch and glycogen and remains fully active in the acidic stomach lumen.",
+        "isTrue": false,
+        "trapWord": "remains fully active in the acidic stomach lumen",
+        "rationale": "Salivary α-amylase cleaves α(1→4) bonds in the mouth, but is inactivated by strong acid in the stomach."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_1_b",
+        "label": "B",
+        "text": "Brush-border isomaltase hydrolyzes α(1→6) glycosidic bonds of isomaltose and α-dextrins to yield glucose.",
+        "isTrue": true,
+        "rationale": "Brush-border isomaltase targets α(1→6) branch linkages in isomaltose and α-dextrins, releasing free glucose."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_1_c",
+        "label": "C",
+        "text": "Humans cannot digest dietary cellulose because they lack β(1→4) endoglycosidases.",
+        "isTrue": true,
+        "rationale": "Because humans lack β(1→4) endoglycosidases, dietary fibres pass largely undigested into the large intestine."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_1_d",
+        "label": "D",
+        "text": "In the colon, pectin, gums, and mucilages are completely fermented by bacteria, whereas lignins pass through unchanged.",
+        "isTrue": true,
+        "rationale": "Colonic bacteria completely ferment soluble fibres (pectin, gums, mucilages), partially ferment cellulose and hemicellulose, and leave lignins unchanged."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_1_e",
+        "label": "E",
+        "text": "Short-chain fatty acids (butyric, acetic, propionic, and valeric acids) produced by colonic bacterial fermentation serve as an energy source for colonocytes.",
+        "isTrue": true,
+        "rationale": "Fermentation yields gases and SCFAs (butyric, acetic, propionic, valeric acids), which fuel colonic epithelial cells and stimulate mucosal proliferation and blood flow."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Monosaccharide Absorption & Tissue Glucose Transport",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding intestinal absorption and tissue transport of monosaccharides:",
+    "statements": [
+      {
+        "id": "git_bmm_l5_6_mtf_2_a",
+        "label": "A",
+        "text": "Glucose and galactose enter intestinal epithelial cells from the lumen via the Na⁺-dependent cotransporter SGLT-1.",
+        "isTrue": true,
+        "rationale": "Apical uptake of glucose and galactose is secondary active transport via Na⁺-monosaccharide cotransporter SGLT-1."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_2_b",
+        "label": "B",
+        "text": "Fructose is absorbed across the apical brush-border membrane via Na⁺-dependent active transport mediated by SGLT-1.",
+        "isTrue": false,
+        "trapWord": "Na⁺-dependent active transport mediated by SGLT-1",
+        "rationale": "Fructose is absorbed apically via Na⁺-independent facilitated diffusion mediated by GLUT-5, not SGLT-1."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_2_c",
+        "label": "C",
+        "text": "All three dietary monosaccharides (glucose, galactose, and fructose) exit enterocytes into portal blood via the Na⁺-independent transporter GLUT-2.",
+        "isTrue": true,
+        "rationale": "Basolateral GLUT-2 (Na⁺-independent) transports glucose, galactose, and fructose out of mucosal cells into the portal circulation."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_2_d",
+        "label": "D",
+        "text": "After entering the portal circulation, fructose and galactose are converted to glucose in the liver.",
+        "isTrue": true,
+        "rationale": "The liver converts absorbed fructose and galactose into glucose and synthesizes glycogen."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_2_e",
+        "label": "E",
+        "text": "Insulin stimulates glucose uptake into skeletal muscle and adipose cells by triggering translocation of GLUT-4 vesicles to the plasma membrane.",
+        "isTrue": true,
+        "rationale": "Insulin binding to its membrane receptor causes intracellular vesicles containing GLUT-4 to translocate to the cell membrane in muscle and adipose tissue."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Protein Digestion & Pancreatic Zymogen Activation",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding protein digestion in the gastrointestinal tract:",
+    "statements": [
+      {
+        "id": "git_bmm_l5_6_mtf_3_a",
+        "label": "A",
+        "text": "Endopeptidases cleave internal peptide bonds to produce large peptide fragments, whereas exopeptidases cleave one amino acid at a time from either the COOH- or NH₂-terminus.",
+        "isTrue": true,
+        "rationale": "Endopeptidases (proteases) cleave internal bonds; exopeptidases include carboxypeptidases (COOH-terminus) and aminopeptidases (NH₂-terminus)."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_3_b",
+        "label": "B",
+        "text": "Gastric HCl denatures dietary proteins to make them more susceptible to hydrolysis by pepsin A.",
+        "isTrue": true,
+        "rationale": "Gastric HCl kills microorganisms and denatures proteins, while pepsin A (from pepsinogen A) releases peptides/amino acids that stimulate duodenal CCK release."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_3_c",
+        "label": "C",
+        "text": "Enteropeptidase on the intestinal mucosa converts pancreatic trypsinogen into active trypsin, which then activates chymotrypsinogen, proelastase, and procarboxypeptidases A and B.",
+        "isTrue": true,
+        "rationale": "Intestinal enteropeptidase triggers the pancreatic zymogen cascade by activating trypsinogen → trypsin, which activates all remaining pancreatic proenzymes."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_3_d",
+        "label": "D",
+        "text": "Trypsin specifically cleaves peptide bonds adjacent to aromatic amino acids (tyrosine, tryptophan, phenylalanine).",
+        "isTrue": false,
+        "trapWord": "aromatic amino acids",
+        "rationale": "Trypsin cleaves at basic amino acids (Arg, Lys); cleaving at aromatic/large hydrophobic residues (Tyr, Trp, Phe, Met, Leu) is the specificity of chymotrypsin (and Tyr, Phe, Leu for pepsin A)."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_3_e",
+        "label": "E",
+        "text": "Free amino acids enter enterocytes apically via Na⁺-dependent transport, whereas dipeptides and tripeptides enter via H⁺-dependent transport.",
+        "isTrue": true,
+        "rationale": "Apical free AAs use Na⁺-dependent secondary active transport (powered by basolateral Na⁺/K⁺-ATPase), while di-/tripeptides use H⁺-dependent transport and are hydrolyzed intracellularly by cytoplasmic peptidases before basolateral Na⁺-independent exit."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Gastric/Lingual Lipases & Small Intestinal Lipid Digestion",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding dietary lipid digestion:",
+    "statements": [
+      {
+        "id": "git_bmm_l5_6_mtf_4_a",
+        "label": "A",
+        "text": "Lingual and gastric lipases are active at low pH (pH 2.0–7.5) and preferentially hydrolyze short- and medium-chain triacylglycerols found in milk.",
+        "isTrue": true,
+        "rationale": "Lingual (back of tongue) and gastric lipases act across pH 2.0–7.5 on short- and medium-chain TGs (such as milk fat)."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_4_b",
+        "label": "B",
+        "text": "Short- and medium-chain fatty acids released by lingual and gastric lipases require incorporation into chylomicrons and lymphatic transport to reach the bloodstream.",
+        "isTrue": false,
+        "trapWord": "require incorporation into chylomicrons and lymphatic transport",
+        "rationale": "Short- and medium-chain fatty acids are directly absorbed by intestinal epithelium and enter portal venous blood, bypassing chylomicron assembly and lymphatics."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_4_c",
+        "label": "C",
+        "text": "Lingual and gastric lipases play an important compensatory role in lipid digestion in neonates and patients with cystic fibrosis (pancreatic insufficiency).",
+        "isTrue": true,
+        "rationale": "Because they remain functional without pancreatic lipase, lingual and gastric lipases are crucial in milk-fed neonates and pancreatic insufficiency (e.g., cystic fibrosis)."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_4_d",
+        "label": "D",
+        "text": "Pancreatic phospholipase A2 hydrolyzes dietary phospholipids into free fatty acids and lysophospholipid.",
+        "isTrue": true,
+        "rationale": "Pancreatic enzymes also include cholesterol ester hydrolase (cholesterol esters → cholesterol) and phospholipase A2 (phospholipids → FFAs + lysophospholipid)."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_4_e",
+        "label": "E",
+        "text": "Bile salts emulsify triacylglycerols and assist pancreatic lipase, but remain in the gut lumen to enter the enterohepatic circulation rather than being absorbed with lipids into enterocytes.",
+        "isTrue": true,
+        "rationale": "Bile salts form mixed micelles to deliver FFAs and 2-monoacylglycerol to enterocytes, while the bile salts themselves stay in the lumen and are reabsorbed in the ileum via enterohepatic circulation."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Chylomicron Synthesis, Lipoprotein Lipase & Remnant Clearance",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding chylomicron assembly and peripheral lipid transport:",
+    "statements": [
+      {
+        "id": "git_bmm_l5_6_mtf_5_a",
+        "label": "A",
+        "text": "Inside intestinal enterocytes, absorbed long-chain fatty acids and 2-monoacylglycerol are re-synthesized into triacylglycerols in the endoplasmic reticulum.",
+        "isTrue": true,
+        "rationale": "Long-chain FAs and monoglycerides are re-esterified into TGs inside the enterocyte ER before packaging."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_5_b",
+        "label": "B",
+        "text": "Nascent chylomicrons are packaged with triacylglycerols, cholesterol, fat-soluble vitamins, phospholipids, and apolipoprotein B-48 (apoB-48).",
+        "isTrue": true,
+        "rationale": "Chylomicrons have a hydrophobic core (TG, cholesterol ester) and a water-soluble outer shell (phospholipids, free cholesterol, apoB-48, fat-soluble vitamins)."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_5_c",
+        "label": "C",
+        "text": "Chylomicrons exit intestinal enterocytes by exocytosis directly into portal vein capillaries.",
+        "isTrue": false,
+        "trapWord": "directly into portal vein capillaries",
+        "rationale": "Chylomicrons are released by exocytosis into lymphatic vessels (chyle) first, which then deliver them into the systemic bloodstream."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_5_d",
+        "label": "D",
+        "text": "On capillary walls of muscle and adipose tissue, lipoprotein lipase (LPL) is activated by apoC-II to hydrolyze chylomicron triacylglycerols into fatty acids and glycerol.",
+        "isTrue": true,
+        "rationale": "Capillary LPL activated by apoC-II liberates fatty acids (oxidized for fuel in muscle or stored as TG in adipose tissue) and glycerol."
+      },
+      {
+        "id": "git_bmm_l5_6_mtf_5_e",
+        "label": "E",
+        "text": "Chylomicron remnants are cleared by the liver via receptor-mediated endocytosis recognizing apoE on the remnant surface.",
+        "isTrue": true,
+        "rationale": "Hepatocytes internalize chylomicron remnants via apoE-recognizing receptors and digest them with lysosomal enzymes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST likely deficient brush-border enzyme is — Lactase",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 23-year-old woman develops bloating, abdominal cramps, and watery diarrhoea 1 hour after drinking a glass of fresh milk. Laboratory evaluation confirms adult-onset deficiency of a specific small-intestinal brush-border disaccharidase that normally cleaves a β-galactose linkage to release glucose and galactose.",
+    "question": "The MOST likely deficient brush-border enzyme is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lactase",
+        "rationale": "Lactase on the small intestinal brush border specifically hydrolyzes the β-galactose bond of lactose into glucose and galactose."
+      },
+      {
+        "letter": "B",
+        "text": "Sucrase",
+        "rationale": "Sucrase cleaves α-glucose bonds in sucrose to produce glucose and fructose."
+      },
+      {
+        "letter": "C",
+        "text": "Maltase",
+        "rationale": "Maltase cleaves α(1→4) glycosidic bonds in maltose to produce two glucose molecules."
+      },
+      {
+        "letter": "D",
+        "text": "Isomaltase",
+        "rationale": "Isomaltase cleaves α(1→6) branch points in isomaltose and α-dextrins."
+      }
+    ],
+    "clinicalPearl": "Brush-border saccharidases: Glucoamylase & Maltase (α1→4 → glucose), Isomaltase (α1→6 → glucose), Sucrase (sucrose → glucose + fructose), Lactase (lactose → glucose + galactose)."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST likely defective transporter is — SGLT-1",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-month-old infant presents with severe watery osmotic diarrhoea immediately after starting formula feeds containing glucose and galactose, yet tolerates fructose-based feeds without diarrhoea. Genetic testing confirms a congenital defect in the apical brush-border Na⁺-dependent cotransporter responsible for active uptake of glucose and galactose from the intestinal lumen.",
+    "question": "The MOST likely defective transporter is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "GLUT-2",
+        "rationale": "GLUT-2 is the basolateral transporter that exports ALL three monosaccharides (glucose, galactose, and fructose) into portal blood."
+      },
+      {
+        "letter": "B",
+        "text": "SGLT-1",
+        "rationale": "SGLT-1 (Na⁺-monosaccharide cotransporter) mediates apical active absorption of glucose and galactose; because fructose uses a separate transporter (GLUT-5), fructose feeds are still tolerated."
+      },
+      {
+        "letter": "C",
+        "text": "GLUT-4",
+        "rationale": "GLUT-4 is the insulin-regulated glucose transporter in skeletal muscle and adipose tissue, not intestinal apical mucosa."
+      },
+      {
+        "letter": "D",
+        "text": "GLUT-5",
+        "rationale": "GLUT-5 is the Na⁺-independent apical facilitated transporter specific for fructose."
+      }
+    ],
+    "clinicalPearl": "Apical enterocyte sugar uptake: SGLT-1 (Na⁺-dependent active) = Glucose & Galactose; GLUT-5 (facilitated) = Fructose; Basolateral exit: GLUT-2 = All three."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST important physiological role of these short-cha — Serving as an energy source for colonocyte",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A healthy 30-year-old man eats a high-carbohydrate meal rich in oatmeal, apples, and citrus fruits (soluble fibres such as pectin, gums, and mucilages). Because human digestive enzymes lack β(1→4) endoglycosidases, these soluble fibres reach the colon intact where resident bacteria completely ferment them into gases and short-chain fatty acids (butyric, acetic, propionic, and valeric acids).",
+    "question": "The MOST important physiological role of these short-chain fatty acids in the colon is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inhibiting basolateral GLUT-2 transport in the jejunum",
+        "rationale": "SCFAs do not inhibit jejunal GLUT-2 transport."
+      },
+      {
+        "letter": "B",
+        "text": "Directly activating pancreatic trypsinogen into trypsin",
+        "rationale": "Trypsinogen is activated by duodenal enteropeptidase, not colonic SCFAs."
+      },
+      {
+        "letter": "C",
+        "text": "Serving as an energy source for colonocytes, stimulating mucosal proliferation and blood flow",
+        "rationale": "Colonic bacterial fermentation of soluble fibres generates short-chain fatty acids (butyric, acetic, propionic, valeric acids), which act as an energy source for colon cells and stimulate mucosal proliferation and blood flow."
+      },
+      {
+        "letter": "D",
+        "text": "Forming mixed micelles to transport long-chain triglycerides into lymphatics",
+        "rationale": "Bile salts form mixed micelles in the small intestine, not colonic SCFAs."
+      }
+    ],
+    "clinicalPearl": "Colonic bacteria completely ferment soluble fibres (pectin, gums, mucilages) into SCFAs (butyric, acetic, propionic, valeric) that nourish colonocytes and boost mucosal proliferation and blood flow."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate cellular mechanism by which insulin st — Translocation of intracellular vesicles co",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Following a carbohydrate-rich lunch, rising blood glucose triggers pancreatic insulin secretion. Insulin binds to cell-surface receptors on skeletal muscle fibres and adipocytes, rapidly increasing intracellular glucose uptake from the bloodstream.",
+    "question": "The MOST accurate cellular mechanism by which insulin stimulates glucose transport into muscle and adipose tissue is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Activation of Na⁺-dependent SGLT-1 cotransporters on adipocyte membranes",
+        "rationale": "SGLT-1 is an intestinal/renal epithelial transporter, not an insulin-regulated muscle/adipose transporter."
+      },
+      {
+        "letter": "B",
+        "text": "Conversion of GLUT-5 into an ATP-driven active glucose pump",
+        "rationale": "GLUT-5 is a fructose transporter on intestinal brush borders."
+      },
+      {
+        "letter": "C",
+        "text": "Direct opening of tight junctions between capillary endothelial cells",
+        "rationale": "Insulin acts via GLUT-4 vesicle translocation, not capillary tight-junction opening."
+      },
+      {
+        "letter": "D",
+        "text": "Translocation of intracellular vesicles containing GLUT-4 transporters to the plasma membrane",
+        "rationale": "Binding of insulin to its membrane receptor induces intracellular vesicles carrying GLUT-4 glucose transporters to move to and fuse with the plasma membrane of muscle and adipose cells."
+      }
+    ],
+    "clinicalPearl": "Insulin accelerates glucose uptake into skeletal muscle and adipose cells by triggering vesicle translocation of GLUT-4 to the cell membrane."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST likely deficient brush-border enzyme is — Enteropeptidase",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-month-old infant presents with failure to thrive, severe protein malabsorption, chronic diarrhoea, and oedema due to congenital absence of a key duodenal brush-border enzyme. Although pancreatic acinar cells secrete normal quantities of trypsinogen, chymotrypsinogen, proelastase, and procarboxypeptidases A and B, none of these pancreatic proteases become active in the duodenal lumen.",
+    "question": "The MOST likely deficient brush-border enzyme is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enteropeptidase",
+        "rationale": "Enteropeptidase on the intestinal mucosal epithelial cell initiates the entire pancreatic protease cascade by converting trypsinogen → trypsin; without active trypsin, chymotrypsinogen, proelastase, and procarboxypeptidases A & B remain inactive."
+      },
+      {
+        "letter": "B",
+        "text": "Carboxypeptidase B",
+        "rationale": "Carboxypeptidase B is itself a pancreatic zymogen (procarboxypeptidase B) that requires trypsin for activation."
+      },
+      {
+        "letter": "C",
+        "text": "Aminopeptidase",
+        "rationale": "Aminopeptidases cleave NH₂-terminal residues of oligopeptides and do not activate trypsinogen."
+      },
+      {
+        "letter": "D",
+        "text": "Pepsin A",
+        "rationale": "Pepsin A is a gastric enzyme autoactivated in stomach acid, not the duodenal activator of pancreatic zymogens."
+      }
+    ],
+    "clinicalPearl": "Intestinal enteropeptidase is the master switch of pancreatic protein digestion: Enteropeptidase → activates Trypsinogen to Trypsin → activates all other pancreatic zymogens."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate pancreatic enzyme that specifically cl — Elastase",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During the pancreatic phase of protein digestion in the duodenum, trypsin, chymotrypsin, elastase, and carboxypeptidases A and B cleave polypeptides into ~40% free amino acids and ~60% oligopeptides. Each enzyme displays strict amino acid cleavage specificity.",
+    "question": "The MOST accurate pancreatic enzyme that specifically cleaves internal peptide bonds adjacent to small neutral amino acids (alanine, glycine, and serine) is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pepsin A",
+        "rationale": "Pepsin A is a gastric protease cleaving at Tyr, Phe, and Leu."
+      },
+      {
+        "letter": "B",
+        "text": "Elastase",
+        "rationale": "Elastase (activated from proelastase by trypsin) specifically cleaves peptide bonds at Ala, Gly, and Ser."
+      },
+      {
+        "letter": "C",
+        "text": "Trypsin",
+        "rationale": "Trypsin cleaves at basic amino acids (Arg, Lys)."
+      },
+      {
+        "letter": "D",
+        "text": "Carboxypeptidase B",
+        "rationale": "Carboxypeptidase B cleaves COOH-terminal basic amino acids (Arg, Lys); carboxypeptidase A cleaves Val, Leu, Ile, Ala."
+      }
+    ],
+    "clinicalPearl": "Protease specificities: Trypsin & Carboxypeptidase B = Arg/Lys; Chymotrypsin = Tyr/Trp/Phe/Met/Leu; Elastase = Ala/Gly/Ser; Carboxypeptidase A = Val/Leu/Ile/Ala."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate description of apical dipeptide/tripep — H⁺-dependent apical uptake → cytoplasmic p",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "In the small intestine, protein digestion produces free amino acids as well as dipeptides and tripeptides. While free amino acids cross the apical brush border via Na⁺-dependent secondary active transporters driven by the basolateral Na⁺/K⁺-ATPase, dipeptides and tripeptides use a distinct apical cotransport mechanism before final processing.",
+    "question": "The MOST accurate description of apical dipeptide/tripeptide absorption and subsequent exit into the portal vein is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Na⁺-dependent apical uptake → intact exocytosis into lymphatic lacteals",
+        "rationale": "Amino acids/peptides enter the portal vein, not lymphatics, and are not exported intact via exocytosis."
+      },
+      {
+        "letter": "B",
+        "text": "Simple passive diffusion across apical membrane → intact entry into portal blood bound to albumin",
+        "rationale": "Di-/tripeptide uptake is H⁺-dependent active transport, and they are hydrolyzed cytoplasmically before entering portal blood."
+      },
+      {
+        "letter": "C",
+        "text": "H⁺-dependent apical uptake → cytoplasmic peptidase hydrolysis to free amino acids → Na⁺-independent basolateral facilitated exit",
+        "rationale": "Di- and tripeptides enter enterocytes apically via H⁺-dependent transport systems, are hydrolyzed into free amino acids by cytoplasmic peptidases, and then exit across the basal membrane into the portal vein via Na⁺-independent facilitated transporters."
+      },
+      {
+        "letter": "D",
+        "text": "GLUT-2-mediated apical uptake → lysosomal degradation into urea inside enterocytes",
+        "rationale": "GLUT-2 transports monosaccharides, and urea is formed in the liver, not enterocyte lysosomes."
+      }
+    ],
+    "clinicalPearl": "Apical protein uptake splits two ways—Na⁺-dependent for free AAs, H⁺-dependent for di-/tripeptides (hydrolyzed cytoplasmically)—followed by Na⁺-independent basolateral exit to the portal vein."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate cellular mechanism mediating intact Ig — Endocytosis (pinocytosis) via internalizat",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-day-old newborn breastfeeds on maternal colostrum rich in secretory IgA. Unlike older children and adults who hydrolyze dietary proteins into amino acids and small peptides before absorption, the neonatal small intestine absorbs intact maternal IgA molecules to confer passive immunity.",
+    "question": "The MOST accurate cellular mechanism mediating intact IgA absorption in the newborn intestine is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Micellar diffusion across the brush border",
+        "rationale": "Micelles transport dietary lipids, not intact IgA proteins."
+      },
+      {
+        "letter": "B",
+        "text": "H⁺-dependent dipeptide cotransport",
+        "rationale": "H⁺-dependent transporters carry only di- and tripeptides, not large intact immunoglobulins."
+      },
+      {
+        "letter": "C",
+        "text": "SGLT-1 Na⁺-dependent cotransport",
+        "rationale": "SGLT-1 transports glucose and galactose, not intact immunoglobulins."
+      },
+      {
+        "letter": "D",
+        "text": "Endocytosis (pinocytosis) via internalization of small plasma membrane vesicles",
+        "rationale": "Fetal and neonatal small intestines absorb intact maternal colostrum IgA via endocytosis (specifically pinocytosis, involving internalization of small plasma membrane vesicles) to provide passive immunity."
+      }
+    ],
+    "clinicalPearl": "Newborns absorb intact maternal colostrum IgA by endocytosis (pinocytosis) to acquire passive immunity. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST likely enzymes responsible for hydrolyzing shor — Lingual and gastric lipases",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 5-year-old boy with cystic fibrosis suffers from severe exocrine pancreatic insufficiency with near-complete absence of pancreatic lipase. Despite his inability to digest long-chain triglycerides efficiently, his nutritionist supplements his diet with medium- and short-chain triglycerides (such as milk-derived fats), which he digests and absorbs effectively.",
+    "question": "The MOST likely enzymes responsible for hydrolyzing short- and medium-chain triglycerides in this patient are:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lingual and gastric lipases",
+        "rationale": "Lingual lipase (back of tongue) and gastric lipase (stomach) are active at low pH (2.0–7.5) and preferentially hydrolyze short- and medium-chain TGs; they remain crucial in neonates and pancreatic insufficiency (cystic fibrosis) even when pancreatic lipase is absent, and the released short/medium-chain FAs enter portal venous blood directly."
+      },
+      {
+        "letter": "B",
+        "text": "Lipoprotein lipase and phospholipase A2",
+        "rationale": "Lipoprotein lipase acts in peripheral capillary walls (not gut lumen), and phospholipase A2 is a pancreatic enzyme acting on phospholipids."
+      },
+      {
+        "letter": "C",
+        "text": "Salivary and pancreatic α-amylase",
+        "rationale": "Amylases hydrolyze starch α(1→4) bonds, not triglycerides."
+      },
+      {
+        "letter": "D",
+        "text": "Brush-border lactase and sucrase",
+        "rationale": "Lactase and sucrase are brush-border disaccharidases."
+      }
+    ],
+    "clinicalPearl": "Lingual and gastric lipases (active at pH 2.0–7.5) digest short- and medium-chain TGs into FAs absorbed directly into portal blood—vital in milk-fed neonates and cystic fibrosis."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate pair of hormones mediating these two r — Secretin (HCO₃⁻) and Cholecystokinin / CCK",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "When acidic, fat-rich chyme enters the duodenum from the stomach, two major gastrointestinal hormones are released to optimize small-intestinal lipid digestion: one stimulates pancreatic bicarbonate (HCO₃⁻) secretion to neutralize gastric acid, and the other stimulates gallbladder bile acid release and pancreatic digestive enzyme secretion.",
+    "question": "The MOST accurate pair of hormones mediating these two responses respectively is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Insulin (HCO₃⁻) and Ghrelin (bile acids & pancreatic enzymes)",
+        "rationale": "Insulin regulates blood glucose/GLUT-4, and ghrelin stimulates hunger."
+      },
+      {
+        "letter": "B",
+        "text": "Secretin (HCO₃⁻) and Cholecystokinin / CCK (bile acids & pancreatic enzymes)",
+        "rationale": "Secretin stimulates pancreatic bicarbonate (HCO₃⁻) secretion, while cholecystokinin (CCK) stimulates gallbladder contraction (bile acids) and pancreatic digestive enzyme secretion (also stimulated by gastric protein peptides/AAs)."
+      },
+      {
+        "letter": "C",
+        "text": "Leptin (HCO₃⁻) and Peptide YY (bile acids & pancreatic enzymes)",
+        "rationale": "Leptin and PYY regulate appetite and satiety, not duodenal bicarbonate/bile release."
+      },
+      {
+        "letter": "D",
+        "text": "Glucagon (HCO₃⁻) and Gastrin (bile acids & pancreatic enzymes)",
+        "rationale": "Glucagon and gastrin do not represent this classic secretin/CCK duodenal pair."
+      }
+    ],
+    "clinicalPearl": "Duodenal fat/acid triggers Secretin (↑ pancreatic HCO₃⁻) and CCK (↑ bile salts + pancreatic enzymes) to enable micelle formation and lipid digestion."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate fate of bile salts after delivering fr — Remain in the gut lumen and are recycled v",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 44-year-old patient with terminal ileal resection develops impaired bile salt reabsorption (disrupted enterohepatic circulation), resulting in severe steatorrhea and fat-soluble vitamin malabsorption. Under normal physiological conditions in the duodenum, bile salts emulsify large lipid droplets into smaller droplets to increase surface area for pancreatic lipase and colipase.",
+    "question": "The MOST accurate fate of bile salts after delivering free fatty acids and 2-monoacylglycerol to duodenal/jejunal enterocytes is that bile salts:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Are hydrolyzed by phospholipase A2 into glycerol and short-chain fatty acids",
+        "rationale": "Phospholipase A2 hydrolyzes phospholipids into FFAs + lysophospholipid, not bile salts."
+      },
+      {
+        "letter": "B",
+        "text": "Exit enterocytes via basolateral GLUT-2 into portal capillaries",
+        "rationale": "GLUT-2 transports monosaccharides, not bile salts."
+      },
+      {
+        "letter": "C",
+        "text": "Remain in the gut lumen and are recycled via the enterohepatic circulation (reabsorbed in the ileum)",
+        "rationale": "While FFAs and 2-monoacylglycerol diffuse from mixed micelles into mucosal enterocytes, bile salts remain in the gut lumen (not absorbed with lipids into duodenal enterocytes) and travel to the ileum to enter the enterohepatic circulation."
+      },
+      {
+        "letter": "D",
+        "text": "Are incorporated into nascent chylomicrons alongside apoB-48 and secreted into lymph",
+        "rationale": "Bile salts are NOT packaged into chylomicrons."
+      }
+    ],
+    "clinicalPearl": "Bile salts emulsify TGs and form mixed micelles to deliver FFAs + 2-MG to enterocytes, then stay in the lumen for ileal reabsorption via enterohepatic circulation."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST likely apolipoprotein synthesized in intestinal — Apolipoprotein B-48 (apoB-48)",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-month-old infant presents with severe fat malabsorption, steatorrhea, failure to thrive, and absence of circulating chylomicrons after a fatty meal. Intestinal biopsy reveals enterocytes engorged with large intracellular triacylglycerol droplets because the enterocytes cannot assemble or secrete nascent chylomicrons into lymphatic lacteals.",
+    "question": "The MOST likely apolipoprotein synthesized in intestinal enterocytes that is essential for nascent chylomicron packaging is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Apolipoprotein A-I (apoA-I)",
+        "rationale": "apoA-I is not the structural apolipoprotein highlighted for nascent chylomicron assembly."
+      },
+      {
+        "letter": "B",
+        "text": "Apolipoprotein C-II (apoC-II)",
+        "rationale": "apoC-II activates capillary lipoprotein lipase (LPL) in the circulation, rather than serving as the core enterocyte packaging protein of nascent chylomicrons."
+      },
+      {
+        "letter": "C",
+        "text": "Apolipoprotein E (apoE)",
+        "rationale": "apoE mediates hepatic receptor-mediated uptake of chylomicron remnants."
+      },
+      {
+        "letter": "D",
+        "text": "Apolipoprotein B-48 (apoB-48)",
+        "rationale": "Inside enterocytes, re-synthesized TGs are packaged with cholesterol, fat-soluble vitamins, phospholipids, and apoB-48 into nascent chylomicrons before exocytosis into lymphatic vessels."
+      }
+    ],
+    "clinicalPearl": "Know the three chylomicron apolipoproteins: apoB-48 (enterocyte assembly), apoC-II (activates capillary LPL), and apoE (hepatic remnant uptake)."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST likely deficient apolipoprotein is — ApoC-II",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 16-year-old boy presents with recurrent episodes of acute pancreatitis and milky white (lipaemic) plasma after meals due to massive accumulation of chylomicrons in his blood. Biochemical assay demonstrates normal lipoprotein lipase (LPL) enzyme structure, but complete deficiency of the specific apolipoprotein cofactor required to activate LPL on the capillary walls of skeletal muscle and adipose tissue.",
+    "question": "The MOST likely deficient apolipoprotein is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "ApoC-II",
+        "rationale": "On capillary walls of muscle and adipose tissue, lipoprotein lipase (LPL) is activated by apoC-II to hydrolyze chylomicron triacylglycerols into fatty acids (for muscle oxidation or adipose storage) and glycerol."
+      },
+      {
+        "letter": "B",
+        "text": "ApoB-48",
+        "rationale": "ApoB-48 is required for enterocyte chylomicron assembly, not LPL activation."
+      },
+      {
+        "letter": "C",
+        "text": "ApoE",
+        "rationale": "ApoE mediates hepatic endocytosis of chylomicron remnants."
+      },
+      {
+        "letter": "D",
+        "text": "ApoB-100",
+        "rationale": "ApoB-100 is not the LPL activator on chylomicrons."
+      }
+    ],
+    "clinicalPearl": "Capillary lipoprotein lipase (LPL) requires apoC-II activation to release fatty acids and glycerol from chylomicrons to muscle and adipose tissue."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate mechanism by which hepatocytes take up — Receptor-mediated endocytosis recognizing",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "After capillary lipoprotein lipase (LPL) hydrolyzes most of the triacylglycerols from circulating chylomicrons in skeletal muscle and adipose tissue, the resulting cholesterol-rich chylomicron remnants travel in the bloodstream to the liver for final clearance and lysosomal digestion.",
+    "question": "The MOST accurate mechanism by which hepatocytes take up chylomicron remnants is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Na⁺-dependent secondary active transport via SGLT-1",
+        "rationale": "SGLT-1 transports glucose and galactose in the intestine."
+      },
+      {
+        "letter": "B",
+        "text": "Receptor-mediated endocytosis recognizing apoE on the remnant surface",
+        "rationale": "Chylomicron remnants are taken up by the liver via receptor-mediated endocytosis recognizing apoE on the remnant, and hepatocyte lysosomal enzymes then digest the remnants into fatty acids, cholesterol, amino acids, and glycerol."
+      },
+      {
+        "letter": "C",
+        "text": "Exocytosis directly into the biliary canaliculi without lysosomal digestion",
+        "rationale": "Remnants are internalized by endocytosis and digested in lysosomes, not exocytosed intact into bile."
+      },
+      {
+        "letter": "D",
+        "text": "Passive diffusion of intact remnants through hepatocyte tight junctions",
+        "rationale": "Chylomicron remnants are large lipoprotein particles requiring receptor-mediated endocytosis, not passive diffusion."
+      }
+    ],
+    "clinicalPearl": "Chylomicron remnants are cleared by hepatic receptor-mediated endocytosis recognizing apoE, followed by lysosomal digestion inside hepatocytes."
+  },
+  {
+    "id": "git_bmm_l5_6_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "The MOST accurate pair of products generated from dietar — Free fatty acids and lysophospholipid",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During small-intestinal lipid digestion, dietary lipids consist of triacylglycerols, cholesterol esters, and phospholipids, each hydrolyzed at their ester bonds by specific pancreatic enzymes. While pancreatic lipase (with colipase) converts triacylglycerols into free fatty acids and 2-monoacylglycerol, two other pancreatic enzymes digest cholesterol esters and phospholipids.",
+    "question": "The MOST accurate pair of products generated from dietary phospholipids by pancreatic phospholipase A2 is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glucose and galactose",
+        "rationale": "Glucose and galactose are products of lactase acting on lactose."
+      },
+      {
+        "letter": "B",
+        "text": "Free cholesterol and glycerol",
+        "rationale": "Free cholesterol is produced by cholesterol ester hydrolase, not phospholipase A2."
+      },
+      {
+        "letter": "C",
+        "text": "Free fatty acids and lysophospholipid",
+        "rationale": "Phospholipase A2 hydrolyzes dietary phospholipids into free fatty acids + lysophospholipid (while cholesterol ester hydrolase/esterase hydrolyzes cholesterol esters into free cholesterol)."
+      },
+      {
+        "letter": "D",
+        "text": "Short-chain fatty acids and butyrate",
+        "rationale": "Short-chain fatty acids like butyrate are produced by colonic bacterial fermentation of soluble fibre."
+      }
+    ],
+    "clinicalPearl": "Lipid polymer-to-monomer digestion: TG → FFA + 2-MG (lipase/colipase); Cholesterol ester → cholesterol (cholesterol ester hydrolase); Phospholipid → FFA + lysophospholipid (phospholipase A2)."
+  },
+  {
+    "id": "git_bmm_l5_6_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Carbohydrate Digestion & Brush-Border Saccharidases",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Trace the digestion of dietary starch from the mouth to the small intestinal brush border (including why salivary amylase stops acting in the stomach). (2 M)\n(b) List FOUR small-intestinal brush-border saccharidases, stating the specific glycosidic bond or substrate AND the monosaccharide product(s) for each. (4 M)",
+    "totalMarks": 6.5,
+    "modelAnswer": "(a) Starch digestion flow (2 M):\nMouth: Salivary α-amylase breaks internal α(1→4) glycosidic bonds of starch/glycogen into smaller fragments/disaccharides (0.5 M).\nStomach: Salivary α-amylase is inactivated by strong gastric acid (HCl) (0.5 M).\nSmall intestine: Pancreatic α-amylase (with HCO₃⁻) breaks starch into maltose, isomaltose, α-dextrins, and tri-/oligosaccharides (0.5 M) → brush-border surface enzymes complete hydrolysis to monosaccharides for absorption into portal vein (0.5 M).\n(b) Four brush-border saccharidases (4 M — 1 M each: 0.5 M substrate/specificity + 0.5 M product; accept any 4 of 5):\nGlucoamylase: α(1→4) bonds on amylose → Glucose (1 M)\nIsomaltase: α(1→6) bonds on isomaltose / α-dextrin → Glucose (1 M)\nMaltase: α(1→4) bonds on maltose → Glucose + Glucose (1 M)\nSucrase: α-glucose bond on sucrose → Glucose + Fructose (1 M)\nLactase: β-galactose bond on lactose → Glucose + Galactose (1 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l5_6_seq_1_r1",
+        "label": "Mouth: Salivary α-amylase breaks internal α(1→4) glycosidic bonds of starch/glycogen into smaller fragments/disaccharides",
+        "marks": 0.5,
+        "keywords": [
+          "mouth",
+          "salivary",
+          "-amylase",
+          "breaks",
+          "internal",
+          "glycosidic"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r2",
+        "label": "Stomach: Salivary α-amylase is inactivated by strong gastric acid (HCl)",
+        "marks": 0.5,
+        "keywords": [
+          "stomach",
+          "salivary",
+          "-amylase",
+          "inactivated",
+          "strong",
+          "gastric"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r3",
+        "label": "Small intestine: Pancreatic α-amylase (with HCO₃⁻) breaks starch into maltose, isomaltose, α-dextrins, and tri-/oligosaccharides → brush-bor",
+        "marks": 0.5,
+        "keywords": [
+          "small",
+          "intestine",
+          "pancreatic",
+          "-amylase",
+          "breaks",
+          "starch"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r4",
+        "label": "Glucoamylase: α(1→4) bonds on amylose → Glucose",
+        "marks": 1,
+        "keywords": [
+          "glucoamylase",
+          "bonds",
+          "amylose",
+          "glucose"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r5",
+        "label": "Isomaltase: α(1→6) bonds on isomaltose / α-dextrin → Glucose",
+        "marks": 1,
+        "keywords": [
+          "isomaltase",
+          "bonds",
+          "isomaltose",
+          "-dextrin",
+          "glucose"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r6",
+        "label": "Maltase: α(1→4) bonds on maltose → Glucose + Glucose",
+        "marks": 1,
+        "keywords": [
+          "maltase",
+          "bonds",
+          "maltose",
+          "glucose"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r7",
+        "label": "Sucrase: α-glucose bond on sucrose → Glucose + Fructose",
+        "marks": 1,
+        "keywords": [
+          "sucrase",
+          "-glucose",
+          "bond",
+          "sucrose",
+          "glucose",
+          "fructose"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_1_r8",
+        "label": "Lactase: β-galactose bond on lactose → Glucose + Galactose",
+        "marks": 1,
+        "keywords": [
+          "lactase",
+          "-galactose",
+          "bond",
+          "lactose",
+          "glucose",
+          "galactose"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Monosaccharide Transport & Colonic Fibre Fermentation",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain how glucose, galactose, and fructose are transported across the apical and basolateral membranes of small intestinal enterocytes into portal blood, and explain how insulin stimulates glucose uptake into skeletal muscle and adipose tissue. (3.5 M)\n(b) Contrast the colonic bacterial fermentation of pectin/gums/mucilages, cellulose/hemicellulose, and lignin, and state the main fermentation products and their physiological roles in the colon. (2.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Enterocyte & tissue monosaccharide transport (3.5 M):\nApical glucose & galactose: Active Na⁺-dependent cotransport via SGLT-1 (1 M)\nApical fructose: Na⁺-independent facilitated diffusion via GLUT-5 (0.75 M)\nBasolateral exit: All three monosaccharides (glucose, galactose, fructose) exit into portal circulation via Na⁺-independent GLUT-2 (liver then converts fructose/galactose to glucose and makes glycogen) (1 M)\nTissue uptake (muscle/adipose): Insulin binds cell membrane receptor → triggers translocation of intracellular vesicles containing GLUT-4 to the plasma membrane (0.75 M).\n(b) Colonic fibre fermentation (2.5 M):\nWhy fibres reach colon: Humans lack β(1→4) endoglycosidases (0.5 M).\nExtent of fermentation (1 M): Pectin, gums, mucilages = completely fermented; cellulose & hemicellulose = partially fermented; lignins = pass through unchanged.\nProducts & colon roles (1 M): Produces gases and short-chain fatty acids (butyric, acetic, propionic, valeric acids) (0.5 M), which serve as an energy source for colon cells and stimulate mucosal proliferation and blood flow (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l5_6_seq_2_r1",
+        "label": "Apical glucose & galactose: Active Na⁺-dependent cotransport via SGLT-1",
+        "marks": 1,
+        "keywords": [
+          "apical",
+          "glucose",
+          "galactose",
+          "active",
+          "-dependent",
+          "cotransport"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_2_r2",
+        "label": "Apical fructose: Na⁺-independent facilitated diffusion via GLUT-5",
+        "marks": 0.75,
+        "keywords": [
+          "apical",
+          "fructose",
+          "-independent",
+          "facilitated",
+          "diffusion",
+          "glut-5"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_2_r3",
+        "label": "Basolateral exit: All three monosaccharides (glucose, galactose, fructose) exit into portal circulation via Na⁺-independent GLUT-2 (liver th",
+        "marks": 1,
+        "keywords": [
+          "basolateral",
+          "exit",
+          "three",
+          "monosaccharides",
+          "portal",
+          "circulation"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_2_r4",
+        "label": "Tissue uptake (muscle/adipose): Insulin binds cell membrane receptor → triggers translocation of intracellular vesicles containing GLUT-4 to",
+        "marks": 0.75,
+        "keywords": [
+          "tissue",
+          "uptake",
+          "insulin",
+          "binds",
+          "cell",
+          "membrane"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_2_r5",
+        "label": "Why fibres reach colon: Humans lack β(1→4) endoglycosidases",
+        "marks": 0.5,
+        "keywords": [
+          "fibres",
+          "reach",
+          "colon",
+          "humans",
+          "lack",
+          "endoglycosidases"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_2_r6",
+        "label": "Extent of fermentation : Pectin, gums, mucilages = completely fermented; cellulose & hemicellulose = partially fermented; lignins = pass thr",
+        "marks": 1,
+        "keywords": [
+          "extent",
+          "fermentation",
+          "pectin",
+          "gums",
+          "mucilages",
+          "completely"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_2_r7",
+        "label": "Products & colon roles : Produces gases and short-chain fatty acids (butyric, acetic, propionic, valeric acids) , which serve as an energy s",
+        "marks": 1,
+        "keywords": [
+          "products",
+          "colon",
+          "roles",
+          "produces",
+          "gases",
+          "short-chain"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Gastric & Pancreatic Protein Digestion & Absorption",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Outline the roles of gastric HCl and pepsin A, and explain how the pancreatic protease cascade is activated in the duodenum (naming enteropeptidase, trypsin, and TWO other pancreatic zymogens with their active enzymes). (3 M)\n(b) Compare the apical absorption mechanisms of free amino acids versus dipeptides/tripeptides, explain how amino acids exit into the portal vein, and state how neonates absorb intact maternal colostrum IgA. (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Gastric & pancreatic protein digestion (3 M):\nGastric phase (1 M): HCl kills microorganisms and denatures proteins (making them susceptible to proteases) (0.5 M); Pepsin A (from pepsinogen A via autoactivation) produces peptides/amino acids that stimulate duodenal CCK release (0.5 M).\nPancreatic zymogen cascade (2 M): Duodenal mucosal enteropeptidase activates trypsinogen → trypsin (1 M); active trypsin then activates any 2 of: chymotrypsinogen → chymotrypsin, proelastase → elastase, procarboxypeptidase A → carboxypeptidase A, procarboxypeptidase B → carboxypeptidase B (0.5 M each, max 1 M).\n(b) Protein/AA absorption & neonatal IgA uptake (3 M):\nApical free amino acids: Na⁺-dependent secondary active transport (powered by basolateral Na⁺/K⁺-ATPase) (0.75 M).\nApical di- & tripeptides: H⁺-dependent transport → hydrolyzed by cytoplasmic peptidases to free amino acids inside enterocytes (1 M).\nBasolateral exit: Free amino acids exit into the portal vein via Na⁺-independent facilitated transporters (0.5 M).\nNeonatal IgA uptake: Intact maternal colostrum IgA is absorbed by endocytosis (pinocytosis) via small plasma membrane vesicles to confer passive immunity (0.75 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l5_6_seq_3_r1",
+        "label": "Gastric phase : HCl kills microorganisms and denatures proteins (making them susceptible to proteases) ; Pepsin A (from pepsinogen A via aut",
+        "marks": 1,
+        "keywords": [
+          "gastric",
+          "phase",
+          "kills",
+          "microorganisms",
+          "denatures",
+          "proteins"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_3_r2",
+        "label": "Pancreatic zymogen cascade : Duodenal mucosal enteropeptidase activates trypsinogen → trypsin ; active trypsin then activates any 2 of: chym",
+        "marks": 2,
+        "keywords": [
+          "pancreatic",
+          "zymogen",
+          "cascade",
+          "duodenal",
+          "mucosal",
+          "enteropeptidase"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_3_r3",
+        "label": "Apical free amino acids: Na⁺-dependent secondary active transport (powered by basolateral Na⁺/K⁺-ATPase)",
+        "marks": 0.75,
+        "keywords": [
+          "apical",
+          "free",
+          "amino",
+          "acids",
+          "-dependent",
+          "secondary"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_3_r4",
+        "label": "Apical di- & tripeptides: H⁺-dependent transport → hydrolyzed by cytoplasmic peptidases to free amino acids inside enterocytes",
+        "marks": 1,
+        "keywords": [
+          "apical",
+          "tripeptides",
+          "-dependent",
+          "transport",
+          "hydrolyzed",
+          "cytoplasmic"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_3_r5",
+        "label": "Basolateral exit: Free amino acids exit into the portal vein via Na⁺-independent facilitated transporters",
+        "marks": 0.5,
+        "keywords": [
+          "basolateral",
+          "exit",
+          "free",
+          "amino",
+          "acids",
+          "portal"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_3_r6",
+        "label": "Neonatal IgA uptake: Intact maternal colostrum IgA is absorbed by endocytosis (pinocytosis) via small plasma membrane vesicles to confer pas",
+        "marks": 0.75,
+        "keywords": [
+          "neonatal",
+          "uptake",
+          "intact",
+          "maternal",
+          "colostrum",
+          "absorbed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Lipid Digestion — Lingual/Gastric Lipases vs. Small Intestinal Digestion",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain the properties, preferred substrates, absorption route, and TWO key clinical situations where lingual and gastric lipases are especially important. (3 M)\n(b) Outline the small-intestinal digestion of long-chain triacylglycerols, cholesterol esters, and phospholipids (including the roles of secretin, CCK, bile salts, colipase, and enterohepatic circulation). (3 M)",
+    "totalMarks": 7,
+    "modelAnswer": "(a) Lingual & gastric lipases (3 M):\nProperties & substrate: Active at low pH (pH 2.0–7.5); preferentially hydrolyze short- and medium-chain TGs (e.g., milk fat) (1 M).\nAbsorption route: Released short-/medium-chain FAs are directly absorbed by intestinal epithelium into portal venous blood (no chylomicrons/lymphatics required) (1 M).\nTwo clinical situations (0.5 M each, max 1 M): (1) Neonates (milk is main energy source); (2) Pancreatic insufficiency (e.g., cystic fibrosis or pancreatic disorders with near/complete absence of pancreatic lipase).\n(b) Small-intestinal lipid digestion (3 M):\nHormonal stimulation: Acid/fat chyme triggers secretin (pancreatic HCO₃⁻) and CCK (bile acids & pancreatic enzymes) (0.5 M).\nEmulsification & micelles: Bile salts emulsify large fat droplets into smaller droplets (↑ surface area) and form mixed micelles; bile salts stay in gut lumen and return via enterohepatic circulation (ileum) (1 M).\nEnzymatic hydrolysis (1.5 M — 0.5 M each):\nPancreatic lipase + colipase: TG → FFAs + 2-monoacylglycerol (0.5 M)\nPhospholipase A2: Phospholipids → FFAs + lysophospholipid (0.5 M)\nCholesterol ester hydrolase / esterase: Cholesterol esters → free cholesterol (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l5_6_seq_4_r1",
+        "label": "Properties & substrate: Active at low pH (pH 2.0–7.5); preferentially hydrolyze short- and medium-chain TGs (e.g., milk fat)",
+        "marks": 1,
+        "keywords": [
+          "properties",
+          "substrate",
+          "active",
+          "preferentially",
+          "hydrolyze",
+          "short-"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r2",
+        "label": "Absorption route: Released short-/medium-chain FAs are directly absorbed by intestinal epithelium into portal venous blood (no chylomicrons/",
+        "marks": 1,
+        "keywords": [
+          "absorption",
+          "route",
+          "released",
+          "short-",
+          "medium-chain",
+          "directly"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r3",
+        "label": "Two clinical situations : (1) Neonates (milk is main energy source); (2) Pancreatic insufficiency (e.g., cystic fibrosis or pancreatic disor",
+        "marks": 0.5,
+        "keywords": [
+          "clinical",
+          "situations",
+          "neonates",
+          "pancreatic",
+          "insufficiency"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r4",
+        "label": "Hormonal stimulation: Acid/fat chyme triggers secretin (pancreatic HCO₃⁻) and CCK (bile acids & pancreatic enzymes)",
+        "marks": 0.5,
+        "keywords": [
+          "hormonal",
+          "stimulation",
+          "acid",
+          "chyme",
+          "triggers",
+          "secretin"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r5",
+        "label": "Emulsification & micelles: Bile salts emulsify large fat droplets into smaller droplets (↑ surface area) and form mixed micelles; bile salts",
+        "marks": 1,
+        "keywords": [
+          "emulsification",
+          "micelles",
+          "bile",
+          "salts",
+          "emulsify",
+          "large"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r6",
+        "label": "Enzymatic hydrolysis :",
+        "marks": 1.5,
+        "keywords": [
+          "enzymatic",
+          "hydrolysis"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r7",
+        "label": "Pancreatic lipase + colipase: TG → FFAs + 2-monoacylglycerol",
+        "marks": 0.5,
+        "keywords": [
+          "pancreatic",
+          "lipase",
+          "colipase",
+          "ffas",
+          "2-monoacylglycerol"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r8",
+        "label": "Phospholipase A2: Phospholipids → FFAs + lysophospholipid",
+        "marks": 0.5,
+        "keywords": [
+          "phospholipase",
+          "phospholipids",
+          "ffas",
+          "lysophospholipid"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_4_r9",
+        "label": "Cholesterol ester hydrolase / esterase: Cholesterol esters → free cholesterol",
+        "marks": 0.5,
+        "keywords": [
+          "cholesterol",
+          "ester",
+          "hydrolase",
+          "esterase",
+          "esters",
+          "free"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l5_6_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-digestion-absorption-of-carbohydrates-pr",
+    "lectureTitle": "LEC 5 & 6: Digestion & Absorption of Carbohydrates, Proteins & Lipids",
+    "title": "Chylomicron Assembly, Peripheral Delivery & Hepatic Clearance",
+    "sourceTag": "UiTM GIT · BMM LEC 5 & 6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Trace the complete journey of absorbed long-chain fatty acids and 2-monoacylglycerol from inside the small intestinal enterocyte to their utilization in muscle/adipose tissue and final hepatic remnant clearance, explicitly stating the roles of apoB-48, lymphatics, apoC-II, lipoprotein lipase (LPL), and apoE. (6 M)",
+    "totalMarks": 6,
+    "modelAnswer": "1. Enterocyte re-esterification (1 M): Absorbed long-chain FAs and 2-monoacylglycerol are re-synthesized into triacylglycerols (TG) in the enterocyte endoplasmic reticulum.\n2. Chylomicron packaging (1 M): TGs are packaged with cholesterol, fat-soluble vitamins, phospholipids (water-soluble outer shell), and apoB-48 into nascent chylomicrons.\n3. Secretion & lymphatic transport (1 M): Nascent chylomicrons exit enterocytes by exocytosis into lymphatic vessels (chyle) and enter the systemic bloodstream.\n4. Capillary hydrolysis (1 M): On capillary walls of muscle and adipose tissue, lipoprotein lipase (LPL) — activated by apoC-II — hydrolyzes chylomicron TGs into fatty acids and glycerol.\n5. Peripheral tissue fate (1 M): Released fatty acids enter muscle cells (oxidized as fuel to CO₂ + H₂O / ATP) or adipocytes (re-esterified and stored as TG).\n6. Hepatic remnant clearance (1 M): Resulting chylomicron remnants are taken up by the liver via receptor-mediated endocytosis recognizing apoE on the remnant, and digested by hepatocyte lysosomal enzymes into FAs, cholesterol, amino acids, and glycerol.",
+    "rubric": [
+      {
+        "id": "git_bmm_l5_6_seq_5_r1",
+        "label": "1. Enterocyte re-esterification : Absorbed long-chain FAs and 2-monoacylglycerol are re-synthesized into triacylglycerols (TG) in the entero",
+        "marks": 1,
+        "keywords": [
+          "enterocyte",
+          "re-esterification",
+          "absorbed",
+          "long-chain",
+          "2-monoacylglycerol",
+          "re-synthesized"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_5_r2",
+        "label": "2. Chylomicron packaging : TGs are packaged with cholesterol, fat-soluble vitamins, phospholipids (water-soluble outer shell), and apoB-48 i",
+        "marks": 1,
+        "keywords": [
+          "chylomicron",
+          "packaging",
+          "packaged",
+          "cholesterol",
+          "fat-soluble",
+          "vitamins"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_5_r3",
+        "label": "3. Secretion & lymphatic transport : Nascent chylomicrons exit enterocytes by exocytosis into lymphatic vessels (chyle) and enter the system",
+        "marks": 1,
+        "keywords": [
+          "secretion",
+          "lymphatic",
+          "transport",
+          "nascent",
+          "chylomicrons",
+          "exit"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_5_r4",
+        "label": "4. Capillary hydrolysis : On capillary walls of muscle and adipose tissue, lipoprotein lipase (LPL) — activated by apoC-II — hydrolyzes chyl",
+        "marks": 1,
+        "keywords": [
+          "capillary",
+          "hydrolysis",
+          "walls",
+          "muscle",
+          "adipose",
+          "tissue"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_5_r5",
+        "label": "5. Peripheral tissue fate : Released fatty acids enter muscle cells (oxidized as fuel to CO₂ + H₂O / ATP) or adipocytes (re-esterified and s",
+        "marks": 1,
+        "keywords": [
+          "peripheral",
+          "tissue",
+          "fate",
+          "released",
+          "fatty",
+          "acids"
+        ]
+      },
+      {
+        "id": "git_bmm_l5_6_seq_5_r6",
+        "label": "6. Hepatic remnant clearance : Resulting chylomicron remnants are taken up by the liver via receptor-mediated endocytosis recognizing apoE o",
+        "marks": 1,
+        "keywords": [
+          "hepatic",
+          "remnant",
+          "clearance",
+          "resulting",
+          "chylomicron",
+          "remnants"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Haem Catabolism, Transport & Hepatic Conjugation of Bilirubin",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the metabolism of bilirubin:",
+    "statements": [
+      {
+        "id": "git_bmm_l9_12_mtf_1_a",
+        "label": "A",
+        "text": "Haem oxygenase converts haem into green biliverdin in reticuloendothelial cells, releasing carbon monoxide (CO) and Fe²⁺.",
+        "isTrue": true,
+        "rationale": "Haem oxygenase (requiring NADPH + H⁺ + O₂) cleaves haem into green biliverdin, releasing CO and reusable Fe²⁺; biliverdin reductase then reduces biliverdin to yellow bilirubin."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_1_b",
+        "label": "B",
+        "text": "Unconjugated bilirubin is water-insoluble because its propionyl −COO⁻ groups form intramolecular hydrogen bonds, requiring albumin for plasma transport.",
+        "isTrue": true,
+        "rationale": "Intramolecular hydrogen bonding makes unconjugated (indirect) bilirubin non-polar and water-insoluble, so it circulates tightly bound to plasma albumin."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_1_c",
+        "label": "C",
+        "text": "Inside hepatocytes, bilirubin binds to cytoplasmic ligandin and is conjugated with UDP-glucuronate in the rough endoplasmic reticulum.",
+        "isTrue": false,
+        "trapWord": "rough",
+        "rationale": "Conjugation of bilirubin with UDP-glucuronate by UDP-glucuronyl transferase (UGT I & II) takes place in the SMOOTH endoplasmic reticulum, not rough ER."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_1_d",
+        "label": "D",
+        "text": "Bilirubin diglucuronide (BDG) cannot form intramolecular hydrogen bonds and is therefore water-soluble for biliary excretion.",
+        "isTrue": true,
+        "rationale": "Esterification with two glucuronate groups disrupts intramolecular H-bonding, rendering BDG water-soluble for excretion into bile."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_1_e",
+        "label": "E",
+        "text": "In the Van den Bergh reaction, conjugated (direct) bilirubin reacts rapidly in water with diazotized sulfanilic acid within 1 minute.",
+        "isTrue": true,
+        "rationale": "In the Van den Bergh reaction (forming red azodipyrroles), water-soluble direct bilirubin reacts rapidly (1 min) in water, while methanol solubilizes both forms to measure total bilirubin."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Neonatal Jaundice, Phototherapy & Inherited Hyperbilirubinaemias",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding neonatal and inherited disorders of bilirubin metabolism:",
+    "statements": [
+      {
+        "id": "git_bmm_l9_12_mtf_2_a",
+        "label": "A",
+        "text": "Jaundice appearing within the first 24 hours after birth is physiological and requires no further investigation.",
+        "isTrue": false,
+        "trapWord": "first 24 hours\", \"physiological",
+        "rationale": "Neonatal jaundice within the first 24 hours is ALWAYS pathological (e.g., blood group incompatibility haemolysis or congenital infection), and jaundice after 10 days is also pathological (e.g., G6PD deficiency); physiological jaundice appears on Day 2–3."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_2_b",
+        "label": "B",
+        "text": "Conjugated bilirubin is lipophilic and readily crosses the neonatal blood-brain barrier to cause kernicterus.",
+        "isTrue": false,
+        "trapWord": "Conjugated",
+        "rationale": "UNCONJUGATED bilirubin is lipophilic and crosses the blood-brain barrier to cause kernicterus; conjugated bilirubin is water-soluble and does NOT cross the blood-brain barrier."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_2_c",
+        "label": "C",
+        "text": "Blue-light phototherapy (420–460 nm) converts Z,Z-unconjugated bilirubin in skin into water-soluble non-toxic lumirubin (E,E-isomer) for urinary excretion.",
+        "isTrue": true,
+        "rationale": "Phototherapy (420–460 nm blue light) isomerizes Z,Z-bilirubin to the water-soluble E,E-isomer (lumirubin), which cannot form intramolecular H-bonds and is excreted in urine."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_2_d",
+        "label": "D",
+        "text": "Crigler-Najjar syndrome Type 2 is caused by partial UGT I deficiency, usually maintains bilirubin <20 mg/dL, and responds to phenobarbital.",
+        "isTrue": true,
+        "rationale": "Crigler-Najjar Type 2 (low UGT I, bilirubin <20 mg/dL) responds to phenobarbital (which induces UGT activity), whereas Type 1 (absence of both UGT I & II, bilirubin >20 mg/dL) requires 12-hour daily phototherapy and plasma exchange transfusion."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_2_e",
+        "label": "E",
+        "text": "Dubin-Johnson syndrome is an autosomal recessive disorder of impaired canalicular excretion causing predominantly conjugated hyperbilirubinaemia.",
+        "isTrue": true,
+        "rationale": "Dubin-Johnson syndrome causes lifelong mild conjugated hyperbilirubinaemia (aggravated by alcohol, pregnancy, OCPs, infection) due to decreased canalicular excretion."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Aminotransferases (AST/ALT), ALP & GGT",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding liver enzymes in Liver Function Tests (LFTs):",
+    "statements": [
+      {
+        "id": "git_bmm_l9_12_mtf_3_a",
+        "label": "A",
+        "text": "Alanine aminotransferase (ALT) is more specific for hepatocellular damage than aspartate aminotransferase (AST).",
+        "isTrue": true,
+        "rationale": "AST is widely distributed (liver, cardiac/skeletal muscle, kidney, brain, pancreas, lungs, WBCs, RBCs), whereas ALT has low concentrations outside the liver and is therefore more specific for hepatocellular damage."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_3_b",
+        "label": "B",
+        "text": "A declining serum AST and ALT level in a patient with acute liver injury always guarantees clinical recovery.",
+        "isTrue": false,
+        "trapWord": "always guarantees clinical recovery",
+        "rationale": "Declining AST and ALT may indicate either recovery OR poor prognosis in fulminant hepatic failure (due to exhaustion/massive necrosis of remaining hepatocytes)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_3_c",
+        "label": "C",
+        "text": "Physiological elevation of serum alkaline phosphatase (ALP) occurs in childhood/adolescence, pregnancy, and after a fatty meal.",
+        "isTrue": true,
+        "rationale": "ALP is found in liver, bone, kidney, GIT, and placenta, rising physiologically during growth (childhood/adolescence), pregnancy, and post-fatty meal."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_3_d",
+        "label": "D",
+        "text": "Elevated serum ALP with completely normal other liver parameters suggests bone disease rather than liver disease.",
+        "isTrue": true,
+        "rationale": "Bone disorders (Paget's disease, renal osteodystrophy, vitamin D osteomalacia, hypophosphataemic rickets) elevate ALP while other LFTs (including GGT) remain normal."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_3_e",
+        "label": "E",
+        "text": "An isolated elevation of serum gamma-glutamyl transferase (GGT) is classically associated with chronic alcohol abuse, anticonvulsants, or warfarin.",
+        "isTrue": true,
+        "rationale": "Chronic alcohol intake, anticonvulsants, and warfarin induce hepatic GGT, producing an isolated GGT elevation."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Synthetic Function, Immunoglobulins & Ammonia",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding hepatic synthetic markers and metabolic changes in liver disease:",
+    "statements": [
+      {
+        "id": "git_bmm_l9_12_mtf_4_a",
+        "label": "A",
+        "text": "Serum albumin has a half-life of 21 days, making a low serum albumin an indicator of chronic rather than acute liver disease.",
+        "isTrue": true,
+        "rationale": "Because albumin is synthesized only by the liver and has a long half-life of 21 days, hypoalbuminaemia reflects chronic liver disease (e.g., cirrhosis, AIH)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_4_b",
+        "label": "B",
+        "text": "Prothrombin time (PT) measures the activity of fibrinogen, prothrombin (factor II), and factors V, VII, and X, and prolongs quickly after acute liver damage.",
+        "isTrue": true,
+        "rationale": "PT reflects coagulation factors synthesized by the liver (fibrinogen, II, V, VII, X) and prolongs rapidly in acute liver damage (as well as vitamin K deficiency, biliary obstruction, and warfarin use)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_4_c",
+        "label": "C",
+        "text": "Serum albumin concentration is affected solely by hepatic function and is unaffected by nephrotic syndrome or malnutrition.",
+        "isTrue": false,
+        "trapWord": "solely by hepatic function\", \"unaffected",
+        "rationale": "Serum albumin is also reduced by malnutrition/malabsorption, protein-losing states (nephrotic syndrome), and hormonal imbalances (hyperthyroidism, Cushing's syndrome)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_4_d",
+        "label": "D",
+        "text": "Elevated serum immunoglobulin G (IgG) is a common finding in autoimmune hepatitis (AIH) and advanced liver cirrhosis.",
+        "isTrue": true,
+        "rationale": "Hypergammaglobulinaemia occurs frequently in chronic liver disease, with elevated IgG especially characteristic of autoimmune hepatitis and advanced cirrhosis."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_4_e",
+        "label": "E",
+        "text": "Hyperammonaemia occurs exclusively in chronic end-stage cirrhosis and never in acute viral hepatitis or hepatotoxicity.",
+        "isTrue": false,
+        "trapWord": "exclusively in chronic\", \"never in acute",
+        "rationale": "Hyperammonaemia can result from acute liver processes (viral hepatitis, ischaemia, hepatotoxins) as well as chronic liver diseases."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Differential Diagnosis of Jaundice (Prehepatic, Intrahepatic & Posthepatic)",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the laboratory differentiation of jaundice:",
+    "statements": [
+      {
+        "id": "git_bmm_l9_12_mtf_5_a",
+        "label": "A",
+        "text": "Clinical jaundice becomes detectable when serum bilirubin exceeds 50 µmol/L (approximately 3 mg/dL).",
+        "isTrue": true,
+        "rationale": "Normal total bilirubin is <17 µmol/L (<1 mg/dL); hyperbilirubinaemia is >1 mg/dL, and clinical jaundice appears when bilirubin exceeds ~3 mg/dL (>50 µmol/L)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_5_b",
+        "label": "B",
+        "text": "In prehepatic (haemolytic) jaundice, urine bilirubin is absent because unconjugated bilirubin is tightly bound to albumin and not filtered by glomeruli.",
+        "isTrue": true,
+        "rationale": "Unconjugated bilirubin is albumin-bound and cannot cross the glomerular filtration barrier, so bilirubinuria is absent in prehepatic jaundice (while urine urobilinogen is normal or increased)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_5_c",
+        "label": "C",
+        "text": "In posthepatic (obstructive) jaundice, urinary urobilinogen is markedly increased due to increased enterohepatic circulation.",
+        "isTrue": false,
+        "trapWord": "markedly increased",
+        "rationale": "In posthepatic (obstructive) jaundice, bilirubin cannot reach the intestine to be converted by gut bacteria, so urinary urobilinogen is DECREASED or ABSENT (while urine bilirubin is present)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_5_d",
+        "label": "D",
+        "text": "Pale stools in obstructive jaundice occur because blocked bile flow prevents bilirubin from reaching the gut to form stercobilinogen/stercobilin.",
+        "isTrue": true,
+        "rationale": "Absent biliary excretion eliminates intestinal urobilinogen and stercobilin, producing pale, bulky, smelly stools (also due to fat malabsorption)."
+      },
+      {
+        "id": "git_bmm_l9_12_mtf_5_e",
+        "label": "E",
+        "text": "A moderate rise in AST/ALT accompanied by marked elevation of ALP and GGT favours obstructive (cholestatic) liver disease.",
+        "isTrue": true,
+        "rationale": "Obstructive/cholestatic disease characteristically shows ALP and GGT elevated disproportionately more than AST and ALT."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely enzyme catalyzing this first step is — Haem oxygenase",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old man with sickle cell disease presents during an acute haemolytic crisis with scleral icterus and mild pallor. Reticuloendothelial macrophages in his spleen are rapidly catabolizing haem from destroyed red blood cells into yellow bilirubin. During the first enzymatic step of haem catabolism, haem is cleaved into a green intermediate while liberating carbon monoxide and reusable iron.",
+    "question": "The MOST likely enzyme catalyzing this first step is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Biliverdin reductase",
+        "rationale": "Biliverdin reductase catalyzes the second step, reducing green biliverdin to yellow bilirubin using NADPH."
+      },
+      {
+        "letter": "B",
+        "text": "UDP-glucuronyl transferase I",
+        "rationale": "UDP-glucuronyl transferase I conjugates bilirubin with UDP-glucuronate in the hepatocyte smooth ER."
+      },
+      {
+        "letter": "C",
+        "text": "Gamma-glutamyl transferase",
+        "rationale": "GGT is a biliary/hepatic membrane enzyme, not involved in haem catabolism."
+      },
+      {
+        "letter": "D",
+        "text": "Haem oxygenase",
+        "rationale": "Haem oxygenase (using NADPH + H⁺ + O₂) catalyzes the first step in reticuloendothelial cells (spleen, liver, bone marrow), converting haem into green biliverdin while releasing CO and Fe²⁺."
+      }
+    ],
+    "clinicalPearl": "Haem catabolism in the spleen: Haem → (Haem oxygenase, +O₂/NADPH, releases CO & Fe²⁺) → Biliverdin (green) → (Biliverdin reductase, +NADPH) → Bilirubin (yellow)."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST accurate biochemical mechanism by which phototh — Photoisomerizing Z,Z-bilirubin in skin int",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A premature newborn develops yellow discolouration of the skin and sclera on Day 3 of life, with a serum unconjugated bilirubin level of 11.5 mg/dL and normal direct bilirubin. The paediatrician initiates blue-light phototherapy (420–460 nm) to prevent bilirubin encephalopathy (kernicterus).",
+    "question": "The MOST accurate biochemical mechanism by which phototherapy lowers serum unconjugated bilirubin is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Photoisomerizing Z,Z-bilirubin in skin into water-soluble non-toxic lumirubin (E,E-isomer) for urinary excretion",
+        "rationale": "Blue light (420–460 nm) photoisomerizes lipophilic Z,Z-unconjugated bilirubin in the skin into the E,E-isomer (lumirubin), which cannot form intramolecular hydrogen bonds, becomes water-soluble and non-toxic, and is excreted in urine."
+      },
+      {
+        "letter": "B",
+        "text": "Converting unconjugated bilirubin directly into brown stercobilin inside dermal capillaries",
+        "rationale": "Stercobilin is formed by gut bacteria from conjugated bilirubin, not by skin phototherapy."
+      },
+      {
+        "letter": "C",
+        "text": "Increasing plasma albumin synthesis to permanently trap bilirubin in circulation",
+        "rationale": "Phototherapy does not act by increasing hepatic albumin synthesis."
+      },
+      {
+        "letter": "D",
+        "text": "Inducing hepatic UDP-glucuronyl transferase II directly via skin UV receptors",
+        "rationale": "Phototherapy acts directly on cutaneous bilirubin isomers rather than inducing hepatic UGT (phenobarbital induces UGT)."
+      }
+    ],
+    "clinicalPearl": "Blue light (420–460 nm) breaks bilirubin's intramolecular H-bonds, converting lipophilic Z,Z-bilirubin into water-soluble lumirubin (E,E-isomer) for urinary excretion to prevent kernicterus."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely diagnosis is — Crigler-Najjar syndrome Type 1",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-month-old infant born to consanguineous parents has suffered severe persistent unconjugated hyperbilirubinaemia (>24 mg/dL) since birth, requiring daily 12-hour blue-light phototherapy and plasma exchange transfusions to prevent kernicterus (hypotonia, deafness, lethargy). Phenobarbital therapy produces no reduction in serum bilirubin. Genetic testing confirms complete absence of both UDP-glucuronyl transferase (UGT) I and II.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dubin-Johnson syndrome",
+        "rationale": "Dubin-Johnson syndrome causes mild conjugated hyperbilirubinaemia, not severe unconjugated hyperbilirubinaemia."
+      },
+      {
+        "letter": "B",
+        "text": "Crigler-Najjar syndrome Type 1",
+        "rationale": "Crigler-Najjar syndrome Type 1 (autosomal recessive, complete absence of both UGT I & II) causes severe unconjugated bilirubin >20 mg/dL, high kernicterus risk, no response to phenobarbital, and requires daily 12-hour phototherapy and plasma exchange transfusion."
+      },
+      {
+        "letter": "C",
+        "text": "Gilbert's syndrome",
+        "rationale": "Gilbert's syndrome causes mild benign unconjugated hyperbilirubinaemia from decreased uptake/conjugation, not >24 mg/dL with kernicterus."
+      },
+      {
+        "letter": "D",
+        "text": "Crigler-Najjar syndrome Type 2",
+        "rationale": "Crigler-Najjar Type 2 has partial/low UGT I activity, bilirubin usually <20 mg/dL, and responds to phenobarbital."
+      }
+    ],
+    "clinicalPearl": "Crigler-Najjar Type 1 = absent UGT I & II, bilirubin >20 mg/dL, phenobarbital-unresponsive (needs phototherapy/exchange); Type 2 = low UGT I, <20 mg/dL, responds to phenobarbital."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely diagnosis is — Dubin-Johnson syndrome",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 20-year-old female university student presents with mild lifelong low-grade jaundice that became noticeably worse after she started combined oral contraceptive pills. Laboratory tests show predominantly conjugated hyperbilirubinaemia with normal AST, ALT, ALP, and GGT, and no biliary obstruction on abdominal ultrasound. Her family history reveals an autosomal recessive inheritance pattern.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gilbert's syndrome",
+        "rationale": "Gilbert's syndrome causes unconjugated (indirect) hyperbilirubinaemia, not conjugated hyperbilirubinaemia."
+      },
+      {
+        "letter": "B",
+        "text": "Crigler-Najjar syndrome Type 2",
+        "rationale": "Crigler-Najjar Type 2 causes unconjugated hyperbilirubinaemia."
+      },
+      {
+        "letter": "C",
+        "text": "Dubin-Johnson syndrome",
+        "rationale": "Dubin-Johnson syndrome is a rare autosomal recessive disorder of decreased canalicular excretion of conjugated bilirubin, presenting with mild lifelong jaundice (often appearing at puberty/adulthood) aggravated by oral contraceptives, pregnancy, alcohol, or infection, requiring no specific treatment."
+      },
+      {
+        "letter": "D",
+        "text": "Neonatal physiological jaundice",
+        "rationale": "Neonatal physiological jaundice occurs on Days 2–14 of life with unconjugated bilirubin."
+      }
+    ],
+    "clinicalPearl": "Autosomal recessive mild conjugated hyperbilirubinaemia worsened by OCPs, pregnancy, alcohol, or infection = Dubin-Johnson syndrome (impaired canalicular excretion)."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely explanation for the falling AST and ALT  — Poor prognosis due to fulminant hepatic fa",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 19-year-old woman is admitted 36 hours after an intentional paracetamol (acetaminophen) overdose. Serum AST is 1,850 U/L (normal 10–40 U/L) and ALT is 2,100 U/L (normal 10–50 U/L), representing more than 40 times the upper limit of normal, while ALP is minimally elevated. Three days later, her AST and ALT levels fall rapidly, yet she becomes deeply jaundiced, confused, and coagulopathic with a sharply prolonged PT.",
+    "question": "The MOST likely explanation for the falling AST and ALT in this clinical setting is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Development of benign extrahepatic gallstone obstruction",
+        "rationale": "Gallstone obstruction causes marked ALP/GGT elevation rather than >40× AST/ALT with acute coagulopathy."
+      },
+      {
+        "letter": "B",
+        "text": "Laboratory interference from oral contraceptive use",
+        "rationale": "OCPs do not cause this fulminant hepatic necrosis picture."
+      },
+      {
+        "letter": "C",
+        "text": "Complete spontaneous hepatic regeneration and recovery",
+        "rationale": "Worsening coagulopathy (prolonged PT) and confusion contradict recovery."
+      },
+      {
+        "letter": "D",
+        "text": "Poor prognosis due to fulminant hepatic failure with massive hepatocyte necrosis",
+        "rationale": "While declining AST/ALT can reflect recovery, in the setting of worsening encephalopathy, jaundice, and prolonged PT it signals a poor prognosis in fulminant hepatic failure because few viable hepatocytes remain to release enzymes."
+      }
+    ],
+    "clinicalPearl": "Marked AST/ALT (>5× normal) occurs in severe viral hepatitis, paracetamol/toxin necrosis, and AIH; falling AST/ALT with worsening PT/encephalopathy indicates fulminant hepatic failure, NOT recovery!"
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely underlying organ system responsible for  — Bone disease (such as Paget's disease or o",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 70-year-old man undergoes routine health screening and is found to have a markedly elevated serum alkaline phosphatase (ALP) of 420 U/L (normal 40–125 U/L). His serum total bilirubin, direct bilirubin, AST, ALT, GGT, and albumin are all completely within normal reference ranges. He reports dull bone pain in his pelvis and skull.",
+    "question": "The MOST likely underlying organ system responsible for his isolated ALP elevation is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bone disease (such as Paget's disease or osteomalacia)",
+        "rationale": "Because ALP originates from liver, bone, kidney, GIT, and placenta, elevated ALP with normal other liver parameters (especially normal GGT and bilirubin) indicates bone disease (e.g., Paget's disease, renal osteodystrophy, vitamin D-deficient osteomalacia, hypophosphataemic rickets)."
+      },
+      {
+        "letter": "B",
+        "text": "Autoimmune hepatitis",
+        "rationale": "Autoimmune hepatitis elevates AST/ALT and IgG."
+      },
+      {
+        "letter": "C",
+        "text": "Extrahepatic biliary obstruction from gallstones",
+        "rationale": "Extrahepatic biliary obstruction elevates BOTH ALP and GGT alongside conjugated bilirubin."
+      },
+      {
+        "letter": "D",
+        "text": "Acute viral hepatitis",
+        "rationale": "Acute viral hepatitis produces marked AST/ALT elevation."
+      }
+    ],
+    "clinicalPearl": "Always check GGT alongside ALP—elevated ALP with normal GGT and normal other LFTs points to bone disease (Paget's, osteomalacia, renal osteodystrophy), not liver disease."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Select the SINGLE best answer. — Anticonvulsants and warfarin",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 51-year-old man who drinks heavily every evening undergoes routine blood tests. His serum gamma-glutamyl transferase (GGT) is markedly elevated at 210 U/L (normal 10–55 U/L), while his serum bilirubin, ALP, albumin, and prothrombin time are normal and AST/ALT are within the upper normal range. Aside from chronic alcohol abuse, which OTHER medication class is classically noted to cause an isolated elevation in serum GGT?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Proton pump inhibitors and amoxicillin",
+        "rationale": "PPIs and amoxicillin are not classic causes of isolated GGT elevation."
+      },
+      {
+        "letter": "B",
+        "text": "Anticonvulsants and warfarin",
+        "rationale": "Per the lecture, an isolated increase in GGT is classically seen in chronic alcohol abuse, anticonvulsants, and warfarin (due to hepatic enzyme induction)."
+      },
+      {
+        "letter": "C",
+        "text": "Oral iron and folic acid supplements",
+        "rationale": "Iron and folic acid do not induce isolated GGT elevation."
+      },
+      {
+        "letter": "D",
+        "text": "Paracetamol in therapeutic doses",
+        "rationale": "Paracetamol overdose causes marked hepatocellular AST/ALT elevation (>5× normal), not isolated GGT elevation."
+      }
+    ],
+    "clinicalPearl": "An isolated GGT elevation with normal ALP/bilirubin classically points to enzyme induction by chronic alcohol abuse, anticonvulsants, or warfarin."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely reason her serum albumin has not yet dec — Albumin has a long plasma half-life of 21",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 46-year-old woman presents with a 2-week history of acute viral hepatitis. On admission, her liver synthetic function is assessed using both serum albumin and prothrombin time (PT). Her PT is already significantly prolonged, whereas her serum albumin remains within the normal range (42 g/L; normal 36–52 g/L).",
+    "question": "The MOST likely reason her serum albumin has not yet decreased in acute liver failure is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Prothrombin time only becomes prolonged after 6 months of cirrhosis",
+        "rationale": "PT prolongs rapidly in acute liver damage, not only after 6 months."
+      },
+      {
+        "letter": "B",
+        "text": "Acute viral hepatitis stimulates excess albumin synthesis",
+        "rationale": "Acute viral hepatitis impairs rather than stimulates hepatic synthetic capacity."
+      },
+      {
+        "letter": "C",
+        "text": "Albumin has a long plasma half-life of 21 days",
+        "rationale": "Albumin is synthesized solely by the liver and has a half-life of 21 days, so low serum albumin reflects chronic liver disease; in contrast, prothrombin time (PT) measures short-lived clotting factors (fibrinogen, II, V, VII, X) and prolongs quickly after acute liver damage."
+      },
+      {
+        "letter": "D",
+        "text": "Albumin is synthesized primarily by bone marrow plasma cells",
+        "rationale": "Albumin is synthesized exclusively by the liver (immunoglobulins are produced by plasma cells)."
+      }
+    ],
+    "clinicalPearl": "PT prolongs rapidly in acute liver injury (short-lived factors II, V, VII, X), whereas low albumin (half-life 21 days) indicates chronic liver disease. ## SECTION B: SINGLE BEST ANSWER QUESTIONS (SBAQ / BAQ) — PART 2 (Questions 9–15)"
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely class of jaundice and underlying cause a — Posthepatic (obstructive) jaundice, such a",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 64-year-old man presents with progressive painless jaundice, severe generalized skin itching (pruritus), dark tea-coloured urine, and pale, bulky, foul-smelling stools over 4 weeks. LFTs reveal markedly elevated total and direct (conjugated) bilirubin, markedly elevated ALP (580 U/L) and GGT (390 U/L), and mildly elevated AST/ALT. Urinalysis shows strongly positive urine bilirubin and absent urine urobilinogen.",
+    "question": "The MOST likely class of jaundice and underlying cause are:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Isolated Gilbert's syndrome",
+        "rationale": "Gilbert's syndrome causes mild indirect hyperbilirubinaemia with normal ALP/GGT and no dark urine/pale stools."
+      },
+      {
+        "letter": "B",
+        "text": "Prehepatic (haemolytic) jaundice, such as sickle cell crisis",
+        "rationale": "Prehepatic haemolysis elevates indirect bilirubin with absent urine bilirubin and normal/increased urine urobilinogen."
+      },
+      {
+        "letter": "C",
+        "text": "Unconjugated physiological jaundice from low ligandin",
+        "rationale": "Low ligandin causes neonatal unconjugated physiological jaundice."
+      },
+      {
+        "letter": "D",
+        "text": "Posthepatic (obstructive) jaundice, such as carcinoma of the head of the pancreas or gallstones",
+        "rationale": "Markedly elevated direct bilirubin, disproportionate ALP/GGT elevation (>AST/ALT), dark urine (bilirubinuria), pale bulky smelly stools (absent stercobilin + fat malabsorption), pruritus (bile salt buildup), and absent urine urobilinogen are classic for posthepatic (obstructive) jaundice (most commonly gallstones, or pancreatic head/ampullary/cholangiocarcinoma)."
+      }
+    ],
+    "clinicalPearl": "Obstructive (posthepatic) jaundice = ↑↑ direct bilirubin + ↑↑ ALP/GGT + dark urine (bilirubinuria) + pale bulky stools + absent urine urobilinogen + pruritus (bile salts)."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST expected combination of urine bilirubin and uri — Urine bilirubin absent; urine urobilinogen",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 26-year-old man with glucose-6-phosphate dehydrogenase (G6PD) deficiency develops sudden haemolysis after taking an antimalarial drug, presenting with mild scleral icterus and anaemia. Serum indirect (unconjugated) bilirubin is elevated, while AST, ALT, ALP, and GGT remain completely normal.",
+    "question": "The MOST expected combination of urine bilirubin and urine urobilinogen findings in this patient is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Urine bilirubin absent; urine urobilinogen increased or normal",
+        "rationale": "In prehepatic (haemolytic) jaundice, excess unconjugated bilirubin is tightly bound to albumin and cannot be filtered by glomeruli (urine bilirubin ABSENT), while the healthy liver (capacity >3,000 mg/day vs. normal 300 mg/day) conjugates and excretes extra bilirubin into the gut, producing increased or normal urine urobilinogen."
+      },
+      {
+        "letter": "B",
+        "text": "Urine bilirubin present; urine urobilinogen absent",
+        "rationale": "Present urine bilirubin with absent urine urobilinogen defines posthepatic (obstructive) jaundice."
+      },
+      {
+        "letter": "C",
+        "text": "Urine bilirubin present; urine urobilinogen increased",
+        "rationale": "Present urine bilirubin with increased urine urobilinogen defines intrahepatic (hepatocellular) jaundice."
+      },
+      {
+        "letter": "D",
+        "text": "Both urine bilirubin and urine urobilinogen completely absent",
+        "rationale": "Haemolysis increases rather than abolishes urobilinogen production."
+      }
+    ],
+    "clinicalPearl": "Urine test triad for jaundice: Prehepatic = Bilirubin (−) / Urobilinogen (↑ or N); Intrahepatic = Bilirubin (+) / Urobilinogen (↑); Posthepatic = Bilirubin (+) / Urobilinogen (↓ or −)."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST characteristic serum immunoglobulin class eleva — Immunoglobulin G (IgG)",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 32-year-old woman presents with 6 months of fatigue, mild jaundice, arthralgia, elevated AST and ALT (4× normal), low serum albumin, and marked hypergammaglobulinaemia. Viral hepatitis serology is negative, and liver biopsy confirms autoimmune hepatitis (AIH).",
+    "question": "The MOST characteristic serum immunoglobulin class elevated in autoimmune hepatitis (as well as advanced liver cirrhosis) is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Immunoglobulin D (IgD)",
+        "rationale": "IgD is not the characteristic elevated immunoglobulin in AIH."
+      },
+      {
+        "letter": "B",
+        "text": "Immunoglobulin G (IgG)",
+        "rationale": "Per the lecture, hypergammaglobulinaemia is frequent in chronic liver disease, and elevated serum IgG is specifically a common hallmark of autoimmune hepatitis (AIH) and advanced liver cirrhosis."
+      },
+      {
+        "letter": "C",
+        "text": "Secretory Immunoglobulin A (sIgA) exclusively",
+        "rationale": "Elevated serum IgG—not sIgA—is highlighted as the common finding in AIH."
+      },
+      {
+        "letter": "D",
+        "text": "Immunoglobulin E (IgE)",
+        "rationale": "IgE is associated with allergic/parasitic reactions, not the hallmark immunoglobulin of AIH."
+      }
+    ],
+    "clinicalPearl": "Remember the extra chronic liver disease markers: Low albumin (t½ 21 days), prolonged PT, hyperammonaemia, and elevated serum IgG (classic in autoimmune hepatitis and advanced cirrhosis)."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST likely group of pathological neonatal causes co — Biliary atresia, neonatal hepatitis, and a",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 3-week-old term infant is brought to the paediatric clinic for persistent jaundice that began at 2 weeks of age, accompanied by pale clay-coloured stools and dark urine staining the diaper. Serum LFTs show markedly elevated conjugated (direct) hyperbilirubinaemia.",
+    "question": "The MOST likely group of pathological neonatal causes consistent with conjugated hyperbilirubinaemia includes:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sickle cell crisis and haematoma resorption",
+        "rationale": "Haemolysis and haematoma cause unconjugated hyperbilirubinaemia."
+      },
+      {
+        "letter": "B",
+        "text": "Physiological jaundice of the newborn and breast milk jaundice",
+        "rationale": "Physiological jaundice (Days 2–3) and breast milk jaundice cause unconjugated hyperbilirubinaemia."
+      },
+      {
+        "letter": "C",
+        "text": "Biliary atresia, neonatal hepatitis, and alpha-1-antitrypsin deficiency",
+        "rationale": "Per the lecture, pathological neonatal jaundice with conjugated hyperbilirubinaemia is classically caused by biliary atresia, neonatal hepatitis, and alpha-1-antitrypsin deficiency."
+      },
+      {
+        "letter": "D",
+        "text": "Gilbert's syndrome and Crigler-Najjar syndrome Type 1",
+        "rationale": "Gilbert's and Crigler-Najjar syndromes cause unconjugated hyperbilirubinaemia."
+      }
+    ],
+    "clinicalPearl": "Persistent neonatal jaundice (>10 days) with dark urine, pale stools, and conjugated hyperbilirubinaemia demands urgent workup for biliary atresia, neonatal hepatitis, or α1-antitrypsin deficiency."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST accurate explanation for why BOTH conjugated an — Decreased conjugation capacity raises unco",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 34-year-old man presents with acute viral hepatitis (intrahepatic/hepatocellular jaundice). His LFTs reveal marked elevation of AST and ALT (>5× normal), mild-to-moderate elevation of ALP and GGT, positive urine bilirubin, and increased urine urobilinogen. Both his conjugated (direct) and unconjugated (indirect) serum bilirubin levels are elevated.",
+    "question": "The MOST accurate explanation for why BOTH conjugated and unconjugated bilirubin rise in hepatocellular jaundice is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Complete extrahepatic gallstone blockage prevents any bilirubin from entering hepatocytes",
+        "rationale": "Extrahepatic gallstone blockage causes predominantly conjugated hyperbilirubinaemia with absent urine urobilinogen."
+      },
+      {
+        "letter": "B",
+        "text": "Massive intravascular haemolysis overwhelms splenic haem oxygenase",
+        "rationale": "Intravascular haemolysis causes isolated unconjugated hyperbilirubinaemia."
+      },
+      {
+        "letter": "C",
+        "text": "Increased renal reabsorption of albumin-bound bilirubin",
+        "rationale": "Albumin-bound unconjugated bilirubin is not filtered by glomeruli."
+      },
+      {
+        "letter": "D",
+        "text": "Decreased conjugation capacity raises unconjugated bilirubin, while hepatocyte oedema causes intrahepatic cholestasis so conjugated bilirubin diffuses into blood",
+        "rationale": "In hepatocellular jaundice, damaged hepatocytes lose conjugation capacity (raising unconjugated bilirubin) AND hepatocyte oedema impairs canalicular secretion (intrahepatic cholestasis), causing conjugated bilirubin to diffuse into blood (and appear in urine)."
+      }
+    ],
+    "clinicalPearl": "Hepatocellular (intrahepatic) jaundice elevates BOTH indirect (impaired uptake/conjugation) and direct (oedema-induced intrahepatic cholestasis) bilirubin, with ↑↑ AST/ALT, urine bilirubin (+), and urine urobilinogen (↑)."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST accurate interpretation of the fraction that re — Direct (conjugated) bilirubin",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A laboratory technologist performs the Van den Bergh reaction on a jaundiced patient's serum by adding diazotized sulfanilic acid to form red-coloured azodipyrroles. In aqueous solution alone (without methanol), the reaction develops a strong red colour within 1 minute. When methanol is subsequently added, total bilirubin is measured.",
+    "question": "The MOST accurate interpretation of the fraction that reacts rapidly in water within 1 minute is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct (conjugated) bilirubin",
+        "rationale": "In the Van den Bergh method, direct (conjugated) bilirubin is water-soluble and reacts rapidly (within 1 minute) in aqueous solution; adding methanol solubilizes indirect bilirubin so both react to give total bilirubin (Indirect = Total − Direct)."
+      },
+      {
+        "letter": "B",
+        "text": "Colourless urinary urobilinogen",
+        "rationale": "Urobilinogen is not measured as the 1-minute direct bilirubin fraction."
+      },
+      {
+        "letter": "C",
+        "text": "Green biliverdin",
+        "rationale": "Biliverdin is an upstream intermediate in haem catabolism, not direct bilirubin."
+      },
+      {
+        "letter": "D",
+        "text": "Indirect (unconjugated) bilirubin",
+        "rationale": "Indirect (unconjugated) bilirubin is poorly water-soluble and requires methanol to react rapidly."
+      }
+    ],
+    "clinicalPearl": "Van den Bergh reaction: Water-soluble direct (conjugated) bilirubin reacts in 1 min in water; methanol solubilizes both for total bilirubin; Indirect = Total − Direct."
+  },
+  {
+    "id": "git_bmm_l9_12_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "The MOST accurate pair of pigments giving brown colour t — Stercobilin (faeces) and Urobilin (urine)",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "In the intestine, bilirubin diglucuronide (BDG) excreted in bile is deconjugated and reduced by gut bacterial enzymes into colourless urobilinogen. While the majority of urobilinogen is oxidized by gut bacteria into the pigment that gives normal faeces its brown colour, a fraction is reabsorbed into portal blood (enterohepatic circulation) and a portion reaches the kidneys to give normal urine its yellow colour.",
+    "question": "The MOST accurate pair of pigments giving brown colour to faeces and yellow colour to urine respectively is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ligandin (faeces) and Albumin (urine)",
+        "rationale": "Ligandin and albumin are bilirubin-binding proteins, not excretory pigments."
+      },
+      {
+        "letter": "B",
+        "text": "Stercobilin (faeces) and Urobilin (urine)",
+        "rationale": "Gut bacterial enzymes convert colourless urobilinogen into stercobilin (giving brown colour to faeces), while urobilinogen transported to the kidneys forms urobilin (giving yellow colour to normal urine)."
+      },
+      {
+        "letter": "C",
+        "text": "Biliverdin (faeces) and Lumirubin (urine)",
+        "rationale": "Biliverdin is green (in RES cells) and lumirubin is the phototherapy urinary photoisomer in neonatal jaundice."
+      },
+      {
+        "letter": "D",
+        "text": "Haem (faeces) and Direct bilirubin (urine)",
+        "rationale": "Normal urine does NOT contain bilirubin."
+      }
+    ],
+    "clinicalPearl": "Intestinal BDG → bacterial urobilinogen (colourless) → stercobilin (brown faeces) + enterohepatic reabsorption → renal urobilin (yellow urine)."
+  },
+  {
+    "id": "git_bmm_l9_12_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Bilirubin Metabolism — From Haem Catabolism to Intestinal Excretion",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Trace the two enzymatic steps converting haem to unconjugated bilirubin in reticuloendothelial cells (naming the enzymes, cofactors, intermediate colour, and by-products), and explain why unconjugated bilirubin requires albumin for plasma transport. (3 M)\n(b) Outline hepatic conjugation of bilirubin to bilirubin diglucuronide (BDG) and trace the fate of BDG in the intestine (including enterohepatic circulation, stercobilin, and urobilin). (3 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Haem catabolism & plasma transport (3 M):\nStep 1: Haem oxygenase (uses NADPH + H⁺ + O₂) converts haem → biliverdin (green), releasing CO and reusable Fe²⁺ (1 M)\nStep 2: Biliverdin reductase (uses NADPH + H⁺) reduces biliverdin → bilirubin (yellow) (0.5 M)\nSource/quantity bonus/detail: ~70% from haemoglobin (~210 mg bilirubin/day from ~6 g Hb in spleen/liver/bone marrow) (0.5 M)\nPlasma transport: Unconjugated bilirubin is non-polar/water-insoluble because its −COO⁻ groups form intramolecular hydrogen bonds, so it must bind plasma albumin for transport (1 M).\n(b) Hepatic conjugation & intestinal fate (3 M):\nHepatocyte uptake & conjugation (1.5 M): Enters hepatocyte and binds cytoplasmic ligandin (0.5 M) → in smooth ER, UDP-glucuronyl transferase (UGT) I & II transfer two glucuronate groups from UDP-glucuronate forming BMG then bilirubin diglucuronide (BDG) (0.5 M) → ester bonds prevent intramolecular H-bonding, making BDG water-soluble for biliary excretion (0.5 M).\nIntestinal metabolism (1.5 M): Gut bacterial enzymes deconjugate BDG → bilirubin → colourless urobilinogen (0.5 M) → majority oxidized to stercobilin (brown colour of faeces) (0.5 M); remainder reabsorbed into portal blood (enterohepatic circulation: re-taken by liver & re-secreted in bile) and small amount transported to kidneys → urobilin (yellow colour of urine) (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l9_12_seq_1_r1",
+        "label": "Step 1: Haem oxygenase (uses NADPH + H⁺ + O₂) converts haem → biliverdin (green), releasing CO and reusable Fe²⁺",
+        "marks": 1,
+        "keywords": [
+          "step",
+          "haem",
+          "oxygenase",
+          "converts",
+          "biliverdin",
+          "releasing"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_1_r2",
+        "label": "Step 2: Biliverdin reductase (uses NADPH + H⁺) reduces biliverdin → bilirubin (yellow)",
+        "marks": 0.5,
+        "keywords": [
+          "step",
+          "biliverdin",
+          "reductase",
+          "reduces",
+          "bilirubin"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_1_r3",
+        "label": "Source/quantity bonus/detail: ~70% from haemoglobin (~210 mg bilirubin/day from ~6 g Hb in spleen/liver/bone marrow)",
+        "marks": 0.5,
+        "keywords": [
+          "source",
+          "quantity",
+          "bonus",
+          "detail",
+          "haemoglobin"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_1_r4",
+        "label": "Plasma transport: Unconjugated bilirubin is non-polar/water-insoluble because its −COO⁻ groups form intramolecular hydrogen bonds, so it mus",
+        "marks": 1,
+        "keywords": [
+          "plasma",
+          "transport",
+          "unconjugated",
+          "bilirubin",
+          "non-polar",
+          "water-insoluble"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_1_r5",
+        "label": "Hepatocyte uptake & conjugation : Enters hepatocyte and binds cytoplasmic ligandin → in smooth ER, UDP-glucuronyl transferase (UGT) I & II t",
+        "marks": 1.5,
+        "keywords": [
+          "hepatocyte",
+          "uptake",
+          "conjugation",
+          "enters",
+          "binds",
+          "cytoplasmic"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_1_r6",
+        "label": "Intestinal metabolism : Gut bacterial enzymes deconjugate BDG → bilirubin → colourless urobilinogen → majority oxidized to stercobilin (brow",
+        "marks": 1.5,
+        "keywords": [
+          "intestinal",
+          "metabolism",
+          "bacterial",
+          "enzymes",
+          "deconjugate",
+          "bilirubin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Neonatal Jaundice, Phototherapy & Inherited Hyperbilirubinaemias",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) State the timing that distinguishes physiological from pathological neonatal jaundice, list THREE physiological causes of neonatal jaundice, and explain why persistent unconjugated hyperbilirubinaemia causes kernicterus and how blue-light phototherapy treats it. (3.5 M)\n(b) Contrast Crigler-Najjar syndrome Type 1, Crigler-Najjar syndrome Type 2, and Dubin-Johnson syndrome across biochemical defect, predominant bilirubin type, and management. (2.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Neonatal jaundice, kernicterus & phototherapy (3.5 M):\nTiming: Pathological if within first 24 hours (e.g., blood group incompatibility haemolysis, congenital infection) or after 10 days (e.g., G6PD deficiency, biliary atresia); Physiological appears on Day 2–3 (seldom >14 days) (0.5 M).\nThree causes of physiological neonatal jaundice (1 M — accept any 3 of 4): Shortened fetal RBC lifespan (↑ haem breakdown); low hepatocyte ligandin; immature/low UDP-glucuronyl transferase (UGT) activity; insufficient UDP-glucuronate supply.\nKernicterus mechanism: Unconjugated bilirubin is lipophilic and crosses the blood-brain barrier, binding brain proteins and causing neurotoxic bilirubin encephalopathy (kernicterus → hypotonia, deafness, mental retardation, death) (1 M).\nPhototherapy mechanism: Blue light (420–460 nm) photoisomerizes cutaneous Z,Z-bilirubin into water-soluble non-toxic lumirubin (E,E-isomer) (cannot form intramolecular H-bonds), which is excreted in urine (1 M).\n(b) Inherited hyperbilirubinaemias (2.5 M):\nCrigler-Najjar Type 1 (1 M): Autosomal recessive complete absence of UGT I & II → severe unconjugated bilirubin (>20 mg/dL) → daily 12-hour blue-light phototherapy + plasma exchange transfusion (no phenobarbital response).\nCrigler-Najjar Type 2 (0.75 M): Partial/low UGT I activity → unconjugated bilirubin (<20 mg/dL) → managed with phenobarbital (induces UGT) or may not need treatment.\nDubin-Johnson syndrome (0.75 M): Autosomal recessive impaired canalicular excretion → mild lifelong conjugated hyperbilirubinaemia (aggravated by OCPs, pregnancy, alcohol, infection) → no specific treatment required.",
+    "rubric": [
+      {
+        "id": "git_bmm_l9_12_seq_2_r1",
+        "label": "Timing: Pathological if within first 24 hours (e.g., blood group incompatibility haemolysis, congenital infection) or after 10 days (e.g., G",
+        "marks": 0.5,
+        "keywords": [
+          "timing",
+          "pathological",
+          "within",
+          "first",
+          "hours",
+          "after"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_2_r2",
+        "label": "Three causes of physiological neonatal jaundice : Shortened fetal RBC lifespan (↑ haem breakdown); low hepatocyte ligandin; immature/low UDP",
+        "marks": 1,
+        "keywords": [
+          "three",
+          "causes",
+          "physiological",
+          "neonatal",
+          "jaundice",
+          "shortened"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_2_r3",
+        "label": "Kernicterus mechanism: Unconjugated bilirubin is lipophilic and crosses the blood-brain barrier, binding brain proteins and causing neurotox",
+        "marks": 1,
+        "keywords": [
+          "kernicterus",
+          "mechanism",
+          "unconjugated",
+          "bilirubin",
+          "lipophilic",
+          "crosses"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_2_r4",
+        "label": "Phototherapy mechanism: Blue light (420–460 nm) photoisomerizes cutaneous Z,Z-bilirubin into water-soluble non-toxic lumirubin (E,E-isomer) ",
+        "marks": 1,
+        "keywords": [
+          "phototherapy",
+          "mechanism",
+          "blue",
+          "light",
+          "photoisomerizes",
+          "cutaneous"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_2_r5",
+        "label": "Crigler-Najjar Type 1 : Autosomal recessive complete absence of UGT I & II → severe unconjugated bilirubin (>20 mg/dL) → daily 12-hour blue-",
+        "marks": 1,
+        "keywords": [
+          "crigler-najjar",
+          "type",
+          "autosomal",
+          "recessive",
+          "complete",
+          "absence"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_2_r6",
+        "label": "Crigler-Najjar Type 2 : Partial/low UGT I activity → unconjugated bilirubin (<20 mg/dL) → managed with phenobarbital (induces UGT) or may no",
+        "marks": 0.75,
+        "keywords": [
+          "crigler-najjar",
+          "type",
+          "partial",
+          "activity",
+          "unconjugated",
+          "bilirubin"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_2_r7",
+        "label": "Dubin-Johnson syndrome : Autosomal recessive impaired canalicular excretion → mild lifelong conjugated hyperbilirubinaemia (aggravated by OC",
+        "marks": 0.75,
+        "keywords": [
+          "dubin-johnson",
+          "syndrome",
+          "autosomal",
+          "recessive",
+          "impaired",
+          "canalicular"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Liver Enzymes (AST, ALT, ALP, GGT) in Clinical Practice",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare AST and ALT in terms of tissue distribution and liver specificity, state the three elevation tiers (mild, moderate, marked) with one cause each, and explain the dual clinical significance of declining AST/ALT levels. (3 M)\n(b) State TWO physiological and TWO non-hepatic (bone) causes of elevated ALP, explain how GGT helps differentiate hepatic from bone ALP elevation, and list THREE causes of an isolated GGT elevation. (3 M)",
+    "totalMarks": 10,
+    "modelAnswer": "(a) AST & ALT (3 M):\nTissue distribution & specificity (1 M): AST is widely distributed (liver, heart, skeletal muscle, kidney, brain, pancreas, lungs, WBCs, RBCs), whereas ALT has low concentrations outside the liver and is therefore more specific for hepatocellular damage.\nElevation tiers (1.5 M — 0.5 M each):\nMarked (>5× normal): Severe viral hepatitis, paracetamol/toxin hepatic necrosis, autoimmune liver disease.\nModerate (2–5× normal): Chronic hepatitis, AIH, alcoholic hepatitis, fatty liver.\nMild (<2× normal): Chronic hepatitis, fatty liver, haemochromatosis.\nDeclining AST/ALT significance: May indicate either recovery OR poor prognosis in fulminant hepatic failure (0.5 M).\n(b) ALP & GGT (3 M):\nPhysiological ↑ ALP (any 2, 0.5 M total): Childhood/adolescence (growth), pregnancy, post-fatty meal.\nNon-hepatic bone ↑ ALP (any 2, 0.5 M total): Paget's disease, renal osteodystrophy, vitamin D-deficient osteomalacia, hypophosphataemic rickets.\nRole of GGT in differentiating bone vs. liver ALP: Elevated ALP with normal GGT and normal other LFTs indicates bone disease, whereas elevated ALP plus elevated GGT (disproportionate to AST/ALT) confirms hepatobiliary/obstructive liver disease (1 M).\nThree causes of isolated ↑ GGT (1 M — accept any 3): Chronic alcohol abuse, anticonvulsants, warfarin (also renal failure, DM, prostate/lung/breast Ca, CHF, pancreatitis, SLE).",
+    "rubric": [
+      {
+        "id": "git_bmm_l9_12_seq_3_r1",
+        "label": "Tissue distribution & specificity : AST is widely distributed (liver, heart, skeletal muscle, kidney, brain, pancreas, lungs, WBCs, RBCs), w",
+        "marks": 1,
+        "keywords": [
+          "tissue",
+          "distribution",
+          "specificity",
+          "widely",
+          "distributed",
+          "whereas"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r2",
+        "label": "Elevation tiers :",
+        "marks": 1.5,
+        "keywords": [
+          "elevation",
+          "tiers"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r3",
+        "label": "Marked (>5× normal): Severe viral hepatitis, paracetamol/toxin hepatic necrosis, autoimmune liver disease.",
+        "marks": 1,
+        "keywords": [
+          "marked",
+          "severe",
+          "viral",
+          "hepatitis",
+          "paracetamol",
+          "toxin"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r4",
+        "label": "Moderate (2–5× normal): Chronic hepatitis, AIH, alcoholic hepatitis, fatty liver.",
+        "marks": 1,
+        "keywords": [
+          "moderate",
+          "chronic",
+          "hepatitis",
+          "alcoholic",
+          "fatty",
+          "liver"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r5",
+        "label": "Mild (<2× normal): Chronic hepatitis, fatty liver, haemochromatosis.",
+        "marks": 1,
+        "keywords": [
+          "mild",
+          "chronic",
+          "hepatitis",
+          "fatty",
+          "liver",
+          "haemochromatosis"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r6",
+        "label": "Declining AST/ALT significance: May indicate either recovery OR poor prognosis in fulminant hepatic failure",
+        "marks": 0.5,
+        "keywords": [
+          "declining",
+          "significance",
+          "indicate",
+          "either",
+          "recovery",
+          "poor"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r7",
+        "label": "Physiological ↑ ALP (any 2, 0.5 M total): Childhood/adolescence (growth), pregnancy, post-fatty meal.",
+        "marks": 1,
+        "keywords": [
+          "physiological",
+          "childhood",
+          "adolescence",
+          "pregnancy",
+          "post-fatty",
+          "meal"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r8",
+        "label": "Non-hepatic bone ↑ ALP (any 2, 0.5 M total): Paget's disease, renal osteodystrophy, vitamin D-deficient osteomalacia, hypophosphataemic rick",
+        "marks": 1,
+        "keywords": [
+          "non-hepatic",
+          "bone",
+          "paget",
+          "disease",
+          "renal",
+          "osteodystrophy"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r9",
+        "label": "Role of GGT in differentiating bone vs. liver ALP: Elevated ALP with normal GGT and normal other LFTs indicates bone disease, whereas elevat",
+        "marks": 1,
+        "keywords": [
+          "role",
+          "differentiating",
+          "bone",
+          "liver",
+          "elevated",
+          "normal"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_3_r10",
+        "label": "Three causes of isolated ↑ GGT : Chronic alcohol abuse, anticonvulsants, warfarin (also renal failure, DM, prostate/lung/breast Ca, CHF, pan",
+        "marks": 1,
+        "keywords": [
+          "three",
+          "causes",
+          "isolated",
+          "chronic",
+          "alcohol",
+          "abuse"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Hepatic Synthetic Function, Immunoglobulins & Ammonia",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Explain why prothrombin time (PT) is a better indicator of ACUTE liver dysfunction whereas serum albumin is a better indicator of CHRONIC liver disease, naming the clotting factors measured by PT and THREE non-hepatic causes of hypoalbuminaemia. (4 M)\n(b) State the significance of elevated serum IgG and hyperammonaemia in liver pathology. (2 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) PT vs. Albumin (4 M):\nAlbumin (1.5 M): Synthesized only by liver; long half-life of 21 days, so low serum albumin reflects chronic liver disease (e.g., cirrhosis, AIH) (0.75 M). Three non-hepatic causes of low albumin (0.25 M each, max 0.75 M): Malnutrition/malabsorption; protein-losing states (nephrotic syndrome); hormonal imbalance (hyperthyroidism, Cushing's syndrome).\nProthrombin time (PT) (2.5 M): Measures activity of fibrinogen, prothrombin (II), factor V, VII, and X (1 M); prolongs quickly after acute liver damage due to short clotting-factor half-lives (0.75 M); also prolonged by vitamin K deficiency (malnutrition/malabsorption/antibiotics), biliary obstruction, warfarin, and viral hepatitis (0.75 M).\n(b) Serum IgG & Hyperammonaemia (2 M):\nElevated serum IgG: Hypergammaglobulinaemia occurs in chronic liver disease; elevated IgG is a classic finding in autoimmune hepatitis (AIH) and advanced liver cirrhosis (1 M).\nHyperammonaemia: Liver disease is a common cause in adults and occurs in BOTH acute liver processes (viral hepatitis, ischaemia, hepatotoxins) and chronic liver diseases (1 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l9_12_seq_4_r1",
+        "label": "Albumin : Synthesized only by liver; long half-life of 21 days, so low serum albumin reflects chronic liver disease (e.g., cirrhosis, AIH) T",
+        "marks": 1.5,
+        "keywords": [
+          "albumin",
+          "synthesized",
+          "liver",
+          "long",
+          "half-life",
+          "days"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_4_r2",
+        "label": "Prothrombin time (PT) : Measures activity of fibrinogen, prothrombin (II), factor V, VII, and X ; prolongs quickly after acute liver damage ",
+        "marks": 2.5,
+        "keywords": [
+          "prothrombin",
+          "time",
+          "measures",
+          "activity",
+          "fibrinogen",
+          "factor"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_4_r3",
+        "label": "Elevated serum IgG: Hypergammaglobulinaemia occurs in chronic liver disease; elevated IgG is a classic finding in autoimmune hepatitis (AIH)",
+        "marks": 1,
+        "keywords": [
+          "elevated",
+          "serum",
+          "hypergammaglobulinaemia",
+          "occurs",
+          "chronic",
+          "liver"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_4_r4",
+        "label": "Hyperammonaemia: Liver disease is a common cause in adults and occurs in BOTH acute liver processes (viral hepatitis, ischaemia, hepatotoxin",
+        "marks": 1,
+        "keywords": [
+          "hyperammonaemia",
+          "liver",
+          "disease",
+          "common",
+          "cause",
+          "adults"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l9_12_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-9-12-bilirubin-metabolism-liver-function-tes",
+    "lectureTitle": "LEC 9 & 12: Bilirubin Metabolism & Liver Function Tests",
+    "title": "Differential Diagnosis of Jaundice Using LFTs & Urinalysis",
+    "sourceTag": "UiTM GIT · BMM LEC 9 & 12",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 55-year-old patient presents with clinical jaundice (serum bilirubin >50 µmol/L).\n(a) Construct the expected laboratory profile for Prehepatic (haemolytic), Intrahepatic (hepatocellular), and Posthepatic (obstructive) jaundice across FOUR parameters: predominant serum bilirubin type, AST/ALT, ALP/GGT, and urine bilirubin & urobilinogen. (4 M)\n(b) Explain the biochemical basis of the THREE hallmark clinical features of posthepatic (obstructive) jaundice: dark urine, pale bulky smelly stools, and severe skin pruritus. (2 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Differential diagnosis of jaundice (4 M — ~1.33 M per type; award 1 M per row across the 4 parameters):\nSerum bilirubin (1 M): Prehepatic = ↑ indirect; Intrahepatic = ↑ direct AND indirect; Posthepatic = ↑ direct.\nAST & ALT (1 M): Prehepatic = Normal; Intrahepatic = Markedly elevated (>5× normal); Posthepatic = Mild/moderate elevation (<2–5×).\nALP & GGT (1 M): Prehepatic = Normal; Intrahepatic = Mild/moderate elevation; Posthepatic = Markedly elevated (>AST/ALT).\nUrine bilirubin & urobilinogen (1 M): Prehepatic = Bilirubin absent, Urobilinogen normal/increased; Intrahepatic = Bilirubin present, Urobilinogen increased; Posthepatic = Bilirubin present, Urobilinogen decreased or absent.\n(b) Clinical features of obstructive jaundice (2 M):\nDark urine: Obstructed water-soluble conjugated bilirubin regurgitates into blood and is filtered/excreted by kidneys (bilirubinuria) (0.75 M).\nPale, bulky, smelly stools: Blocked bile flow prevents bilirubin from reaching the gut (absent/↓ stercobilinogen/stercobilin → pale stools) AND prevents bile salts from emulsifying/absorbing dietary fats (fat malabsorption → bulky, smelly stools) (0.75 M).\nSevere skin pruritus: Accumulation/buildup of bile salts in the blood irritates the skin (0.5 M).",
+    "rubric": [
+      {
+        "id": "git_bmm_l9_12_seq_5_r1",
+        "label": "Serum bilirubin : Prehepatic = ↑ indirect; Intrahepatic = ↑ direct AND indirect; Posthepatic = ↑ direct.",
+        "marks": 1,
+        "keywords": [
+          "serum",
+          "bilirubin",
+          "prehepatic",
+          "indirect",
+          "intrahepatic",
+          "direct"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_5_r2",
+        "label": "AST & ALT : Prehepatic = Normal; Intrahepatic = Markedly elevated (>5× normal); Posthepatic = Mild/moderate elevation (<2–5×).",
+        "marks": 1,
+        "keywords": [
+          "prehepatic",
+          "normal",
+          "intrahepatic",
+          "markedly",
+          "elevated",
+          "posthepatic"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_5_r3",
+        "label": "ALP & GGT : Prehepatic = Normal; Intrahepatic = Mild/moderate elevation; Posthepatic = Markedly elevated (>AST/ALT).",
+        "marks": 1,
+        "keywords": [
+          "prehepatic",
+          "normal",
+          "intrahepatic",
+          "mild",
+          "moderate",
+          "elevation"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_5_r4",
+        "label": "Urine bilirubin & urobilinogen : Prehepatic = Bilirubin absent, Urobilinogen normal/increased; Intrahepatic = Bilirubin present, Urobilinoge",
+        "marks": 1,
+        "keywords": [
+          "urine",
+          "bilirubin",
+          "urobilinogen",
+          "prehepatic",
+          "absent",
+          "normal"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_5_r5",
+        "label": "Dark urine: Obstructed water-soluble conjugated bilirubin regurgitates into blood and is filtered/excreted by kidneys (bilirubinuria)",
+        "marks": 0.75,
+        "keywords": [
+          "dark",
+          "urine",
+          "obstructed",
+          "water-soluble",
+          "conjugated",
+          "bilirubin"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_5_r6",
+        "label": "Pale, bulky, smelly stools: Blocked bile flow prevents bilirubin from reaching the gut (absent/↓ stercobilinogen/stercobilin → pale stools) ",
+        "marks": 0.75,
+        "keywords": [
+          "pale",
+          "bulky",
+          "smelly",
+          "stools",
+          "blocked",
+          "bile"
+        ]
+      },
+      {
+        "id": "git_bmm_l9_12_seq_5_r7",
+        "label": "Severe skin pruritus: Accumulation/buildup of bile salts in the blood irritates the skin",
+        "marks": 0.5,
+        "keywords": [
+          "severe",
+          "skin",
+          "pruritus",
+          "accumulation",
+          "buildup",
+          "bile"
         ]
       }
     ]
