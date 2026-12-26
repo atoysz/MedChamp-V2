@@ -468,23 +468,47 @@ export function computeRecurringMissedItems(
         text = stmt.text;
         trapWord = stmt.trapWord;
         rationale = stmt.rationale;
+      } else {
+        const firstTrap = card.statements.find((s) => !s.isTrue && s.trapWord);
+        subLabel = 'MTF Miss';
+        text = card.stem || card.title;
+        trapWord = firstTrap?.trapWord;
+        rationale = firstTrap?.rationale || card.statements[0]?.rationale;
       }
     } else if (card.format === 'SEQ') {
       const pt = card.rubric.find((r) => r.id === subKey);
       if (pt) {
         subLabel = `SEQ Rubric (${pt.marks}M)`;
         text = pt.label;
+        rationale = card.modelAnswer;
+      } else {
+        subLabel = 'SEQ Miss';
+        text = card.prompt || card.title;
+        rationale = card.modelAnswer;
       }
     } else if (card.format === 'OSPE') {
       const sq = card.subQuestions.find((q) => q.id === subKey);
       if (sq) {
         subLabel = `OSPE ${sq.label} (${sq.marks}M)`;
         text = sq.prompt || sq.expectedAnswer;
+        rationale = sq.expectedAnswer;
+      } else {
+        subLabel = 'OSPE Miss';
+        text = card.stationPrompt || card.title;
+        rationale = card.stationAnswer;
       }
     } else if (card.format === 'SBAQ') {
       subLabel = 'SBAQ Miss';
       text = card.question || card.title;
       rationale = card.clinicalPearl;
+    } else if (card.format === 'CLASH') {
+      subLabel = 'Clash Deck';
+      text = card.clues[0]?.prompt || card.deckTitle || card.title;
+      rationale = card.summaryTip || card.clues[0]?.explanation;
+    } else if (card.format === 'FLASHCARD') {
+      subLabel = 'Flashcard';
+      text = card.frontPrompt || card.title;
+      rationale = card.pearl || card.backExplanation;
     }
 
     buckets.set(key, {

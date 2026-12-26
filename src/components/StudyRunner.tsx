@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -116,6 +116,18 @@ export default function StudyRunner({
   }, []);
   const [sessionScores, setSessionScores] = useState<number[]>([]);
   const [editingOpen, setEditingOpen] = useState(false);
+  const ratingSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!revealed) return;
+    const timer = window.setTimeout(() => {
+      ratingSectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [revealed, index]);
 
   // Per-format interactive states
   const [mtfNegativeMarking, setMtfNegativeMarking] = useState(
@@ -953,7 +965,10 @@ export default function StudyRunner({
                                   <strong className="font-mono mr-1">
                                     [{stmt.isTrue ? 'TRUE' : 'FALSE'}]
                                   </strong>
-                                  {stmt.rationale}
+                                  {stmt.rationale.replace(
+                                    /^(?:true|false)\s*[—–:-]\s*/i,
+                                    ''
+                                  )}
                                 </p>
                                 {stmt.trapWord && (
                                   <span className="inline-flex items-center gap-1 font-semibold text-[#9C365C] dark:text-[#F9ADC7] shrink-0">
@@ -1820,6 +1835,7 @@ export default function StudyRunner({
               {/* Post-Reveal Bottom Action Bar */}
               {revealed && (
                 <section
+                  ref={ratingSectionRef}
                   aria-label="Recall rating and reflection"
                   className="mc-card rounded-3xl p-5 space-y-4"
                 >

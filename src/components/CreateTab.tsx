@@ -64,6 +64,7 @@ export default function CreateTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
           type="button"
+          aria-label="Upload Lecture PDF"
           onClick={() => {
             setStudio('pdf');
             setStatusBanner(null);
@@ -90,6 +91,7 @@ export default function CreateTab({
 
         <button
           type="button"
+          aria-label="Paste Past-Year Bank"
           onClick={() => {
             setStudio('pyq');
             setStatusBanner(null);
@@ -116,6 +118,7 @@ export default function CreateTab({
 
         <button
           type="button"
+          aria-label="Manual Card Builder"
           onClick={() => {
             setStudio('manual');
             setStatusBanner(null);
@@ -142,6 +145,7 @@ export default function CreateTab({
 
         <button
           type="button"
+          aria-label="Generate from Topic"
           onClick={() => {
             setStudio('topic');
             setStatusBanner(null);

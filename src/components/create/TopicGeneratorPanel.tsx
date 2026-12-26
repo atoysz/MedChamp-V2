@@ -168,7 +168,7 @@ export default function TopicGeneratorPanel({
             >
               {MODULES.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.id} — {m.shortName}
+                  {m.id} — {m.name}
                 </option>
               ))}
             </select>
@@ -189,7 +189,7 @@ export default function TopicGeneratorPanel({
             >
               {DISCIPLINES.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.id} — {d.shortName}
+                  {d.id} — {d.name}
                 </option>
               ))}
             </select>

@@ -75,6 +75,16 @@ if (fs.existsSync(cfgPath)) {
   }
 }
 
+const DEFAULT_PUBLIC_FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBexg9LCi40VbFqif6oW08ydxl2k0vxRak',
+  authDomain: 'planar-river-jv85f.firebaseapp.com',
+  projectId: DEFAULT_FIREBASE_PROJECT_ID,
+  storageBucket: 'planar-river-jv85f.firebasestorage.app',
+  messagingSenderId: '897367739006',
+  appId: '1:897367739006:web:8ada330cf2e47e3a77a62f',
+  measurementId: 'G-ENE07HQSE8',
+};
+
 function resolvePublicFirebaseConfig() {
   if (fileFirebaseConfig?.apiKey && fileFirebaseConfig?.projectId) {
     const cfg = {
@@ -106,7 +116,9 @@ function resolvePublicFirebaseConfig() {
     'GOOGLE_CLOUD_PROJECT',
     'GCLOUD_PROJECT'
   );
-  if (!apiKey || !projectIdVal) return null;
+  if (!apiKey || !projectIdVal) {
+    return DEFAULT_PUBLIC_FIREBASE_CONFIG;
+  }
 
   const cfg = {
     apiKey,

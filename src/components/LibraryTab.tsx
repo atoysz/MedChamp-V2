@@ -1291,13 +1291,13 @@ export default function LibraryTab({
         /* Sub-Tab: Cohort Packs & Browsable Batch Deck Hub */
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-[200px]">
               <Search className="w-4 h-4 text-[#5C799B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={hubSearch}
                 onChange={(e) => setHubSearch(e.target.value)}
-                placeholder="Search batch decks by topic, module, or batch..."
+                placeholder="Search batch decks..."
                 className="w-full h-10 pl-10 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF]"
               />
             </div>
@@ -1335,10 +1335,10 @@ export default function LibraryTab({
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full mc-pill-sky font-semibold">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full mc-pill-sky font-semibold truncate max-w-[75%]">
                         {pack.module} · {pack.authorBatch}
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full mc-pill-sage font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full mc-pill-sage font-semibold whitespace-nowrap shrink-0">
                         <CheckCircle2 className="w-3 h-3" />
                         Verified
                       </span>
@@ -1424,12 +1424,12 @@ export default function LibraryTab({
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
                     <button
                       type="button"
                       disabled={isCloned}
                       onClick={() => onClonePack(pack)}
-                      className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:cursor-default ${
+                      className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-default ${
                         isCloned ? 'mc-pill-sage' : 'mc-btn-primary'
                       }`}
                     >
@@ -1448,13 +1448,27 @@ export default function LibraryTab({
 
                     <button
                       type="button"
-                      onClick={() =>
-                        setPreviewPackId(isPreviewOpen ? null : pack.id)
-                      }
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
+                      onClick={() => {
+                        if (!isPreviewOpen) {
+                          handleCopyShareLink(pack);
+                          setPreviewPackId(pack.id);
+                        } else {
+                          setPreviewPackId(null);
+                        }
+                      }}
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
-                      <Link2 className="w-3.5 h-3.5" />
-                      {isPreviewOpen ? 'Hide Link' : 'Share Link'}
+                      {isCopied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6]" />
+                          Link copied!
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="w-3.5 h-3.5" />
+                          {isPreviewOpen ? 'Hide Link' : 'Share Link'}
+                        </>
+                      )}
                     </button>
                   </div>
                 </article>

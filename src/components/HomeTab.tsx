@@ -189,10 +189,13 @@ export default function HomeTab({
           <div>
             <div className="text-3xl font-bold text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
               {streakDays}{' '}
-              <span className="text-base font-medium text-[#5C799B] dark:text-[#96B2D6]">days</span>
+              <span className="text-base font-medium text-[#5C799B] dark:text-[#96B2D6]">
+                {streakDays === 1 ? 'day' : 'days'}
+              </span>
             </div>
             <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] mt-1 tabular-nums">
-              {cardsReviewedToday} cards reviewed today
+              {cardsReviewedToday}{' '}
+              {cardsReviewedToday === 1 ? 'card' : 'cards'} reviewed today
             </p>
           </div>
         </div>
@@ -210,7 +213,9 @@ export default function HomeTab({
           <div>
             <div className="text-3xl font-bold text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
               {dueCount}{' '}
-              <span className="text-base font-medium text-[#5C799B] dark:text-[#96B2D6]">items</span>
+              <span className="text-base font-medium text-[#5C799B] dark:text-[#96B2D6]">
+                {dueCount === 1 ? 'item' : 'items'}
+              </span>
             </div>
             <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] mt-1">
               In {scopeLabel} active-recall queue
