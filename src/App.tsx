@@ -42,13 +42,16 @@ import {
 } from './lib/firebase';
 import {
   deleteSharedItem,
+  deleteSharedPack,
   deleteStudyItem,
   fetchCohortPackById,
+  fetchSharedPacksForModule,
   isDeckAdminUser,
   publishCohortPack as publishCohortPackRemote,
   recordDailyActivity as recordDailyActivityRemote,
   saveCardAnnotation as saveCardAnnotationRemote,
   saveSharedItem,
+  saveSharedPack,
   saveStudyItem as saveStudyItemRemote,
   subscribeCardAnnotations,
   subscribeCohortPacks,
@@ -63,6 +66,16 @@ import {
   updateStudyItem as updateStudyItemRemote,
   updateStudyItemMeta as updateStudyItemMetaRemote,
 } from './lib/firestoreStore';
+import {
+  EMPTY_HEAVY_WORKSPACE,
+  getAllCachedSharedPacks,
+  loadAndMigrateWorkspaceFromIndexedDb,
+  loadPrefsFromLocalStorage,
+  savePrefsToLocalStorage,
+  saveWorkspaceToIndexedDb,
+  type SharedPackRecord,
+} from './utils/localDb';
+import type { PreparedSharedPack } from './utils/packUploader';
 import type {
   ActiveSession,
   AppSettings,
@@ -157,123 +170,14 @@ const DEFAULT_SETTINGS: AppSettings = {
   examDate: '',
 };
 
-function loadInitialState(): PersistedState {
+function loadInitialSettings(): AppSettings {
   const autostart =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('autostart') === '1';
-
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<PersistedState>;
-      return {
-        settings: {
-          ...DEFAULT_SETTINGS,
-          ...(parsed.settings ?? {}),
-          hasCompletedOnboarding: autostart
-            ? true
-            : Boolean(parsed.settings?.hasCompletedOnboarding),
-        },
-        customCards: parsed.customCards ?? [],
-        editedCards: parsed.editedCards ?? {},
-        deletedCardIds: parsed.deletedCardIds ?? [],
-        cardStatusOverrides: parsed.cardStatusOverrides ?? {},
-        attempts: parsed.attempts ?? [],
-        reviewStates: parsed.reviewStates ?? {},
-        dailyActivity: parsed.dailyActivity ?? {},
-        streak: parsed.streak ?? [],
-        clonedPackIds: parsed.clonedPackIds ?? [],
-        customCohortPacks: parsed.customCohortPacks ?? [],
-        flaggedCardIds: parsed.flaggedCardIds ?? [],
-        savedMnemonics: parsed.savedMnemonics ?? {},
-      };
-    }
-
-    // Migrate from v3 while stripping legacy fake seed attempts & streak
-    const prevRaw = window.localStorage.getItem(PREV_STORAGE_KEY);
-    if (prevRaw) {
-      const parsed = JSON.parse(prevRaw) as Partial<PersistedState>;
-      const realAttempts = (parsed.attempts ?? []).filter(
-        (a) => !LEGACY_SEED_ATTEMPT_IDS.has(a.id)
-      );
-      return {
-        settings: {
-          ...DEFAULT_SETTINGS,
-          ...(parsed.settings ?? {}),
-          hasCompletedOnboarding: autostart
-            ? true
-            : Boolean(parsed.settings?.hasCompletedOnboarding),
-        },
-        customCards: parsed.customCards ?? [],
-        editedCards: parsed.editedCards ?? {},
-        deletedCardIds: parsed.deletedCardIds ?? [],
-        cardStatusOverrides: parsed.cardStatusOverrides ?? {},
-        attempts: realAttempts,
-        reviewStates:
-          realAttempts.length > 0
-            ? hydrateReviewStatesFromAttempts(realAttempts, [])
-            : {},
-        dailyActivity: parsed.dailyActivity ?? {},
-        streak: [],
-        clonedPackIds: parsed.clonedPackIds ?? [],
-        customCohortPacks: parsed.customCohortPacks ?? [],
-        flaggedCardIds: parsed.flaggedCardIds ?? [],
-        savedMnemonics: parsed.savedMnemonics ?? {},
-      };
-    }
-
-    // Migrate user preferences/notes from v2 if present
-    const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacyRaw) {
-      const legacy = JSON.parse(legacyRaw) as {
-        settings?: AppSettings;
-        streak?: DayStreakEntry[];
-        flaggedCardIds?: string[];
-        savedMnemonics?: Record<string, string>;
-      };
-      return {
-        settings: {
-          ...DEFAULT_SETTINGS,
-          ...(legacy.settings ?? {}),
-          hasCompletedOnboarding: autostart
-            ? true
-            : Boolean(legacy.settings?.hasCompletedOnboarding),
-        },
-        customCards: [],
-        editedCards: {},
-        deletedCardIds: [],
-        cardStatusOverrides: {},
-        attempts: [],
-        reviewStates: {},
-        dailyActivity: {},
-        streak: [],
-        clonedPackIds: [],
-        customCohortPacks: [],
-        flaggedCardIds: legacy.flaggedCardIds ?? [],
-        savedMnemonics: legacy.savedMnemonics ?? {},
-      };
-    }
-  } catch {
-    // Ignore storage read errors in restricted frames
-  }
-
+  const prefs = loadPrefsFromLocalStorage(DEFAULT_SETTINGS);
   return {
-    settings: {
-      ...DEFAULT_SETTINGS,
-      hasCompletedOnboarding: autostart,
-    },
-    customCards: [],
-    editedCards: {},
-    deletedCardIds: [],
-    cardStatusOverrides: {},
-    attempts: [],
-    reviewStates: {},
-    dailyActivity: {},
-    streak: [],
-    clonedPackIds: [],
-    customCohortPacks: [],
-    flaggedCardIds: [],
-    savedMnemonics: {},
+    ...prefs,
+    hasCompletedOnboarding: autostart ? true : Boolean(prefs.hasCompletedOnboarding),
   };
 }
 
@@ -286,57 +190,115 @@ const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
 ];
 
 export default function App() {
-  const initial = useMemo(() => loadInitialState(), []);
+  const initialSettings = useMemo(() => loadInitialSettings(), []);
 
-  const [settings, setSettings] = useState<AppSettings>(initial.settings);
+  const [settings, setSettings] = useState<AppSettings>(initialSettings);
+  const [idbHydrated, setIdbHydrated] = useState(false);
   const [loadedSeedModules, setLoadedSeedModules] = useState<
     Partial<Record<ModuleId, StudyCard[]>>
   >({});
-  const [customCards, setCustomCards] = useState<StudyCard[]>(initial.customCards);
+  const [loadedSharedPacks, setLoadedSharedPacks] = useState<
+    Partial<Record<ModuleId, SharedPackRecord[]>>
+  >({});
+  const [customCards, setCustomCards] = useState<StudyCard[]>(
+    EMPTY_HEAVY_WORKSPACE.customCards
+  );
   const [editedCards, setEditedCards] = useState<Record<string, StudyCard>>(
-    initial.editedCards
+    EMPTY_HEAVY_WORKSPACE.editedCards
   );
   const [deletedCardIds, setDeletedCardIds] = useState<string[]>(
-    initial.deletedCardIds
+    EMPTY_HEAVY_WORKSPACE.deletedCardIds
   );
   const [cardStatusOverrides, setCardStatusOverrides] = useState<
     Record<string, { due: boolean; weak: boolean }>
-  >(initial.cardStatusOverrides);
-  const [attempts, setAttempts] = useState<CardAttempt[]>(initial.attempts);
+  >(EMPTY_HEAVY_WORKSPACE.cardStatusOverrides);
+  const [attempts, setAttempts] = useState<CardAttempt[]>(
+    EMPTY_HEAVY_WORKSPACE.attempts
+  );
   const [reviewStates, setReviewStates] = useState<
     Record<string, ReviewStateRecord>
-  >(() =>
-    Object.keys(initial.reviewStates).length > 0
-      ? initial.reviewStates
-      : hydrateReviewStatesFromAttempts(initial.attempts, [])
-  );
+  >(EMPTY_HEAVY_WORKSPACE.reviewStates);
   const [dailyActivity, setDailyActivity] = useState<
     Record<string, DailyActivityRecord>
-  >(initial.dailyActivity);
-  const [streak, setStreak] = useState<DayStreakEntry[]>(initial.streak);
+  >(EMPTY_HEAVY_WORKSPACE.dailyActivity);
+  const [streak, setStreak] = useState<DayStreakEntry[]>(
+    EMPTY_HEAVY_WORKSPACE.streak
+  );
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [authMessage, setAuthMessage] = useState<string | null>(null);
   const [remoteStudyItems, setRemoteStudyItems] = useState<StudyCard[]>([]);
   const [remoteSharedItems, setRemoteSharedItems] = useState<StudyCard[]>([]);
   const [remotePublicPacks, setRemotePublicPacks] = useState<CohortPack[]>([]);
-  const [clonedPackIds, setClonedPackIds] = useState<string[]>(initial.clonedPackIds);
+  const [clonedPackIds, setClonedPackIds] = useState<string[]>(
+    EMPTY_HEAVY_WORKSPACE.clonedPackIds
+  );
   const [customCohortPacks, setCustomCohortPacks] = useState<CohortPack[]>(
-    initial.customCohortPacks
+    EMPTY_HEAVY_WORKSPACE.customCohortPacks
   );
   const [incomingSharedPack, setIncomingSharedPack] = useState<CohortPack | null>(
     () => {
       if (typeof window === 'undefined') return null;
-      return resolvePackFromSearch(window.location.search, [
-        ...SEED_COHORT_PACKS,
-        ...initial.customCohortPacks,
-      ]);
+      return resolvePackFromSearch(window.location.search, [...SEED_COHORT_PACKS]);
     }
   );
-  const [flaggedCardIds, setFlaggedCardIds] = useState<string[]>(initial.flaggedCardIds);
-  const [savedMnemonics, setSavedMnemonics] = useState<Record<string, string>>(
-    initial.savedMnemonics
+  const [flaggedCardIds, setFlaggedCardIds] = useState<string[]>(
+    EMPTY_HEAVY_WORKSPACE.flaggedCardIds
   );
+  const [savedMnemonics, setSavedMnemonics] = useState<Record<string, string>>(
+    EMPTY_HEAVY_WORKSPACE.savedMnemonics
+  );
+
+  // Silent one-time migration from legacy localStorage + hydrate heavy data from IndexedDB
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const [{ data }, cachedPacks] = await Promise.all([
+        loadAndMigrateWorkspaceFromIndexedDb(),
+        getAllCachedSharedPacks(),
+      ]);
+      if (!active) return;
+      const cleanAttempts = data.attempts.filter(
+        (a) => !LEGACY_SEED_ATTEMPT_IDS.has(a.id)
+      );
+      setCustomCards(data.customCards);
+      setEditedCards(data.editedCards);
+      setDeletedCardIds(data.deletedCardIds);
+      setCardStatusOverrides(data.cardStatusOverrides);
+      setAttempts(cleanAttempts);
+      setReviewStates((prev) => ({
+        ...(Object.keys(data.reviewStates).length > 0
+          ? data.reviewStates
+          : hydrateReviewStatesFromAttempts(cleanAttempts, [])),
+        ...prev,
+      }));
+      setDailyActivity((prev) => ({ ...data.dailyActivity, ...prev }));
+      setStreak(data.streak);
+      setClonedPackIds(data.clonedPackIds);
+      setCustomCohortPacks((prev) => {
+        const map = new Map(data.customCohortPacks.map((p) => [p.id, p]));
+        for (const p of prev) map.set(p.id, p);
+        return Array.from(map.values());
+      });
+      setFlaggedCardIds((prev) =>
+        Array.from(new Set([...data.flaggedCardIds, ...prev]))
+      );
+      setSavedMnemonics((prev) => ({ ...data.savedMnemonics, ...prev }));
+
+      if (cachedPacks.length > 0) {
+        const grouped: Partial<Record<ModuleId, SharedPackRecord[]>> = {};
+        for (const p of cachedPacks) {
+          grouped[p.module] = grouped[p.module] ?? [];
+          grouped[p.module]!.push(p);
+        }
+        setLoadedSharedPacks((prev) => ({ ...grouped, ...prev }));
+      }
+      setIdbHydrated(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const initialShortcut = useMemo(
     () =>
@@ -372,7 +334,7 @@ export default function App() {
     }
   }, [initialShortcut]);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(
-    !initial.settings.hasCompletedOnboarding
+    !initialSettings.hasCompletedOnboarding
   );
   const [deferredInstallPrompt, setDeferredInstallPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
@@ -387,7 +349,7 @@ export default function App() {
 
   const [practiceFilters, setPracticeFilters] = useState<FilterConfig>({
     semester: 'ALL',
-    module: initial.settings.scopeAllModules ? 'ALL' : initial.settings.activeModule,
+    module: initialSettings.scopeAllModules ? 'ALL' : initialSettings.activeModule,
     discipline: 'ALL',
     lectureId: 'ALL',
     highYieldOnly: false,
@@ -397,30 +359,48 @@ export default function App() {
   });
 
   const ensureModuleLoaded = useCallback(async (mod: ModuleId): Promise<StudyCard[]> => {
-    const loaded = await loadModuleSeeds(mod);
-    setLoadedSeedModules((prev) => (prev[mod] ? prev : { ...prev, [mod]: loaded }));
-    return loaded;
+    const [loadedSeeds, sharedPacks] = await Promise.all([
+      loadModuleSeeds(mod),
+      fetchSharedPacksForModule(mod),
+    ]);
+    setLoadedSeedModules((prev) => (prev[mod] ? prev : { ...prev, [mod]: loadedSeeds }));
+    setLoadedSharedPacks((prev) => ({ ...prev, [mod]: sharedPacks }));
+    const packCards = sharedPacks.flatMap((p) => p.cards);
+    return [...packCards, ...loadedSeeds];
   }, []);
 
   const ensureAllModulesLoaded = useCallback(async (): Promise<StudyCard[]> => {
-    const all = await loadAllSeeds();
+    const allModules = Object.keys(SEED_MODULE_COUNTS) as ModuleId[];
+    const [allSeeds, ...packResults] = await Promise.all([
+      loadAllSeeds(),
+      ...allModules.map((m) => fetchSharedPacksForModule(m)),
+    ]);
     const grouped: Partial<Record<ModuleId, StudyCard[]>> = {};
-    for (const card of all) {
+    for (const card of allSeeds) {
       grouped[card.module] = grouped[card.module] ?? [];
       grouped[card.module]!.push(card);
     }
     setLoadedSeedModules((prev) => {
       let changed = false;
       const next: Partial<Record<ModuleId, StudyCard[]>> = { ...prev };
-      for (const mod of Object.keys(grouped) as ModuleId[]) {
+      for (const mod of allModules) {
         if (!prev[mod]) {
-          next[mod] = grouped[mod];
+          next[mod] = grouped[mod] ?? [];
           changed = true;
         }
       }
       return changed ? next : prev;
     });
-    return all;
+    const nextPacks: Partial<Record<ModuleId, SharedPackRecord[]>> = {};
+    const allPackCards: StudyCard[] = [];
+    allModules.forEach((mod, idx) => {
+      nextPacks[mod] = packResults[idx] ?? [];
+      for (const p of nextPacks[mod]!) {
+        allPackCards.push(...p.cards);
+      }
+    });
+    setLoadedSharedPacks((prev) => ({ ...prev, ...nextPacks }));
+    return [...allPackCards, ...allSeeds];
   }, []);
 
   const handleRequestAllModulesLoad = useCallback(() => {
@@ -561,13 +541,23 @@ export default function App() {
     };
   }, [authUser]);
 
-  // Merge loaded seed chunks + sharedItems (with seed_* override) + custom/remote items + FSRS due/weak state
+  // Merge loaded seed chunks + pack-based sharedPacks + legacy sharedItems + custom/remote items + FSRS due/weak state
   const cards = useMemo<StudyCard[]>(() => {
     const deletedSet = new Set(deletedCardIds);
     const seedList = Object.values(loadedSeedModules).flat().filter(Boolean) as StudyCard[];
-    const sharedById = new Map(remoteSharedItems.map((s) => [s.id, s]));
+    const sharedPackCards = (
+      Object.values(loadedSharedPacks).flat().filter(Boolean) as SharedPackRecord[]
+    ).flatMap((p) => p.cards);
+
+    const sharedById = new Map<string, StudyCard>();
+    for (const c of sharedPackCards) sharedById.set(c.id, c);
+    for (const s of remoteSharedItems) sharedById.set(s.id, s);
+
     const overriddenSeeds = seedList.map((s) => sharedById.get(s.id) ?? s);
-    const extraShared = remoteSharedItems.filter((s) => !s.id.startsWith('seed_'));
+    const seedIdSet = new Set(seedList.map((s) => s.id));
+    const extraShared = Array.from(sharedById.values()).filter(
+      (s) => !seedIdSet.has(s.id) && !s.id.startsWith('seed_')
+    );
 
     const customById = new Map<string, StudyCard>();
     for (const c of customCards) customById.set(c.id, c);
@@ -593,6 +583,7 @@ export default function App() {
     });
   }, [
     loadedSeedModules,
+    loadedSharedPacks,
     remoteSharedItems,
     remoteStudyItems,
     customCards,
@@ -601,6 +592,59 @@ export default function App() {
     cardStatusOverrides,
     reviewStates,
   ]);
+
+  const publishedSharedPacks = useMemo(
+    () =>
+      (
+        Object.values(loadedSharedPacks)
+          .flat()
+          .filter(Boolean) as SharedPackRecord[]
+      ).sort((a, b) => b.updatedAt - a.updatedAt),
+    [loadedSharedPacks]
+  );
+
+  const handlePublishSharedPacks = useCallback(
+    async (packs: PreparedSharedPack[]) => {
+      const saved: SharedPackRecord[] = [];
+      for (const pack of packs) {
+        const rec = await saveSharedPack(pack);
+        saved.push(rec);
+      }
+      setLoadedSharedPacks((prev) => {
+        const next: Partial<Record<ModuleId, SharedPackRecord[]>> = { ...prev };
+        for (const rec of saved) {
+          const cur = next[rec.module] ?? [];
+          const filtered = cur.filter((p) => p.packId !== rec.packId);
+          next[rec.module] = [rec, ...filtered];
+        }
+        return next;
+      });
+    },
+    []
+  );
+
+  const handleDeleteSharedPack = useCallback(
+    async (packId: string, moduleId: ModuleId) => {
+      await deleteSharedPack(packId, moduleId);
+      setLoadedSharedPacks((prev) => ({
+        ...prev,
+        [moduleId]: (prev[moduleId] ?? []).filter((p) => p.packId !== packId),
+      }));
+    },
+    []
+  );
+
+  const handleRefreshSharedPacks = useCallback(async () => {
+    const allModules = Object.keys(SEED_MODULE_COUNTS) as ModuleId[];
+    const results = await Promise.all(
+      allModules.map((m) => fetchSharedPacksForModule(m, { force: true }))
+    );
+    const next: Partial<Record<ModuleId, SharedPackRecord[]>> = {};
+    allModules.forEach((m, idx) => {
+      next[m] = results[idx];
+    });
+    setLoadedSharedPacks(next);
+  }, []);
 
   const lectures = useMemo(
     () => buildLecturesForCards(cards, SEED_LECTURES),
@@ -623,29 +667,30 @@ export default function App() {
   }, [settings.theme]);
 
   // Persist to localStorage
+  // Persist tiny preferences in localStorage (stays < 500 bytes)
   useEffect(() => {
-    try {
-      const payload: PersistedState = {
-        settings,
-        customCards,
-        editedCards,
-        deletedCardIds,
-        cardStatusOverrides,
-        attempts,
-        reviewStates,
-        dailyActivity,
-        streak,
-        clonedPackIds,
-        customCohortPacks,
-        flaggedCardIds,
-        savedMnemonics,
-      };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore storage quota errors
-    }
+    savePrefsToLocalStorage(settings);
+  }, [settings]);
+
+  // Persist heavy card bank, FSRS review states & annotations in IndexedDB (supports 4,000+ cards)
+  useEffect(() => {
+    if (!idbHydrated) return;
+    void saveWorkspaceToIndexedDb({
+      customCards,
+      editedCards,
+      deletedCardIds,
+      cardStatusOverrides,
+      attempts,
+      reviewStates,
+      dailyActivity,
+      streak,
+      clonedPackIds,
+      customCohortPacks,
+      flaggedCardIds,
+      savedMnemonics,
+    });
   }, [
-    settings,
+    idbHydrated,
     customCards,
     editedCards,
     deletedCardIds,
@@ -1691,6 +1736,10 @@ export default function App() {
               onDeleteSharedCard={async (cardId) => {
                 await deleteSharedItem(cardId);
               }}
+              publishedSharedPacks={publishedSharedPacks}
+              onPublishSharedPacks={handlePublishSharedPacks}
+              onDeleteSharedPack={handleDeleteSharedPack}
+              onRefreshSharedPacks={handleRefreshSharedPacks}
               onDismissIncomingPack={handleDismissIncomingPack}
               onPublishCohortPack={handlePublishCohortPack}
               onRequestModuleLoad={handleRequestModuleLoad}

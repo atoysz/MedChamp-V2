@@ -4,6 +4,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
   onSnapshot,
   query,
   setDoc,
@@ -42,6 +43,15 @@ import {
   scheduleNextFsrsReview,
   studyFormatToV1ItemType,
 } from '../utils/fsrs';
+import {
+  deleteCachedSharedPack,
+  getCachedSharedPacksByModule,
+  getModulePackSyncMeta,
+  putCachedSharedPack,
+  setModulePackSyncMeta,
+  type SharedPackRecord,
+} from '../utils/localDb';
+import type { PreparedSharedPack } from '../utils/packUploader';
 import {
   MAX_STUDY_ITEM_PAYLOAD_CHARS,
   offloadInlineOspeImageIfNeeded,
@@ -1419,5 +1429,248 @@ export async function deleteSharedItem(itemId: string): Promise<void> {
     await deleteDoc(ref);
   } catch (err) {
     handleFirestoreError(err, OperationType.DELETE, `sharedItems/${itemId}`);
+  }
+}
+
+// ============================================================================
+// Pack-Based Shared Bank (`sharedPacks`) — Low-Read Architecture (4,000+ cards)
+// ============================================================================
+
+export const SHARED_PACK_CACHE_TTL_MS = 15 * 60 * 1000;
+const MAX_SHARED_PACK_JSON_CHARS = 780_000;
+
+export function docToSharedPackRecord(
+  packId: string,
+  data: Record<string, unknown>
+): SharedPackRecord {
+  const modRaw = String(data.module || 'MSK').toUpperCase() as ModuleId;
+  const module: ModuleId = VALID_MODULES.has(modRaw) ? modRaw : 'MSK';
+  const discRaw = String(data.discipline || 'ANA').toUpperCase() as DisciplineId;
+  const discipline: DisciplineId = VALID_DISCIPLINES.has(discRaw) ? discRaw : 'ANA';
+  const lecture = String(data.lecture || data.title || 'General').slice(0, 160);
+  const rawCards = safeJsonParse<StudyCard[]>(String(data.cardsJson || '[]'), []);
+  const cards: StudyCard[] = Array.isArray(rawCards)
+    ? rawCards.map((c) => ({
+        ...c,
+        module: VALID_MODULES.has(c.module) ? c.module : module,
+        discipline: VALID_DISCIPLINES.has(c.discipline) ? c.discipline : discipline,
+        semester: MODULE_MAP[VALID_MODULES.has(c.module) ? c.module : module].semester,
+        lectureTitle: c.lectureTitle || lecture,
+        lectureId: c.lectureId || makeLectureId(module, c.lectureTitle || lecture),
+        isShared: true,
+        isSeed: false,
+      }))
+    : [];
+
+  return {
+    packId,
+    ownerId: data.ownerId ? String(data.ownerId) : undefined,
+    title: String(data.title || lecture).slice(0, 180),
+    module,
+    discipline,
+    lecture,
+    cardCount: Math.max(1, Number(data.cardCount) || cards.length || 1),
+    verified: data.verified !== false,
+    createdAt: Number(data.createdAt) || Date.now(),
+    updatedAt: Number(data.updatedAt) || Date.now(),
+    cards,
+  };
+}
+
+/**
+ * Lazily fetches curated `sharedPacks` for a single module with IndexedDB `updatedAt` caching.
+ * Within `SHARED_PACK_CACHE_TTL_MS` (unless `force: true`), serves 100% from IndexedDB (0 Firestore reads).
+ */
+export async function fetchSharedPacksForModule(
+  moduleId: ModuleId,
+  options?: { force?: boolean }
+): Promise<SharedPackRecord[]> {
+  const cachedPacks = await getCachedSharedPacksByModule(moduleId);
+  const meta = await getModulePackSyncMeta(moduleId);
+  const now = Date.now();
+
+  if (
+    !options?.force &&
+    meta &&
+    now - meta.lastSyncedAt < SHARED_PACK_CACHE_TTL_MS
+  ) {
+    return cachedPacks;
+  }
+
+  if (!db) {
+    return cachedPacks;
+  }
+
+  try {
+    const q = query(
+      collection(db, 'sharedPacks'),
+      where('module', '==', moduleId)
+    );
+    const snap = await getDocs(q);
+    const cachedById = new Map(cachedPacks.map((p) => [p.packId, p]));
+    const remoteIds = new Set<string>();
+    const result: SharedPackRecord[] = [];
+    const packUpdatedAt: Record<string, number> = {};
+
+    for (const d of snap.docs) {
+      const data = d.data() as Record<string, unknown>;
+      const remoteUpdatedAt = Number(data.updatedAt) || 0;
+      remoteIds.add(d.id);
+      packUpdatedAt[d.id] = remoteUpdatedAt;
+
+      const localHit = cachedById.get(d.id);
+      if (localHit && localHit.updatedAt === remoteUpdatedAt) {
+        result.push(localHit);
+        continue;
+      }
+
+      const parsed = docToSharedPackRecord(d.id, data);
+      await putCachedSharedPack(parsed);
+      result.push(parsed);
+    }
+
+    // Remove locally cached packs that were deleted remotely
+    for (const localPack of cachedPacks) {
+      if (!remoteIds.has(localPack.packId)) {
+        await deleteCachedSharedPack(localPack.packId);
+      }
+    }
+
+    await setModulePackSyncMeta({
+      module: moduleId,
+      lastSyncedAt: now,
+      packUpdatedAt,
+    });
+
+    return result.sort((a, b) => b.updatedAt - a.updatedAt);
+  } catch (err) {
+    logFirestoreError(err, OperationType.LIST, `sharedPacks?module=${moduleId}`);
+    return cachedPacks;
+  }
+}
+
+/**
+ * Deck Admin: publishes ONE compact Firestore document containing up to 50 curated cards.
+ */
+export async function saveSharedPack(
+  pack: PreparedSharedPack
+): Promise<SharedPackRecord> {
+  const user = auth?.currentUser;
+  if (!db || !user) {
+    throw new Error('Sign in with Google as Deck Admin to publish packs.');
+  }
+
+  const safeCards: StudyCard[] = [];
+  for (const card of pack.cards) {
+    const offloaded = await offloadInlineOspeImageIfNeeded(card, true);
+    safeCards.push({
+      ...offloaded,
+      isShared: true,
+      isSeed: false,
+      verification: pack.verified ? 'Verified' : offloaded.verification,
+    });
+  }
+
+  const cardsJson = JSON.stringify(safeCards);
+  if (cardsJson.length > MAX_SHARED_PACK_JSON_CHARS) {
+    throw new Error(
+      `Pack "${pack.title}" is too large (${Math.round(cardsJson.length / 1024)} KB). Split into smaller packs (<= 50 cards).`
+    );
+  }
+
+  const now = Date.now();
+  const packId = pack.packId.slice(0, 120);
+  const ref = doc(db, 'sharedPacks', packId);
+
+  let createdAt = now;
+  try {
+    const existing = await getDoc(ref);
+    if (existing.exists()) {
+      const prevCreated = Number((existing.data() as Record<string, unknown>).createdAt);
+      if (prevCreated > 0) createdAt = prevCreated;
+      await updateDoc(ref, {
+        title: pack.title.slice(0, 180),
+        module: pack.module,
+        discipline: pack.discipline,
+        lecture: pack.lecture.slice(0, 160),
+        cardCount: safeCards.length,
+        cardsJson,
+        verified: pack.verified,
+        updatedAt: now,
+      });
+    } else {
+      await setDoc(ref, {
+        packId,
+        ownerId: user.uid,
+        title: pack.title.slice(0, 180),
+        module: pack.module,
+        discipline: pack.discipline,
+        lecture: pack.lecture.slice(0, 160),
+        cardCount: safeCards.length,
+        cardsJson,
+        verified: pack.verified,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `sharedPacks/${packId}`);
+  }
+
+  const record: SharedPackRecord = {
+    packId,
+    ownerId: user.uid,
+    title: pack.title.slice(0, 180),
+    module: pack.module,
+    discipline: pack.discipline,
+    lecture: pack.lecture.slice(0, 160),
+    cardCount: safeCards.length,
+    verified: pack.verified,
+    createdAt,
+    updatedAt: now,
+    cards: safeCards,
+  };
+
+  await putCachedSharedPack(record);
+  const prevMeta = await getModulePackSyncMeta(pack.module);
+  await setModulePackSyncMeta({
+    module: pack.module,
+    lastSyncedAt: now,
+    packUpdatedAt: {
+      ...(prevMeta?.packUpdatedAt ?? {}),
+      [packId]: now,
+    },
+  });
+
+  return record;
+}
+
+/**
+ * Deck Admin: deletes a published pack from `sharedPacks` and local IndexedDB cache.
+ */
+export async function deleteSharedPack(
+  packId: string,
+  moduleId: ModuleId
+): Promise<void> {
+  const user = auth?.currentUser;
+  if (!db || !user) {
+    throw new Error('Sign in with Google as Deck Admin to manage packs.');
+  }
+  const ref = doc(db, 'sharedPacks', packId);
+  try {
+    await deleteDoc(ref);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, `sharedPacks/${packId}`);
+  }
+  await deleteCachedSharedPack(packId);
+  const prevMeta = await getModulePackSyncMeta(moduleId);
+  if (prevMeta) {
+    const nextMap = { ...prevMeta.packUpdatedAt };
+    delete nextMap[packId];
+    await setModulePackSyncMeta({
+      module: moduleId,
+      lastSyncedAt: Date.now(),
+      packUpdatedAt: nextMap,
+    });
   }
 }

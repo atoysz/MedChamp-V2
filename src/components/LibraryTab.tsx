@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
@@ -42,8 +42,13 @@ import {
   parseLibraryBackupJson,
 } from '../utils/libraryBackup';
 import { copyTextToClipboard } from '../utils/pwaShare';
+import type { SharedPackRecord } from '../utils/localDb';
+import type { PreparedSharedPack } from '../utils/packUploader';
 import { findPossibleDuplicateCardIds } from '../utils/studyLogic';
 import InlineCardEditor from './InlineCardEditor';
+import DeckAdminPackUploader from './library/DeckAdminPackUploader';
+
+const LIBRARY_CARD_PAGE_SIZE = 40;
 
 type LibraryQuickFilter =
   | 'ALL'
@@ -65,6 +70,10 @@ interface LibraryTabProps {
   deletedSeedCount?: number;
   incomingSharedPack?: CohortPack | null;
   isDeckAdmin?: boolean;
+  publishedSharedPacks?: SharedPackRecord[];
+  onPublishSharedPacks?: (packs: PreparedSharedPack[]) => Promise<void>;
+  onDeleteSharedPack?: (packId: string, moduleId: ModuleId) => Promise<void>;
+  onRefreshSharedPacks?: () => Promise<void>;
   onSaveSharedCard?: (card: StudyCard) => void | Promise<void>;
   onDeleteSharedCard?: (cardId: string) => void | Promise<void>;
   onDismissIncomingPack?: () => void;
@@ -95,6 +104,10 @@ export default function LibraryTab({
   deletedSeedCount = 0,
   incomingSharedPack = null,
   isDeckAdmin = false,
+  publishedSharedPacks = [],
+  onPublishSharedPacks,
+  onDeleteSharedPack,
+  onRefreshSharedPacks,
   onSaveSharedCard,
   onDeleteSharedCard,
   onDismissIncomingPack,
@@ -118,6 +131,11 @@ export default function LibraryTab({
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
+  const [visibleCardCount, setVisibleCardCount] = useState(LIBRARY_CARD_PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCardCount(LIBRARY_CARD_PAGE_SIZE);
+  }, [selectedLectureId, searchQuery, semesterFilter]);
   const [quickFilter, setQuickFilter] = useState<LibraryQuickFilter>('ALL');
   const [verificationFilter, setVerificationFilter] = useState<
     'ALL' | VerificationStatus
@@ -475,6 +493,15 @@ export default function LibraryTab({
 
       {subTab === 'folders' ? (
         <div className="space-y-4">
+          {isDeckAdmin && onPublishSharedPacks && onDeleteSharedPack && (
+            <DeckAdminPackUploader
+              publishedPacks={publishedSharedPacks}
+              onPublishPacks={onPublishSharedPacks}
+              onDeletePack={onDeleteSharedPack}
+              onRefreshPacks={onRefreshSharedPacks}
+            />
+          )}
+
           {/* Search + Backup + Filter Toolbar */}
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
@@ -1124,7 +1151,7 @@ export default function LibraryTab({
                       )}
 
                       <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[440px] overflow-y-auto">
-                        {lectureCards.map((card) => (
+                        {lectureCards.slice(0, visibleCardCount).map((card) => (
                           <div
                             key={card.id}
                             className="p-4 flex items-start justify-between gap-3 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 transition-colors"
@@ -1259,6 +1286,19 @@ export default function LibraryTab({
                           </div>
                         ))}
                       </div>
+                      {lectureCards.length > visibleCardCount && (
+                        <div className="px-4 py-3 border-t border-[#D2E4F8] dark:border-[#26416B] bg-white/70 dark:bg-[#122138]/70 text-center">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setVisibleCardCount((n) => n + LIBRARY_CARD_PAGE_SIZE)
+                            }
+                            className="min-h-[38px] px-4 py-1.5 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer"
+                          >
+                            Load more ({lectureCards.length - visibleCardCount} remaining)
+                          </button>
+                        </div>
+                      )}
                       <div className="p-4 border-t border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70">
                         <button
                           type="button"

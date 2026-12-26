@@ -38,13 +38,18 @@ rules_version = '2';
 //    discipline (7-discipline enum), lecture (string <=140), sourceTag (string <=80),
 //    highYieldCount (int 1..20), verificationStatus (enum verified|ai_draft|unverified),
 //    title (string 1..220), payloadJson (string 2..24000), createdAt (int ms, immutable), updatedAt (int ms).
-// 7. Collection ospeMedia (ID: {mediaId}) — V2 external cloud fallback for compressed WebP/JPEG OSPE images
+// 7. Collection sharedPacks (ID: {packId}, length 1..120) — Deck Admin curated lecture packs (lazy-loaded by module)
+//    Required fields: packId (string 1..120, == doc ID, immutable), ownerId (string 1..128, immutable),
+//    title (string 1..180), module (10-module enum), discipline (7-discipline enum),
+//    lecture (string 1..160), cardCount (int 1..100), cardsJson (string 2..800000),
+//    verified (bool), createdAt (int ms, immutable), updatedAt (int ms).
+// 8. Collection ospeMedia (ID: {mediaId}) — V2 external cloud fallback for compressed WebP/JPEG OSPE images
 //    Required fields: ownerId (string 1..128, immutable), mimeType (enum image/webp|image/jpeg),
 //    dataUrl (string 20..600000), sizeBytes (int 1..500000), width (int 1..4096),
 //    height (int 1..4096), isPublic (bool), createdAt (int ms, immutable).
-// 8. Collection aiExplanationCache (ID: {cacheId}) — server.js Firebase Admin SDK only
-// 9. Collection aiUsageLimits (ID: {usageId}) — server.js Firebase Admin SDK writes, owner get-only
-// 10. Collection subscriptions (ID: {uid}) — future DuitNow QR / FPX schema hook, owner get-only
+// 9. Collection aiExplanationCache (ID: {cacheId}) — server.js Firebase Admin SDK only
+// 10. Collection aiUsageLimits (ID: {usageId}) — server.js Firebase Admin SDK writes, owner get-only
+// 11. Collection subscriptions (ID: {uid}) — future DuitNow QR / FPX schema hook, owner get-only
 //
 // Access Matrix:
 // - studyItems: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid)
@@ -55,6 +60,8 @@ rules_version = '2';
 // - dailyActivity: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid, ID == uid + '_' + dateKey)
 // - sharedItems: get/list -> any non-anonymous authenticated user (isAuthenticated());
 //                create/update/delete -> verified Deck Admin only (isDeckAdmin(): email_verified == true && email == 'adamummi12@gmail.com')
+// - sharedPacks: get/list -> any non-anonymous authenticated user (isAuthenticated()) OR verified == true (guest visitors reading curated packs by module);
+//                create/update/delete -> verified Deck Admin only (isDeckAdmin())
 // - ospeMedia: get -> authenticated owner OR isPublic == true;
 //              list/create/update/delete -> non-anonymous owner only
 // - aiExplanationCache: read/write -> denied (Admin SDK only)
@@ -241,6 +248,30 @@ service cloud.firestore {
         && isValidEpochMs(data.createdAt);
     }
 
+    function isValidSharedPack(data, packId) {
+      return hasRequiredFields([
+          'packId', 'ownerId', 'title', 'module', 'discipline', 'lecture',
+          'cardCount', 'cardsJson', 'verified', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'packId', 'ownerId', 'title', 'module', 'discipline', 'lecture',
+          'cardCount', 'cardsJson', 'verified', 'createdAt', 'updatedAt'
+        ])
+        && packId is string && packId.size() > 0 && packId.size() <= 120
+        && data.packId is string && data.packId.size() > 0 && data.packId.size() <= 120
+        && data.packId == packId
+        && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 180
+        && isValidModule(data.module)
+        && isValidDiscipline(data.discipline)
+        && data.lecture is string && data.lecture.size() > 0 && data.lecture.size() <= 160
+        && data.cardCount is int && data.cardCount >= 1 && data.cardCount <= 100
+        && data.cardsJson is string && data.cardsJson.size() >= 2 && data.cardsJson.size() <= 800000
+        && data.verified is bool
+        && isValidEpochMs(data.createdAt)
+        && isValidEpochMs(data.updatedAt);
+    }
+
     match /studyItems/{itemId} {
       allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
       allow create: if isAuthenticated()
@@ -318,6 +349,17 @@ service cloud.firestore {
         && itemId.size() > 0 && itemId.size() <= 140
         && isValidStudyItem(request.resource.data)
         && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isDeckAdmin();
+    }
+
+    match /sharedPacks/{packId} {
+      allow get, list: if isAuthenticated() || resource.data.verified == true;
+      allow create: if isDeckAdmin()
+        && isValidSharedPack(request.resource.data, packId)
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isDeckAdmin()
+        && isValidSharedPack(request.resource.data, packId)
+        && areImmutableFieldsUnchanged(['packId', 'ownerId', 'createdAt']);
       allow delete: if isDeckAdmin();
     }
 
