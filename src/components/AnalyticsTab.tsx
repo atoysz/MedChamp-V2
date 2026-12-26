@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  BookOpen,
   Brain,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Flame,
   Play,
@@ -14,6 +17,7 @@ import type {
   DayStreakEntry,
   DisciplineId,
   ErrorTag,
+  Lecture,
   ModuleId,
   ReviewStateRecord,
   SemesterId,
@@ -25,12 +29,15 @@ import {
 } from '../utils/fsrs';
 import {
   computeErrorTagBreakdown,
+  computeLectureMasteryList,
   computeMasteryGrid,
+  computeRecurringMissedItems,
   type HeatmapCell,
 } from '../utils/studyLogic';
 
 interface AnalyticsTabProps {
   cards: StudyCard[];
+  lectures: Lecture[];
   attempts: CardAttempt[];
   reviewStates: Record<string, ReviewStateRecord>;
   streakHistory: DayStreakEntry[];
@@ -42,6 +49,7 @@ interface AnalyticsTabProps {
 
 export default function AnalyticsTab({
   cards,
+  lectures,
   attempts,
   reviewStates,
   streakHistory,
@@ -57,6 +65,7 @@ export default function AnalyticsTab({
   const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
   const [hideEmpty, setHideEmpty] = useState(false);
   const [selectedCell, setSelectedCell] = useState<HeatmapCell | null>(null);
+  const [showAllLectures, setShowAllLectures] = useState(false);
 
   const disciplineIds = DISCIPLINES.map((d) => d.id);
 
@@ -87,6 +96,27 @@ export default function AnalyticsTab({
     () => computeErrorTagBreakdown(attempts),
     [attempts]
   );
+
+  const recurringMissed = useMemo(
+    () => computeRecurringMissedItems(cards, reviewStates, attempts, 12),
+    [cards, reviewStates, attempts]
+  );
+
+  const lectureMastery = useMemo(
+    () =>
+      computeLectureMasteryList(
+        lectures,
+        cards,
+        attempts,
+        reviewStates,
+        semesterFilter
+      ),
+    [lectures, cards, attempts, reviewStates, semesterFilter]
+  );
+
+  const visibleLectures = showAllLectures
+    ? lectureMastery
+    : lectureMastery.slice(0, 8);
 
   const maxTagCount = Math.max(1, ...errorBreakdown.map((b) => b.count));
 
@@ -559,6 +589,202 @@ export default function AnalyticsTab({
           </div>
         </section>
       </div>
+
+      {/* Section 3: Recurring Missed Statements & Traps */}
+      <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-[#9C365C] dark:text-[#F9ADC7]" />
+              Recurring Missed Statements &amp; Traps
+            </h2>
+            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+              Exact MTF statements, SEQ rubric points, and OSPE sub-questions where marks were dropped.
+            </p>
+          </div>
+
+          {recurringMissed.length > 0 && onDrillCards && (
+            <button
+              type="button"
+              onClick={() => {
+                const uniqueCards = Array.from(
+                  new Map(recurringMissed.map((m) => [m.card.id, m.card])).values()
+                );
+                onDrillCards(
+                  `Missed Statements & Traps (${uniqueCards.length})`,
+                  uniqueCards
+                );
+              }}
+              className="min-h-[38px] px-4 py-2 rounded-xl mc-pill-blush hover:brightness-95 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer self-start sm:self-auto"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              Drill Missed Cards
+            </button>
+          )}
+        </div>
+
+        {recurringMissed.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {recurringMissed.map((item) => (
+              <div
+                key={item.id}
+                className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span className="px-2 py-0.5 rounded-md mc-pill-sky font-mono font-semibold">
+                      {item.card.module} · {item.subLabel}
+                    </span>
+                    {item.trapWord && (
+                      <span className="px-2 py-0.5 rounded-md mc-pill-blush font-semibold">
+                        Trap: “{item.trapWord}”
+                      </span>
+                    )}
+                    {item.overconfident && (
+                      <span className="px-2 py-0.5 rounded-md mc-pill-peach font-semibold">
+                        Overconfident
+                      </span>
+                    )}
+                    {item.missCount > 1 && (
+                      <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-mono font-bold text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
+                        ×{item.missCount}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                    {item.text}
+                  </p>
+                  {item.rationale && (
+                    <p className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] leading-relaxed line-clamp-2">
+                      {item.rationale}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
+                  <span className="text-[11px] text-[#5C799B] dark:text-[#96B2D6] truncate">
+                    {item.card.title}
+                  </span>
+                  {onDrillCards && (
+                    <button
+                      type="button"
+                      onClick={() => onDrillCards(`Fix Trap · ${item.card.title}`, [item.card])}
+                      className="min-h-[30px] px-2.5 rounded-lg mc-pill-sky text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      Drill
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#0E1B30]/70 border border-[#D7E3F4] dark:border-[#26416B] p-4 text-xs text-[#4C688C] dark:text-[#96B2D6]">
+            No missed statements or traps logged yet. As you complete MTF, SEQ, and OSPE drills, missed sub-items will appear here automatically for targeted review.
+          </div>
+        )}
+      </section>
+
+      {/* Section 4: Per-Lecture Mastery Breakdown */}
+      <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+              Per-Lecture Mastery ({lectureMastery.length})
+            </h2>
+            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+              Lowest-mastery lectures appear first. Tap any lecture to launch a focused drill.
+            </p>
+          </div>
+        </div>
+
+        <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/70 rounded-2xl border border-[#D7E3F4] dark:border-[#26416B] overflow-hidden">
+          {visibleLectures.map((entry) => {
+            const pct = entry.masteryPercent;
+            const barClass =
+              pct === null
+                ? 'bg-[#C7DDF6] dark:bg-[#26416B]'
+                : pct < 60
+                  ? 'bg-[#D65B84] dark:bg-[#F9ADC7]'
+                  : pct < 80
+                    ? 'bg-[#D98A3C] dark:bg-[#F8C982]'
+                    : 'bg-[#266042] dark:bg-[#8BE2B6]';
+            return (
+              <div
+                key={entry.lecture.id}
+                className="px-4 py-3 bg-white/80 dark:bg-[#122138] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                      {entry.lecture.module} · {entry.lecture.discipline}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] truncate">
+                      {entry.lecture.title}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="h-2 flex-1 max-w-[260px] rounded-full bg-[#EAF3FE] dark:bg-[#172A46] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all ${barClass}`}
+                        style={{ width: `${pct === null ? 0 : Math.max(8, pct)}%` }}
+                      />
+                    </div>
+                    <span className="text-[11px] font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums whitespace-nowrap">
+                      {pct !== null ? `${pct}% mastery` : 'Not studied'} ·{' '}
+                      {entry.cardCount} {entry.cardCount === 1 ? 'card' : 'cards'}
+                      {entry.dueCount > 0 ? ` · ${entry.dueCount} due` : ''}
+                    </span>
+                  </div>
+                </div>
+
+                {onDrillCards && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const lecCards = cards.filter(
+                        (c) => c.lectureId === entry.lecture.id
+                      );
+                      if (lecCards.length > 0) {
+                        onDrillCards(
+                          `${entry.lecture.module} · ${entry.lecture.title}`,
+                          lecCards
+                        );
+                      }
+                    }}
+                    className="min-h-[34px] px-3.5 rounded-xl mc-pill-sky hover:brightness-95 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center cursor-pointer"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    Drill
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {lectureMastery.length > 8 && (
+          <button
+            type="button"
+            onClick={() => setShowAllLectures((v) => !v)}
+            className="w-full min-h-[38px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            {showAllLectures ? (
+              <>
+                <ChevronUp className="w-4 h-4" />
+                Show Top 8 Lectures
+              </>
+            ) : (
+              <>
+                <ChevronDown className="w-4 h-4" />
+                Show All {lectureMastery.length} Lectures
+              </>
+            )}
+          </button>
+        )}
+      </section>
     </div>
   );
 }

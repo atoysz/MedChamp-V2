@@ -1,7 +1,10 @@
-import { ArrowRight, CalendarClock, ChevronDown, Flame, Layers, Upload } from 'lucide-react';
+import { ArrowRight, CalendarClock, Flame, Layers, Upload } from 'lucide-react';
 import { MODULES } from '../data/seedData';
 import type { Lecture, ModuleId } from '../types/medchamp';
-import type { WeakLectureSummary } from '../utils/studyLogic';
+import {
+  computeExamPacePerDay,
+  type WeakLectureSummary,
+} from '../utils/studyLogic';
 
 interface HomeTabProps {
   activeModule: ModuleId;
@@ -9,6 +12,7 @@ interface HomeTabProps {
   examName: string;
   daysUntilExam: number | null;
   dueCount: number;
+  totalAttempts: number;
   streakDays: number;
   cardsReviewedToday: number;
   weakLectures: WeakLectureSummary[];
@@ -25,6 +29,7 @@ export default function HomeTab({
   examName,
   daysUntilExam,
   dueCount,
+  totalAttempts,
   streakDays,
   cardsReviewedToday,
   weakLectures,
@@ -36,6 +41,7 @@ export default function HomeTab({
 }: HomeTabProps) {
   const activeInfo = MODULES.find((m) => m.id === activeModule);
   const scopeLabel = scopeAllModules ? 'All Modules' : activeModule;
+  const pacePerDay = computeExamPacePerDay(dueCount, daysUntilExam);
 
   const primaryCtaLabel =
     dueCount > 0
@@ -52,11 +58,16 @@ export default function HomeTab({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             {/* Exam Countdown Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mc-pill-lavender text-xs font-semibold tabular-nums">
+            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-full mc-pill-lavender text-xs font-semibold tabular-nums">
               <CalendarClock className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {examName || `${activeModule} End-of-Block`}
-                {daysUntilExam !== null ? ` in ${daysUntilExam} days` : ' · Active Block'}
+                {daysUntilExam !== null
+                  ? ` in ${daysUntilExam} ${daysUntilExam === 1 ? 'day' : 'days'}`
+                  : ' · Active Block'}
+                {pacePerDay !== null
+                  ? ` · pace: ${pacePerDay} ${pacePerDay === 1 ? 'card' : 'cards'}/day`
+                  : ''}
               </span>
             </div>
 
@@ -138,28 +149,25 @@ export default function HomeTab({
         </div>
 
         {/* Switch Block Dropdown */}
-        <div className="relative flex items-center gap-2 w-full sm:w-auto min-w-0">
+        <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
           <label
             htmlFor="home-switch-block"
             className="text-xs font-medium text-[#4C688C] dark:text-[#96B2D6] whitespace-nowrap shrink-0"
           >
             Switch Block
           </label>
-          <div className="relative flex-1 sm:flex-initial min-w-0">
-            <select
-              id="home-switch-block"
-              value={activeModule}
-              onChange={(e) => onChangeActiveModule(e.target.value as ModuleId)}
-              className="w-full sm:w-auto max-w-full truncate appearance-none min-h-[38px] pl-3.5 pr-9 rounded-xl text-xs font-semibold bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 cursor-pointer"
-            >
-              {MODULES.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.id} — {m.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#3C587A] dark:text-[#96B2D6] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
+          <select
+            id="home-switch-block"
+            value={activeModule}
+            onChange={(e) => onChangeActiveModule(e.target.value as ModuleId)}
+            className="flex-1 sm:flex-initial sm:w-auto max-w-full min-w-0 h-[38px] px-3 rounded-xl text-xs font-semibold bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 cursor-pointer"
+          >
+            {MODULES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.id} — {m.name}
+              </option>
+            ))}
+          </select>
         </div>
       </section>
 
@@ -245,8 +253,12 @@ export default function HomeTab({
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] py-2">
-              No weak lectures detected in {scopeLabel}. Switch to All Modules to review other blocks.
+            <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] py-2 leading-relaxed">
+              {totalAttempts === 0
+                ? 'Complete a few recall cards to automatically surface your weakest lectures.'
+                : scopeAllModules
+                  ? 'No weak lectures detected across All Modules yet — keep drilling to track mastery.'
+                  : `No weak lectures detected in ${activeModule} yet. Switch to All Modules to review other blocks.`}
             </p>
           )}
         </div>

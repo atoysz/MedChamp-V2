@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Bell,
   BellOff,
@@ -9,6 +9,8 @@ import {
   Clock,
   Columns2,
   FileText,
+  Flag,
+  Flame,
   Layers,
   Microscope,
   Play,
@@ -29,16 +31,21 @@ import type {
   StudyFormat,
 } from '../types/medchamp';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
-import { filterStudyCards } from '../utils/studyLogic';
+import {
+  computeNightBeforeHotspots,
+  filterStudyCards,
+} from '../utils/studyLogic';
 
 interface PracticeTabProps {
   cards: StudyCard[];
   lectures: Lecture[];
+  flaggedCardIds?: string[];
   filters: FilterConfig;
   onChangeFilters: (next: FilterConfig) => void;
   onRequestModuleLoad?: (mod: ModuleId) => void;
   onRequestAllModulesLoad?: () => void;
   onLaunchFormatDrill: (format: StudyFormat) => void;
+  onDrillCards?: (title: string, cards: StudyCard[]) => void;
   onLaunchOspeSim: (config: OspeSimConfig) => void;
   onLaunchMockPaper: (config: MockPaperConfig) => void;
 }
@@ -97,22 +104,30 @@ const FORMAT_CARDS: {
 export default function PracticeTab({
   cards,
   lectures,
+  flaggedCardIds = [],
   filters,
   onChangeFilters,
   onRequestModuleLoad,
   onRequestAllModulesLoad,
   onLaunchFormatDrill,
+  onDrillCards,
   onLaunchOspeSim,
   onLaunchMockPaper,
 }: PracticeTabProps) {
+  useEffect(() => {
+    onRequestAllModulesLoad?.();
+  }, [onRequestAllModulesLoad]);
+
   const [subTab, setSubTab] = useState<'drill' | 'simulator'>('drill');
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
   // Simulator states
   const [simMode, setSimMode] = useState<'ospe' | 'mock'>('ospe');
+  const [ospeModuleTouched, setOspeModuleTouched] = useState(false);
   const [ospeConfig, setOspeConfig] = useState<OspeSimConfig>({
     stationCount: 4,
     minutesPerStation: 3,
+    semester: 'ALL',
     module: filters.module,
     passMarkPercent: 60,
     audioBell: true,
@@ -120,6 +135,7 @@ export default function PracticeTab({
   const [mockConfig, setMockConfig] = useState<MockPaperConfig>({
     questionCount: 10,
     format: 'MIXED',
+    semester: 'ALL',
     module: filters.module,
     totalMinutes: 20,
     passMarkPercent: 60,
@@ -127,17 +143,101 @@ export default function PracticeTab({
     audioBell: true,
   });
 
-  const availableOspeCount = cards.filter(
-    (c) =>
-      c.format === 'OSPE' &&
-      (ospeConfig.module === 'ALL' || c.module === ospeConfig.module)
-  ).length;
+  const totalBankOspeCount = useMemo(
+    () => cards.filter((c) => c.format === 'OSPE').length,
+    [cards]
+  );
 
-  const availableMockCount = cards.filter(
-    (c) =>
-      (mockConfig.module === 'ALL' || c.module === mockConfig.module) &&
-      (mockConfig.format === 'MIXED' || c.format === mockConfig.format)
-  ).length;
+  const availableOspeCount = useMemo(
+    () =>
+      cards.filter((c) => {
+        if (c.format !== 'OSPE') return false;
+        if (
+          ospeConfig.semester &&
+          ospeConfig.semester !== 'ALL' &&
+          c.semester !== ospeConfig.semester
+        ) {
+          return false;
+        }
+        if (ospeConfig.module !== 'ALL' && c.module !== ospeConfig.module) {
+          return false;
+        }
+        return true;
+      }).length,
+    [cards, ospeConfig.semester, ospeConfig.module]
+  );
+
+  // If the student's active block (e.g. CNS) has 0 OSPE stations, auto-default OSPE Simulator to All Modules
+  useEffect(() => {
+    if (
+      !ospeModuleTouched &&
+      ospeConfig.module !== 'ALL' &&
+      totalBankOspeCount > 0 &&
+      availableOspeCount === 0
+    ) {
+      setOspeConfig((prev) => ({ ...prev, module: 'ALL', semester: 'ALL' }));
+    }
+  }, [ospeModuleTouched, ospeConfig.module, totalBankOspeCount, availableOspeCount]);
+
+  const availableMockCount = useMemo(
+    () =>
+      cards.filter((c) => {
+        if (
+          mockConfig.semester &&
+          mockConfig.semester !== 'ALL' &&
+          c.semester !== mockConfig.semester
+        ) {
+          return false;
+        }
+        if (mockConfig.module !== 'ALL' && c.module !== mockConfig.module) {
+          return false;
+        }
+        if (mockConfig.format !== 'MIXED' && c.format !== mockConfig.format) {
+          return false;
+        }
+        return true;
+      }).length,
+    [cards, mockConfig.semester, mockConfig.module, mockConfig.format]
+  );
+
+  const ospeModuleChoices = useMemo(
+    () =>
+      ospeConfig.semester && ospeConfig.semester !== 'ALL'
+        ? MODULES.filter((m) => m.semester === ospeConfig.semester)
+        : MODULES,
+    [ospeConfig.semester]
+  );
+
+  const mockModuleChoices = useMemo(
+    () =>
+      mockConfig.semester && mockConfig.semester !== 'ALL'
+        ? MODULES.filter((m) => m.semester === mockConfig.semester)
+        : MODULES,
+    [mockConfig.semester]
+  );
+
+  const nightBeforeHotspots = useMemo(
+    () =>
+      computeNightBeforeHotspots(
+        cards,
+        { module: filters.module, semester: filters.semester },
+        12
+      ),
+    [cards, filters.module, filters.semester]
+  );
+
+  const allBankHotspots = useMemo(
+    () => computeNightBeforeHotspots(cards, {}, 12),
+    [cards]
+  );
+
+  const activeHotspots =
+    nightBeforeHotspots.length > 0 ? nightBeforeHotspots : allBankHotspots;
+
+  const flaggedCards = useMemo(() => {
+    const set = new Set(flaggedCardIds);
+    return cards.filter((c) => set.has(c.id));
+  }, [cards, flaggedCardIds]);
 
   const handleTestAudio = () => {
     playWarningChime();
@@ -424,7 +524,7 @@ export default function PracticeTab({
               const Icon = fmt.icon;
               const filteredCount = filterStudyCards(cards, filters, fmt.id).length;
               const totalFormatCount = cards.filter((c) => c.format === fmt.id).length;
-              const isDisabled = filteredCount === 0;
+              const isDisabled = filteredCount === 0 && totalFormatCount === 0;
               return (
                 <button
                   key={fmt.id}
@@ -469,7 +569,11 @@ export default function PracticeTab({
 
                   <div className="flex items-center justify-between pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
                     <span className="text-xs font-semibold text-[#16263D] dark:text-[#EDF4FF]">
-                      {filteredCount > 0 ? 'Start Quick Drill' : 'Drill All Available'}
+                      {filteredCount > 0
+                        ? 'Start Quick Drill'
+                        : totalFormatCount > 0
+                          ? `Drill All Available (${totalFormatCount})`
+                          : 'No cards yet'}
                     </span>
                     <Play
                       className={`w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] transition-transform ${
@@ -481,6 +585,92 @@ export default function PracticeTab({
               );
             })}
           </div>
+
+          {/* Night-Before Hotspots & Flagged Quick Sprints */}
+          {onDrillCards && (activeHotspots.length > 0 || flaggedCards.length > 0) && (
+            <section
+              aria-label="Night-before hotspots"
+              className="rounded-3xl mc-card p-5 sm:p-6 space-y-4"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
+                    <Flame className="w-4 h-4 text-[#8C521B] dark:text-[#F8C982]" />
+                    Night-Before Hotspots (Repeated Past-Year)
+                  </h2>
+                  <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+                    {nightBeforeHotspots.length > 0 && filters.module !== 'ALL'
+                      ? `Highest-yield repeated questions in ${filters.module}.`
+                      : 'Highest-yield repeated past-year items across the MBBS bank.'}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {flaggedCards.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onDrillCards(
+                          `Flagged Cards (${flaggedCards.length})`,
+                          flaggedCards
+                        )
+                      }
+                      className="min-h-[38px] px-3.5 py-2 rounded-xl mc-pill-blush hover:brightness-95 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    >
+                      <Flag className="w-3.5 h-3.5 fill-current" />
+                      Flagged ({flaggedCards.length})
+                    </button>
+                  )}
+
+                  {activeHotspots.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onDrillCards(
+                          `High-Yield Sprint (${activeHotspots.length})`,
+                          activeHotspots
+                        )
+                      }
+                      className="min-h-[38px] px-4 py-2 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      Start High-Yield Sprint ({activeHotspots.length})
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {activeHotspots.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {activeHotspots.slice(0, 6).map((card) => (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={() => onDrillCards(`Hotspot · ${card.title}`, [card])}
+                      className="text-left rounded-2xl bg-[#F6FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#D2E4F8] dark:border-[#26416B] p-3 flex items-start justify-between gap-2.5 transition-colors cursor-pointer"
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono">
+                          <span className="font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                            {card.format}
+                          </span>
+                          <span className="text-[#5C799B] dark:text-[#96B2D6]">
+                            · {card.module} · {card.discipline}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] line-clamp-2 leading-snug">
+                          {card.title}
+                        </p>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full mc-pill-peach text-[11px] font-mono font-bold shrink-0 tabular-nums">
+                        ×{card.highYieldCount ?? 2}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
         </div>
       ) : (
         /* Sub-Tab B: Exam Simulator */
@@ -529,7 +719,7 @@ export default function PracticeTab({
 
           {simMode === 'ospe' ? (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div>
                   <label
                     htmlFor="sim-ospe-stations"
@@ -543,7 +733,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setOspeConfig({ ...ospeConfig, stationCount: Number(e.target.value) })
                     }
-                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                   >
                     {[2, 4, 6, 8, 10].map((n) => (
                       <option key={n} value={n}>
@@ -566,13 +756,51 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setOspeConfig({ ...ospeConfig, minutesPerStation: Number(e.target.value) })
                     }
-                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                   >
                     {[1, 2, 3, 5, 7].map((m) => (
                       <option key={m} value={m}>
                         {m} min / station
                       </option>
                     ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="sim-ospe-semester"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Semester
+                  </label>
+                  <select
+                    id="sim-ospe-semester"
+                    value={ospeConfig.semester ?? 'ALL'}
+                    onChange={(e) => {
+                      setOspeModuleTouched(true);
+                      const nextSem =
+                        e.target.value === 'ALL'
+                          ? 'ALL'
+                          : (Number(e.target.value) as SemesterId);
+                      const modStillValid =
+                        ospeConfig.module === 'ALL' ||
+                        nextSem === 'ALL' ||
+                        MODULES.some(
+                          (m) => m.id === ospeConfig.module && m.semester === nextSem
+                        );
+                      setOspeConfig({
+                        ...ospeConfig,
+                        semester: nextSem,
+                        module: modStillValid ? ospeConfig.module : 'ALL',
+                      });
+                    }}
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  >
+                    <option value="ALL">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
                   </select>
                 </div>
 
@@ -586,13 +814,17 @@ export default function PracticeTab({
                   <select
                     id="sim-ospe-module"
                     value={ospeConfig.module}
-                    onChange={(e) =>
-                      setOspeConfig({ ...ospeConfig, module: e.target.value as ModuleId | 'ALL' })
-                    }
-                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    onChange={(e) => {
+                      setOspeModuleTouched(true);
+                      setOspeConfig({
+                        ...ospeConfig,
+                        module: e.target.value as ModuleId | 'ALL',
+                      });
+                    }}
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
                   >
                     <option value="ALL">All Modules</option>
-                    {MODULES.map((m) => (
+                    {ospeModuleChoices.map((m) => (
                       <option key={m.id} value={m.id}>
                         {m.id} — {m.name}
                       </option>
@@ -617,10 +849,32 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setOspeConfig({ ...ospeConfig, passMarkPercent: Number(e.target.value) || 60 })
                     }
-                    className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                   />
                 </div>
               </div>
+
+              {availableOspeCount === 0 && totalBankOspeCount > 0 && (
+                <div className="rounded-2xl mc-pill-peach px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    No OSPE stations in the selected scope yet ({totalBankOspeCount} available across All Modules; starting will automatically pull from the full OSPE bank).
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOspeModuleTouched(true);
+                      setOspeConfig((prev) => ({
+                        ...prev,
+                        semester: 'ALL',
+                        module: 'ALL',
+                      }));
+                    }}
+                    className="px-3 py-1 rounded-lg bg-white dark:bg-[#122138] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer shrink-0"
+                  >
+                    Use All Modules ({totalBankOspeCount})
+                  </button>
+                </div>
+              )}
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
                 <div className="flex flex-wrap items-center gap-3">
@@ -656,7 +910,7 @@ export default function PracticeTab({
 
                   <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
-                    Total circuit: {ospeConfig.stationCount * ospeConfig.minutesPerStation} mins · Pass {ospeConfig.passMarkPercent}% · {availableOspeCount} OSPE stations loaded
+                    Total circuit: {ospeConfig.stationCount * ospeConfig.minutesPerStation} mins · Pass {ospeConfig.passMarkPercent}% · {availableOspeCount} OSPE {availableOspeCount === 1 ? 'station' : 'stations'} loaded
                   </span>
                 </div>
 
@@ -672,7 +926,7 @@ export default function PracticeTab({
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
                 <div>
                   <label
                     htmlFor="sim-mock-count"
@@ -688,7 +942,7 @@ export default function PracticeTab({
                     }
                     className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                   >
-                    {[5, 10, 15, 25].map((n) => (
+                    {[5, 10, 15, 25, 40].map((n) => (
                       <option key={n} value={n}>
                         {n} questions
                       </option>
@@ -720,6 +974,43 @@ export default function PracticeTab({
 
                 <div>
                   <label
+                    htmlFor="sim-mock-semester"
+                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  >
+                    Semester
+                  </label>
+                  <select
+                    id="sim-mock-semester"
+                    value={mockConfig.semester ?? 'ALL'}
+                    onChange={(e) => {
+                      const nextSem =
+                        e.target.value === 'ALL'
+                          ? 'ALL'
+                          : (Number(e.target.value) as SemesterId);
+                      const modStillValid =
+                        mockConfig.module === 'ALL' ||
+                        nextSem === 'ALL' ||
+                        MODULES.some(
+                          (m) => m.id === mockConfig.module && m.semester === nextSem
+                        );
+                      setMockConfig({
+                        ...mockConfig,
+                        semester: nextSem,
+                        module: modStillValid ? mockConfig.module : 'ALL',
+                      });
+                    }}
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  >
+                    <option value="ALL">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
                     htmlFor="sim-mock-module"
                     className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
                   >
@@ -734,7 +1025,7 @@ export default function PracticeTab({
                     className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
                   >
                     <option value="ALL">All Modules</option>
-                    {MODULES.map((m) => (
+                    {mockModuleChoices.map((m) => (
                       <option key={m.id} value={m.id}>
                         {m.id}
                       </option>

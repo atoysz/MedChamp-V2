@@ -9,6 +9,7 @@ import type {
   ModuleInfo,
   MtfStatement,
   OspeSubQuestion,
+  ReviewStateRecord,
   SemesterId,
   SeqRubricItem,
   StudyCard,
@@ -340,6 +341,260 @@ export function computeDaysUntilExam(
   if (Number.isNaN(target.getTime())) return null;
   const diffMs = target.getTime() - referenceDate.getTime();
   return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+}
+
+export function computeExamPacePerDay(
+  dueCount: number,
+  daysUntilExam: number | null
+): number | null {
+  if (daysUntilExam === null || dueCount <= 0) return null;
+  return Math.max(1, Math.ceil(dueCount / Math.max(1, daysUntilExam)));
+}
+
+export interface LectureMasterySummary {
+  lecture: Lecture;
+  cardCount: number;
+  attemptCount: number;
+  dueCount: number;
+  masteryPercent: number | null;
+}
+
+export function computeLectureMasteryList(
+  lectures: Lecture[],
+  cards: StudyCard[],
+  attempts: CardAttempt[],
+  reviewStates: Record<string, ReviewStateRecord>,
+  semesterFilter: SemesterId | 'ALL' = 'ALL'
+): LectureMasterySummary[] {
+  const scoped =
+    semesterFilter === 'ALL'
+      ? lectures
+      : lectures.filter((l) => l.semester === semesterFilter);
+
+  const list: LectureMasterySummary[] = [];
+  for (const lecture of scoped) {
+    const lecCards = cards.filter((c) => c.lectureId === lecture.id);
+    if (lecCards.length === 0) continue;
+    const lecAttempts = attempts.filter((a) => a.lectureId === lecture.id);
+    const lecStates = lecCards
+      .map((c) => reviewStates[c.id])
+      .filter((s): s is ReviewStateRecord => Boolean(s));
+
+    let masteryPercent: number | null = null;
+    if (lecAttempts.length > 0) {
+      const avg =
+        lecAttempts.reduce((sum, a) => sum + a.scoreRatio, 0) /
+        lecAttempts.length;
+      masteryPercent = Math.round(avg * 100);
+    } else if (lecStates.length > 0) {
+      const avg =
+        lecStates.reduce((sum, s) => sum + s.lastScore, 0) / lecStates.length;
+      masteryPercent = Math.round(avg);
+    }
+
+    const attemptCount =
+      lecAttempts.length > 0
+        ? lecAttempts.length
+        : lecStates.reduce((sum, s) => sum + s.attempts, 0);
+
+    list.push({
+      lecture,
+      cardCount: lecCards.length,
+      attemptCount,
+      dueCount: lecCards.filter((c) => c.due).length,
+      masteryPercent,
+    });
+  }
+
+  return list.sort((a, b) => {
+    if (a.masteryPercent !== null && b.masteryPercent !== null) {
+      if (a.masteryPercent !== b.masteryPercent) {
+        return a.masteryPercent - b.masteryPercent;
+      }
+      return b.dueCount - a.dueCount;
+    }
+    if (a.masteryPercent !== null) return -1;
+    if (b.masteryPercent !== null) return 1;
+    return a.lecture.title.localeCompare(b.lecture.title);
+  });
+}
+
+export interface RecurringMissedItem {
+  id: string;
+  card: StudyCard;
+  subLabel: string;
+  text: string;
+  trapWord?: string;
+  rationale?: string;
+  missCount: number;
+  overconfident: boolean;
+}
+
+export function computeRecurringMissedItems(
+  cards: StudyCard[],
+  reviewStates: Record<string, ReviewStateRecord>,
+  attempts: CardAttempt[],
+  limit = 12
+): RecurringMissedItem[] {
+  const cardById = new Map(cards.map((c) => [c.id, c]));
+  const buckets = new Map<string, RecurringMissedItem>();
+
+  const recordMiss = (
+    card: StudyCard,
+    subKey: string,
+    overconfident: boolean
+  ) => {
+    const key = `${card.id}::${subKey}`;
+    const existing = buckets.get(key);
+    if (existing) {
+      existing.missCount += 1;
+      existing.overconfident = existing.overconfident || overconfident;
+      return;
+    }
+
+    let subLabel = subKey;
+    let text = card.title;
+    let trapWord: string | undefined;
+    let rationale: string | undefined;
+
+    if (card.format === 'MTF') {
+      const stmt = card.statements.find(
+        (s, idx) =>
+          (s.label ?? String.fromCharCode(65 + idx)) === subKey ||
+          s.id === subKey
+      );
+      if (stmt) {
+        subLabel = `MTF ${stmt.label ?? subKey} (${stmt.isTrue ? 'True' : 'False'})`;
+        text = stmt.text;
+        trapWord = stmt.trapWord;
+        rationale = stmt.rationale;
+      }
+    } else if (card.format === 'SEQ') {
+      const pt = card.rubric.find((r) => r.id === subKey);
+      if (pt) {
+        subLabel = `SEQ Rubric (${pt.marks}M)`;
+        text = pt.label;
+      }
+    } else if (card.format === 'OSPE') {
+      const sq = card.subQuestions.find((q) => q.id === subKey);
+      if (sq) {
+        subLabel = `OSPE ${sq.label} (${sq.marks}M)`;
+        text = sq.prompt || sq.expectedAnswer;
+      }
+    } else if (card.format === 'SBAQ') {
+      subLabel = 'SBAQ Miss';
+      text = card.question || card.title;
+      rationale = card.clinicalPearl;
+    }
+
+    buckets.set(key, {
+      id: key,
+      card,
+      subLabel,
+      text,
+      trapWord,
+      rationale,
+      missCount: 1,
+      overconfident,
+    });
+  };
+
+  for (const att of attempts) {
+    const card = cardById.get(att.cardId);
+    if (!card) continue;
+    const overconfident = att.confidence === 'Solid' && att.scoreRatio < 0.7;
+    if (att.missedSubItems && att.missedSubItems.length > 0) {
+      for (const sub of att.missedSubItems) {
+        recordMiss(card, sub, overconfident);
+      }
+    } else if (att.scoreRatio < 0.7) {
+      recordMiss(card, 'card', overconfident);
+    }
+  }
+
+  for (const state of Object.values(reviewStates)) {
+    const card = cardById.get(state.itemId);
+    if (!card) continue;
+    if (state.missedSubItems && state.missedSubItems.length > 0) {
+      for (const sub of state.missedSubItems) {
+        const key = `${card.id}::${sub}`;
+        if (!buckets.has(key)) {
+          recordMiss(card, sub, state.overconfidentMiss);
+        } else if (state.overconfidentMiss) {
+          buckets.get(key)!.overconfident = true;
+        }
+      }
+    } else if (state.lastScore < 70 || state.overconfidentMiss) {
+      const key = `${card.id}::card`;
+      if (!buckets.has(key)) {
+        recordMiss(card, 'card', state.overconfidentMiss);
+      }
+    }
+  }
+
+  return Array.from(buckets.values())
+    .sort((a, b) => {
+      if (a.overconfident !== b.overconfident) return a.overconfident ? -1 : 1;
+      if (a.missCount !== b.missCount) return b.missCount - a.missCount;
+      if (Boolean(a.trapWord) !== Boolean(b.trapWord)) {
+        return a.trapWord ? -1 : 1;
+      }
+      return a.card.title.localeCompare(b.card.title);
+    })
+    .slice(0, limit);
+}
+
+export function findPossibleDuplicateCardIds(cards: StudyCard[]): Set<string> {
+  const bySignature = new Map<string, string[]>();
+  for (const card of cards) {
+    const raw =
+      card.format === 'MTF'
+        ? `${card.format}:${card.stem || card.title}`
+        : card.format === 'SBAQ'
+          ? `${card.format}:${card.question || card.title}`
+          : `${card.format}:${card.title}`;
+    const sig = raw
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+    if (sig.length < 12) continue;
+    const list = bySignature.get(sig) ?? [];
+    list.push(card.id);
+    bySignature.set(sig, list);
+  }
+  const dupes = new Set<string>();
+  for (const ids of bySignature.values()) {
+    if (ids.length > 1) {
+      for (const id of ids) dupes.add(id);
+    }
+  }
+  return dupes;
+}
+
+export function computeNightBeforeHotspots(
+  cards: StudyCard[],
+  scope: { module?: ModuleId | 'ALL'; semester?: SemesterId | 'ALL' } = {},
+  limit = 12
+): StudyCard[] {
+  return cards
+    .filter((c) => {
+      if (scope.semester && scope.semester !== 'ALL' && c.semester !== scope.semester) {
+        return false;
+      }
+      if (scope.module && scope.module !== 'ALL' && c.module !== scope.module) {
+        return false;
+      }
+      return c.highYield || (c.highYieldCount ?? 1) >= 2;
+    })
+    .sort((a, b) => {
+      const countA = a.highYieldCount ?? (a.highYield ? 2 : 1);
+      const countB = b.highYieldCount ?? (b.highYield ? 2 : 1);
+      if (countA !== countB) return countB - countA;
+      if (a.weak !== b.weak) return a.weak ? -1 : 1;
+      if (a.due !== b.due) return a.due ? -1 : 1;
+      return a.title.localeCompare(b.title);
+    })
+    .slice(0, limit);
 }
 
 export interface WeakLectureSummary {

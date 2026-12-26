@@ -4,12 +4,17 @@ import {
   calculateMtfScore,
   computeDaysUntilExam,
   computeErrorTagBreakdown,
+  computeExamPacePerDay,
+  computeLectureMasteryList,
   computeMasteryGrid,
+  computeNightBeforeHotspots,
+  computeRecurringMissedItems,
   computeWeakLectures,
   evaluateClashClues,
   evaluateOspeSubQuestions,
   evaluateSeqRubric,
   filterStudyCards,
+  findPossibleDuplicateCardIds,
   gradeSeqLocally,
   matchesKeywordFlexibly,
   parseClozeSegments,
@@ -355,4 +360,79 @@ A: Protamine sulfate`;
     assert.equal(parsed[0].card.statements.length, 5);
   }
   assert.equal(parsed[1].format, 'FLASHCARD');
+});
+
+test('P1 helpers compute exam pace, recurring missed statements/traps, per-lecture mastery, duplicates, and night-before hotspots', async () => {
+  assert.equal(computeExamPacePerDay(18, 6), 3);
+  assert.equal(computeExamPacePerDay(11, 17), 1);
+  assert.equal(computeExamPacePerDay(0, 10), null);
+  assert.equal(computeExamPacePerDay(10, null), null);
+
+  const allSeeds = await loadAllSeeds();
+  const lectures = buildLecturesForCards(allSeeds, SEED_LECTURES);
+
+  // Night-Before Hotspots
+  const hotspots = computeNightBeforeHotspots(allSeeds, {}, 10);
+  assert.ok(hotspots.length > 0);
+  assert.ok(hotspots.every((c) => c.highYield || (c.highYieldCount ?? 1) >= 2));
+
+  // Possible duplicate detection
+  const sample = allSeeds[0];
+  const dupCopy = { ...sample, id: 'custom_dup_copy' };
+  const dupes = findPossibleDuplicateCardIds([sample, dupCopy, allSeeds[1]]);
+  assert.equal(dupes.has(sample.id), true);
+  assert.equal(dupes.has('custom_dup_copy'), true);
+  assert.equal(dupes.has(allSeeds[1].id), false);
+
+  // Recurring Missed Statements & Traps (MTF statement resolution + overconfident priority)
+  const mtf = allSeeds.find((c): c is MtfCard => c.format === 'MTF')!;
+  const missed = computeRecurringMissedItems(
+    allSeeds,
+    {},
+    [
+      {
+        id: 'att-miss-1',
+        cardId: mtf.id,
+        module: mtf.module,
+        discipline: mtf.discipline,
+        lectureId: mtf.lectureId,
+        confidence: 'Solid',
+        errorTags: ['Trap Wording'],
+        scoreRatio: 0.4,
+        missedSubItems: ['A', 'C'],
+        timestamp: new Date().toISOString(),
+      },
+      {
+        id: 'att-miss-2',
+        cardId: mtf.id,
+        module: mtf.module,
+        discipline: mtf.discipline,
+        lectureId: mtf.lectureId,
+        confidence: 'Shaky',
+        errorTags: ['Memory Gap'],
+        scoreRatio: 0.6,
+        missedSubItems: ['A'],
+        timestamp: new Date().toISOString(),
+      },
+    ],
+    10
+  );
+  assert.equal(missed.length, 2);
+  assert.equal(missed[0].missCount, 2);
+  assert.equal(missed[0].overconfident, true);
+  assert.equal(missed[0].text, mtf.statements[0].text);
+
+  // Per-Lecture Mastery (studied weakest first, semester filter applied)
+  const sem3Mastery = computeLectureMasteryList(
+    lectures,
+    allSeeds,
+    SEED_ATTEMPTS,
+    {},
+    3
+  );
+  assert.ok(sem3Mastery.length > 0);
+  assert.ok(sem3Mastery.every((entry) => entry.lecture.semester === 3));
+  const studied = sem3Mastery.filter((e) => e.masteryPercent !== null);
+  assert.ok(studied.length >= 2);
+  assert.ok((studied[0].masteryPercent ?? 100) <= (studied[1].masteryPercent ?? 100));
 });

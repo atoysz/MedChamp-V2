@@ -750,7 +750,13 @@ export default function App() {
             ...(await ensureModuleLoaded(config.module)),
           ]);
 
-    const ospePool = pool.filter((c) => c.format === 'OSPE');
+    const ospePool = pool.filter((c) => {
+      if (c.format !== 'OSPE') return false;
+      if (config.semester && config.semester !== 'ALL' && c.semester !== config.semester) {
+        return false;
+      }
+      return true;
+    });
     const fallbackPool =
       ospePool.length > 0
         ? ospePool
@@ -784,6 +790,9 @@ export default function App() {
           ]);
 
     let pool = base.filter((c) => {
+      if (config.semester && config.semester !== 'ALL' && c.semester !== config.semester) {
+        return false;
+      }
       if (config.module !== 'ALL' && c.module !== config.module) return false;
       if (config.format !== 'MIXED' && c.format !== config.format) return false;
       return true;
@@ -1413,6 +1422,7 @@ export default function App() {
               examName={settings.examName}
               daysUntilExam={daysUntilExam}
               dueCount={dueCardsInScope.length}
+              totalAttempts={attempts.length}
               streakDays={streakCount}
               cardsReviewedToday={todayEntry?.cardsReviewed ?? 0}
               weakLectures={weakLectures}
@@ -1433,11 +1443,20 @@ export default function App() {
             <PracticeTab
               cards={cards}
               lectures={lectures}
+              flaggedCardIds={flaggedCardIds}
               filters={practiceFilters}
               onChangeFilters={setPracticeFilters}
               onRequestModuleLoad={handleRequestModuleLoad}
               onRequestAllModulesLoad={handleRequestAllModulesLoad}
               onLaunchFormatDrill={(fmt) => void handleLaunchFormatDrill(fmt)}
+              onDrillCards={(title, deck) =>
+                setActiveSession({
+                  title,
+                  mode: 'drill',
+                  cards: deck,
+                  mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+                })
+              }
               onLaunchOspeSim={(cfg) => void handleLaunchOspeSim(cfg)}
               onLaunchMockPaper={(cfg) => void handleLaunchMockPaper(cfg)}
             />
@@ -1468,7 +1487,6 @@ export default function App() {
                 await deleteSharedItem(cardId);
               }}
               onDismissIncomingPack={handleDismissIncomingPack}
-              onPreviewSharedPack={(pack) => setIncomingSharedPack(pack)}
               onPublishCohortPack={handlePublishCohortPack}
               onRequestModuleLoad={handleRequestModuleLoad}
               onRequestAllModulesLoad={handleRequestAllModulesLoad}
@@ -1502,6 +1520,7 @@ export default function App() {
           {activeTab === 'analytics' && (
             <AnalyticsTab
               cards={cards}
+              lectures={lectures}
               attempts={attempts}
               reviewStates={reviewStates}
               streakHistory={liveStreak}

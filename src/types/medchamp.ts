@@ -325,6 +325,7 @@ export interface FilterConfig {
 export interface OspeSimConfig {
   stationCount: number;
   minutesPerStation: number;
+  semester?: SemesterId | 'ALL';
   module: ModuleId | 'ALL';
   passMarkPercent: number;
   audioBell: boolean;
@@ -333,6 +334,7 @@ export interface OspeSimConfig {
 export interface MockPaperConfig {
   questionCount: number;
   format: StudyFormat | 'MIXED';
+  semester?: SemesterId | 'ALL';
   module: ModuleId | 'ALL';
   totalMinutes: number;
   passMarkPercent: number;

@@ -18,6 +18,10 @@
     text-wrap: balance;
   }
 
+  select {
+    line-height: 1.25;
+  }
+
   .dark body {
     letter-spacing: 0.005em;
   }

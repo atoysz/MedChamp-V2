@@ -30,6 +30,7 @@ import type {
   DisciplineId,
   Lecture,
   ModuleId,
+  SemesterId,
   StudyCard,
   StudyFormat,
   VerificationStatus,
@@ -40,7 +41,17 @@ import {
   exportLibraryBackupJson,
   parseLibraryBackupJson,
 } from '../utils/libraryBackup';
+import { findPossibleDuplicateCardIds } from '../utils/studyLogic';
 import InlineCardEditor from './InlineCardEditor';
+
+type LibraryQuickFilter =
+  | 'ALL'
+  | 'HIGH_YIELD'
+  | 'FLAGGED'
+  | 'MY_CARDS'
+  | 'BUILT_IN'
+  | 'SHARED'
+  | 'DUPLICATES';
 
 interface LibraryTabProps {
   activeModule: ModuleId;
@@ -56,7 +67,6 @@ interface LibraryTabProps {
   onSaveSharedCard?: (card: StudyCard) => void | Promise<void>;
   onDeleteSharedCard?: (cardId: string) => void | Promise<void>;
   onDismissIncomingPack?: () => void;
-  onPreviewSharedPack?: (pack: CohortPack) => void;
   onPublishCohortPack?: (pack: CohortPack) => void;
   onRequestModuleLoad?: (mod: ModuleId) => void;
   onRequestAllModulesLoad?: () => void;
@@ -87,7 +97,6 @@ export default function LibraryTab({
   onSaveSharedCard,
   onDeleteSharedCard,
   onDismissIncomingPack,
-  onPreviewSharedPack,
   onPublishCohortPack,
   onRequestModuleLoad,
   onRequestAllModulesLoad,
@@ -107,6 +116,8 @@ export default function LibraryTab({
     return first?.id ?? lectures[0]?.id ?? '';
   });
   const [searchQuery, setSearchQuery] = useState('');
+  const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
+  const [quickFilter, setQuickFilter] = useState<LibraryQuickFilter>('ALL');
   const [verificationFilter, setVerificationFilter] = useState<
     'ALL' | VerificationStatus
   >('ALL');
@@ -134,6 +145,36 @@ export default function LibraryTab({
   );
   const [copiedPackId, setCopiedPackId] = useState<string | null>(null);
 
+  const visibleModules = useMemo(
+    () =>
+      semesterFilter === 'ALL'
+        ? MODULES
+        : MODULES.filter((m) => m.semester === semesterFilter),
+    [semesterFilter]
+  );
+
+  const flaggedSet = useMemo(() => new Set(flaggedCardIds), [flaggedCardIds]);
+  const duplicateCardIds = useMemo(
+    () => findPossibleDuplicateCardIds(cards),
+    [cards]
+  );
+
+  const quickFilterCounts = useMemo(() => {
+    const semCards =
+      semesterFilter === 'ALL'
+        ? cards
+        : cards.filter((c) => c.semester === semesterFilter);
+    return {
+      highYield: semCards.filter((c) => c.highYield || (c.highYieldCount ?? 1) >= 2)
+        .length,
+      flagged: semCards.filter((c) => flaggedSet.has(c.id)).length,
+      myCards: semCards.filter((c) => !c.isSeed && !c.isShared).length,
+      builtIn: semCards.filter((c) => Boolean(c.isSeed)).length,
+      shared: semCards.filter((c) => Boolean(c.isShared)).length,
+      duplicates: semCards.filter((c) => duplicateCardIds.has(c.id)).length,
+    };
+  }, [cards, semesterFilter, flaggedSet, duplicateCardIds]);
+
   const moduleLectures = useMemo(
     () => lectures.filter((l) => l.module === selectedModule),
     [lectures, selectedModule]
@@ -147,21 +188,48 @@ export default function LibraryTab({
     );
   }, [moduleLectures, selectedLectureId]);
 
+  const isGlobalCardView =
+    searchQuery.trim().length > 0 || quickFilter !== 'ALL';
+
   const lectureCards = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const base = q
-      ? cards.filter(
-          (c) =>
+    let base: StudyCard[];
+    if (isGlobalCardView) {
+      base = cards.filter((c) => {
+        if (semesterFilter !== 'ALL' && c.semester !== semesterFilter) {
+          return false;
+        }
+        if (
+          q &&
+          !(
             c.title.toLowerCase().includes(q) ||
             c.module.toLowerCase().includes(q) ||
             c.discipline.toLowerCase().includes(q) ||
-            c.format.toLowerCase().includes(q)
-        )
-      : selectedLecture
+            c.format.toLowerCase().includes(q) ||
+            (c.lectureTitle ?? '').toLowerCase().includes(q)
+          )
+        ) {
+          return false;
+        }
+        return true;
+      });
+    } else {
+      base = selectedLecture
         ? cards.filter((c) => c.lectureId === selectedLecture.id)
         : [];
+    }
 
     return base.filter((c) => {
+      if (quickFilter === 'HIGH_YIELD' && !(c.highYield || (c.highYieldCount ?? 1) >= 2)) {
+        return false;
+      }
+      if (quickFilter === 'FLAGGED' && !flaggedSet.has(c.id)) return false;
+      if (quickFilter === 'MY_CARDS' && (c.isSeed || c.isShared)) return false;
+      if (quickFilter === 'BUILT_IN' && !c.isSeed) return false;
+      if (quickFilter === 'SHARED' && !c.isShared) return false;
+      if (quickFilter === 'DUPLICATES' && !duplicateCardIds.has(c.id)) {
+        return false;
+      }
       if (
         verificationFilter !== 'ALL' &&
         c.verification !== verificationFilter
@@ -171,7 +239,18 @@ export default function LibraryTab({
       if (formatFilter !== 'ALL' && c.format !== formatFilter) return false;
       return true;
     });
-  }, [cards, searchQuery, selectedLecture, verificationFilter, formatFilter]);
+  }, [
+    cards,
+    searchQuery,
+    isGlobalCardView,
+    semesterFilter,
+    quickFilter,
+    flaggedSet,
+    duplicateCardIds,
+    selectedLecture,
+    verificationFilter,
+    formatFilter,
+  ]);
 
   const filteredCohortPacks = useMemo(() => {
     const q = hubSearch.trim().toLowerCase();
@@ -263,7 +342,7 @@ export default function LibraryTab({
       navigator.clipboard.writeText(shareUrl).catch(() => {});
     }
     setLibraryBanner(
-      `Published "${selectedLecture.title}" to Batch Deck Hub and copied ?pack= share link!`
+      `Published "${selectedLecture.title}" to Batch Deck Hub and copied share link!`
     );
   };
 
@@ -330,20 +409,21 @@ export default function LibraryTab({
         </div>
       </div>
 
-      {/* Incoming ?pack= Shared Cohort Pack Banner */}
+      {/* Incoming Shared Cohort Pack Banner */}
       {incomingSharedPack && (
         <div className="rounded-3xl mc-hero-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-semibold">
               <span className="px-2.5 py-0.5 rounded-full mc-pill-sky">
-                Shared ?pack= Link
+                Shared Pack Link
               </span>
               <span className="text-[#4C688C] dark:text-[#96B2D6]">
                 {incomingSharedPack.module} · {incomingSharedPack.authorBatch}
               </span>
             </div>
             <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
-              {incomingSharedPack.title} ({incomingSharedPack.sampleCards.length} cards)
+              {incomingSharedPack.title} ({incomingSharedPack.sampleCards.length}{' '}
+              {incomingSharedPack.sampleCards.length === 1 ? 'card' : 'cards'})
             </h2>
             <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
               {incomingSharedPack.description}
@@ -438,6 +518,32 @@ export default function LibraryTab({
               </div>
 
               <select
+                aria-label="Filter by semester"
+                value={semesterFilter}
+                onChange={(e) => {
+                  const nextSem =
+                    e.target.value === 'ALL'
+                      ? 'ALL'
+                      : (Number(e.target.value) as SemesterId);
+                  setSemesterFilter(nextSem);
+                  onRequestAllModulesLoad?.();
+                  if (nextSem !== 'ALL') {
+                    const firstInSem = MODULES.find((m) => m.semester === nextSem);
+                    if (firstInSem && firstInSem.id !== selectedModule) {
+                      handleSelectModule(firstInSem.id);
+                    }
+                  }
+                }}
+                className="h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
+              >
+                <option value="ALL">All Semesters</option>
+                <option value="1">Sem 1</option>
+                <option value="2">Sem 2</option>
+                <option value="3">Sem 3</option>
+                <option value="4">Sem 4</option>
+              </select>
+
+              <select
                 aria-label="Filter by format"
                 value={formatFilter}
                 onChange={(e) =>
@@ -490,6 +596,63 @@ export default function LibraryTab({
             </div>
           </div>
 
+          {/* Quick Filter Pills (V1 Power Filters) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'ALL', label: 'All' },
+                {
+                  id: 'HIGH_YIELD',
+                  label: `High-Yield (${quickFilterCounts.highYield})`,
+                },
+                {
+                  id: 'FLAGGED',
+                  label: `Flagged (${quickFilterCounts.flagged})`,
+                },
+                {
+                  id: 'MY_CARDS',
+                  label: `My Cards (${quickFilterCounts.myCards})`,
+                },
+                {
+                  id: 'BUILT_IN',
+                  label: `Built-in (${quickFilterCounts.builtIn})`,
+                },
+                {
+                  id: 'SHARED',
+                  label: `Shared Bank (${quickFilterCounts.shared})`,
+                },
+                {
+                  id: 'DUPLICATES',
+                  label: `Possible Duplicates (${quickFilterCounts.duplicates})`,
+                },
+              ] as { id: LibraryQuickFilter; label: string }[]
+            ).map((pill) => {
+              const active = quickFilter === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setQuickFilter(pill.id);
+                    setSelectedIds([]);
+                    if (pill.id !== 'ALL') {
+                      setCheatSheetMode(false);
+                      onRequestAllModulesLoad?.();
+                    }
+                  }}
+                  className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    active
+                      ? 'mc-btn-primary border-transparent shadow-xs'
+                      : 'mc-card text-[#3C587A] dark:text-[#C2D6F2] hover:border-[#4F86E8]'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+          </div>
+
           {/* 3-Column Folder Browser: Module -> Lecture -> Cards/CheatSheet */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Column 1: Modules */}
@@ -498,7 +661,7 @@ export default function LibraryTab({
                 Modules
               </div>
               <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[320px] lg:max-h-[540px] overflow-y-auto">
-                {MODULES.map((mod) => {
+                {visibleModules.map((mod) => {
                   const loadedModCards = cards.filter((c) => c.module === mod.id);
                   const modCardCount =
                     loadedModCards.length > 0
@@ -553,6 +716,7 @@ export default function LibraryTab({
                         onClick={() => {
                           setSelectedLectureId(lec.id);
                           setSearchQuery('');
+                          setQuickFilter('ALL');
                           setSelectedIds([]);
                         }}
                         className={`w-full text-left px-4 py-3.5 transition-colors flex items-start justify-between gap-3 cursor-pointer ${
@@ -596,19 +760,33 @@ export default function LibraryTab({
                   <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] block truncate">
                     {searchQuery.trim()
                       ? `Search Results (${lectureCards.length})`
-                      : selectedLecture
-                        ? selectedLecture.title
-                        : 'Select a Lecture'}
+                      : quickFilter !== 'ALL'
+                        ? `${
+                            quickFilter === 'HIGH_YIELD'
+                              ? 'High-Yield Cards'
+                              : quickFilter === 'FLAGGED'
+                                ? 'Flagged Cards'
+                                : quickFilter === 'MY_CARDS'
+                                  ? 'My Cards'
+                                  : quickFilter === 'BUILT_IN'
+                                    ? 'Built-in Bank'
+                                    : quickFilter === 'SHARED'
+                                      ? 'Shared Bank'
+                                      : 'Possible Duplicates'
+                          } (${lectureCards.length})`
+                        : selectedLecture
+                          ? selectedLecture.title
+                          : 'Select a Lecture'}
                   </span>
                 </div>
 
-                {selectedLecture && !searchQuery.trim() && (
+                {selectedLecture && !isGlobalCardView && (
                   <div className="flex items-center gap-1.5">
                     {lectureCards.length > 0 && (
                       <button
                         type="button"
                         onClick={handleShareLecturePack}
-                        title="Share lecture as ?pack= link"
+                        title="Share lecture pack link"
                         className="min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-semibold bg-white text-[#13294B] border border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Share2 className="w-3.5 h-3.5 text-[#4F86E8]" />
@@ -1184,7 +1362,7 @@ export default function LibraryTab({
                         <span className="font-mono tabular-nums">
                           {pack.sampleCards.length}
                         </span>{' '}
-                        cards
+                        {pack.sampleCards.length === 1 ? 'card' : 'cards'}
                       </span>
 
                       <button
@@ -1240,7 +1418,7 @@ export default function LibraryTab({
                         ) : (
                           <>
                             <Copy className="w-3.5 h-3.5" />
-                            Copy ?pack=
+                            Copy Link
                           </>
                         )}
                       </button>
@@ -1277,18 +1455,8 @@ export default function LibraryTab({
                       className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Link2 className="w-3.5 h-3.5" />
-                      {isPreviewOpen ? 'Hide ?pack=' : 'Shareable ?pack='}
+                      {isPreviewOpen ? 'Hide Link' : 'Share Link'}
                     </button>
-
-                    {onPreviewSharedPack && (
-                      <button
-                        type="button"
-                        onClick={() => onPreviewSharedPack(pack)}
-                        className="min-h-[40px] px-3 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer"
-                      >
-                        Test ?pack= Banner
-                      </button>
-                    )}
                   </div>
                 </article>
               );
