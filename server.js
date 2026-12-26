@@ -34,10 +34,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash-lite';
+export const DEFAULT_FIREBASE_PROJECT_ID = 'planar-river-jv85f';
 export const DEFAULT_AI_DAILY_LIMIT = 40;
 export const BYOK_DAILY_CEILING = 250;
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_MEMORY_CACHE_ENTRIES = 250;
+const GOOGLE_SECURETOKEN_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 
 export function resolveGeminiModel(envModel = process.env.GEMINI_MODEL) {
   const candidate = String(envModel || DEFAULT_GEMINI_MODEL).trim();
@@ -116,22 +119,109 @@ function resolvePublicFirebaseConfig() {
 
 const projectId =
   String(
-    process.env.GOOGLE_CLOUD_PROJECT ||
-      process.env.GCLOUD_PROJECT ||
-      process.env.FIREBASE_PROJECT_ID ||
+    process.env.FIREBASE_PROJECT_ID ||
       process.env.VITE_FIREBASE_PROJECT_ID ||
       fileFirebaseConfig?.projectId ||
-      'planar-river-jv85f'
-  ).trim();
+      process.env.GOOGLE_CLOUD_PROJECT ||
+      process.env.GCLOUD_PROJECT ||
+      DEFAULT_FIREBASE_PROJECT_ID
+  ).trim() || DEFAULT_FIREBASE_PROJECT_ID;
 
 let adminReady = false;
+let adminInitError = null;
 try {
   if (getApps().length === 0) {
-    initializeAdminApp(projectId ? { projectId } : undefined);
+    initializeAdminApp({ projectId });
   }
   adminReady = true;
-} catch {
+} catch (err) {
   adminReady = false;
+  adminInitError = err instanceof Error ? err.message : String(err);
+}
+
+let cachedPublicCerts = null;
+let cachedPublicCertsExpiresAt = 0;
+
+function decodeBase64UrlJson(segment) {
+  const json = Buffer.from(segment, 'base64url').toString('utf8');
+  return JSON.parse(json);
+}
+
+async function fetchGoogleSecureTokenCerts(fetchFn = fetch, forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh && cachedPublicCerts && now < cachedPublicCertsExpiresAt) {
+    return cachedPublicCerts;
+  }
+  const resp = await fetchFn(GOOGLE_SECURETOKEN_CERTS_URL);
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch Google public certs (${resp.status})`);
+  }
+  const certs = await resp.json();
+  const cacheControl = resp.headers?.get?.('cache-control') || '';
+  const maxAgeMatch = /max-age=(\d+)/i.exec(cacheControl);
+  const maxAgeSec = maxAgeMatch ? Number(maxAgeMatch[1]) : 3600;
+  cachedPublicCerts = certs;
+  cachedPublicCertsExpiresAt = now + Math.max(60, maxAgeSec) * 1000;
+  return certs;
+}
+
+export async function verifyFirebaseIdTokenWithPublicCerts(
+  token,
+  expectedProjectId = projectId,
+  fetchFn = fetch
+) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 3) {
+    throw new Error('Malformed Firebase ID token.');
+  }
+  const [headerB64, payloadB64, signatureB64] = parts;
+  const header = decodeBase64UrlJson(headerB64);
+  const payload = decodeBase64UrlJson(payloadB64);
+
+  if (header?.alg !== 'RS256' || !header?.kid) {
+    throw new Error('Unsupported Firebase ID token algorithm or missing kid.');
+  }
+
+  let certs = await fetchGoogleSecureTokenCerts(fetchFn, false);
+  let certPem = certs?.[header.kid];
+  if (!certPem) {
+    certs = await fetchGoogleSecureTokenCerts(fetchFn, true);
+    certPem = certs?.[header.kid];
+  }
+  if (!certPem) {
+    throw new Error('Unknown Firebase ID token signing key.');
+  }
+
+  const verifier = crypto.createVerify('RSA-SHA256');
+  verifier.update(`${headerB64}.${payloadB64}`);
+  verifier.end();
+  const validSig = verifier.verify(certPem, Buffer.from(signatureB64, 'base64url'));
+  if (!validSig) {
+    throw new Error('Invalid Firebase ID token signature.');
+  }
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const expectedIss = `https://securetoken.google.com/${expectedProjectId}`;
+  if (payload?.aud !== expectedProjectId) {
+    throw new Error(`Token audience mismatch (expected ${expectedProjectId}).`);
+  }
+  if (payload?.iss !== expectedIss) {
+    throw new Error(`Token issuer mismatch (expected ${expectedIss}).`);
+  }
+  if (typeof payload?.sub !== 'string' || !payload.sub || payload.sub.length > 128) {
+    throw new Error('Token subject (uid) is missing.');
+  }
+  if (typeof payload?.exp !== 'number' || payload.exp <= nowSec) {
+    throw new Error('Firebase ID token has expired.');
+  }
+  if (typeof payload?.iat !== 'number' || payload.iat > nowSec + 300) {
+    throw new Error('Firebase ID token issued-at time is invalid.');
+  }
+
+  return {
+    ...payload,
+    uid: payload.sub,
+  };
 }
 
 let firestoreAdminEnabled =
@@ -344,13 +434,33 @@ export function createMedChampApp(deps = {}) {
         return null;
       }
     }
-    if (!adminReady) {
-      res.status(503).json({ error: 'Auth verification is temporarily unavailable.' });
-      return null;
+    if (adminReady) {
+      try {
+        return await getAdminAuth().verifyIdToken(token);
+      } catch (adminErr) {
+        // Fallback to direct public-cert RS256 verification if firebase-admin
+        // hits a credential/environment error without a service account JSON.
+        try {
+          return await verifyFirebaseIdTokenWithPublicCerts(token, projectId, fetchFn);
+        } catch {
+          console.warn(
+            '[auth] ID token verification failed:',
+            adminErr instanceof Error ? adminErr.message : String(adminErr)
+          );
+          res
+            .status(401)
+            .json({ error: 'Invalid or expired sign-in session. Please sign in again.' });
+          return null;
+        }
+      }
     }
     try {
-      return await getAdminAuth().verifyIdToken(token);
-    } catch {
+      return await verifyFirebaseIdTokenWithPublicCerts(token, projectId, fetchFn);
+    } catch (certErr) {
+      console.warn(
+        '[auth] Public-cert ID token verification failed:',
+        certErr instanceof Error ? certErr.message : String(certErr)
+      );
       res
         .status(401)
         .json({ error: 'Invalid or expired sign-in session. Please sign in again.' });
@@ -387,7 +497,9 @@ export function createMedChampApp(deps = {}) {
     res.json({
       status: 'ok',
       model: getModel(),
-      projectId: projectId || fbCfg?.projectId || null,
+      projectId: projectId || fbCfg?.projectId || DEFAULT_FIREBASE_PROJECT_ID,
+      authReady: true,
+      authMethod: adminReady ? 'firebase-admin+public-certs' : 'public-certs',
       adminReady,
       firebaseConfigured: Boolean(fbCfg),
       aiConfigured: Boolean(getServerApiKey()),
@@ -813,7 +925,9 @@ if (isMain && process.env.MEDCHAMP_NO_LISTEN !== '1') {
       : '127.0.0.1');
   app.listen(port, host, () => {
     console.log(
-      `MedChamp running at http://localhost:${port} (AI model: ${resolveGeminiModel()})`
+      `MedChamp running at http://localhost:${port} (projectId: ${projectId}, authReady: true, adminReady: ${adminReady}${
+        adminInitError ? `, adminNote: ${adminInitError}` : ''
+      }, aiConfigured: ${Boolean(String(process.env.GEMINI_API_KEY || '').trim())}, model: ${resolveGeminiModel()})`
     );
   });
 }

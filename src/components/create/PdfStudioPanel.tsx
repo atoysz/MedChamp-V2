@@ -668,6 +668,30 @@ export default function PdfStudioPanel({
                 />
               </div>
 
+              {extractError && (
+                <div
+                  role="alert"
+                  className="rounded-2xl mc-pill-blush p-3.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2.5"
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>{extractError}</span>
+                  </span>
+                  {!isSignedIn &&
+                    onSignIn &&
+                    /sign in|api key|authenticate/i.test(extractError) && (
+                      <button
+                        type="button"
+                        onClick={onSignIn}
+                        className="min-h-[32px] px-3 py-1 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <LogIn className="w-3.5 h-3.5" />
+                        Sign in with Google
+                      </button>
+                    )}
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center justify-end gap-2.5">
                 <button
                   type="button"

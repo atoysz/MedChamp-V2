@@ -371,7 +371,91 @@ test('server.js enforces Firebase auth, gemini-2.5-flash-lite default, aiExplana
     const d4 = (await r4.json()) as { rateLimited?: boolean; error?: string };
     assert.equal(d4.rateLimited, true);
     assert.ok(d4.error && d4.error.includes('Instant Offline'));
+
+    // 6. /api/health reports authReady, projectId, and aiConfigured cleanly
+    const healthCheckResp = await fetch(`${baseUrl}/api/health`);
+    assert.equal(healthCheckResp.status, 200);
+    const healthCheck = (await healthCheckResp.json()) as {
+      status?: string;
+      authReady?: boolean;
+      projectId?: string;
+      aiConfigured?: boolean;
+    };
+    assert.equal(healthCheck.status, 'ok');
+    assert.equal(healthCheck.authReady, true);
+    assert.equal(healthCheck.projectId, 'planar-river-jv85f');
+    assert.equal(healthCheck.aiConfigured, true);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
+});
+
+test('verifyFirebaseIdTokenWithPublicCerts verifies RS256 token for planar-river-jv85f without service account JSON', async () => {
+  const crypto = await import('node:crypto');
+  const { verifyFirebaseIdTokenWithPublicCerts, DEFAULT_FIREBASE_PROJECT_ID } =
+    await import('../../server.js');
+
+  assert.equal(DEFAULT_FIREBASE_PROJECT_ID, 'planar-river-jv85f');
+
+  const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+    publicKeyEncoding: { type: 'spki', format: 'pem' },
+    privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+  });
+
+  const signJwt = (payload: Record<string, unknown>, kid = 'test-kid-1') => {
+    const headerB64 = Buffer.from(
+      JSON.stringify({ alg: 'RS256', typ: 'JWT', kid })
+    ).toString('base64url');
+    const payloadB64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    const signer = crypto.createSign('RSA-SHA256');
+    signer.update(`${headerB64}.${payloadB64}`);
+    signer.end();
+    const sigB64 = signer.sign(privateKey).toString('base64url');
+    return `${headerB64}.${payloadB64}.${sigB64}`;
+  };
+
+  const mockCertFetch = async () =>
+    ({
+      ok: true,
+      status: 200,
+      headers: new Headers({ 'cache-control': 'public, max-age=3600' }),
+      json: async () => ({ 'test-kid-1': publicKey }),
+    }) as unknown as Response;
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const validToken = signJwt({
+    aud: 'planar-river-jv85f',
+    iss: 'https://securetoken.google.com/planar-river-jv85f',
+    sub: 'uid_student_42',
+    email: 'student@uitm.edu.my',
+    iat: nowSec - 10,
+    exp: nowSec + 3600,
+  });
+
+  const decoded = await verifyFirebaseIdTokenWithPublicCerts(
+    validToken,
+    'planar-river-jv85f',
+    mockCertFetch as unknown as typeof fetch
+  );
+  assert.equal(decoded.uid, 'uid_student_42');
+  assert.equal(decoded.email, 'student@uitm.edu.my');
+
+  // Wrong projectId audience must be rejected
+  const wrongAudToken = signJwt({
+    aud: 'some-other-project',
+    iss: 'https://securetoken.google.com/some-other-project',
+    sub: 'uid_student_42',
+    iat: nowSec - 10,
+    exp: nowSec + 3600,
+  });
+  await assert.rejects(
+    () =>
+      verifyFirebaseIdTokenWithPublicCerts(
+        wrongAudToken,
+        'planar-river-jv85f',
+        mockCertFetch as unknown as typeof fetch
+      ),
+    /audience mismatch/i
+  );
 });
