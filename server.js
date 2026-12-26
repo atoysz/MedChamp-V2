@@ -14,7 +14,9 @@ import {
   buildUitmGradingPrompt,
   buildUitmGradingRepairPrompt,
   buildUitmRepairPrompt,
+  normalizeAiItemBeforeValidation,
   normalizeGradingInput,
+  normalizeMarkBrackets,
   parseJsonSafely,
   validateUitmGeneratedBatch,
   validateUitmGeneratedItem,
@@ -25,6 +27,8 @@ export {
   UITM_EXAM_STYLE_RULES,
   UITM_FEW_SHOT_EXAMPLES,
   UITM_FEW_SHOT_JSON_EXAMPLES,
+  normalizeAiItemBeforeValidation,
+  normalizeMarkBrackets,
   validateUitmGeneratedBatch,
   validateUitmGeneratedItem,
   validateUitmGradeResponse,
@@ -33,7 +37,7 @@ export {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash-lite';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 export const DEFAULT_FIREBASE_PROJECT_ID = 'planar-river-jv85f';
 export const DEFAULT_AI_DAILY_LIMIT = 40;
 export const BYOK_DAILY_CEILING = 250;
@@ -363,6 +367,7 @@ async function callGeminiPartsRaw({
   model,
   parts,
   temperature = 0.25,
+  maxOutputTokens = 8192,
   fetchFn = fetch,
 }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -376,6 +381,7 @@ async function callGeminiPartsRaw({
       generationConfig: {
         temperature,
         responseMimeType: 'application/json',
+        maxOutputTokens,
       },
     }),
   });
@@ -630,26 +636,33 @@ export function createMedChampApp(deps = {}) {
         model,
         parts: [{ text: prompt }],
         temperature: 0.25,
+        maxOutputTokens: 8192,
         fetchFn,
       });
 
-      let verdict = validateUitmGeneratedBatch(rawAttempt1, {
-        maxItems: 12,
+      const verdict1 = validateUitmGeneratedBatch(rawAttempt1, {
+        maxItems: safeCount,
         allowedFormats: safeFormats,
       });
+      let validItems = [...verdict1.items];
+      let validationErrors = [...verdict1.errors];
       let repaired = false;
 
-      // Automatic single retry/repair if malformed or violates strict UiTM item rules
-      if (!verdict.valid) {
+      // Per-card resilient validation: keep all valid cards!
+      // Only run automatic repair retry if fewer than half the requested cards are valid (or 0 are valid).
+      const needsRepair =
+        validItems.length === 0 || validItems.length < safeCount / 2;
+
+      if (needsRepair) {
         repaired = true;
         const repairPrompt = buildUitmRepairPrompt({
           allowedFormats: safeFormats,
-          count: safeCount,
+          count: Math.max(1, safeCount - validItems.length),
           module: safeMod,
           discipline: safeDisc,
           lecture: safeLec,
           sourceLabel,
-          validationErrors: verdict.errors,
+          validationErrors,
           previousOutput: rawAttempt1,
         });
         const rawAttempt2 = await callGeminiPartsRaw({
@@ -657,24 +670,59 @@ export function createMedChampApp(deps = {}) {
           model,
           parts: [{ text: repairPrompt }],
           temperature: 0.15,
+          maxOutputTokens: 8192,
           fetchFn,
         });
-        verdict = validateUitmGeneratedBatch(rawAttempt2, {
-          maxItems: 12,
+        const verdict2 = validateUitmGeneratedBatch(rawAttempt2, {
+          maxItems: safeCount,
           allowedFormats: safeFormats,
         });
+
+        // Merge repaired valid cards with already-valid cards (deduplicated by type + title)
+        const seenKeys = new Set(
+          validItems.map(
+            (it) =>
+              `${String(it.itemType || '').toLowerCase()}::${String(it.title || '')
+                .trim()
+                .toLowerCase()}`
+          )
+        );
+        for (const repairedItem of verdict2.items) {
+          if (validItems.length >= safeCount) break;
+          const key = `${String(repairedItem.itemType || '').toLowerCase()}::${String(
+            repairedItem.title || ''
+          )
+            .trim()
+            .toLowerCase()}`;
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            validItems.push(repairedItem);
+          }
+        }
+        validationErrors = [...validationErrors, ...verdict2.errors];
       }
 
-      if (!verdict.valid) {
+      if (validItems.length === 0) {
+        console.warn(
+          '[ai/generate] 0 valid cards survived after repair retry:',
+          validationErrors
+        );
         res.status(422).json({
           error:
             'AI output failed strict UiTM MBBS exam format validation after automatic repair retry.',
-          validationErrors: verdict.errors,
+          validationErrors,
         });
         return;
       }
 
-      const items = verdict.items.map((item) => ({
+      if (validationErrors.length > 0) {
+        console.warn(
+          `[ai/generate] Kept ${validItems.length}/${safeCount} valid card(s); dropped ${validationErrors.length} validation issue(s):`,
+          validationErrors.slice(0, 5)
+        );
+      }
+
+      const items = validItems.map((item) => ({
         ...item,
         module: item.module || safeMod,
         discipline: item.discipline || safeDisc,

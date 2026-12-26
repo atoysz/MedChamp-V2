@@ -523,3 +523,111 @@ test('validateUitmGradeResponse validates mark-by-mark indices and 0.5-mark prec
   );
   assert.equal(wrongLen.valid, false);
 });
+
+test('Resilient pre-validation normalization & per-card retention keeps valid cards and sends maxOutputTokens: 8192', async () => {
+  const {
+    createMedChampApp,
+    normalizeAiItemBeforeValidation,
+    normalizeMarkBrackets,
+    validateUitmGeneratedBatch,
+  } = await import('../../server.js');
+
+  // 1. Mark brackets normalization
+  assert.equal(
+    normalizeMarkBrackets('a) State two causes (2 marks)\nb) Explain mechanism [3M]'),
+    'a) State two causes (2 M)\nb) Explain mechanism (3 M)'
+  );
+
+  // 2. String boolean coercion & safe optional field defaults
+  const quirkyMtf = structuredClone(UITM_MTF_EXEMPLAR);
+  (quirkyMtf.payload.statements[0] as Record<string, unknown>).answer = 'true';
+  (quirkyMtf.payload.statements[1] as Record<string, unknown>).answer = 'false';
+
+  const quirkySbaq = structuredClone(UITM_SBAQ_EXEMPLAR);
+  delete (quirkySbaq.payload as Record<string, unknown>).clinicalPearl;
+
+  const badSbaq = structuredClone(UITM_SBAQ_EXEMPLAR);
+  badSbaq.payload.options.push({
+    label: 'E',
+    text: 'Invalid 5th choice',
+    isCorrect: false,
+    why: 'Should be rejected per-card without discarding valid cards.',
+  });
+
+  const normalizedMtf = normalizeAiItemBeforeValidation(quirkyMtf);
+  assert.equal(normalizedMtf.payload.statements[0].answer, true);
+  assert.equal(normalizedMtf.payload.statements[1].answer, false);
+
+  const batchVerdict = validateUitmGeneratedBatch(
+    JSON.stringify({ items: [quirkyMtf, quirkySbaq, badSbaq] }),
+    { maxItems: 6, allowedFormats: ['mtf', 'sbaq'] }
+  );
+  assert.equal(batchVerdict.items.length, 2);
+  assert.equal(batchVerdict.invalidCount, 1);
+
+  // 3. Server keeps valid cards without retry when >= 50% of requested cards pass,
+  //    and sends responseMimeType: application/json + maxOutputTokens: 8192
+  let fetchCalls = 0;
+  let capturedConfig: Record<string, unknown> | undefined;
+  const mockFetch = async (_url: string, init?: RequestInit) => {
+    fetchCalls += 1;
+    const body = JSON.parse(String(init?.body || '{}')) as {
+      generationConfig?: Record<string, unknown>;
+    };
+    capturedConfig = body.generationConfig;
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({ items: [quirkyMtf, quirkySbaq, badSbaq] }),
+                  },
+                ],
+              },
+            },
+          ],
+        };
+      },
+    } as unknown as Response;
+  };
+
+  const app = createMedChampApp({
+    verifyTokenFn: async () => ({ uid: 'uid_resilient' }),
+    fetchFn: mockFetch as unknown as typeof fetch,
+    serverApiKey: 'test-key',
+    dailyLimit: 10,
+  });
+  const server = app.listen(0);
+  const addr = server.address();
+  const baseUrl = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 0}`;
+
+  try {
+    const resp = await fetch(`${baseUrl}/api/ai/generate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ok',
+      },
+      body: JSON.stringify({
+        mode: 'from_topic',
+        rawText: 'Cranial Nerve III palsy',
+        formats: ['mtf', 'sbaq'],
+        count: 3,
+      }),
+    });
+    assert.equal(resp.status, 200);
+    const data = (await resp.json()) as { items: unknown[]; repaired?: boolean };
+    assert.equal(data.items.length, 2);
+    assert.equal(data.repaired, false, 'Should not retry when 2/3 (>= 50%) cards are valid');
+    assert.equal(fetchCalls, 1);
+    assert.equal(capturedConfig?.responseMimeType, 'application/json');
+    assert.equal(capturedConfig?.maxOutputTokens, 8192);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});

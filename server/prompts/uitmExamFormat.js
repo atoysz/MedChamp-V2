@@ -1343,13 +1343,154 @@ export function validateUitmGeneratedItem(rawItem, index = 0) {
   };
 }
 
+export function normalizeMarkBrackets(text) {
+  if (typeof text !== 'string' || !text) return text;
+  return text.replace(
+    /[\(\[]\s*(\d+(?:\.\d+)?)\s*(?:marks?|m)\s*[\)\]]/gi,
+    '($1 M)'
+  );
+}
+
+function coerceStringBoolean(val) {
+  if (typeof val === 'boolean') return val;
+  if (typeof val === 'string') {
+    const lower = val.trim().toLowerCase();
+    if (lower === 'true') return true;
+    if (lower === 'false') return false;
+  }
+  return val;
+}
+
 /**
- * Validates an entire `{ items: [...] }` AI response batch.
+ * Normalizes common minor AI formatting quirks BEFORE strict UiTM validation:
+ * - Mark brackets: "(2 marks)" / "[2M]" -> "(2 M)"
+ * - String booleans: "true" / "false" -> true / false
+ * - Safe string defaults for optional/omitted fields (clinicalPearl, hint, pearl, summaryTip)
+ */
+export function normalizeAiItemBeforeValidation(rawItem) {
+  if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) {
+    return rawItem;
+  }
+  if (!rawItem.payload || typeof rawItem.payload !== 'object' || Array.isArray(rawItem.payload)) {
+    return rawItem;
+  }
+
+  const fmtInfo = normalizeCanonicalFormat(rawItem.itemType ?? rawItem.format);
+  const payload = { ...rawItem.payload };
+
+  if (typeof payload.stem === 'string') {
+    payload.stem = normalizeMarkBrackets(payload.stem);
+  }
+  if (typeof payload.prompt === 'string') {
+    payload.prompt = normalizeMarkBrackets(payload.prompt);
+  }
+
+  if (fmtInfo?.itemType === 'mtf' && Array.isArray(payload.statements)) {
+    payload.statements = payload.statements.map((stmt) => {
+      if (!stmt || typeof stmt !== 'object') return stmt;
+      const next = { ...stmt };
+      if (next.answer !== undefined) {
+        next.answer = coerceStringBoolean(next.answer);
+      }
+      if (next.isTrue !== undefined) {
+        next.isTrue = coerceStringBoolean(next.isTrue);
+      }
+      return next;
+    });
+  }
+
+  if (fmtInfo?.itemType === 'sbaq') {
+    if (Array.isArray(payload.options)) {
+      payload.options = payload.options.map((opt) => {
+        if (!opt || typeof opt !== 'object') return opt;
+        const next = { ...opt };
+        if (next.isCorrect !== undefined) {
+          next.isCorrect = coerceStringBoolean(next.isCorrect);
+        }
+        return next;
+      });
+    }
+    const rawPearl =
+      typeof payload.clinicalPearl === 'string'
+        ? payload.clinicalPearl.replace(/[\r\n]+/g, ' ').replace(/\s{2,}/g, ' ').trim()
+        : '';
+    if (rawPearl) {
+      payload.clinicalPearl = rawPearl;
+    } else {
+      // Safe 1-line fallback pearl from the correct option rationale when omitted
+      const correctOpt = Array.isArray(payload.options)
+        ? payload.options.find(
+            (o) =>
+              o &&
+              typeof o === 'object' &&
+              (o.isCorrect === true ||
+                (typeof payload.correctLetter === 'string' &&
+                  String(o.label ?? o.letter ?? '')
+                    .trim()
+                    .toUpperCase() === payload.correctLetter.trim().toUpperCase()))
+          )
+        : null;
+      const fallbackWhy =
+        (typeof correctOpt?.why === 'string' && correctOpt.why.trim()) ||
+        (typeof correctOpt?.rationale === 'string' && correctOpt.rationale.trim()) ||
+        'Review the key differentiating clinical feature in the stem.';
+      payload.clinicalPearl = fallbackWhy.replace(/[\r\n]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    }
+  }
+
+  if (fmtInfo?.itemType === 'seq' && Array.isArray(payload.subParts)) {
+    payload.subParts = payload.subParts.map((sp) => {
+      if (!sp || typeof sp !== 'object') return sp;
+      return {
+        ...sp,
+        ...(typeof sp.prompt === 'string'
+          ? { prompt: normalizeMarkBrackets(sp.prompt) }
+          : {}),
+      };
+    });
+  }
+
+  if (fmtInfo?.itemType === 'ospe' && Array.isArray(payload.subQuestions)) {
+    payload.subQuestions = payload.subQuestions.map((sq) => {
+      if (!sq || typeof sq !== 'object') return sq;
+      return {
+        ...sq,
+        ...(typeof sq.prompt === 'string'
+          ? { prompt: normalizeMarkBrackets(sq.prompt) }
+          : {}),
+      };
+    });
+  }
+
+  if (fmtInfo?.itemType === 'flashcard') {
+    payload.hint = typeof payload.hint === 'string' ? payload.hint.trim() : '';
+    payload.pearl = typeof payload.pearl === 'string' ? payload.pearl.trim() : '';
+  }
+
+  if (fmtInfo?.itemType === 'clash') {
+    payload.summaryTip =
+      typeof payload.summaryTip === 'string' ? payload.summaryTip.trim() : '';
+  }
+
+  return {
+    ...rawItem,
+    payload,
+  };
+}
+
+/**
+ * Validates an entire `{ items: [...] }` AI response batch per-card, keeping all valid cards.
  */
 export function validateUitmGeneratedBatch(rawResponse, options = {}) {
   const parsed = parseJsonSafely(rawResponse);
   if (!parsed.ok) {
-    return { valid: false, items: [], errors: [parsed.error] };
+    return {
+      valid: false,
+      items: [],
+      errors: [parsed.error],
+      validCount: 0,
+      invalidCount: 0,
+    };
   }
 
   const root = parsed.data;
@@ -1358,6 +1499,8 @@ export function validateUitmGeneratedBatch(rawResponse, options = {}) {
       valid: false,
       items: [],
       errors: ['Root JSON object must contain an "items" array.'],
+      validCount: 0,
+      invalidCount: 0,
     };
   }
 
@@ -1366,6 +1509,8 @@ export function validateUitmGeneratedBatch(rawResponse, options = {}) {
       valid: false,
       items: [],
       errors: ['"items" array must contain at least 1 generated question.'],
+      validCount: 0,
+      invalidCount: 0,
     };
   }
 
@@ -1382,14 +1527,18 @@ export function validateUitmGeneratedBatch(rawResponse, options = {}) {
   const sliced = root.items.slice(0, maxItems);
   const items = [];
   const errors = [];
+  let invalidCount = 0;
 
   sliced.forEach((rawItem, idx) => {
-    const verdict = validateUitmGeneratedItem(rawItem, idx);
+    const normalizedItem = normalizeAiItemBeforeValidation(rawItem);
+    const verdict = validateUitmGeneratedItem(normalizedItem, idx);
     if (!verdict.valid || !verdict.item) {
+      invalidCount += 1;
       errors.push(...verdict.errors);
       return;
     }
     if (allowedSet && !allowedSet.has(verdict.item.itemType)) {
+      invalidCount += 1;
       errors.push(
         `Item ${idx}: Returned itemType "${verdict.item.itemType}" was not in requested formats (${Array.from(allowedSet).join(', ')}).`
       );
@@ -1400,8 +1549,10 @@ export function validateUitmGeneratedBatch(rawResponse, options = {}) {
 
   return {
     valid: errors.length === 0 && items.length > 0,
-    items: errors.length === 0 ? items : [],
+    items,
     errors,
+    validCount: items.length,
+    invalidCount,
   };
 }
 

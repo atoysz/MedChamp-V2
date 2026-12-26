@@ -12,7 +12,7 @@ import type { ExtractedSlide } from './pdfExtractor';
 
 const CLIENT_GEMINI_MODEL =
   (import.meta.env?.VITE_GEMINI_MODEL as string | undefined)?.trim() ||
-  'gemini-2.5-flash-lite';
+  'gemini-3.5-flash-lite';
 
 const SESSION_KEY_STORAGE = 'medchamp_session_gemini_key';
 let memorySessionKey = '';
@@ -300,6 +300,7 @@ Input:\n"""\n${params.rawText.slice(0, 20000)}\n"""`;
       generationConfig: {
         temperature: 0.25,
         responseMimeType: 'application/json',
+        maxOutputTokens: 8192,
       },
     }),
   });

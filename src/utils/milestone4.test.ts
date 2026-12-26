@@ -233,17 +233,17 @@ test('OSPE WebP storage offloads oversized inline image so Firestore payload sta
   );
 });
 
-test('server.js enforces Firebase auth, gemini-2.5-flash-lite default, aiExplanationCache, and daily rate limits', async () => {
+test('server.js enforces Firebase auth, gemini-3.5-flash-lite default, aiExplanationCache, and daily rate limits', async () => {
   const { createMedChampApp, resolveGeminiModel } = await import('../../server.js');
 
-  assert.equal(resolveGeminiModel(undefined), 'gemini-2.5-flash-lite');
+  assert.equal(resolveGeminiModel(undefined), 'gemini-3.5-flash-lite');
   assert.equal(resolveGeminiModel('gemini-2.5-flash'), 'gemini-2.5-flash');
 
   let geminiCallCount = 0;
   const mockFetch = async (url: string) => {
     geminiCallCount += 1;
     assert.ok(
-      url.includes('models/gemini-2.5-flash-lite:generateContent'),
+      url.includes('models/gemini-3.5-flash-lite:generateContent'),
       `Unexpected model URL: ${url}`
     );
     return {
@@ -329,7 +329,7 @@ test('server.js enforces Firebase auth, gemini-2.5-flash-lite default, aiExplana
     assert.equal(r1.status, 200);
     const d1 = (await r1.json()) as { cached?: boolean; model?: string };
     assert.equal(d1.cached, false);
-    assert.equal(d1.model, 'gemini-2.5-flash-lite');
+    assert.equal(d1.model, 'gemini-3.5-flash-lite');
     assert.equal(geminiCallCount, 1);
 
     // 3. Identical second /api/ai/grade call -> served from aiExplanationCache without calling Gemini!
