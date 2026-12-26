@@ -1497,7 +1497,7 @@ export async function fetchSharedPacksForModule(
     return cachedPacks;
   }
 
-  if (!db) {
+  if (!db || !auth?.currentUser) {
     return cachedPacks;
   }
 

@@ -445,14 +445,20 @@ export default function App() {
     };
   }, []);
 
-  // Lazy-load only the active module on mount (or all if scopeAllModules is active)
+  // Lazy-load only the active module on mount or sign-in (or all if scopeAllModules is active)
   useEffect(() => {
     if (settings.scopeAllModules) {
       void ensureAllModulesLoaded();
     } else {
       void ensureModuleLoaded(settings.activeModule);
     }
-  }, [settings.activeModule, settings.scopeAllModules, ensureModuleLoaded, ensureAllModulesLoaded]);
+  }, [
+    settings.activeModule,
+    settings.scopeAllModules,
+    authUser,
+    ensureModuleLoaded,
+    ensureAllModulesLoaded,
+  ]);
 
   // Firebase Auth & 6-Collection Cloud Sync (with mobile redirect completion)
   useEffect(() => {
