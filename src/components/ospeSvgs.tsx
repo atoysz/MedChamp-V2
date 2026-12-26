@@ -134,52 +134,79 @@ export function OspeSvgGraphic({ diagramType }: { diagramType: OspeDiagramId }) 
           role="img"
           aria-label="Histology schematic of elastic artery wall showing lumen, intima, media, adventitia"
         >
-          {/* Tunica adventitia (D=80,66) */}
-          <circle
-            cx="26"
-            cy="26"
-            r="68"
-            className="fill-[#FEF3C7]/65 dark:fill-[#3B2912]/80 stroke-[#D97706] dark:stroke-[#FBBF24]"
-            strokeWidth="1.5"
-          />
-          {/* Vasa vasorum dots */}
-          <circle cx="76" cy="54" r="3" className="fill-[#E11D48]/60 dark:fill-[#FB7185]/70" />
-          <circle cx="82" cy="68" r="2.5" className="fill-[#3B82F6]/60 dark:fill-[#60A5FA]/70" />
-          {/* Tunica media with concentric elastic lamellae (C=56,52) */}
-          <circle
-            cx="26"
-            cy="26"
-            r="46"
-            className="fill-[#FECDD3]/60 dark:fill-[#4C1D2D]/85 stroke-[#BE123C] dark:stroke-[#FB7185]"
-            strokeWidth="1.5"
-          />
-          {[32, 36, 40, 44].map((r) => (
+          <defs>
+            <clipPath id="mc-elastic-artery-slide">
+              <rect x="4" y="4" width="92" height="92" rx="8" />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#mc-elastic-artery-slide)">
+            {/* Slide background */}
+            <rect
+              x="4"
+              y="4"
+              width="92"
+              height="92"
+              rx="8"
+              className="fill-[#FFFBEB] dark:fill-[#1A1A28]"
+            />
+            {/* Tunica adventitia (D=80,66) */}
             <circle
-              key={r}
               cx="26"
               cy="26"
-              r={r}
-              fill="none"
-              className="stroke-[#7C3AED]/70 dark:stroke-[#C4B5FD]/70"
-              strokeWidth="1.1"
-              strokeDasharray="3 1.5"
+              r="68"
+              className="fill-[#FEF3C7]/65 dark:fill-[#3B2912]/80 stroke-[#D97706] dark:stroke-[#FBBF24]"
+              strokeWidth="1.5"
             />
-          ))}
-          {/* Tunica intima (B=38,40) */}
-          <circle
-            cx="26"
-            cy="26"
-            r="22"
-            className="fill-[#E0E7FF]/75 dark:fill-[#1E293B] stroke-[#4F46E5] dark:stroke-[#818CF8]"
-            strokeWidth="2"
-          />
-          {/* Lumen (A=26,26) */}
-          <circle
-            cx="26"
-            cy="26"
-            r="16"
-            className="fill-white dark:fill-[#091323] stroke-[#94A3B8] dark:stroke-[#475569]"
-            strokeWidth="1"
+            {/* Vasa vasorum dots */}
+            <circle cx="76" cy="54" r="3" className="fill-[#E11D48]/60 dark:fill-[#FB7185]/70" />
+            <circle cx="82" cy="68" r="2.5" className="fill-[#3B82F6]/60 dark:fill-[#60A5FA]/70" />
+            {/* Tunica media with concentric elastic lamellae (C=56,52) */}
+            <circle
+              cx="26"
+              cy="26"
+              r="46"
+              className="fill-[#FECDD3]/60 dark:fill-[#4C1D2D]/85 stroke-[#BE123C] dark:stroke-[#FB7185]"
+              strokeWidth="1.5"
+            />
+            {[32, 36, 40, 44].map((r) => (
+              <circle
+                key={r}
+                cx="26"
+                cy="26"
+                r={r}
+                fill="none"
+                className="stroke-[#7C3AED]/70 dark:stroke-[#C4B5FD]/70"
+                strokeWidth="1.1"
+                strokeDasharray="3 1.5"
+              />
+            ))}
+            {/* Tunica intima (B=38,40) */}
+            <circle
+              cx="26"
+              cy="26"
+              r="22"
+              className="fill-[#E0E7FF]/75 dark:fill-[#1E293B] stroke-[#4F46E5] dark:stroke-[#818CF8]"
+              strokeWidth="2"
+            />
+            {/* Lumen (A=26,26) */}
+            <circle
+              cx="26"
+              cy="26"
+              r="16"
+              className="fill-white dark:fill-[#091323] stroke-[#94A3B8] dark:stroke-[#475569]"
+              strokeWidth="1"
+            />
+          </g>
+          {/* Clean slide frame border */}
+          <rect
+            x="4"
+            y="4"
+            width="92"
+            height="92"
+            rx="8"
+            fill="none"
+            className="stroke-[#CBD5E1] dark:stroke-[#32548A]"
+            strokeWidth="1.4"
           />
         </svg>
       );

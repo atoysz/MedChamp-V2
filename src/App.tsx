@@ -1321,7 +1321,7 @@ export default function App() {
             <div className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
               MedChamp
             </div>
-            <p className="text-[10px] font-medium text-[#5C799B] dark:text-[#96B2D6] truncate">
+            <p className="hidden min-[430px]:block text-[10px] font-medium text-[#5C799B] dark:text-[#96B2D6] truncate">
               Drill Smarter. Score Higher
             </p>
           </div>

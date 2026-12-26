@@ -270,7 +270,7 @@ export default function AnalyticsTab({
                     : (Number(e.target.value) as SemesterId)
                 )
               }
-              className="h-9 px-3 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              className="h-9 px-3 py-2 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
             >
               <option value="ALL">All Semesters</option>
               <option value="1">Semester 1</option>
@@ -312,17 +312,20 @@ export default function AnalyticsTab({
         </div>
 
         {/* Interactive Heatmap Grid */}
+        <p className="sm:hidden text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+          Swipe table sideways to view all {grid.visibleDisciplines.length} disciplines →
+        </p>
         <div className="overflow-x-auto -mx-2 px-2">
-          <table className="w-full border-separate border-spacing-1.5 text-xs">
+          <table className="w-full border-separate border-spacing-1 text-xs">
             <thead>
               <tr>
-                <th className="text-left font-semibold text-[#4C688C] dark:text-[#96B2D6] py-1 px-2 min-w-[96px]">
+                <th className="text-left font-semibold text-[#4C688C] dark:text-[#96B2D6] py-1 px-1.5 min-w-[68px]">
                   Module
                 </th>
                 {grid.visibleDisciplines.map((disc) => (
                   <th
                     key={disc}
-                    className="text-center font-mono font-semibold text-[#3C587A] dark:text-[#C2D6F2] py-1 px-1 min-w-[64px]"
+                    className="text-center font-mono font-semibold text-[#3C587A] dark:text-[#C2D6F2] py-1 px-0.5 min-w-[44px]"
                   >
                     {disc}
                   </th>
@@ -332,7 +335,7 @@ export default function AnalyticsTab({
             <tbody>
               {grid.visibleModules.map((mod) => (
                 <tr key={mod.id}>
-                  <td className="font-semibold text-[#13294B] dark:text-[#EDF4FF] py-1 px-2 whitespace-nowrap">
+                  <td className="font-semibold text-[#13294B] dark:text-[#EDF4FF] py-1 px-1.5 whitespace-nowrap">
                     {mod.id}
                   </td>
                   {grid.visibleDisciplines.map((disc) => {

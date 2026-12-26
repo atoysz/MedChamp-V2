@@ -654,10 +654,10 @@ export default function LibraryTab({
           </div>
 
           {/* 3-Column Folder Browser: Module -> Lecture -> Cards/CheatSheet */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[172px_minmax(0,0.85fr)_minmax(0,1.35fr)] gap-4 items-start">
             {/* Column 1: Modules */}
-            <div className="lg:col-span-3 rounded-2xl mc-card overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+            <div className="rounded-2xl mc-card overflow-hidden min-w-0">
+              <div className="px-3.5 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
                 Modules
               </div>
               <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[320px] lg:max-h-[540px] overflow-y-auto">
@@ -673,19 +673,19 @@ export default function LibraryTab({
                       key={mod.id}
                       type="button"
                       onClick={() => handleSelectModule(mod.id)}
-                      className={`w-full min-h-[46px] px-4 py-2.5 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
+                      className={`w-full min-h-[44px] px-3.5 py-2 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#DCEBFF]/80 text-[#1D4ED8] dark:bg-[#172A46] dark:text-[#82B8FF]'
                           : 'hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 text-[#3C587A] dark:text-[#C2D6F2]'
                       }`}
                     >
-                      <span className="inline-flex items-center gap-2.5 min-w-0">
+                      <span className="inline-flex items-center gap-2 min-w-0">
                         <Folder className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
-                        <span className="text-sm font-semibold truncate">
+                        <span className="text-xs sm:text-sm font-semibold truncate">
                           {mod.id}
                         </span>
                       </span>
-                      <span className="text-xs font-mono tabular-nums opacity-80">
+                      <span className="text-xs font-mono tabular-nums opacity-80 shrink-0">
                         {modCardCount}
                       </span>
                     </button>
@@ -695,7 +695,7 @@ export default function LibraryTab({
             </div>
 
             {/* Column 2: Lectures */}
-            <div className="lg:col-span-4 rounded-2xl mc-card overflow-hidden">
+            <div className="rounded-2xl mc-card overflow-hidden min-w-0">
               <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
                 <span>{selectedModule} Lectures</span>
                 <span className="font-mono tabular-nums">
@@ -754,7 +754,7 @@ export default function LibraryTab({
             </div>
 
             {/* Column 3: Cards List OR Pre-Exam Cheat Sheet */}
-            <div className="lg:col-span-5 rounded-2xl mc-card overflow-hidden">
+            <div className="rounded-2xl mc-card overflow-hidden min-w-0">
               <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] block truncate">

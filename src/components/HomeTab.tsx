@@ -160,7 +160,7 @@ export default function HomeTab({
             id="home-switch-block"
             value={activeModule}
             onChange={(e) => onChangeActiveModule(e.target.value as ModuleId)}
-            className="flex-1 sm:flex-initial sm:w-auto max-w-full min-w-0 h-[38px] px-3 rounded-xl text-xs font-semibold bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 cursor-pointer"
+            className="flex-1 sm:flex-initial sm:w-auto max-w-full min-w-0 h-[38px] px-3 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 cursor-pointer"
           >
             {MODULES.map((m) => (
               <option key={m.id} value={m.id}>

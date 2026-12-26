@@ -37,6 +37,7 @@ import {
 } from '../utils/studyLogic';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
 import OspeDiagram from './OspeDiagram';
+import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
 import InlineCardEditor from './InlineCardEditor';
 
 interface StudyRunnerProps {
@@ -88,6 +89,16 @@ export default function StudyRunner({
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
+
+  // Prevent background page scrolling (eliminates double scrollbar on mobile/desktop)
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
   const [sessionScores, setSessionScores] = useState<number[]>([]);
   const [editingOpen, setEditingOpen] = useState(false);
 
@@ -581,8 +592,13 @@ export default function StudyRunner({
             </p>
             {!completed && currentCard && (
               <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] truncate tabular-nums">
-                Item {index + 1} of {session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
-                {currentCard.sourceTag ? ` · ${currentCard.sourceTag}` : ''}
+                <span className="sm:hidden">
+                  {index + 1}/{session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
+                </span>
+                <span className="hidden sm:inline">
+                  Item {index + 1} of {session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
+                  {currentCard.sourceTag ? ` · ${currentCard.sourceTag}` : ''}
+                </span>
               </p>
             )}
           </div>
@@ -659,7 +675,7 @@ export default function StudyRunner({
       </div>
 
       {/* Main Scrollable Content */}
-      <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-6">
         <div className={`mx-auto ${currentCard?.format === 'OSPE' ? 'max-w-4xl' : 'max-w-3xl'}`}>
           {completed ? (
             /* Session Summary */
@@ -1192,9 +1208,19 @@ export default function StudyRunner({
                 {/* FORMAT 4: OSPE — V2 Layout + V1 6 SVGs + Uploaded Images + Lab Flags */}
                 {currentCard.format === 'OSPE' && ospeEval && (
                   <div className="space-y-5">
-                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
-                      {currentCard.stationPrompt}
-                    </p>
+                    {Boolean(currentCard.stationPrompt?.trim()) &&
+                      currentCard.stationPrompt.trim().toLowerCase() !==
+                        (
+                          currentCard.stationCaption ||
+                          OSPE_DIAGRAM_TITLES[currentCard.diagramType] ||
+                          ''
+                        )
+                          .trim()
+                          .toLowerCase() && (
+                        <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
+                          {currentCard.stationPrompt}
+                        </p>
+                      )}
 
                     <div
                       className={`grid grid-cols-1 ${

@@ -31,6 +31,7 @@ import {
   type MtfChoice,
 } from '../utils/studyLogic';
 import OspeDiagram from './OspeDiagram';
+import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
 
 interface ExamSimulatorRunnerProps {
   session: ActiveSession;
@@ -64,6 +65,16 @@ export default function ExamSimulatorRunner({
 
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  // Prevent background page scrolling while simulator overlay is open
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
   const [audioEnabled, setAudioEnabled] = useState(
     session.audioBell !== undefined ? session.audioBell : true
   );
@@ -949,9 +960,19 @@ export default function ExamSimulatorRunner({
                 {/* OSPE */}
                 {currentCard.format === 'OSPE' && (
                   <div className="space-y-4">
-                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
-                      {currentCard.stationPrompt}
-                    </p>
+                    {Boolean(currentCard.stationPrompt?.trim()) &&
+                      currentCard.stationPrompt.trim().toLowerCase() !==
+                        (
+                          currentCard.stationCaption ||
+                          OSPE_DIAGRAM_TITLES[currentCard.diagramType] ||
+                          ''
+                        )
+                          .trim()
+                          .toLowerCase() && (
+                        <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+                          {currentCard.stationPrompt}
+                        </p>
+                      )}
                     <div
                       className={`grid grid-cols-1 ${
                         currentCard.labRows.length > 0 ? 'lg:grid-cols-2' : ''
