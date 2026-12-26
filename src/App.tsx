@@ -766,6 +766,8 @@ export default function App() {
           cards: warmupCards,
           mtfNegativeMarking: false,
         });
+      } else {
+        setActiveTab('create');
       }
     }
   };
@@ -776,7 +778,10 @@ export default function App() {
       const all = applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]);
       const pool = all.filter((c) => c.due);
       const chosen = pool.length > 0 ? pool : all.slice(0, 5);
-      if (chosen.length === 0) return;
+      if (chosen.length === 0) {
+        setActiveTab('create');
+        return;
+      }
       setActiveSession({
         title: pool.length > 0 ? 'All Modules Due Queue' : '5-Min Quick Sprint',
         mode: 'drill',
@@ -800,7 +805,10 @@ export default function App() {
       reviewStates
     );
     const chosen = duePool.length > 0 ? duePool : modPool.slice(0, 5);
-    if (chosen.length === 0) return;
+    if (chosen.length === 0) {
+      setActiveTab('create');
+      return;
+    }
     setActiveSession({
       title:
         duePool.length > 0
@@ -1832,6 +1840,7 @@ export default function App() {
           initialModule={settings.activeModule}
           initialExamName={settings.examName}
           initialExamDate={settings.examDate}
+          hasCards={cards.length > 0}
           onComplete={(cfg) => void handleCompleteOnboarding(cfg)}
           onDismiss={
             settings.hasCompletedOnboarding

@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadModuleSeeds } from '../data/seeds';
-import { SEED_ATTEMPTS, SEED_STREAK } from '../data/seedData';
+import { FIXTURE_ATTEMPTS, FIXTURE_CARDS } from './testFixtures';
 import type { DailyActivityRecord, ReviewStateRecord } from '../types/medchamp';
 import {
   buildDailyActivityAndStreak,
@@ -53,8 +52,7 @@ test('deriveFsrsGrade detects overconfident misses (Solid + <70%) and maps grade
 });
 
 test('scheduleNextFsrsReview expands stability across Solid reviews and resets on Blanked lapse', async () => {
-  const cns = await loadModuleSeeds('CNS');
-  const card = cns[0];
+  const card = FIXTURE_CARDS[0];
   const t0 = Date.UTC(2026, 11, 1, 10, 0, 0);
 
   const s1 = scheduleNextFsrsReview({
@@ -100,8 +98,7 @@ test('scheduleNextFsrsReview expands stability across Solid reviews and resets o
 });
 
 test('rankDueCardsByFsrsUrgency prioritizes overconfident misses and low retrievability', async () => {
-  const cns = await loadModuleSeeds('CNS');
-  const [c1, c2, c3] = cns;
+  const [c1, c2, c3] = FIXTURE_CARDS;
   const now = Date.UTC(2026, 11, 20, 12, 0, 0);
 
   const st1 = scheduleNextFsrsReview({
@@ -146,12 +143,11 @@ test('rankDueCardsByFsrsUrgency prioritizes overconfident misses and low retriev
   assert.ok(summary.weakestCards.length >= 2);
 });
 
-test('hydrateReviewStatesFromAttempts bootstraps FSRS states from SEED_ATTEMPTS', async () => {
-  const cns = await loadModuleSeeds('CNS');
-  const states = hydrateReviewStatesFromAttempts(SEED_ATTEMPTS, cns);
-  assert.ok(Object.keys(states).length >= SEED_ATTEMPTS.length);
-  assert.ok(states['seed_mtf_cns_invasion']);
-  assert.ok(states['seed_mtf_cns_invasion'].stability > 0);
+test('hydrateReviewStatesFromAttempts bootstraps FSRS states from attempts', async () => {
+  const states = hydrateReviewStatesFromAttempts(FIXTURE_ATTEMPTS, FIXTURE_CARDS);
+  assert.ok(Object.keys(states).length >= FIXTURE_ATTEMPTS.length);
+  assert.ok(states[FIXTURE_ATTEMPTS[0].cardId]);
+  assert.ok(states[FIXTURE_ATTEMPTS[0].cardId].stability > 0);
 });
 
 test('buildDailyActivityAndStreak computes 7-day history and consecutive active days', () => {
@@ -194,6 +190,12 @@ test('buildDailyActivityAndStreak computes 7-day history and consecutive active 
   assert.equal(resPure.todayReviewed, 5);
   assert.equal(resPure.consecutiveDays, 3);
 
-  const resMerged = buildDailyActivityAndStreak(daily, SEED_STREAK, now);
+  const fallbackStreak = Array.from({ length: 7 }, (_, i) => ({
+    dayLabel: `D${i + 1}`,
+    dateIso: `2026-12-${20 + i}`,
+    cardsReviewed: 4,
+    active: true,
+  }));
+  const resMerged = buildDailyActivityAndStreak(daily, fallbackStreak, now);
   assert.equal(resMerged.consecutiveDays, 7);
 });

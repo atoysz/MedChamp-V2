@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SEED_COHORT_PACKS } from '../data/seedData';
-import { loadModuleSeeds } from '../data/seeds';
+import { FIXTURE_CARDS, FIXTURE_COHORT_PACK } from './testFixtures';
 import {
   convertAiItemsToStudyCards,
   generateFromLectureNotes,
@@ -162,15 +161,14 @@ test('parsePastYearBankFull parses V1 SAMPLE_PAST_YEAR_SNIPPET with MCQ, SBAQ, a
 });
 
 test('libraryBackup exports and re-imports valid StudyCards while skipping malformed entries', async () => {
-  const cnsSeeds = await loadModuleSeeds('CNS');
-  const json = exportLibraryBackupJson(cnsSeeds.slice(0, 4));
+  const json = exportLibraryBackupJson(FIXTURE_CARDS.slice(0, 4));
   const restored = parseLibraryBackupJson(json);
   assert.equal(restored.cards.length, 4);
   assert.equal(restored.skippedCount, 0);
 
   const mixed = parseLibraryBackupJson(
     JSON.stringify({
-      cards: [cnsSeeds[0], { format: 'MTF', title: 'Broken', statements: [] }],
+      cards: [FIXTURE_CARDS[0], { format: 'MTF', title: 'Broken', statements: [] }],
     })
   );
   assert.equal(mixed.cards.length, 1);
@@ -178,21 +176,19 @@ test('libraryBackup exports and re-imports valid StudyCards while skipping malfo
 });
 
 test('cohortPacks resolves built-in and custom ?pack= URL parameters', () => {
-  const builtIn = resolvePackFromSearch(
-    '?pack=pack-cns-2027',
-    SEED_COHORT_PACKS
-  );
+  const packs = [FIXTURE_COHORT_PACK];
+  const builtIn = resolvePackFromSearch('?pack=pack-cns-2027', packs);
   assert.ok(builtIn);
   assert.equal(builtIn.id, 'pack-cns-2027');
 
-  const param = encodeCustomPackParam(SEED_COHORT_PACKS[0]);
+  const param = encodeCustomPackParam(FIXTURE_COHORT_PACK);
   const decoded = resolvePackFromSearch(
     `?pack=${encodeURIComponent(param)}`,
-    SEED_COHORT_PACKS
+    packs
   );
   assert.ok(decoded);
-  assert.equal(decoded.title, SEED_COHORT_PACKS[0].title);
-  assert.equal(decoded.sampleCards.length, SEED_COHORT_PACKS[0].sampleCards.length);
+  assert.equal(decoded.title, FIXTURE_COHORT_PACK.title);
+  assert.equal(decoded.sampleCards.length, FIXTURE_COHORT_PACK.sampleCards.length);
 
   // Verify ?pack= share URLs and MedChamp share URL use origin cleanly
   const cloudRunOrigin = 'https://medchamp-897367739006.asia-southeast1.run.app/';
@@ -200,12 +196,12 @@ test('cohortPacks resolves built-in and custom ?pack= URL parameters', () => {
     getMedChampShareUrl(cloudRunOrigin),
     'https://medchamp-897367739006.asia-southeast1.run.app'
   );
-  const builtInUrl = buildCohortPackShareUrl(SEED_COHORT_PACKS[0], cloudRunOrigin);
+  const builtInUrl = buildCohortPackShareUrl(FIXTURE_COHORT_PACK, cloudRunOrigin);
   assert.equal(
     builtInUrl,
     'https://medchamp-897367739006.asia-southeast1.run.app/?pack=pack-cns-2027'
   );
-  const customPack = { ...SEED_COHORT_PACKS[0], id: 'custom-cns-share' };
+  const customPack = { ...FIXTURE_COHORT_PACK, id: 'custom-cns-share' };
   const customUrl = buildCohortPackShareUrl(customPack, cloudRunOrigin);
   assert.ok(
     customUrl.startsWith(

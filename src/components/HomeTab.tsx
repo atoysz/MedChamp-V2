@@ -46,7 +46,7 @@ export default function HomeTab({
   const primaryCtaLabel =
     dueCount > 0
       ? `Continue ${scopeLabel} — ${dueCount} Due`
-      : 'Start 5-Min Quick Sprint';
+      : 'Create or Import Cards';
 
   return (
     <div className="space-y-6">
@@ -80,7 +80,7 @@ export default function HomeTab({
             <p className="text-sm sm:text-base text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
               {dueCount > 0
                 ? `You have ${dueCount} spaced-repetition ${dueCount === 1 ? 'item' : 'items'} queued for active recall today. One focused sprint keeps your retention curve high.`
-                : 'Your due queue is clear right now. Run a quick 5-minute high-yield sprint or upload your next lecture PDF.'}
+                : 'Your deck is ready for new questions. Upload a lecture PDF, import a JSON bank, or generate cards from a topic to start studying.'}
             </p>
           </div>
 

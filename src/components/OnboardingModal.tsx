@@ -7,6 +7,7 @@ interface OnboardingModalProps {
   initialModule: ModuleId;
   initialExamName: string;
   initialExamDate: string;
+  hasCards?: boolean;
   onComplete: (config: {
     module: ModuleId;
     examName: string;
@@ -33,6 +34,7 @@ export default function OnboardingModal({
   initialModule,
   initialExamName,
   initialExamDate,
+  hasCards = false,
   onComplete,
   onDismiss,
 }: OnboardingModalProps) {
@@ -203,7 +205,9 @@ export default function OnboardingModal({
                 Start with a quick win
               </h2>
               <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
-                Active recall works best in short bursts. Try 3 curated {selectedModule} cards right now, or head straight into your calm daily dashboard.
+                {hasCards
+                  ? `Active recall works best in short bursts. Try 3 curated ${selectedModule} cards right now, or head straight into your calm daily dashboard.`
+                  : `Your ${selectedModule} workspace is fresh and empty. Upload a lecture PDF, import a JSON deck, or jump straight into your dashboard.`}
               </p>
             </div>
 
@@ -225,10 +229,12 @@ export default function OnboardingModal({
                 </span>
                 <div>
                   <span className="block text-base font-bold leading-snug">
-                    Start 3-Card Warm-Up
+                    {hasCards ? 'Start 3-Card Warm-Up' : 'Upload or Create Cards'}
                   </span>
                   <span className="block text-xs text-white/85 mt-1">
-                    Launches Study Runner in ~90 seconds
+                    {hasCards
+                      ? 'Launches Study Runner in ~90 seconds'
+                      : 'Open Create Studio to add your first deck'}
                   </span>
                 </div>
               </button>

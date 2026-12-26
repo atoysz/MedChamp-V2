@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { loadModuleSeeds } from '../data/seeds';
+import { FIXTURE_CARDS } from './testFixtures';
 import {
   DEFAULT_FIREBASE_CONFIG,
   resolveFirebaseRuntimeConfig,
@@ -81,10 +81,7 @@ test('Firebase runtime config falls back to planar-river-jv85f default and allow
 });
 
 test('Bidirectional V1 <-> V2 firestoreStore serialization preserves all 6 MBBS formats', async () => {
-  const cvs = await loadModuleSeeds('CVS');
-  const urs = await loadModuleSeeds('URS');
-  const cns = await loadModuleSeeds('CNS');
-  const all = [...cvs, ...urs, ...cns];
+  const all = FIXTURE_CARDS;
 
   const formats = ['MTF', 'SBAQ', 'SEQ', 'OSPE', 'CLASH', 'FLASHCARD'] as const;
   for (const fmt of formats) {
@@ -106,8 +103,7 @@ test('Bidirectional V1 <-> V2 firestoreStore serialization preserves all 6 MBBS 
 });
 
 test('ReviewState, CardAnnotation, DailyActivity, and CohortPack converters round-trip cleanly', async () => {
-  const cns = await loadModuleSeeds('CNS');
-  const card = cns[0];
+  const card = FIXTURE_CARDS[0];
   const nextFsrs = scheduleNextFsrsReview({
     card,
     confidence: 'Solid',
