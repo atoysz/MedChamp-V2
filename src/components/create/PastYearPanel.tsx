@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, KeyRound, Sparkles } from 'lucide-react';
+import { ArrowLeft, KeyRound, LogIn, Sparkles } from 'lucide-react';
 import { DISCIPLINES, MODULES } from '../../data/seedData';
 import type { DisciplineId, ModuleId, StudyCard } from '../../types/medchamp';
 import {
@@ -14,12 +14,16 @@ import {
 
 interface PastYearPanelProps {
   activeModule: ModuleId;
+  isSignedIn?: boolean;
+  onSignIn?: () => void;
   onAddCards: (cards: StudyCard[], feedbackLabel: string) => void;
   onClose: () => void;
 }
 
 export default function PastYearPanel({
   activeModule,
+  isSignedIn = false,
+  onSignIn,
   onAddCards,
   onClose,
 }: PastYearPanelProps) {
@@ -118,8 +122,8 @@ export default function PastYearPanel({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div className="sm:col-span-3">
               <label
                 htmlFor="pyq-module"
                 className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
@@ -130,7 +134,7 @@ export default function PastYearPanel({
                 id="pyq-module"
                 value={pyqModule}
                 onChange={(e) => setPyqModule(e.target.value as ModuleId)}
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
               >
                 {MODULES.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -139,7 +143,7 @@ export default function PastYearPanel({
                 ))}
               </select>
             </div>
-            <div>
+            <div className="sm:col-span-3">
               <label
                 htmlFor="pyq-disc"
                 className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
@@ -152,7 +156,7 @@ export default function PastYearPanel({
                 onChange={(e) =>
                   setPyqDiscipline(e.target.value as DisciplineId)
                 }
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -161,7 +165,7 @@ export default function PastYearPanel({
                 ))}
               </select>
             </div>
-            <div>
+            <div className="sm:col-span-6">
               <label
                 htmlFor="pyq-lecture"
                 className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
@@ -269,9 +273,24 @@ export default function PastYearPanel({
           </div>
 
           {error && (
-            <p role="alert" className="text-xs font-semibold text-[#9C365C] dark:text-[#F9ADC7]">
-              {error}
-            </p>
+            <div
+              role="alert"
+              className="rounded-xl mc-pill-blush p-3 text-xs font-semibold flex flex-wrap items-center justify-between gap-2"
+            >
+              <span>{error}</span>
+              {!isSignedIn &&
+                onSignIn &&
+                /sign in|api key|authenticate/i.test(error) && (
+                <button
+                  type="button"
+                  onClick={onSignIn}
+                  className="min-h-[30px] px-3 py-1 rounded-lg mc-btn-primary text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <LogIn className="w-3 h-3" />
+                  Sign in with Google
+                </button>
+              )}
+            </div>
           )}
 
           <div className="flex flex-col sm:flex-row gap-2">
@@ -281,7 +300,11 @@ export default function PastYearPanel({
               onClick={handleImportOffline}
               className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl mc-btn-primary disabled:opacity-45 text-xs font-semibold cursor-pointer disabled:cursor-not-allowed"
             >
-              Import {parsedPyq.length || ''} Parsed Cards
+              {parsedPyq.length === 1
+                ? 'Import 1 Parsed Card'
+                : parsedPyq.length > 1
+                  ? `Import ${parsedPyq.length} Parsed Cards`
+                  : 'Import Parsed Cards'}
             </button>
             <button
               type="button"

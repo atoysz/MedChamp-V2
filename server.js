@@ -431,9 +431,13 @@ export function createMedChampApp(deps = {}) {
       lecture,
     } = req.body || {};
 
-    if (!rawText || typeof rawText !== 'string' || rawText.trim().length < 20) {
+    const minTextLen = mode === 'from_topic' ? 3 : 20;
+    if (!rawText || typeof rawText !== 'string' || rawText.trim().length < minTextLen) {
       res.status(400).json({
-        error: 'Please paste at least a short question block or upload lecture notes.',
+        error:
+          mode === 'from_topic'
+            ? 'Please enter a medical topic or learning objective (at least 3 characters).'
+            : 'Please paste at least a short question block or upload lecture notes.',
       });
       return;
     }
@@ -468,7 +472,9 @@ export function createMedChampApp(deps = {}) {
       ? `PDF: ${safeFile.replace(/\.[^.]+$/, '')}`.slice(0, 60)
       : mode === 'from_pdf'
         ? 'Lecture Notes PDF'
-        : 'AI Draft';
+        : mode === 'from_topic'
+          ? `Topic: ${safeRaw.trim().slice(0, 48)}`
+          : 'AI Draft';
 
     const model = getModel();
     const cacheKey = computeAiCacheKey('/api/ai/generate', model, {

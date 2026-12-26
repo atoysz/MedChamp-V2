@@ -551,7 +551,7 @@ export function findPossibleDuplicateCardIds(cards: StudyCard[]): Set<string> {
       card.format === 'MTF'
         ? `${card.format}:${card.stem || card.title}`
         : card.format === 'SBAQ'
-          ? `${card.format}:${card.question || card.title}`
+          ? `${card.format}:${card.vignette || card.title}:${card.question || ''}`
           : `${card.format}:${card.title}`;
     const sig = raw
       .toLowerCase()

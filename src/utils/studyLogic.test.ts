@@ -387,6 +387,9 @@ test('P1 helpers compute exam pace, recurring missed statements/traps, per-lectu
   assert.ok(hotspots.length > 0);
   assert.ok(hotspots.every((c) => c.highYield || (c.highYieldCount ?? 1) >= 2));
 
+  // Built-in curated seed bank must start with 0 false duplicate warnings
+  assert.equal(findPossibleDuplicateCardIds(allSeeds).size, 0);
+
   // Possible duplicate detection
   const sample = allSeeds[0];
   const dupCopy = { ...sample, id: 'custom_dup_copy' };

@@ -1,14 +1,23 @@
 import { useState } from 'react';
-import { CheckCircle2, ClipboardPaste, FileUp, PenSquare } from 'lucide-react';
+import {
+  CheckCircle2,
+  ClipboardPaste,
+  FileUp,
+  PenSquare,
+  Sparkles,
+} from 'lucide-react';
 import type { Lecture, ModuleId, StudyCard } from '../types/medchamp';
 import ManualCardBuilder from './create/ManualCardBuilder';
 import PastYearPanel from './create/PastYearPanel';
 import PdfStudioPanel from './create/PdfStudioPanel';
+import TopicGeneratorPanel from './create/TopicGeneratorPanel';
 
 interface CreateTabProps {
   activeModule: ModuleId;
   lectures: Lecture[];
-  initialStudio?: 'pdf' | 'pyq' | 'manual' | null;
+  initialStudio?: 'pdf' | 'pyq' | 'manual' | 'topic' | null;
+  isSignedIn?: boolean;
+  onSignIn?: () => void;
   onAddCards: (cards: StudyCard[], feedbackLabel: string) => void;
 }
 
@@ -16,9 +25,11 @@ export default function CreateTab({
   activeModule,
   lectures,
   initialStudio = null,
+  isSignedIn = false,
+  onSignIn,
   onAddCards,
 }: CreateTabProps) {
-  const [studio, setStudio] = useState<'pdf' | 'pyq' | 'manual' | null>(
+  const [studio, setStudio] = useState<'pdf' | 'pyq' | 'manual' | 'topic' | null>(
     initialStudio
   );
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
@@ -49,8 +60,8 @@ export default function CreateTab({
         </div>
       )}
 
-      {/* 3-Card Content Studio Selector */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* 4-Card Content Studio Selector */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
           type="button"
           onClick={() => {
@@ -128,11 +139,39 @@ export default function CreateTab({
             </p>
           </div>
         </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setStudio('topic');
+            setStatusBanner(null);
+          }}
+          aria-pressed={studio === 'topic'}
+          className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
+            studio === 'topic'
+              ? 'bg-[#FFF7EB] border border-[#8C521B] dark:bg-[#332512] dark:border-[#F8C982] shadow-xs'
+              : 'mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
+          }`}
+        >
+          <span className="w-11 h-11 rounded-2xl mc-pill-peach inline-flex items-center justify-center">
+            <Sparkles className="w-5 h-5" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+              Generate from Topic
+            </h2>
+            <p className="text-xs sm:text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-relaxed">
+              Enter any MBBS topic or learning objective to draft UiTM MTF, SBAQ, SEQ, or Flashcards via Gemini.
+            </p>
+          </div>
+        </button>
       </div>
 
       {studio === 'pdf' && (
         <PdfStudioPanel
           activeModule={activeModule}
+          isSignedIn={isSignedIn}
+          onSignIn={onSignIn}
           onAddCards={handleAddWithBanner}
           onClose={() => setStudio(null)}
         />
@@ -141,6 +180,8 @@ export default function CreateTab({
       {studio === 'pyq' && (
         <PastYearPanel
           activeModule={activeModule}
+          isSignedIn={isSignedIn}
+          onSignIn={onSignIn}
           onAddCards={handleAddWithBanner}
           onClose={() => setStudio(null)}
         />
@@ -150,6 +191,16 @@ export default function CreateTab({
         <ManualCardBuilder
           activeModule={activeModule}
           lectures={lectures}
+          onAddCards={handleAddWithBanner}
+          onClose={() => setStudio(null)}
+        />
+      )}
+
+      {studio === 'topic' && (
+        <TopicGeneratorPanel
+          activeModule={activeModule}
+          isSignedIn={isSignedIn}
+          onSignIn={onSignIn}
           onAddCards={handleAddWithBanner}
           onClose={() => setStudio(null)}
         />

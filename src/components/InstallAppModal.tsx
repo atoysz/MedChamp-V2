@@ -201,7 +201,12 @@ export default function InstallAppModal({
                   Open your browser menu or address bar install icon
                 </p>
                 <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
-                  On Chrome/Edge, click the install icon in the address bar or open the <strong>⋮</strong> menu. On iOS Safari, tap <strong>Share</strong>.
+                  On Chrome/Edge, click the install icon in the address bar or open the{' '}
+                  <span className="inline-flex items-center px-1 py-0.5 rounded bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] align-middle">
+                    <MoreVertical className="w-3 h-3" aria-hidden="true" />
+                    <span className="sr-only">three-dots</span>
+                  </span>{' '}
+                  menu. On iOS Safari, tap <strong>Share</strong>.
                 </p>
               </div>
             </li>

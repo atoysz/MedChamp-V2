@@ -29,7 +29,6 @@ import {
 } from './data/seedData';
 import {
   SEED_MODULE_COUNTS,
-  TOTAL_SEED_COUNT,
   loadAllSeeds,
   loadModuleSeeds,
 } from './data/seeds';
@@ -352,7 +351,7 @@ export default function App() {
     return initialShortcut.tab ?? 'home';
   });
   const [createInitialStudio, setCreateInitialStudio] = useState<
-    'pdf' | 'pyq' | 'manual' | null
+    'pdf' | 'pyq' | 'manual' | 'topic' | null
   >(() => (initialShortcut.tab === 'create' ? initialShortcut.studio : null));
 
   useEffect(() => {
@@ -388,7 +387,7 @@ export default function App() {
 
   const [practiceFilters, setPracticeFilters] = useState<FilterConfig>({
     semester: 'ALL',
-    module: initial.settings.activeModule,
+    module: initial.settings.scopeAllModules ? 'ALL' : initial.settings.activeModule,
     discipline: 'ALL',
     lectureId: 'ALL',
     highYieldOnly: false,
@@ -677,16 +676,26 @@ export default function App() {
     );
   }, [cards, homeScopeModule]);
 
-  const isHomeSeedLoading = settings.scopeAllModules
-    ? Object.keys(loadedSeedModules).length < 10
-    : !loadedSeedModules[settings.activeModule];
-
-  const homeDueCount =
-    dueCardsInScope.length === 0 && isHomeSeedLoading && attempts.length === 0
-      ? settings.scopeAllModules
-        ? TOTAL_SEED_COUNT
-        : SEED_MODULE_COUNTS[settings.activeModule]
-      : dueCardsInScope.length;
+  const homeDueCount = useMemo(() => {
+    if (!settings.scopeAllModules) {
+      if (!loadedSeedModules[settings.activeModule]) {
+        return SEED_MODULE_COUNTS[settings.activeModule];
+      }
+      return dueCardsInScope.length;
+    }
+    let unloadedCount = 0;
+    for (const mod of Object.keys(SEED_MODULE_COUNTS) as ModuleId[]) {
+      if (!loadedSeedModules[mod]) {
+        unloadedCount += SEED_MODULE_COUNTS[mod];
+      }
+    }
+    return dueCardsInScope.length + unloadedCount;
+  }, [
+    settings.scopeAllModules,
+    settings.activeModule,
+    loadedSeedModules,
+    dueCardsInScope.length,
+  ]);
 
   const weakLectures = useMemo(
     () => computeWeakLectures(lectures, cards, attempts, homeScopeModule, 2),
@@ -1300,7 +1309,7 @@ export default function App() {
               src="/icon-192.png"
               alt="MedChamp logo"
               referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-xl object-cover shadow-xs border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
+              className="w-9 h-9 rounded-xl object-cover shadow-xs border border-[#C7DDF6] dark:border-[#32548A]/75 dark:bg-[#172A46] dark:brightness-90 dark:contrast-105 shrink-0"
             />
             <div className="min-w-0 leading-tight">
               <div className="text-lg font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
@@ -1479,7 +1488,7 @@ export default function App() {
               src="/apple-touch-icon.png"
               alt="MedChamp logo"
               referrerPolicy="no-referrer"
-              className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
+              className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A]/75 dark:bg-[#172A46] dark:brightness-90 dark:contrast-105 shrink-0"
             />
             <div className="min-w-0 leading-tight">
               <div className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
@@ -1609,9 +1618,19 @@ export default function App() {
                 setCreateInitialStudio('pdf');
                 setActiveTab('create');
               }}
-              onToggleScopeAll={(all) =>
-                setSettings((prev) => ({ ...prev, scopeAllModules: all }))
-              }
+              onToggleScopeAll={(all) => {
+                setSettings((prev) => ({ ...prev, scopeAllModules: all }));
+                setPracticeFilters((prev) => ({
+                  ...prev,
+                  module: all ? 'ALL' : settings.activeModule,
+                  lectureId: 'ALL',
+                }));
+                if (all) {
+                  void ensureAllModulesLoaded();
+                } else {
+                  void ensureModuleLoaded(settings.activeModule);
+                }
+              }}
               onChangeActiveModule={handleChangeActiveModule}
               onDrillWeakLecture={handleDrillWeakLecture}
             />
@@ -1691,6 +1710,8 @@ export default function App() {
               activeModule={settings.activeModule}
               lectures={lectures}
               initialStudio={createInitialStudio}
+              isSignedIn={Boolean(authUser)}
+              onSignIn={() => void handleSignIn()}
               onAddCards={(newCards) => handleAddCards(newCards)}
             />
           )}

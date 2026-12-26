@@ -477,7 +477,7 @@ export default function LibraryTab({
         <div className="space-y-4">
           {/* Search + Backup + Filter Toolbar */}
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-[220px]">
               <Search className="w-4 h-4 text-[#5C799B] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
@@ -490,7 +490,7 @@ export default function LibraryTab({
                     onRequestAllModulesLoad?.();
                   }
                 }}
-                placeholder="Search cards across all modules (e.g. Wallenberg, PICA, Diuretics, OSPE)..."
+                placeholder="Search cards, topics..."
                 className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
               />
             </div>
@@ -1352,22 +1352,24 @@ export default function LibraryTab({
                       {pack.description}
                     </p>
 
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] flex items-center justify-between gap-2 pt-1">
-                      <span className="inline-flex items-center gap-2">
-                        <Users className="w-3.5 h-3.5 shrink-0" />
-                        Vetted by {pack.verifiedBy} ·{' '}
-                        <span className="font-mono tabular-nums">
-                          {pack.sampleCards.length}
-                        </span>{' '}
-                        {pack.sampleCards.length === 1 ? 'card' : 'cards'}
-                      </span>
+                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                        <span className="inline-flex items-center gap-1.5 min-w-0">
+                          <Users className="w-3.5 h-3.5 shrink-0" />
+                          <span>Vetted by {pack.verifiedBy}</span>
+                        </span>
+                        <span className="font-mono tabular-nums whitespace-nowrap text-[#3C587A] dark:text-[#C2D6F2]">
+                          ({pack.sampleCards.length}{' '}
+                          {pack.sampleCards.length === 1 ? 'card' : 'cards'})
+                        </span>
+                      </div>
 
                       <button
                         type="button"
                         onClick={() =>
                           setExpandedCardsPackId(isCardsOpen ? null : pack.id)
                         }
-                        className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         Preview Cards
                         <ChevronDown

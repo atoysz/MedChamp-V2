@@ -1662,6 +1662,27 @@ ${rawText}
 """`;
   }
 
+  if (mode === 'from_topic') {
+    return `${sharedHeader}
+
+TASK (TOPIC-BASED ACTIVE-RECALL GENERATOR):
+Requested itemType formats ONLY: ${effectiveFormats.join(', ')}.
+Generate EXACTLY ${count} high-yield UiTM MBBS exam-revision items on the medical topic / learning objective below, distributed evenly across the requested formats.
+Every item MUST strictly obey UiTM MBBS format rules:
+- MTF: strictly 5 statements (A–E), boolean answer, concise 1-line rationale, and explicit trapWord on every false statement.
+- SBAQ: realistic clinical vignette, single lead-in question, strictly 4 options (A–D) with 1 correct option, per-option rationales, and 1-line clinicalPearl.
+- SEQ/SAQ/PBQ: lettered sub-parts with explicit mark brackets (e.g., (2 M)) and granular 0.5/1 M rubricPoints whose marks sum to totalMarks.
+- Flashcard: high-yield flip or {{cloze}} active-recall card with concise backExplanation and clinical pearl.
+Keep content strictly educational for MBBS exam revision only (never clinical advice or patient management directives).
+Return ONLY a valid JSON object matching this exact schema:
+${schemaHint}
+
+Topic / Learning Objective:
+"""
+${rawText}
+"""`;
+  }
+
   if (mode === 'from_pdf') {
     return `${sharedHeader}
 

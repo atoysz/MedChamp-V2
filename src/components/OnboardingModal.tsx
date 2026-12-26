@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Calendar, Play, LayoutDashboard, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Play, LayoutDashboard, X } from 'lucide-react';
 import { MODULES } from '../data/seedData';
 import type { ModuleId } from '../types/medchamp';
 
@@ -169,16 +169,13 @@ export default function OnboardingModal({
                 >
                   Exam date (optional)
                 </label>
-                <div className="relative">
-                  <Calendar className="w-4 h-4 text-[#5C799B] dark:text-[#96B2D6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    id="onboard-exam-date"
-                    type="date"
-                    value={examDate}
-                    onChange={(e) => setExamDate(e.target.value)}
-                    className="w-full h-11 pl-10 pr-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#26416B] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 tabular-nums"
-                  />
-                </div>
+                <input
+                  id="onboard-exam-date"
+                  type="date"
+                  value={examDate}
+                  onChange={(e) => setExamDate(e.target.value)}
+                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#26416B] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 tabular-nums"
+                />
               </div>
             </div>
 

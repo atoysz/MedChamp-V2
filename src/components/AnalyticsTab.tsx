@@ -555,8 +555,8 @@ export default function AnalyticsTab({
                 Consistent short sessions outperform late-night cramming.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl mc-pill-peach text-xs font-bold tabular-nums">
-              <Flame className="w-4 h-4" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl mc-pill-peach text-xs font-bold tabular-nums whitespace-nowrap shrink-0">
+              <Flame className="w-4 h-4 shrink-0" />
               {streakDaysDisplay}d streak
             </span>
           </div>

@@ -81,9 +81,9 @@ async function buildHeaders(
 
 function missingAiAccessMessage(featureLabel: string): string {
   if (isServerAiConfigured) {
-    return `Sign in with Google to use ${featureLabel}, or paste an optional session Gemini API key.`;
+    return `Please sign in first to use ${featureLabel}, or paste an optional session Gemini API key.`;
   }
-  return `Paste an optional session Gemini API key (saved for this tab only) to use ${featureLabel}, or use the instant offline mode.`;
+  return `Please sign in with Google or paste an optional session Gemini API key (saved for this tab only) to use ${featureLabel}.`;
 }
 
 export async function runGeminiVisionOcr(
@@ -174,7 +174,7 @@ Return ONLY valid JSON: { "pages": [{ "pageNumber": 1, "text": "..." }] }`,
 }
 
 export async function runStrictAiGenerate(params: {
-  mode: 'from_pdf' | 'solve_bank';
+  mode: 'from_pdf' | 'solve_bank' | 'from_topic';
   rawText: string;
   slidesText?: string;
   fileName?: string;
@@ -196,7 +196,11 @@ export async function runStrictAiGenerate(params: {
   } else if (!hasAuthToken && !effectiveKey) {
     throw new Error(
       missingAiAccessMessage(
-        params.mode === 'solve_bank' ? 'AI Past-Year Solver' : 'AI Question Generation'
+        params.mode === 'solve_bank'
+          ? 'AI Past-Year Solver'
+          : params.mode === 'from_topic'
+            ? 'Topic Generator'
+            : 'AI Question Generation'
       )
     );
   } else {
@@ -238,7 +242,9 @@ export async function runStrictAiGenerate(params: {
     ? `PDF: ${params.fileName.replace(/\.[^.]+$/, '')}`.slice(0, 60)
     : params.mode === 'from_pdf'
       ? 'Lecture Notes PDF'
-      : 'AI Past-Year Solver';
+      : params.mode === 'from_topic'
+        ? `Topic: ${params.rawText.trim().slice(0, 48)}`
+        : 'AI Past-Year Solver';
 
   return convertAiItemsToStudyCards(rawItems, {
     module: params.module,
@@ -250,7 +256,7 @@ export async function runStrictAiGenerate(params: {
 
 async function runDirectGeminiGenerate(
   params: {
-    mode: 'from_pdf' | 'solve_bank';
+    mode: 'from_pdf' | 'solve_bank' | 'from_topic';
     rawText: string;
     slidesText?: string;
     formats: StudyFormat[];
@@ -271,11 +277,13 @@ ${
           ? `\nReference slides:\n${params.slidesText.slice(0, 10000)}`
           : ''
       }`
-    : `${
-        params.strictLectureOnly
-          ? 'STRICT LECTURE-ONLY: Every question, answer, distractor, and rationale MUST come EXCLUSIVELY from the uploaded lecture notes below, citing Slide N.'
-          : 'Generate active-recall questions primarily from the lecture notes below, citing Slide N.'
-      } Strictly enforce 5 statements (A-E) for MTF and 4 options (A-D) for SBAQ.`
+    : params.mode === 'from_topic'
+      ? 'Generate high-yield MBBS exam-revision items on the medical topic / learning objective below. Strictly enforce 5 statements (A-E) for MTF with trapWord on false statements, 4 options (A-D) for SBAQ with clinicalPearl, and mark-by-mark rubricPoints for SEQ.'
+      : `${
+          params.strictLectureOnly
+            ? 'STRICT LECTURE-ONLY: Every question, answer, distractor, and rationale MUST come EXCLUSIVELY from the uploaded lecture notes below, citing Slide N.'
+            : 'Generate active-recall questions primarily from the lecture notes below, citing Slide N.'
+        } Strictly enforce 5 statements (A-E) for MTF and 4 options (A-D) for SBAQ.`
 }
 Formats: ${safeFormats.join(', ')}. Generate up to ${params.count} items.
 Return ONLY valid JSON: { "items": [ { "itemType": "mtf"|"sbaq"|"seq"|"clash"|"flashcard", "title": "...", "payload": { ... } } ] }.
