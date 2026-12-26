@@ -1,7 +1,7 @@
 import type { StudyCard } from '../../types/medchamp';
 
-// Built-in MSK seed bank imported from 12 UiTM MBBS Google Docs (ANA L1–L12, BMM L1–L3, MMP L4–L8, PAT L1–L7).
-// Total: 300 curated questions (60 MTF A–E, 180 SBAQ A–D evenly balanced, 60 SEQ/PBQ mark-by-mark rubrics).
+// Built-in MSK seed bank imported from 15 UiTM MBBS Google Docs.
+// Total: 375 curated questions.
 const MSK_SEEDS: StudyCard[] = [
   {
     "id": "msk_ana_l1_3_mtf_1",
@@ -17344,6 +17344,4291 @@ const MSK_SEEDS: StudyCard[] = [
           "metastasis",
           "thickness",
           "strongly"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding muscarinic receptors and their organ system responses:",
+    "statements": [
+      {
+        "id": "msk_phm_l1_3_mtf_1_a",
+        "label": "A",
+        "text": "T — M1, M3, and M5 couple to Gq → stimulate PLC → ↑ IP3 and DAG. (Trap words: \"Gq\", \"IP3 and DAG\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_1_b",
+        "label": "B",
+        "text": "F — M2 (Gi-coupled) reduces HR (negative chronotropy), AV conduction (negative dromotropy), and atrial contractility (negative inotropy). (Trap word: \"increases\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_1_c",
+        "label": "C",
+        "text": "T — M3 activation contracts the pupillary sphincter (miosis) and ciliary muscle (accommodation). (Trap words: \"miosis\", \"ciliary muscle contraction\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_1_d",
+        "label": "D",
+        "text": "T — Vascular endothelial M3 receptors release nitric oxide (NO), causing vasodilatation. (Trap word: \"vasodilatation\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_1_e",
+        "label": "E",
+        "text": "F — M3 activation causes detrusor contraction and trigone/sphincter relaxation to promote voiding. (Trap words: \"detrusor relaxation\", \"sphincter contraction\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1 & L2",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: The following cholinergic or antimuscarinic drugs and their clinical uses are correctly matched:",
+    "statements": [
+      {
+        "id": "msk_phm_l1_3_mtf_2_a",
+        "label": "A",
+        "text": "T — Bethanechol is a direct cholinergic agonist used for urinary retention. (Trap word: \"Urinary retention\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_2_b",
+        "label": "B",
+        "text": "T — Methacholine is used to diagnose bronchial airway hyperreactivity. (Trap words: \"bronchial airway hyperreactivity\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_2_c",
+        "label": "C",
+        "text": "T — Pilocarpine lowers IOP in glaucoma and relieves dry eyes/mouth in Sjögren syndrome or salivary gland hypofunction. (Trap words: \"Glaucoma\", \"Sjögren syndrome\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_2_d",
+        "label": "D",
+        "text": "F — Scopolamine (hyoscine) is used for motion sickness; ipratropium bromide is used for COPD. (Trap word: \"COPD\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_2_e",
+        "label": "E",
+        "text": "T — Benztropine (M1 blocker) is used to reduce tremor and dystonia in Parkinson's disease. (Trap word: \"Parkinson's disease\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding atropine:",
+    "statements": [
+      {
+        "id": "msk_phm_l1_3_mtf_3_a",
+        "label": "A",
+        "text": "T — Atropine competitively and reversibly blocks all muscarinic receptor subtypes (M1–M5). (Trap words: \"competitive, reversible, non-selective\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_3_b",
+        "label": "B",
+        "text": "F — Atropine crosses the BBB, causing CNS effects (sedation, restlessness, disorientation). (Trap word: \"unable\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_3_c",
+        "label": "C",
+        "text": "T — Although its plasma t½ is ~2 hours (50% excreted unchanged in urine), ocular effects persist >72 hours. (Trap words: \"more than 72 hours\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_3_d",
+        "label": "D",
+        "text": "T — Reduced sweating increases body temperature, triggering cutaneous vasodilation (flushing). (Trap word: \"cutaneous vasodilation\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_3_e",
+        "label": "E",
+        "text": "F — Both glaucoma (↑ IOP) and urinary tract obstruction/BPH (urinary retention) are contraindications to antimuscarinic agents. (Trap word: \"safe\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding reversible anticholinesterase drugs:",
+    "statements": [
+      {
+        "id": "msk_phm_l1_3_mtf_4_a",
+        "label": "A",
+        "text": "T — Edrophonium forms a reversible, non-covalent bond with AChE, giving rapid onset and short duration. (Trap word: \"non-covalently\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_4_b",
+        "label": "B",
+        "text": "F — Pyridostigmine is intermediate-acting with a longer duration of action than neostigmine. (Trap word: \"shorter\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_4_c",
+        "label": "C",
+        "text": "F — Neostigmine does not enter the CNS; physostigmine crosses the BBB for anticholinergic overdose. (Trap word: \"Neostigmine\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_4_d",
+        "label": "D",
+        "text": "T — Physostigmine is a natural tertiary amine forming a reversible covalent bond with AChE and crossing the BBB. (Trap words: \"natural tertiary amine\", \"penetrates the blood-brain barrier\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_4_e",
+        "label": "E",
+        "text": "T — Donepezil, rivastigmine, and tacrine selectively inhibit CNS AChE for Alzheimer disease. (Trap word: \"Alzheimer disease\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding organophosphate (OP) poisoning and its management:",
+    "statements": [
+      {
+        "id": "msk_phm_l1_3_mtf_5_a",
+        "label": "A",
+        "text": "T — High lipid solubility enables rapid absorption across skin, lungs, conjunctiva, and GI tract. (Trap words: \"skin, lungs, conjunctiva, and gut\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_5_b",
+        "label": "B",
+        "text": "T — OP phosphorylates the serine \"esteric site\" of AChE via an extremely stable covalent bond. (Trap words: \"serine esteric site\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_5_c",
+        "label": "C",
+        "text": "T — Loss of an alkyl group strengthens the bond so AChE can no longer be hydrolyzed or regenerated. (Trap words: \"loss of an alkyl group\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_5_d",
+        "label": "D",
+        "text": "F — Pralidoxime must be given within 24–48 hours before aging sets in; once aged, AChE cannot be regenerated. (Trap words: \"more than 72 hours after aging\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phm_l1_3_mtf_5_e",
+        "label": "E",
+        "text": "F — Pralidoxime is unable to penetrate the CNS, so it is not beneficial for CNS effects of OP. (Trap word: \"penetrates the CNS\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Azman, a 64-year-old man with open-angle glaucoma, is prescribed 1% pilocarpine eye drops. Within an hour of topical administration, his pupils constrict and his intraocular pressure (IOP) falls significantly.",
+    "question": "The MOST likely mechanism by which pilocarpine lowers intraocular pressure is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ciliary muscle contraction increasing aqueous humor outflow",
+        "rationale": "Pilocarpine activates M3 receptors to contract the ciliary muscle, pulling open the trabecular meshwork/Schlemm's canal to increase aqueous humor outflow and lower IOP."
+      },
+      {
+        "letter": "B",
+        "text": "Pupillary sphincter relaxation widening the anterior chamber",
+        "rationale": "Pilocarpine contracts (not relaxes) the pupillary sphincter to produce miosis."
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of aqueous humor secretion via M2 blockade",
+        "rationale": "Pilocarpine is a direct M3 agonist, not an M2 antagonist."
+      },
+      {
+        "letter": "D",
+        "text": "Vasoconstriction of ciliary body arterioles",
+        "rationale": "M3 stimulation promotes endothelium-mediated vasodilatation (NO), not vasoconstriction."
+      }
+    ],
+    "clinicalPearl": "Topical pilocarpine contracts both the pupillary sphincter (miosis) and ciliary muscle (accommodation + ↑ aqueous outflow → ↓ IOP)."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Halimah, a 52-year-old woman with Sjögren syndrome, complains of severe dry mouth and dry eyes. Her physician starts her on pilocarpine, which improves her salivary flow, though she later reports mild sweating and tearing.",
+    "question": "The MOST likely intracellular signaling pathway mediating pilocarpine's action on salivary glands is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gs activation increasing intracellular cAMP",
+        "rationale": "Muscarinic receptors do not couple to Gs proteins."
+      },
+      {
+        "letter": "B",
+        "text": "Gq activation increasing IP3 and DAG",
+        "rationale": "Pilocarpine activates M3 GPCRs coupled to stimulatory Gq proteins, activating phospholipase C (PLC) to increase IP3 and DAG and raise cytosolic Ca²⁺."
+      },
+      {
+        "letter": "C",
+        "text": "Direct opening of ligand-gated Na⁺ channels",
+        "rationale": "Ligand-gated ion channels are nicotinic receptors; pilocarpine acts on muscarinic GPCRs."
+      },
+      {
+        "letter": "D",
+        "text": "Gi activation decreasing intracellular cAMP",
+        "rationale": "Gi inhibition of adenylyl cyclase (↓ cAMP) mediates M2 and M4 receptors (e.g., heart), not M3 exocrine glands."
+      }
+    ],
+    "clinicalPearl": "Remember M1, M3, M5 = Gq (↑ PLC → ↑ IP3/DAG → ↑ Ca²⁺); M2, M4 = Gi (↓ AC → ↓ cAMP)."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old woman develops non-obstructive postoperative urinary retention 12 hours after pelvic surgery. Ultrasound confirms a distended bladder with no mechanical obstruction, and the house officer considers a direct-acting cholinergic agonist.",
+    "question": "The BEST drug to promote bladder emptying in this patient is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tropicamide",
+        "rationale": "Tropicamide is a topical antimuscarinic used for retinal ophthalmoscopy."
+      },
+      {
+        "letter": "B",
+        "text": "Methacholine",
+        "rationale": "Methacholine is used diagnostically for bronchial airway hyperreactivity, not urinary retention."
+      },
+      {
+        "letter": "C",
+        "text": "Bethanechol",
+        "rationale": "Bethanechol is a direct-acting cholinergic agonist used clinically for urinary retention (M3 detrusor contraction + trigone/sphincter relaxation)."
+      },
+      {
+        "letter": "D",
+        "text": "Atropine",
+        "rationale": "Atropine is an antimuscarinic that slows voiding and worsens urinary retention."
+      }
+    ],
+    "clinicalPearl": "Both bethanechol (direct agonist) and neostigmine (reversible AChEi) stimulate M3 receptors to relieve non-obstructive urinary retention / bladder atony."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old man with suspected intermittent asthma has normal baseline spirometry in the respiratory clinic. The specialist orders an inhaled bronchial provocation challenge test to confirm airway hyperreactivity.",
+    "question": "The MOST likely cholinergic agent used for this diagnostic test is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pilocarpine",
+        "rationale": "Pilocarpine is used for glaucoma, Sjögren syndrome, and salivary gland hypofunction."
+      },
+      {
+        "letter": "B",
+        "text": "Bethanechol",
+        "rationale": "Bethanechol is used for urinary retention."
+      },
+      {
+        "letter": "C",
+        "text": "Carbachol",
+        "rationale": "Carbachol (and ACh) are used clinically as miotic agents in the eye."
+      },
+      {
+        "letter": "D",
+        "text": "Methacholine",
+        "rationale": "Methacholine is specifically used for the diagnosis of bronchial airway hyperreactivity (inducing M3-mediated bronchoconstriction in hyperreactive airways)."
+      }
+    ],
+    "clinicalPearl": "Match direct agonists to their signature use: Methacholine = bronchial challenge; Bethanechol = urinary retention; Pilocarpine = glaucoma/Sjögren; Carbachol/ACh = miotic."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 7-year-old boy is brought to the Emergency Department with vomiting, diarrhoea, pinpoint pupils, profuse salivation, and marked bradycardia 2 hours after eating raw wild mushrooms (Clitocybe species) from his backyard.",
+    "question": "The MOST likely cardiac mechanism causing his bradycardia is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "M2 receptor activation inhibiting adenylyl cyclase and opening K⁺ channels",
+        "rationale": "Muscarine binds cardiac M2 (Gi-coupled) receptors, inhibiting adenylyl cyclase (↓ cAMP, ↓ Ca²⁺ release) and opening K⁺ channels (membrane hyperpolarization) to suppress cardiac activity."
+      },
+      {
+        "letter": "B",
+        "text": "M1 receptor blockade accelerating AV nodal conduction",
+        "rationale": "M1 blockade would not cause bradycardia, and muscarine is an agonist."
+      },
+      {
+        "letter": "C",
+        "text": "Nicotinic receptor blockade at the sinoatrial node",
+        "rationale": "Cardiac nodal suppression in mushroom poisoning is mediated by muscarinic M2 activation, not nicotinic blockade."
+      },
+      {
+        "letter": "D",
+        "text": "M3 receptor activation increasing IP3 and intracellular Ca²⁺",
+        "rationale": "M3/Gq increases IP3/Ca²⁺ in smooth muscle and glands, not cardiac suppression."
+      }
+    ],
+    "clinicalPearl": "Wild Clitocybe mushrooms cause rapid-onset muscarinic toxicity (D.U.M.B.B.E.L.L.S) that responds well to intravenous atropine."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Rahman, a 72-year-old man with benign prostatic hyperplasia (BPH) and narrow-angle glaucoma, asks whether he can take an over-the-counter antimuscarinic medication for abdominal cramps. His doctor immediately advises against it.",
+    "question": "The MOST likely adverse outcome if this patient takes an antimuscarinic drug is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bradycardia and excessive sweating",
+        "rationale": "Antimuscarinics cause tachycardia and reduced sweating (anhidrosis/flushing)."
+      },
+      {
+        "letter": "B",
+        "text": "Acute urinary retention and raised intraocular pressure",
+        "rationale": "Antimuscarinic drugs slow voiding (precipitating urinary retention in BPH) and cause cycloplegia/mydriasis (raising IOP in glaucoma); both are key contraindications."
+      },
+      {
+        "letter": "C",
+        "text": "Severe bronchospasm and pinpoint pupils",
+        "rationale": "Bronchospasm and miosis are cholinergic (muscarinic agonist) effects; antimuscarinics cause bronchodilatation and mydriasis."
+      },
+      {
+        "letter": "D",
+        "text": "Profuse diarrhoea and hypersalivation",
+        "rationale": "Antimuscarinics cause constipation and dry mouth, not diarrhoea and hypersalivation."
+      }
+    ],
+    "clinicalPearl": "Always screen for glaucoma and urinary tract obstruction (BPH or urinary stones) before prescribing any antimuscarinic drug."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old diabetic woman visits the ophthalmology clinic for a routine dilated funduscopic examination of her retina. The ophthalmologist instills a short-acting synthetic antimuscarinic eye drop to induce mydriasis and ciliary paralysis.",
+    "question": "The MOST likely drug instilled into her eyes is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pilocarpine",
+        "rationale": "Pilocarpine causes miosis and lowers IOP; it does not dilate the pupil."
+      },
+      {
+        "letter": "B",
+        "text": "Physostigmine",
+        "rationale": "Physostigmine is an anticholinesterase that causes miosis and treats glaucoma."
+      },
+      {
+        "letter": "C",
+        "text": "Tropicamide",
+        "rationale": "Tropicamide is a synthetic antimuscarinic used clinically for ophthalmoscopic examination of the retina (producing mydriasis and cycloplegia without atropine's >72-hour persistence)."
+      },
+      {
+        "letter": "D",
+        "text": "Bethanechol",
+        "rationale": "Bethanechol is a cholinergic agonist for urinary retention."
+      }
+    ],
+    "clinicalPearl": "Tropicamide produces targeted mydriasis and cycloplegia for retinal exams, avoiding atropine's prolonged >72-hour ocular blockade."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 26-year-old woman experiences severe nausea and vomiting whenever she travels by ferry to Pulau Langkawi. Her doctor prescribes a naturally occurring antimuscarinic alkaloid prior to her trip to prevent motion sickness.",
+    "question": "The MOST likely drug prescribed is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Benztropine",
+        "rationale": "Benztropine is a synthetic M1 blocker used in Parkinson's disease."
+      },
+      {
+        "letter": "B",
+        "text": "Tubocurarine",
+        "rationale": "Tubocurarine is a nicotinic receptor blocker used for skeletal muscle relaxation."
+      },
+      {
+        "letter": "C",
+        "text": "Ipratropium bromide",
+        "rationale": "Ipratropium bromide is a synthetic antimuscarinic used in COPD."
+      },
+      {
+        "letter": "D",
+        "text": "Scopolamine",
+        "rationale": "Scopolamine (hyoscine) is a naturally occurring muscarinic blocking alkaloid used clinically for motion sickness (leveraging central anti-emetic and sedative effects)."
+      }
+    ],
+    "clinicalPearl": "The two naturally occurring muscarinic blocking alkaloids are atropine and scopolamine (hyoscine); scopolamine is the go-to antimuscarinic for motion sickness."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Razak, a 66-year-old retired lorry driver with a 40-pack-year smoking history, presents with chronic productive cough and progressive exertional dyspnoea consistent with chronic obstructive pulmonary disease (COPD). His physician prescribes an inhaled antimuscarinic bronchodilator that blocks M1 and M3 receptors in the airways with minimal central nervous system penetration.",
+    "question": "The MOST appropriate drug prescribed for Encik Razak is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ipratropium bromide",
+        "rationale": "Ipratropium bromide (and tiotropium) is a synthetic/semisynthetic muscarinic blocker targeting M1 and M3 receptors, clinically used in COPD to produce bronchodilatation and reduce bronchial secretions."
+      },
+      {
+        "letter": "B",
+        "text": "Tropicamide",
+        "rationale": "Tropicamide is a short-acting synthetic antimuscarinic used topically for ophthalmoscopic retinal examination (mydriasis and cycloplegia)."
+      },
+      {
+        "letter": "C",
+        "text": "Atropine",
+        "rationale": "Atropine is a non-selective natural muscarinic antagonist that readily crosses the blood–brain barrier (BBB) and causes widespread systemic anticholinergic adverse effects; it is not used as a maintenance bronchodilator for COPD."
+      },
+      {
+        "letter": "D",
+        "text": "Benztropine",
+        "rationale": "Benztropine is a centrally acting M1 muscarinic blocker used in Parkinson's disease to reduce tremor and dystonia, not for COPD bronchodilatation."
+      }
+    ],
+    "clinicalPearl": "Ipratropium bromide blocks airway M1 and M3 receptors to relieve bronchoconstriction and hypersecretion in COPD without the systemic CNS toxicity of atropine."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L2 & L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 4-year-old boy is brought to the Emergency Department after accidentally ingesting several tablets of his father's anti-diarrhoeal medication containing diphenoxylate and atropine (Lomotil). On examination, he is confused and agitated, with flushed dry skin, markedly dilated pupils, hyperthermia (39.4 °C), tachycardia, and absent bowel sounds.",
+    "question": "The BEST specific pharmacological antidote to reverse both his central and peripheral toxicity is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Neostigmine",
+        "rationale": "Neostigmine is a synthetic reversible anticholinesterase that does NOT enter the CNS, so it cannot reverse the central delirium, confusion, and agitation (\"Mad as a Hatter\") of atropine poisoning."
+      },
+      {
+        "letter": "B",
+        "text": "Physostigmine",
+        "rationale": "Physostigmine is a natural tertiary amine reversible cholinesterase inhibitor that crosses the BBB, making it the specific antidote for atropine/anticholinergic overdose to reverse both CNS and peripheral muscarinic blockade."
+      },
+      {
+        "letter": "C",
+        "text": "Pralidoxime",
+        "rationale": "Pralidoxime (2-PAM) is an acetylcholinesterase reactivator used for organophosphate poisoning, not competitive muscarinic receptor blockade, and it cannot penetrate the CNS."
+      },
+      {
+        "letter": "D",
+        "text": "Pyridostigmine",
+        "rationale": "Pyridostigmine does not cross the BBB and is used for long-term maintenance therapy of myasthenia gravis rather than anticholinergic overdose."
+      }
+    ],
+    "clinicalPearl": "Remember the anticholinergic toxidrome (\"Blind as a Bat, Mad as a Hatter, Red as a Beet, Dry as a Bone, Hot as a Hare\")—treat severe atropine poisoning with physostigmine because it crosses the BBB."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_11",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Hanim, a 34-year-old woman with known myasthenia gravis on oral anticholinesterase therapy, is brought to the Emergency Department with severe generalized muscle weakness and respiratory difficulty. She also exhibits pinpoint pupils, profuse salivation, abdominal cramps, and muscle fasciculations. Following an intravenous test dose of edrophonium, her muscle weakness acutely worsens.",
+    "question": "The MOST likely diagnosis is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Myasthenic crisis",
+        "rationale": "Myasthenic crisis is caused by insufficient cholinergic activity at the neuromuscular junction; edrophonium produces a brief improvement in muscle strength rather than worsening."
+      },
+      {
+        "letter": "B",
+        "text": "Organophosphate aging",
+        "rationale": "Aging is the loss of an alkyl group from an organophosphate–AChE complex, not a complication of reversible myasthenia gravis therapy."
+      },
+      {
+        "letter": "C",
+        "text": "Cholinergic crisis",
+        "rationale": "Cholinergic crisis results from excessive cholinergic stimulation (both muscarinic and nicotinic toxicity, including depolarizing neuromuscular blockade); administering edrophonium further increases synaptic ACh and worsens muscle weakness (managed with atropine and supportive care)."
+      },
+      {
+        "letter": "D",
+        "text": "Atropine overdose",
+        "rationale": "Atropine overdose causes mydriasis, dry mouth, tachycardia, and flushed skin, not pinpoint pupils, salivation, and fasciculations."
+      }
+    ],
+    "clinicalPearl": "During an Edrophonium (Tensilon) test, brief improvement confirms myasthenic crisis (treat with pyridostigmine/neostigmine), whereas worsening weakness confirms cholinergic crisis (treat with atropine)."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_12",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Cik Nurul, a 28-year-old teacher newly diagnosed with myasthenia gravis after a positive edrophonium test, is being started on long-term oral maintenance therapy. Her neurologist selects a synthetic reversible anticholinesterase that does not enter the CNS, has a longer intermediate duration of action than neostigmine, and also exerts a direct stimulatory effect on skeletal muscle nicotinic receptors.",
+    "question": "The BEST drug for her long-term maintenance is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Physostigmine",
+        "rationale": "Physostigmine crosses the BBB and causes prominent CNS effects (and convulsions at high doses); it is used for anticholinergic overdose and glaucoma, not chronic myasthenia gravis."
+      },
+      {
+        "letter": "B",
+        "text": "Donepezil",
+        "rationale": "Donepezil is a centrally acting selective AChE inhibitor used in Alzheimer disease, not myasthenia gravis."
+      },
+      {
+        "letter": "C",
+        "text": "Edrophonium",
+        "rationale": "Edrophonium is rapid-acting with a very short duration of action and rapid renal elimination; it is used solely for diagnosis and crisis differentiation, not long-term maintenance."
+      },
+      {
+        "letter": "D",
+        "text": "Pyridostigmine",
+        "rationale": "Pyridostigmine forms a reversible covalent bond with AChE, does not enter the CNS, has a longer intermediate duration of action than neostigmine, and has greater nicotinic (direct muscle receptor) activity, making it ideal for long-term myasthenia gravis treatment."
+      }
+    ],
+    "clinicalPearl": "Pyridostigmine is preferred over neostigmine for chronic myasthenia gravis maintenance because it provides a longer intermediate duration of action with strong peripheral nicotinic activity."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_13",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Lim, a 58-year-old man who underwent abdominal surgery under general anaesthesia with a competitive neuromuscular blocking agent, develops postoperative abdominal distension due to paralytic ileus and non-obstructive bladder atony. The surgical team chooses a peripheral-acting synthetic reversible anticholinesterase with a shorter intermediate duration than pyridostigmine that is also used to reverse competitive neuromuscular blockade.",
+    "question": "The MOST appropriate drug is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Neostigmine",
+        "rationale": "Neostigmine is a synthetic reversible covalent AChE inhibitor (shorter intermediate duration than pyridostigmine, does not enter CNS) indicated for paralytic ileus, bladder atony, reversal of competitive neuromuscular blockers, and myasthenia gravis."
+      },
+      {
+        "letter": "B",
+        "text": "Bethanechol",
+        "rationale": "Bethanechol is a direct-acting muscarinic agonist used for postoperative urinary retention, but it has no nicotinic action and cannot reverse competitive neuromuscular blocking drugs."
+      },
+      {
+        "letter": "C",
+        "text": "Edrophonium",
+        "rationale": "Edrophonium has too short a duration of action for managing paralytic ileus or bladder atony."
+      },
+      {
+        "letter": "D",
+        "text": "Rivastigmine",
+        "rationale": "Rivastigmine is a centrally acting selective AChE inhibitor indicated for Alzheimer disease."
+      }
+    ],
+    "clinicalPearl": "Neostigmine's combined peripheral muscarinic and nicotinic enhancement makes it versatile for paralytic ileus, bladder atony, and reversing competitive neuromuscular blockers."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_14",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Kamariah, a 74-year-old retired headmistress, is brought by her daughter for progressive short-term memory loss, disorientation, and difficulty performing daily household tasks over 18 months. After clinical evaluation, she is diagnosed with Alzheimer disease.",
+    "question": "The MOST appropriate centrally acting selective acetylcholinesterase inhibitor to prescribe is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Neostigmine",
+        "rationale": "Neostigmine does not enter the CNS and is used for peripheral cholinergic indications (MG, paralytic ileus, bladder atony, reversal of NM blockade)."
+      },
+      {
+        "letter": "B",
+        "text": "Donepezil",
+        "rationale": "Donepezil (along with rivastigmine and tacrine) is a centrally acting selective AChE inhibitor used in the treatment of Alzheimer disease to enhance central cholinergic transmission."
+      },
+      {
+        "letter": "C",
+        "text": "Pyridostigmine",
+        "rationale": "Pyridostigmine does not cross the BBB and is used for long-term management of myasthenia gravis."
+      },
+      {
+        "letter": "D",
+        "text": "Edrophonium",
+        "rationale": "Edrophonium does not cross the BBB and has a very short duration of action; it is used for diagnosing myasthenia gravis."
+      }
+    ],
+    "clinicalPearl": "Donepezil, rivastigmine, and tacrine selectively inhibit CNS AChE to improve cognitive function in Alzheimer disease."
+  },
+  {
+    "id": "msk_phm_l1_3_sbaq_15",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Muthu, a 45-year-old oil palm plantation worker, is rushed to the hospital 3 hours after accidentally spilling parathion pesticide onto his skin while spraying. He has severe bronchorrhoea, miosis, salivation, diarrhoea, muscle fasciculations, and generalized weakness. After decontamination and high-dose atropine, the emergency physician administers intravenous pralidoxime (2-PAM).",
+    "question": "The MOST accurate pharmacological statement regarding pralidoxime in this patient is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It readily crosses the blood–brain barrier to stop seizures",
+        "rationale": "Pralidoxime is unable to penetrate the CNS, so it is not beneficial for CNS toxicity (such as seizures, which are treated with diazepam and atropine)."
+      },
+      {
+        "letter": "B",
+        "text": "It directly blocks central muscarinic receptors",
+        "rationale": "Atropine—not pralidoxime—competitively blocks muscarinic receptors (both peripheral and central)."
+      },
+      {
+        "letter": "C",
+        "text": "It must be given within 24–48 hours before aging",
+        "rationale": "Pralidoxime regenerates AChE by binding the organophosphate and breaking the OP–AChE bond, but it must be given early (within 24–48 hours) before \"aging\" (loss of an alkyl group) renders the bond permanent and resistant to regeneration."
+      },
+      {
+        "letter": "D",
+        "text": "It permanently phosphorylates the serine esteric site",
+        "rationale": "Organophosphates (such as parathion and malathion) phosphorylate the serine esteric site of AChE; pralidoxime reverses this phosphorylation."
+      }
+    ],
+    "clinicalPearl": "Pralidoxime rescues peripheral AChE (reversing nicotinic weakness and fasciculations) only if given within 24–48 hours before aging, and it cannot enter the CNS."
+  },
+  {
+    "id": "msk_phm_l1_3_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "Cholinergic Drugs (L1)",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Pilocarpine is a direct-acting cholinomimetic alkaloid commonly administered as a 1% topical ophthalmic solution. (a) Briefly describe the receptor-mediated mechanism of action and ocular effects of pilocarpine in the treatment of glaucoma. (3 M) (b) State THREE (3) clinical uses and THREE (3) adverse drug reactions of pilocarpine. (3 M)",
+    "totalMarks": 10,
+    "modelAnswer": "(a) Mechanism of action and ocular effects (3 M):\nPilocarpine activates M3 muscarinic receptors (coupled to stimulatory Gq protein) → stimulates phospholipase C (PLC) → converts PIP2 into ↑ IP3 and DAG → ↑ ER Ca²⁺ release → smooth muscle contraction. (1 M — award 0.5 M for M3/Gq and 0.5 M for PLC → ↑ IP3/DAG → Ca²⁺)\nPupillary sphincter muscle contraction → miosis (pupillary constriction). (1 M)\nCiliary muscle contraction → opens trabecular meshwork / ↑ aqueous humor outflow → ↓ intraocular pressure (IOP) (and accommodation for near vision). (1 M)\n(b) Clinical uses and adverse drug reactions (3 M):\nClinical uses (0.5 M each, max 1.5 M — accept any 3):\nGlaucoma (lowers IOP)\nDry eyes / dry mouth in Sjögren syndrome\nDry mouth in salivary gland hypofunction\nAdverse drug reactions (0.5 M each, max 1.5 M — accept any 3):\nExcessive tearing (lacrimation)\nExcessive sweating (diaphoresis)\nBlurred vision\nExcessive salivation",
+    "rubric": [
+      {
+        "id": "msk_phm_l1_3_seq_1_r1",
+        "label": "Pilocarpine activates M3 muscarinic receptors (coupled to stimulatory Gq protein) → stimulates phospholipase C (PLC) → converts PIP2 into ↑ ",
+        "marks": 1,
+        "keywords": [
+          "pilocarpine",
+          "activates",
+          "muscarinic",
+          "receptors",
+          "stimulates",
+          "phospholipase"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r2",
+        "label": "Pupillary sphincter muscle contraction → miosis (pupillary constriction).",
+        "marks": 1,
+        "keywords": [
+          "pupillary",
+          "sphincter",
+          "muscle",
+          "contraction",
+          "miosis"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r3",
+        "label": "Ciliary muscle contraction → opens trabecular meshwork / ↑ aqueous humor outflow → ↓ intraocular pressure (IOP) (and accommodation for near ",
+        "marks": 1,
+        "keywords": [
+          "ciliary",
+          "muscle",
+          "contraction",
+          "opens",
+          "trabecular",
+          "meshwork"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r4",
+        "label": "Glaucoma (lowers IOP)",
+        "marks": 1,
+        "keywords": [
+          "glaucoma"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r5",
+        "label": "Dry eyes / dry mouth in Sjögren syndrome",
+        "marks": 1,
+        "keywords": [
+          "eyes",
+          "mouth",
+          "gren",
+          "syndrome"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r6",
+        "label": "Dry mouth in salivary gland hypofunction",
+        "marks": 1,
+        "keywords": [
+          "mouth",
+          "salivary",
+          "gland",
+          "hypofunction"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r7",
+        "label": "Excessive tearing (lacrimation)",
+        "marks": 1,
+        "keywords": [
+          "excessive",
+          "tearing"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r8",
+        "label": "Excessive sweating (diaphoresis)",
+        "marks": 1,
+        "keywords": [
+          "excessive",
+          "sweating"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r9",
+        "label": "Blurred vision",
+        "marks": 1,
+        "keywords": [
+          "blurred",
+          "vision"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_1_r10",
+        "label": "Excessive salivation",
+        "marks": 1,
+        "keywords": [
+          "excessive",
+          "salivation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "Muscarinic Toxicity (L1)",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 32-year-old man presents to the Emergency Department 45 minutes after eating wild mushrooms (Clitocybe species) foraged from a forest reserve. He is sweating profusely, salivating, vomiting, and has a heart rate of 42 beats/min. (a) State SIX (6) clinical features of muscarinic toxicity based on the D.U.M.B.B.E.L.L.S mnemonic. (3 M) (b) Explain the receptor-mediated intracellular mechanism responsible for this patient's bradycardia and state the FIRST-LINE pharmacological antidote. (3 M)",
+    "totalMarks": 12,
+    "modelAnswer": "(a) Clinical features of muscarinic toxicity (3 M):\n0.5 M each, max 3 M — accept any 6 of the following D.U.M.B.B.E.L.L.S features:\nDiarrhoea\nUrination\nMiosis (pinpoint pupils)\nBradycardia\nBronchospasm (or bronchoconstriction / ↑ bronchial secretions)\nEmesis (vomiting)\nLethargy\nLacrimation (excessive tearing)\nSalivation (or Seizure)\n(b) Mechanism of bradycardia and first-line antidote (3 M):\nMuscarine activates cardiac M2 muscarinic receptors (SA node, AV node, atria) coupled to inhibitory Gi protein → inhibits adenylyl cyclase (AC) → ↓ cAMP. (1 M)\nCauses opening of K⁺ channels → membrane hyperpolarization AND ↓ Ca²⁺ release → suppression of cardiac activity (↓ heart rate / negative chronotropy, ↓ AV conduction / negative dromotropy). (1 M)\nFirst-line antidote: Atropine (competitive muscarinic receptor blocker; Note: pralidoxime is NOT required for direct muscarine poisoning as AChE is not inhibited). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_phm_l1_3_seq_2_r1",
+        "label": "Diarrhoea",
+        "marks": 1,
+        "keywords": [
+          "diarrhoea"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r2",
+        "label": "Urination",
+        "marks": 1,
+        "keywords": [
+          "urination"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r3",
+        "label": "Miosis (pinpoint pupils)",
+        "marks": 1,
+        "keywords": [
+          "miosis"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r4",
+        "label": "Bradycardia",
+        "marks": 1,
+        "keywords": [
+          "bradycardia"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r5",
+        "label": "Bronchospasm (or bronchoconstriction / ↑ bronchial secretions)",
+        "marks": 1,
+        "keywords": [
+          "bronchospasm"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r6",
+        "label": "Emesis (vomiting)",
+        "marks": 1,
+        "keywords": [
+          "emesis"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r7",
+        "label": "Lethargy",
+        "marks": 1,
+        "keywords": [
+          "lethargy"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r8",
+        "label": "Lacrimation (excessive tearing)",
+        "marks": 1,
+        "keywords": [
+          "lacrimation"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r9",
+        "label": "Salivation (or Seizure)",
+        "marks": 1,
+        "keywords": [
+          "salivation"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r10",
+        "label": "Muscarine activates cardiac M2 muscarinic receptors (SA node, AV node, atria) coupled to inhibitory Gi protein → inhibits adenylyl cyclase (",
+        "marks": 1,
+        "keywords": [
+          "muscarine",
+          "activates",
+          "cardiac",
+          "muscarinic",
+          "receptors",
+          "coupled"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r11",
+        "label": "Causes opening of K⁺ channels → membrane hyperpolarization AND ↓ Ca²⁺ release → suppression of cardiac activity (↓ heart rate / negative chr",
+        "marks": 1,
+        "keywords": [
+          "causes",
+          "opening",
+          "channels",
+          "membrane",
+          "hyperpolarization",
+          "release"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_2_r12",
+        "label": "First-line antidote: Atropine (competitive muscarinic receptor blocker; Note: pralidoxime is NOT required for direct muscarine poisoning as ",
+        "marks": 1,
+        "keywords": [
+          "first-line",
+          "antidote",
+          "atropine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_seq_3",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "Cholinergic Blocking Drugs (L2)",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 5-year-old girl is brought to the Emergency Department after accidentally ingesting belladonna berries (Atropa belladonna). She is delirious, febrile, tachycardic, and has widely dilated pupils. (a) State SIX (6) characteristic clinical features of the anticholinergic toxidrome. (3 M) (b) Outline the management of atropine poisoning (2 M) and state TWO (2) clinical contraindications to antimuscarinic drugs (1 M).",
+    "totalMarks": 10,
+    "modelAnswer": "(a) Clinical features of anticholinergic toxidrome (3 M):\n0.5 M each, max 3 M — accept any 6 specific clinical features (classic toxidrome equivalents accepted):\nMydriasis / blurred vision / cycloplegia (\"Blind as a Bat\")\nConfusion / disorientation / hallucinations / restlessness (\"Mad as a Hatter\")\nFlushed skin / cutaneous vasodilation (\"Red as a Beet\")\nDry mouth / dry skin / decreased sweating (\"Dry as a Bone\")\nUrinary retention / absent bowel sounds / constipation\nTachycardia / arrhythmias\nHyperthermia / ↑ body temperature (\"Hot as a Hare\")\n(b) Management and contraindications (3 M):\nManagement of atropine poisoning (0.5 M each, max 2 M):\nPhysostigmine (reversible cholinesterase inhibitor that crosses the BBB to reverse central & peripheral toxicity) (0.5 M)\nDiazepam (for sedation and convulsions) (0.5 M)\nLimit intestinal absorption (e.g., gastric decontamination/activated charcoal) (0.5 M)\nSymptomatic / supportive treatment (especially temperature control / cooling for hyperthermia) (0.5 M)\nContraindications to antimuscarinic drugs (0.5 M each, max 1 M):\nUrinary tract obstruction (e.g., benign prostatic hyperplasia / BPH, urinary stones) (0.5 M)\nGlaucoma (precipitates ↑ intraocular pressure) (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_phm_l1_3_seq_3_r1",
+        "label": "Mydriasis / blurred vision / cycloplegia (\"Blind as a Bat\")",
+        "marks": 1,
+        "keywords": [
+          "mydriasis",
+          "blurred",
+          "vision",
+          "cycloplegia"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r2",
+        "label": "Confusion / disorientation / hallucinations / restlessness (\"Mad as a Hatter\")",
+        "marks": 1,
+        "keywords": [
+          "confusion",
+          "disorientation",
+          "hallucinations",
+          "restlessness"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r3",
+        "label": "Flushed skin / cutaneous vasodilation (\"Red as a Beet\")",
+        "marks": 1,
+        "keywords": [
+          "flushed",
+          "skin",
+          "cutaneous",
+          "vasodilation"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r4",
+        "label": "Dry mouth / dry skin / decreased sweating (\"Dry as a Bone\")",
+        "marks": 1,
+        "keywords": [
+          "mouth",
+          "skin",
+          "decreased",
+          "sweating"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r5",
+        "label": "Urinary retention / absent bowel sounds / constipation",
+        "marks": 1,
+        "keywords": [
+          "urinary",
+          "retention",
+          "absent",
+          "bowel",
+          "sounds",
+          "constipation"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r6",
+        "label": "Tachycardia / arrhythmias",
+        "marks": 1,
+        "keywords": [
+          "tachycardia",
+          "arrhythmias"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r7",
+        "label": "Hyperthermia / ↑ body temperature (\"Hot as a Hare\")",
+        "marks": 1,
+        "keywords": [
+          "hyperthermia",
+          "body",
+          "temperature"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r8",
+        "label": "Physostigmine (reversible cholinesterase inhibitor that crosses the BBB to reverse central & peripheral toxicity)",
+        "marks": 0.5,
+        "keywords": [
+          "physostigmine"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r9",
+        "label": "Diazepam (for sedation and convulsions)",
+        "marks": 0.5,
+        "keywords": [
+          "diazepam"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r10",
+        "label": "Limit intestinal absorption (e.g., gastric decontamination/activated charcoal)",
+        "marks": 0.5,
+        "keywords": [
+          "limit",
+          "intestinal",
+          "absorption"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r11",
+        "label": "Symptomatic / supportive treatment (especially temperature control / cooling for hyperthermia)",
+        "marks": 0.5,
+        "keywords": [
+          "symptomatic",
+          "supportive",
+          "treatment"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r12",
+        "label": "Urinary tract obstruction (e.g., benign prostatic hyperplasia / BPH, urinary stones)",
+        "marks": 0.5,
+        "keywords": [
+          "urinary",
+          "tract",
+          "obstruction"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_3_r13",
+        "label": "Glaucoma (precipitates ↑ intraocular pressure)",
+        "marks": 0.5,
+        "keywords": [
+          "glaucoma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "Reversible Anticholinesterase Drugs (L3)",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 40-year-old man with myasthenia gravis presents to the Emergency Department with acute respiratory muscle weakness. The attending physician performs an Edrophonium (Tensilon) test to distinguish between myasthenic crisis and cholinergic crisis. (a) Briefly describe the pharmacological basis of the Edrophonium (Tensilon) test. (2 M) (b) Differentiate between myasthenic crisis and cholinergic crisis in terms of: (i) Response to intravenous Edrophonium (2 M) (ii) Definitive pharmacological treatment (2 M)",
+    "totalMarks": 8,
+    "modelAnswer": "(a) Pharmacological basis of Edrophonium test (2 M):\nEdrophonium forms a reversible, non-covalent bond with the active site of acetylcholinesterase (AChE) → inhibits ACh hydrolysis → ↑ synaptic ACh at the neuromuscular junction (nicotinic receptors). (1 M)\nIt is rapid-acting with a very short duration of action (rapid renal elimination; does not cross BBB), allowing safe, brief bedside assessment of neuromuscular response. (1 M)\n(b) Differentiation of crises (4 M):\n(i) Response to Edrophonium (2 M):\nMyasthenic crisis (lack of cholinergic activity): Edrophonium causes brief improvement in muscle strength. (1 M)\nCholinergic crisis (excessive cholinergic stimulation / depolarizing blockade): Edrophonium causes worsening of muscle weakness (and exacerbation of muscarinic/nicotinic toxicity). (1 M)\n(ii) Definitive pharmacological treatment (2 M):\nMyasthenic crisis: Treat with pyridostigmine or neostigmine (adjust/increase anticholinesterase dose). (1 M)\nCholinergic crisis: Stop anticholinesterase and treat with atropine (plus respiratory/supportive care). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_phm_l1_3_seq_4_r1",
+        "label": "Edrophonium forms a reversible, non-covalent bond with the active site of acetylcholinesterase (AChE) → inhibits ACh hydrolysis → ↑ synaptic",
+        "marks": 1,
+        "keywords": [
+          "edrophonium",
+          "forms",
+          "reversible",
+          "non-covalent",
+          "bond",
+          "active"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_4_r2",
+        "label": "It is rapid-acting with a very short duration of action (rapid renal elimination; does not cross BBB), allowing safe, brief bedside assessme",
+        "marks": 1,
+        "keywords": [
+          "rapid-acting",
+          "very",
+          "short",
+          "duration",
+          "action",
+          "allowing"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_4_r3",
+        "label": "Myasthenic crisis (lack of cholinergic activity): Edrophonium causes brief improvement in muscle strength.",
+        "marks": 1,
+        "keywords": [
+          "myasthenic",
+          "crisis",
+          "edrophonium",
+          "causes",
+          "brief",
+          "improvement"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_4_r4",
+        "label": "Cholinergic crisis (excessive cholinergic stimulation / depolarizing blockade): Edrophonium causes worsening of muscle weakness (and exacerb",
+        "marks": 1,
+        "keywords": [
+          "cholinergic",
+          "crisis",
+          "edrophonium",
+          "causes",
+          "worsening",
+          "muscle"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_4_r5",
+        "label": "(ii) Definitive pharmacological treatment :",
+        "marks": 2,
+        "keywords": [
+          "definitive",
+          "pharmacological",
+          "treatment"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_4_r6",
+        "label": "Myasthenic crisis: Treat with pyridostigmine or neostigmine (adjust/increase anticholinesterase dose).",
+        "marks": 1,
+        "keywords": [
+          "myasthenic",
+          "crisis",
+          "treat",
+          "pyridostigmine",
+          "neostigmine"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_4_r7",
+        "label": "Cholinergic crisis: Stop anticholinesterase and treat with atropine (plus respiratory/supportive care).",
+        "marks": 1,
+        "keywords": [
+          "cholinergic",
+          "crisis",
+          "stop",
+          "anticholinesterase",
+          "treat",
+          "atropine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l1_3_seq_5",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-cholinergic-blocking-anticholinesterase-dr",
+    "lectureTitle": "L1–L3: Cholinergic, Blocking & Anticholinesterase Drugs",
+    "title": "Organophosphate Poisoning & Pralidoxime (L3)",
+    "sourceTag": "UiTM MSK · PHM L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Encik Kamal, a 50-year-old farmer, is admitted after inhaling organophosphate pesticide (malathion) while spraying crops without protective equipment. He presents with profuse secretions, wheezing, pinpoint pupils, muscle twitching, and generalized weakness. (a) Explain the mechanism of irreversible acetylcholinesterase inhibition by organophosphates, including the phenomenon of \"aging\". (3 M) (b) Explain the pharmacological rationale for combining Atropine and Pralidoxime (2-PAM) in managing this patient, highlighting the critical time window and CNS limitation of Pralidoxime. (4 M)",
+    "totalMarks": 7,
+    "modelAnswer": "(a) Irreversible inhibition and aging (3 M):\nOrganophosphates are highly lipid-soluble and form an extremely stable covalent bond causing irreversible phosphorylation of the serine (\"esteric\") site of AChE. (1 M)\nThis prevents ACh hydrolysis → massive accumulation of ACh at muscarinic (SLUDGE / D.U.M.B.B.E.L.L.S), nicotinic (MTWTF: muscle cramps, tachycardia, weakness, twitching, fasciculations), and CNS receptors. (1 M)\n\"Aging\": Spontaneous loss of an alkyl group from the phosphorylated OP–AChE complex further strengthens the bond so that AChE cannot be regenerated/hydrolyzed (even by oximes); recovery requires synthesis of new AChE enzyme. (1 M)\n(b) Rationale for combining Atropine & Pralidoxime (4 M):\nAtropine: Competitively blocks muscarinic receptors (reversing bronchorrhoea, bronchospasm, bradycardia, salivation) AND crosses the BBB to counteract CNS muscarinic effects; however, it has no effect on nicotinic receptors (muscle weakness/fasciculations persist). (1 M)\nPralidoxime (2-PAM): Acts as an AChE reactivator/regenerator that binds the organophosphate and breaks the OP–AChE bond, restoring active AChE and reversing nicotinic (neuromuscular) and peripheral muscarinic toxicity. (1 M)\nCritical time window: Must be administered within 24–48 hours of exposure before aging sets in (ineffective once aging occurs). (1 M)\nCNS limitation: Pralidoxime is unable to penetrate the CNS (does not cross BBB), so it is not beneficial for CNS symptoms of OP poisoning (supportive therapy such as diazepam is needed for convulsions, alongside IV fluids and agent removal). (1 M)",
+    "rubric": [
+      {
+        "id": "msk_phm_l1_3_seq_5_r1",
+        "label": "Organophosphates are highly lipid-soluble and form an extremely stable covalent bond causing irreversible phosphorylation of the serine (\"es",
+        "marks": 1,
+        "keywords": [
+          "organophosphates",
+          "highly",
+          "lipid-soluble",
+          "form",
+          "extremely",
+          "stable"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_5_r2",
+        "label": "This prevents ACh hydrolysis → massive accumulation of ACh at muscarinic (SLUDGE / D.U.M.B.B.E.L.L.S), nicotinic (MTWTF: muscle cramps, tach",
+        "marks": 1,
+        "keywords": [
+          "prevents",
+          "hydrolysis",
+          "massive",
+          "accumulation",
+          "muscarinic",
+          "nicotinic"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_5_r3",
+        "label": "\"Aging\": Spontaneous loss of an alkyl group from the phosphorylated OP–AChE complex further strengthens the bond so that AChE cannot be rege",
+        "marks": 1,
+        "keywords": [
+          "aging",
+          "spontaneous",
+          "loss",
+          "alkyl",
+          "group",
+          "phosphorylated"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_5_r4",
+        "label": "Atropine: Competitively blocks muscarinic receptors (reversing bronchorrhoea, bronchospasm, bradycardia, salivation) AND crosses the BBB to ",
+        "marks": 1,
+        "keywords": [
+          "atropine",
+          "competitively",
+          "blocks",
+          "muscarinic",
+          "receptors",
+          "crosses"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_5_r5",
+        "label": "Pralidoxime (2-PAM): Acts as an AChE reactivator/regenerator that binds the organophosphate and breaks the OP–AChE bond, restoring active AC",
+        "marks": 1,
+        "keywords": [
+          "pralidoxime",
+          "acts",
+          "ache",
+          "reactivator",
+          "regenerator",
+          "binds"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_5_r6",
+        "label": "Critical time window: Must be administered within 24–48 hours of exposure before aging sets in (ineffective once aging occurs).",
+        "marks": 1,
+        "keywords": [
+          "critical",
+          "time",
+          "window",
+          "must",
+          "administered",
+          "within"
+        ]
+      },
+      {
+        "id": "msk_phm_l1_3_seq_5_r7",
+        "label": "CNS limitation: Pralidoxime is unable to penetrate the CNS (does not cross BBB), so it is not beneficial for CNS symptoms of OP poisoning (s",
+        "marks": 1,
+        "keywords": [
+          "limitation",
+          "pralidoxime",
+          "unable",
+          "penetrate",
+          "beneficial",
+          "symptoms"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Neuromuscular Blockers: d-Tubocurarine vs. Succinylcholine (L4)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding peripherally acting neuromuscular blockers:",
+    "statements": [
+      {
+        "id": "msk_phm_l4_6_mtf_1_a",
+        "label": "A",
+        "text": "d-Tubocurarine acts as a competitive antagonist at N_M nicotinic cholinergic receptors on the skeletal muscle end plate.",
+        "isTrue": true,
+        "rationale": "d-Tubocurarine competitively binds N_M cholinergic receptors, preventing ACh binding, Na⁺ channel opening, and muscle depolarization."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_1_b",
+        "label": "B",
+        "text": "Succinylcholine is rapidly hydrolysed by acetylcholinesterase at the neuromuscular junction.",
+        "isTrue": false,
+        "trapWord": "acetylcholinesterase",
+        "rationale": "Succinylcholine is metabolised by plasma cholinesterase (butyrylcholinesterase), giving a short duration of 5–8 minutes."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_1_c",
+        "label": "C",
+        "text": "Both d-tubocurarine and succinylcholine are well absorbed orally and readily cross the blood–brain barrier.",
+        "isTrue": false,
+        "trapWord": "well absorbed orally",
+        "rationale": ", \"cross the blood–brain barrier\". Neither d-tubocurarine nor succinylcholine is absorbed orally (both are given IV), both have a low Vd, and neither penetrates the BBB or placenta."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_1_d",
+        "label": "D",
+        "text": "Neostigmine reverses neuromuscular blockade produced by succinylcholine.",
+        "isTrue": false,
+        "trapWord": "succinylcholine",
+        "rationale": "Neostigmine reverses non-depolarizing blockers (d-tubocurarine); it does NOT overcome succinylcholine and may actually prolong its duration of action."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_1_e",
+        "label": "E",
+        "text": "General anaesthetics and aminoglycosides potentiate and prolong the blockade of d-tubocurarine.",
+        "isTrue": true,
+        "rationale": "Both general anaesthetics and aminoglycosides have a synergistic interaction with d-tubocurarine, potentiating and prolonging neuromuscular blockade."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Drug–Mechanism & Clinical Profile Matching (L4 & L5)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "The following drugs are correctly matched with their pharmacological properties:",
+    "statements": [
+      {
+        "id": "msk_phm_l4_6_mtf_2_a",
+        "label": "A",
+        "text": "Dantrolene : prevents Ca²⁺ release from sarcoplasmic reticulum ryanodine receptors (RyR) in malignant hyperthermia",
+        "isTrue": true,
+        "rationale": "Dantrolene acts directly on RyR Ca²⁺ channels in the sarcoplasmic reticulum of skeletal muscle, decreasing intracellular Ca²⁺ to treat malignant hyperthermia."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_2_b",
+        "label": "B",
+        "text": "Baclofen : peripherally acting depolarizing neuromuscular blocker",
+        "isTrue": false,
+        "trapWord": "peripherally acting depolarizing",
+        "rationale": "Baclofen (along with diazepam and methocarbamol) is a centrally acting spasmolytic, not a peripheral depolarizing blocker."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_2_c",
+        "label": "C",
+        "text": "Celecoxib : selective COX-2 inhibitor with reduced risk of gastritis compared to non-selective NSAIDs",
+        "isTrue": true,
+        "rationale": "Celecoxib selectively inhibits COX-2 (sparing physiological COX-1 gastroprotective prostaglandins), resulting in lower gastritis risk than non-selective NSAIDs."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_2_d",
+        "label": "D",
+        "text": "Low-dose aspirin (≤325 mg/day) : uricosuric agent used to prevent gout",
+        "isTrue": false,
+        "trapWord": "Low-dose",
+        "rationale": ", \"uricosuric\". Low-dose aspirin (≤325 mg/day) inhibits tubular uric acid secretion and causes hyperuricaemia → gout; high-dose aspirin (>3 g/day) inhibits tubular reabsorption and is uricosuric."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_2_e",
+        "label": "E",
+        "text": "Paracetamol : sustained antiplatelet activity via irreversible acetylation of COX-1",
+        "isTrue": false,
+        "trapWord": "Paracetamol",
+        "rationale": "Aspirin is the only NSAID with sustained antiplatelet activity via irreversible acetylation of COX-1 (reducing TXA2); paracetamol lacks clinically significant antiplatelet action."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "NSAIDs, Aspirin & Paracetamol: ADRs & Pharmacokinetics (L5)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the adverse effects and pharmacokinetics of NSAIDs, aspirin, and paracetamol:",
+    "statements": [
+      {
+        "id": "msk_phm_l4_6_mtf_3_a",
+        "label": "A",
+        "text": "Both non-selective NSAIDs and selective COX-2 inhibitors can cause nephrotoxicity and pregnancy-related complications.",
+        "isTrue": true,
+        "rationale": "Both non-selective and selective NSAIDs inhibit renal and reproductive prostaglandins, causing renal vasoconstriction/nephrotoxicity, impaired foetal development (premature closure of ductus arteriosus), and prolonged labour."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_3_b",
+        "label": "B",
+        "text": "NSAID-induced bronchoconstriction can result from shunting of arachidonic acid into the 5-lipoxygenase pathway, increasing leukotriene synthesis.",
+        "isTrue": true,
+        "rationale": "Blocking COX diverts arachidonic acid toward 5-lipoxygenase → ↑ leukotrienes (LTA4, LTB4, LTC4), triggering bronchoconstriction and urticaria (in addition to IgE-mediated hypersensitivity)."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_3_c",
+        "label": "C",
+        "text": "Reye's syndrome occurs mainly with salicylate (aspirin) use in children with viral infections due to hepatic mitochondrial toxicity and hyperammonaemia.",
+        "isTrue": true,
+        "rationale": "Aspirin and its metabolite induce hepatic mitochondrial toxicity → impaired urea cycle → hyperammonaemia → cerebral oedema and encephalopathy (Reye's syndrome)."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_3_d",
+        "label": "D",
+        "text": "Urinary alkalinisation with intravenous sodium bicarbonate increases tubular reabsorption of ionized salicylate back into peritubular blood.",
+        "isTrue": false,
+        "trapWord": "increases tubular reabsorption",
+        "rationale": "Raising urine pH ≥7.5 keeps salicylate in its ionized form (Sal⁻), which cannot cross the tubular membrane, trapping it in the urine to enhance excretion (ion trapping)."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_3_e",
+        "label": "E",
+        "text": "At therapeutic doses, 80–90% of paracetamol is oxidised by hepatic cytochrome P450 enzymes into NAPQI.",
+        "isTrue": false,
+        "trapWord": "80–90%",
+        "rationale": ", \"oxidised by hepatic cytochrome P450\". At therapeutic doses, 80–90% undergoes glucuronide and sulphate conjugation; only 5–10% is oxidised by CYP450 to NAPQI."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Antigout Drugs: Acute & Chronic Therapy (L6)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding pharmacological management of gout:",
+    "statements": [
+      {
+        "id": "msk_phm_l4_6_mtf_4_a",
+        "label": "A",
+        "text": "Indomethacin provides rapid relief in acute gout by inhibiting COX and macrophage crystal phagocytosis without lowering serum uric acid levels.",
+        "isTrue": true,
+        "rationale": "NSAIDs such as indomethacin inhibit COX (↓ prostaglandins) and macrophage phagocytosis of urate crystals to control acute inflammation, without altering serum urate."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_4_b",
+        "label": "B",
+        "text": "Colchicine relieves acute gout primarily by acting as a potent central analgesic at opioid receptors.",
+        "isTrue": false,
+        "trapWord": "central analgesic",
+        "rationale": ", \"opioid receptors\". Colchicine is an anti-inflammatory (NOT an analgesic) that inhibits tubulin polymerization/microtubule assembly, preventing leukocyte migration into joints."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_4_c",
+        "label": "C",
+        "text": "Allopurinol is converted in the liver to oxypurinol, an active metabolite with a long half-life excreted unchanged in urine.",
+        "isTrue": true,
+        "rationale": "Allopurinol (t½ 1–2 hrs) is metabolised in the liver to oxypurinol, which has a long t½, inhibits xanthine oxidase, and is excreted unchanged in urine."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_4_d",
+        "label": "D",
+        "text": "Allopurinol should be newly started immediately during an acute gout attack to rapidly dissolve intra-articular monosodium urate crystals.",
+        "isTrue": false,
+        "trapWord": "newly started immediately during an acute gout attack",
+        "rationale": "Allopurinol is NOT started during an acute flare because sudden urate lowering mobilises tissue urate crystals into the joint space and worsens acute inflammation (though patients already on maintenance should continue it)."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_4_e",
+        "label": "E",
+        "text": "Probenecid increases urinary uric acid excretion predominantly by competitively inhibiting URAT-1–mediated tubular reabsorption.",
+        "isTrue": true,
+        "rationale": "Probenecid competitively blocks URAT-1 at the apical membrane of the proximal convoluted tubule, decreasing urate reabsorption and increasing urinary urate excretion."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Rheumatoid Arthritis & DMARDs (L6)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding Disease-Modifying Anti-Rheumatic Drugs (DMARDs) in rheumatoid arthritis:",
+    "statements": [
+      {
+        "id": "msk_phm_l4_6_mtf_5_a",
+        "label": "A",
+        "text": "Conventional synthetic DMARDs (csDMARDs) typically achieve full therapeutic effect within 24 to 48 hours of initiation.",
+        "isTrue": false,
+        "trapWord": "within 24 to 48 hours",
+        "rationale": "DMARDs have a slow onset of action (weeks to months, up to 8 weeks), which is why glucocorticoids are often used as short-term bridging therapy."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_5_b",
+        "label": "B",
+        "text": "Methotrexate inhibits dihydrofolate reductase, reducing tetrahydrofolate synthesis and proliferation of activated T and B lymphocytes.",
+        "isTrue": true,
+        "rationale": "Methotrexate inhibits DHFR → ↓ THF → ↓ purine and thymidylate synthesis → ↓ DNA synthesis and lymphocyte proliferation."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_5_c",
+        "label": "C",
+        "text": "Leflunomide inhibits dihydroorotate dehydrogenase to decrease pyrimidine synthesis and is teratogenic.",
+        "isTrue": true,
+        "rationale": "Leflunomide blocks dihydroorotate dehydrogenase → ↓ pyrimidine synthesis → ↓ lymphocyte proliferation; key ADRs are hepatotoxicity, hypertension, and teratogenicity."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_5_d",
+        "label": "D",
+        "text": "Hydroxychloroquine interferes with antigen presentation and carries a rare risk of retinal toxicity.",
+        "isTrue": true,
+        "rationale": "Hydroxychloroquine alters antigen presentation (↓ T-cell activation), has a large Vd and long t½, and causes rare retinal toxicity and GI upset."
+      },
+      {
+        "id": "msk_phm_l4_6_mtf_5_e",
+        "label": "E",
+        "text": "Biological anti-TNF-α agents (infliximab, etanercept, adalimumab) are administered orally and metabolised extensively by hepatic CYP enzymes.",
+        "isTrue": false,
+        "trapWord": "administered orally",
+        "rationale": ", \"metabolised extensively by hepatic CYP enzymes\". Anti-TNF-α agents are given parenterally (IV or SC), have a long duration of action, and are not metabolised by liver enzymes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST likely drug administered is — Succinylcholine",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Farhan, a 30-year-old man requiring emergency endotracheal intubation prior to an urgent laryngoscopy, is administered an intravenous neuromuscular blocker. Seconds after injection, the anaesthetist observes brief, transient muscle twitching (fasciculations) followed rapidly by complete flaccid paralysis that resolves spontaneously within 5–8 minutes.",
+    "question": "The MOST likely drug administered is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Atracurium",
+        "rationale": "Atracurium is a non-depolarizing neuromuscular blocker that produces flaccid paralysis directly without Phase I fasciculations and has a longer duration of action."
+      },
+      {
+        "letter": "B",
+        "text": "d-Tubocurarine",
+        "rationale": "d-Tubocurarine is a non-depolarizing blocker with a long duration (1–2 hours) and causes pure flaccid paralysis without fasciculations."
+      },
+      {
+        "letter": "C",
+        "text": "Rocuronium",
+        "rationale": "Rocuronium is a non-depolarizing blocker that prevents Na⁺ channel opening and does not cause initial depolarization or fasciculations."
+      },
+      {
+        "letter": "D",
+        "text": "Succinylcholine",
+        "rationale": "Succinylcholine (suxamethonium chloride) is a depolarizing N_M agonist that produces Phase I fasciculations/spasm followed by Phase II flaccid paralysis, with a short 5–8 minute duration ideal for intubation and laryngoscopy."
+      }
+    ],
+    "clinicalPearl": "Succinylcholine is the classic short-acting (5–8 min) depolarizing blocker characterized by Phase I fasciculations before Phase II flaccid paralysis."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MAIN mechanism responsible for her flushing, urticar — Histamine release",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Zaleha, a 52-year-old woman undergoing abdominal surgery, receives an intravenous dose of d-tubocurarine for skeletal muscle relaxation. Within minutes, her blood pressure drops significantly, and she develops cutaneous flushing, urticaria, and audible wheezing due to bronchospasm.",
+    "question": "The MAIN mechanism responsible for her flushing, urticaria, and bronchospasm is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Histamine release",
+        "rationale": "d-Tubocurarine triggers histamine release, leading to flushing, urticaria, pruritus, bronchospasm, and hypotension (hypotension is also exacerbated by blockade of nicotinic receptors in peripheral autonomic ganglia)."
+      },
+      {
+        "letter": "B",
+        "text": "Intracellular potassium efflux",
+        "rationale": "Intracellular potassium release (hyperkalaemia) is a classic adverse effect of succinylcholine, not d-tubocurarine."
+      },
+      {
+        "letter": "C",
+        "text": "Ryanodine receptor activation",
+        "rationale": "Abnormal ryanodine receptor (RyR) Ca²⁺ release causes malignant hyperthermia triggered by succinylcholine and halothane."
+      },
+      {
+        "letter": "D",
+        "text": "Direct muscarinic receptor agonism",
+        "rationale": "d-Tubocurarine acts as a nicotinic (N_M and peripheral ganglionic) antagonist, not a muscarinic agonist."
+      }
+    ],
+    "clinicalPearl": "d-Tubocurarine's signature extra-neuromuscular ADRs are hypotension (ganglionic nicotinic blockade + histamine release) and histamine-mediated flushing, urticaria, pruritus, and bronchospasm."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST likely underlying cause of this prolonged paral — Genetic deficiency of plasma cholinesteras",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Hafiz, a 26-year-old man undergoing a brief orthopaedic manipulation, is given a standard intravenous dose of succinylcholine. Although the drug normally wears off within 5–8 minutes, he remains completely paralysed and apnoeic for over 90 minutes, requiring prolonged mechanical ventilation.",
+    "question": "The MOST likely underlying cause of this prolonged paralysis is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Rapid renal tubular reabsorption",
+        "rationale": "Succinylcholine's brief duration is terminated by enzymatic hydrolysis in plasma, not renal excretion kinetics."
+      },
+      {
+        "letter": "B",
+        "text": "Genetic deficiency of plasma cholinesterase",
+        "rationale": "Succinylcholine is normally metabolised rapidly by plasma cholinesterase (butyrylcholinesterase); patients with a genetic deficiency of plasma cholinesterase experience prolonged paralysis and apnoea."
+      },
+      {
+        "letter": "C",
+        "text": "Impaired hepatic glucuronide conjugation",
+        "rationale": "Glucuronide conjugation is the major metabolic pathway for paracetamol, not succinylcholine."
+      },
+      {
+        "letter": "D",
+        "text": "Overexpression of nicotinic N_M receptors",
+        "rationale": "Overexpression of N_M receptors does not explain delayed clearance of succinylcholine."
+      }
+    ],
+    "clinicalPearl": "Always suspect genetic plasma cholinesterase (butyrylcholinesterase) deficiency when a patient develops prolonged paralysis and apnoea after succinylcholine."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The BEST specific drug to administer immediately is — Dantrolene",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Ahmad, a 19-year-old student undergoing elective surgery under general anaesthesia with halothane and succinylcholine, suddenly develops a core temperature of 40.8 °C, severe generalized muscle rigidity, tachycardia, tachypnoea, metabolic acidosis, and rising serum creatine kinase indicating rhabdomyolysis. Genetic testing later confirms an autosomal dominant abnormality of skeletal muscle ryanodine receptors (RyR).",
+    "question": "The BEST specific drug to administer immediately is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Baclofen",
+        "rationale": "Baclofen is a centrally acting spasmolytic for spastic neurological conditions and has no role in blocking sarcoplasmic reticulum RyR Ca²⁺ release."
+      },
+      {
+        "letter": "B",
+        "text": "Diazepam",
+        "rationale": "Diazepam is a centrally acting spasmolytic/sedative and does not arrest abnormal SR Ca²⁺ release in malignant hyperthermia."
+      },
+      {
+        "letter": "C",
+        "text": "Dantrolene",
+        "rationale": "Dantrolene binds directly to RyR Ca²⁺ channels in the sarcoplasmic reticulum of skeletal muscle, preventing their opening, lowering intracellular Ca²⁺, and reversing malignant hyperthermia."
+      },
+      {
+        "letter": "D",
+        "text": "Neostigmine",
+        "rationale": "Neostigmine inhibits AChE and would worsen depolarizing blockade without reversing RyR-mediated hypermetabolism."
+      }
+    ],
+    "clinicalPearl": "Halothane + succinylcholine in an autosomal dominant RyR-susceptible patient triggers malignant hyperthermia—treat immediately with IV dantrolene."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST appropriate drug administered is — Neostigmine",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Rohani, a 60-year-old woman who received d-tubocurarine for muscle relaxation during a 2-hour surgical procedure, shows persistent residual skeletal muscle weakness at the end of the operation. The anaesthetist administers a drug that surmounts the competitive blockade by increasing synaptic acetylcholine concentration at the neuromuscular junction.",
+    "question": "The MOST appropriate drug administered is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dantrolene",
+        "rationale": "Dantrolene decreases SR Ca²⁺ release and causes further skeletal muscle weakness."
+      },
+      {
+        "letter": "B",
+        "text": "Succinylcholine",
+        "rationale": "Succinylcholine is a depolarizing blocker and would worsen paralysis rather than reverse d-tubocurarine."
+      },
+      {
+        "letter": "C",
+        "text": "Atropine",
+        "rationale": "Atropine blocks muscarinic receptors and has no effect on reversing nicotinic N_M blockade at the neuromuscular junction (though it may be co-given to block muscarinic side effects of neostigmine)."
+      },
+      {
+        "letter": "D",
+        "text": "Neostigmine",
+        "rationale": "Neostigmine is an AChE inhibitor that increases synaptic ACh concentration, competitively displacing d-tubocurarine from N_M receptors and facilitating recovery from non-depolarizing blockade."
+      }
+    ],
+    "clinicalPearl": "Non-depolarizing blockade (d-tubocurarine) is competitively surmountable by neostigmine, whereas depolarizing blockade (succinylcholine) is NOT."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The BEST pharmacological explanation is that aspirin cau — Irreversible acetylation of COX-1",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Rashid, a 64-year-old man with ischaemic heart disease, takes low-dose aspirin (100 mg daily) for secondary cardiovascular prevention. His medical student asks why aspirin is the only NSAID that provides sustained antiplatelet protection across the platelet lifespan.",
+    "question": "The BEST pharmacological explanation is that aspirin causes:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Irreversible acetylation of COX-1",
+        "rationale": "Aspirin is the ONLY NSAID that produces irreversible acetylation of COX-1, causing sustained inhibition of thromboxane A2 (TXA2) synthesis and platelet aggregation (other NSAIDs bind reversibly and lack sustained TXA2 inhibition)."
+      },
+      {
+        "letter": "B",
+        "text": "Selective reversible inhibition of COX-2",
+        "rationale": "Selective COX-2 inhibitors spare platelet COX-1/TXA2 and do not provide antiplatelet protection."
+      },
+      {
+        "letter": "C",
+        "text": "Activation of prostacyclin synthase",
+        "rationale": "Aspirin inhibits COX rather than activating prostacyclin synthase; moreover, prostacyclin (PGI2) is inhibited at higher doses."
+      },
+      {
+        "letter": "D",
+        "text": "Direct inhibition of phospholipase A2",
+        "rationale": "Phospholipase A2 is inhibited by glucocorticoids (steroids), not aspirin."
+      }
+    ],
+    "clinicalPearl": "Aspirin's unique irreversible acetylation of platelet COX-1 blocks TXA2 synthesis for the entire lifespan of the platelet."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST important adverse effect to discuss is — Increased cardiovascular events",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Salmah, a 58-year-old woman with severe knee osteoarthritis and a past history of NSAID-induced peptic ulcer bleeding, is switched from diclofenac to long-term celecoxib. Although her gastric symptoms improve significantly, her physician counsels her to monitor for a major adverse effect associated specifically with long-term selective COX-2 inhibitor use.",
+    "question": "The MOST important adverse effect to discuss is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aspirin-induced Reye's syndrome",
+        "rationale": "Reye's syndrome is specifically associated with salicylate (aspirin) use in children with viral infections."
+      },
+      {
+        "letter": "B",
+        "text": "Increased cardiovascular events",
+        "rationale": "Long-term use of selective COX-2 inhibitors (such as celecoxib and etoricoxib) is specifically associated with an increased risk of cardiovascular events."
+      },
+      {
+        "letter": "C",
+        "text": "Irreversible platelet inhibition",
+        "rationale": "Selective COX-2 inhibitors do not inhibit platelet COX-1 and do not cause irreversible platelet inhibition."
+      },
+      {
+        "letter": "D",
+        "text": "Severe leukotriene bronchospasm",
+        "rationale": "Leukotriene-mediated bronchospasm from COX-1 shunting is characteristic of non-selective NSAIDs, whereas selective COX-2 inhibitors do not cause COX-1–mediated allergy."
+      }
+    ],
+    "clinicalPearl": "Selective COX-2 inhibitors lower gastritis risk by sparing COX-1, but carry an increased risk of cardiovascular events with long-term use (and still cause nephrotoxicity and pregnancy complications)."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST concerning foetal cardiovascular complication o — Premature closure of ductus arteriosus",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Aisyah, a 31-year-old woman at 34 weeks' gestation, self-medicates with over-the-counter ibuprofen for severe lower back pain. Her obstetrician advises her to stop ibuprofen immediately and switch to paracetamol because both non-selective and selective NSAIDs reduce physiological PGE2 and PGI2 in late pregnancy.",
+    "question": "The MOST concerning foetal cardiovascular complication of late-trimester NSAID exposure is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Persistent patent foramen ovale",
+        "rationale": "NSAIDs cause premature closure of the ductus arteriosus rather than persistence of the foramen ovale."
+      },
+      {
+        "letter": "B",
+        "text": "Ventricular septal defect",
+        "rationale": "Ventricular septal defect is a structural developmental anomaly, not the acute prostaglandin-mediated late-trimester complication highlighted in the lecture."
+      },
+      {
+        "letter": "C",
+        "text": "Premature closure of ductus arteriosus",
+        "rationale": "Inhibition of COX-1 and COX-2 reduces physiological PGE2 and PGI2, leading to premature closure of the ductus arteriosus (as well as reduced foetal renal perfusion and prolonged labour due to reduced PGE2 and PGF2α)."
+      },
+      {
+        "letter": "D",
+        "text": "Congenital heart block",
+        "rationale": "Congenital heart block is not caused by NSAID-mediated prostaglandin inhibition."
+      }
+    ],
+    "clinicalPearl": "Avoid ALL NSAIDs (both non-selective and selective) in pregnancy—reduced PGE2/PGI2 causes premature ductus arteriosus closure and reduced foetal renal perfusion, while reduced PGE2/PGF2α prolongs labour."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MAIN pharmacokinetic mechanism by which this interve — Urinary ion trapping of ionized salicylate",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Daniel, a 25-year-old man brought to the Emergency Department 5 hours after an intentional aspirin overdose, presents with tinnitus, vomiting, tachypnoea, hyperpyrexia, and a plasma salicylate concentration of 680 mg/L. Alongside fluid resuscitation, the emergency team administers an intravenous infusion of sodium bicarbonate to raise his urinary pH to 7.5–8.5.",
+    "question": "The MAIN pharmacokinetic mechanism by which this intervention accelerates salicylate elimination is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inhibition of glomerular filtration of salicylic acid",
+        "rationale": "Salicylate enters the nephron via glomerular filtration and tubular secretion; alkalinisation promotes excretion rather than blocking filtration."
+      },
+      {
+        "letter": "B",
+        "text": "Direct enzymatic cleavage of salicylate in urine",
+        "rationale": "Sodium bicarbonate does not enzymatically cleave salicylate; it alters urine pH."
+      },
+      {
+        "letter": "C",
+        "text": "Enhanced hepatic glucuronide conjugation",
+        "rationale": "Urinary alkalinisation acts in the renal tubule lumen rather than increasing hepatic conjugation (metabolic pathways are already saturated at high salicylate concentrations)."
+      },
+      {
+        "letter": "D",
+        "text": "Urinary ion trapping of ionized salicylate",
+        "rationale": "Aspirin/salicylic acid is a weak acid; alkalinising the urine (pH ≥7.5) converts salicylic acid into its ionized form (Sal⁻), which cannot cross back across the tubular membrane into peritubular blood (\"ion trapping\"), markedly increasing renal clearance and reducing plasma half-life."
+      }
+    ],
+    "clinicalPearl": "Raising urine pH to 7.5–8.5 with IV sodium bicarbonate traps ionized salicylate (Sal⁻) in the renal tubule lumen, boosting renal clearance over 20-fold."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The BEST primary pharmacological antidote to administer  — N-acetylcysteine",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Cik Mei Ling, a 21-year-old university student, is brought to the Emergency Department 6 hours after ingesting 18 g of paracetamol in a deliberate overdose. Because hepatic glucuronide and sulphate conjugation pathways are saturated, excessive paracetamol is converted by cytochrome P450 enzymes into a highly reactive toxic metabolite (NAPQI) that depletes hepatic glutathione stores.",
+    "question": "The BEST primary pharmacological antidote to administer is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "N-acetylcysteine",
+        "rationale": "N-acetylcysteine (NAC) acts like glutathione, replenishing/supplying sulfhydryl (-SH) groups to bind NAPQI and convert it into non-toxic NAPQI conjugates, preventing hepatocellular necrosis."
+      },
+      {
+        "letter": "B",
+        "text": "Flumazenil",
+        "rationale": "Flumazenil is a benzodiazepine antagonist and has no role in paracetamol toxicity."
+      },
+      {
+        "letter": "C",
+        "text": "Pralidoxime",
+        "rationale": "Pralidoxime is an acetylcholinesterase reactivator for organophosphate poisoning."
+      },
+      {
+        "letter": "D",
+        "text": "Sodium bicarbonate",
+        "rationale": "Sodium bicarbonate is used for urinary alkalinisation in salicylate (aspirin) poisoning, not paracetamol overdose."
+      }
+    ],
+    "clinicalPearl": "N-acetylcysteine (NAC) is the primary antidote for paracetamol poisoning—it acts like glutathione to detoxify NAPQI before NAPQI binds cellular protein -SH groups and causes liver necrosis."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_11",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MAIN mechanism of action of colchicine is — Inhibition of tubulin polymerization",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Ismail, a 52-year-old man with recurrent gout, wakes up with an acutely swollen, erythematous, and exquisitely tender right first metatarsophalangeal joint. His doctor prescribes oral colchicine to control the acute inflammatory flare and explains that colchicine is purely anti-inflammatory rather than a direct analgesic.",
+    "question": "The MAIN mechanism of action of colchicine is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct blockade of cyclooxygenase-2",
+        "rationale": "COX-2 blockade is the mechanism of NSAIDs such as celecoxib or indomethacin, not colchicine."
+      },
+      {
+        "letter": "B",
+        "text": "Inhibition of tubulin polymerization",
+        "rationale": "Colchicine selectively blocks tubulin polymerization and impairs microtubule assembly, inhibiting motility and migration of inflammatory leukocytes (neutrophils) into joints and preventing urate crystal-induced inflammation."
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of URAT-1 tubular reabsorption",
+        "rationale": "Inhibition of URAT-1 tubular reabsorption is the mechanism of uricosuric agents such as probenecid and sulfinpyrazone."
+      },
+      {
+        "letter": "D",
+        "text": "Competitive inhibition of xanthine oxidase",
+        "rationale": "Competitive inhibition of xanthine oxidase is the mechanism of allopurinol (used in chronic gout, not acute flares)."
+      }
+    ],
+    "clinicalPearl": "Colchicine is an antimitotic anti-inflammatory (NOT an analgesic) that blocks tubulin polymerization to stop neutrophil migration; watch for GI toxicity (diarrhoea, cramps) and its narrow therapeutic index."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_12",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST appropriate test to order is — HLA-B5801 genotyping",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Tan, a 48-year-old Malaysian man of Southeast Asian descent with chronic tophaceous gout, is planned to start first-line urate-lowering therapy with allopurinol once his acute flare resolves. Before prescribing allopurinol, his physician orders a specific pharmacogenetic blood test to reduce the risk of life-threatening Stevens–Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN).",
+    "question": "The MOST appropriate test to order is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Thiopurine methyltransferase activity",
+        "rationale": "TPMT is involved in thiopurine (azathioprine/6-MP) metabolism, not allopurinol SJS/TEN screening."
+      },
+      {
+        "letter": "B",
+        "text": "Glucose-6-phosphate dehydrogenase assay",
+        "rationale": "G6PD testing is not the pharmacogenetic screen specified for allopurinol-induced SJS/TEN."
+      },
+      {
+        "letter": "C",
+        "text": "HLA-B5801 genotyping",
+        "rationale": "Patients of Southeast Asian (or African American) descent carrying the HLA-B\\5801 allele have a markedly increased risk of severe allopurinol hypersensitivity reactions (SJS/TEN and DRESS syndrome), so HLA-B\\5801 screening is recommended before starting allopurinol."
+      },
+      {
+        "letter": "D",
+        "text": "Plasma butyrylcholinesterase level",
+        "rationale": "Plasma butyrylcholinesterase deficiency causes prolonged apnoea with succinylcholine, not allopurinol hypersensitivity."
+      }
+    ],
+    "clinicalPearl": "Screen for HLA-B5801 in Southeast Asian patients before starting allopurinol to prevent fatal SJS/TEN and DRESS syndrome."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_13",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MAIN mechanism responsible for this life-threatening — Inhibition of xanthine oxidase–mediated me",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Suresh, a 55-year-old renal transplant recipient maintained on oral azathioprine, develops chronic hyperuricaemia and is mistakenly prescribed full-dose allopurinol without adjusting his immunosuppressant dose. Three weeks later, he presents with fever, oral ulcers, and severe pancytopenia due to bone marrow suppression.",
+    "question": "The MAIN mechanism responsible for this life-threatening drug–drug interaction is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Displacement of azathioprine from plasma albumin",
+        "rationale": "Plasma protein binding displacement is a classic interaction of aspirin, not the mechanism of allopurinol–azathioprine toxicity."
+      },
+      {
+        "letter": "B",
+        "text": "Induction of hepatic cytochrome P450 enzymes",
+        "rationale": "Allopurinol inhibits xanthine oxidase rather than inducing CYP450 enzymes."
+      },
+      {
+        "letter": "C",
+        "text": "Reduced renal tubular secretion via OAT1/OAT3 blockade",
+        "rationale": "OAT1/OAT3 tubular secretion inhibition is the interaction mechanism of probenecid (increasing levels of penicillin, cephalosporins, and methotrexate), not allopurinol."
+      },
+      {
+        "letter": "D",
+        "text": "Inhibition of xanthine oxidase–mediated mercaptopurine breakdown",
+        "rationale": "Azathioprine is converted to 6-mercaptopurine, which is normally inactivated by xanthine oxidase; allopurinol (and oxypurinol) inhibits xanthine oxidase, decreasing 6-mercaptopurine breakdown and shunting it into active 6-thioguanine metabolites (6-TGN) → severe myelosuppression. Azathioprine dose must be reduced when combined."
+      }
+    ],
+    "clinicalPearl": "Allopurinol blocks xanthine oxidase–mediated breakdown of 6-mercaptopurine (from azathioprine), causing severe myelosuppression—always reduce the azathioprine dose if combined."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_14",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST likely drug prescribed is — Methotrexate",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Noraini, a 44-year-old woman with a 6-month history of symmetrical small-joint pain, morning stiffness, and rheumatoid synovitis, is diagnosed with rheumatoid arthritis. Her rheumatologist initiates a first-line, once-weekly oral conventional synthetic DMARD that inhibits dihydrofolate reductase to suppress activated T and B lymphocyte proliferation and slow joint destruction.",
+    "question": "The MOST likely drug prescribed is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Methotrexate",
+        "rationale": "Methotrexate is a first-line csDMARD dosed weekly (oral or SC) that inhibits dihydrofolate reductase → ↓ tetrahydrofolate → ↓ purine/thymidylate and DNA synthesis → ↓ activated T and B lymphocyte proliferation (key ADRs: bone marrow suppression, hepatotoxicity, stomatitis)."
+      },
+      {
+        "letter": "B",
+        "text": "Leflunomide",
+        "rationale": "Leflunomide inhibits dihydroorotate dehydrogenase (reducing pyrimidine synthesis), not dihydrofolate reductase."
+      },
+      {
+        "letter": "C",
+        "text": "Sulfasalazine",
+        "rationale": "Sulfasalazine is metabolised by gut flora and exerts immunomodulatory effects reducing pro-inflammatory cytokines, rather than inhibiting DHFR."
+      },
+      {
+        "letter": "D",
+        "text": "Hydroxychloroquine",
+        "rationale": "Hydroxychloroquine alters antigen presentation to reduce T-lymphocyte activation; it does not inhibit dihydrofolate reductase."
+      }
+    ],
+    "clinicalPearl": "Methotrexate is the anchor once-weekly csDMARD in RA; it blocks DHFR to halt lymphocyte DNA synthesis and prevent progressive joint destruction."
+  },
+  {
+    "id": "msk_phm_l4_6_sbaq_15",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "The MOST essential pre-treatment screening required is f — Latent tuberculosis",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Zul, a 49-year-old man with severe active rheumatoid arthritis refractory to conventional synthetic DMARDs, is scheduled to start subcutaneous adalimumab (an anti-TNF-α biological DMARD) alongside methotrexate. Before administering the first dose, his rheumatologist orders a mandatory infectious disease screening test because anti-TNF-α agents carry a high risk of reactivating a specific latent infection.",
+    "question": "The MOST essential pre-treatment screening required is for:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Toxoplasmosis",
+        "rationale": "Toxoplasmosis screening is not the mandatory pre-initiation safety requirement highlighted for anti-TNF-α therapy."
+      },
+      {
+        "letter": "B",
+        "text": "Latent tuberculosis",
+        "rationale": "Anti-TNF-α biological DMARDs (infliximab, etanercept, adalimumab) neutralise TNF-α to reduce synovial inflammation, but significantly increase infection risk and cause reactivation of latent tuberculosis; TB screening is mandatory before initiation."
+      },
+      {
+        "letter": "C",
+        "text": "Dengue virus",
+        "rationale": "Dengue is an acute mosquito-borne viral infection and is not a latent infection reactivated by anti-TNF-α therapy."
+      },
+      {
+        "letter": "D",
+        "text": "Helicobacter pylori",
+        "rationale": "H. pylori is associated with peptic ulcer disease (NSAIDs), not anti-TNF-α reactivation screening."
+      }
+    ],
+    "clinicalPearl": "Always screen for latent tuberculosis (TB) before starting any anti-TNF-α biological DMARD (infliximab, etanercept, adalimumab)."
+  },
+  {
+    "id": "msk_phm_l4_6_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Neuromuscular Blockers & Malignant Hyperthermia (L4)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Compare and contrast d-tubocurarine and succinylcholine with respect to: (i) Action on N_M cholinergic receptors and Na⁺ channels (1 M) (ii) Type of paralysis and duration of action (1 M) (iii) Metabolism and interaction with neostigmine (1 M) (b) Briefly describe the pathophysiology, clinical presentation, and specific pharmacological treatment (including mechanism of action) of malignant hyperthermia. (3 M)",
+    "totalMarks": 8,
+    "modelAnswer": "(i) Receptor & Na⁺ channel action (1 M):\nd-Tubocurarine: Competitive antagonist at N_M receptors → prevents Na⁺ channel opening / blocks depolarization. (0.5 M)\nSuccinylcholine: Agonist (non-competitive/depolarizing) at N_M receptors → opens Na⁺ channels → initial depolarization followed by Na⁺ channel inactivation. (0.5 M)\n(ii) Type of paralysis & duration (1 M):\nd-Tubocurarine: Pure flaccid paralysis; long duration (1–2 hours). (0.5 M)\nSuccinylcholine: Phase I fasciculations/spasm followed by Phase II flaccid paralysis; short duration (5–8 minutes). (0.5 M)\n(iii) Metabolism & neostigmine interaction (1 M):\nd-Tubocurarine: Not metabolised; reversed/antagonised by neostigmine (facilitates recovery). (0.5 M)\nSuccinylcholine: Metabolised by plasma cholinesterase (butyrylcholinesterase); not overcome by neostigmine (additive/no reversal, may prolong duration). (0.5 M)\n(b) Malignant hyperthermia (3 M):\nPathophysiology (1 M): Autosomal dominant genetic susceptibility with abnormal ryanodine receptors (RyR) in skeletal muscle sarcoplasmic reticulum; triggered by general anaesthetics (halothane) combined with succinylcholine → abnormal excessive release of Ca²⁺ from SR. (1 M)\nClinical presentation (1 M): 0.5 M for any 2, max 1 M for ≥4: Very high fever (hyperthermia), rigid muscles, tachycardia, tachypnoea, metabolic acidosis, rhabdomyolysis. (1 M)\nSpecific treatment & MOA (1 M): Dantrolene (0.5 M) — acts directly on RyR Ca²⁺ channels in the sarcoplasmic reticulum of skeletal muscle to prevent their opening → ↓ intracellular Ca²⁺ → muscle relaxation (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "msk_phm_l4_6_seq_1_r1",
+        "label": "d-Tubocurarine: Competitive antagonist at N_M receptors → prevents Na⁺ channel opening / blocks depolarization.",
+        "marks": 0.5,
+        "keywords": [
+          "d-tubocurarine",
+          "competitive",
+          "antagonist",
+          "receptors",
+          "prevents",
+          "channel"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r2",
+        "label": "Succinylcholine: Agonist (non-competitive/depolarizing) at N_M receptors → opens Na⁺ channels → initial depolarization followed by Na⁺ chann",
+        "marks": 0.5,
+        "keywords": [
+          "succinylcholine",
+          "agonist",
+          "receptors",
+          "opens",
+          "channels",
+          "initial"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r3",
+        "label": "(ii) Type of paralysis & duration :",
+        "marks": 1,
+        "keywords": [
+          "type",
+          "paralysis",
+          "duration"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r4",
+        "label": "d-Tubocurarine: Pure flaccid paralysis; long duration (1–2 hours).",
+        "marks": 0.5,
+        "keywords": [
+          "d-tubocurarine",
+          "pure",
+          "flaccid",
+          "paralysis",
+          "long",
+          "duration"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r5",
+        "label": "Succinylcholine: Phase I fasciculations/spasm followed by Phase II flaccid paralysis; short duration (5–8 minutes).",
+        "marks": 0.5,
+        "keywords": [
+          "succinylcholine",
+          "phase",
+          "fasciculations",
+          "spasm",
+          "followed",
+          "flaccid"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r6",
+        "label": "(iii) Metabolism & neostigmine interaction :",
+        "marks": 1,
+        "keywords": [
+          "metabolism",
+          "neostigmine",
+          "interaction"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r7",
+        "label": "d-Tubocurarine: Not metabolised; reversed/antagonised by neostigmine (facilitates recovery).",
+        "marks": 0.5,
+        "keywords": [
+          "d-tubocurarine",
+          "metabolised",
+          "reversed",
+          "antagonised",
+          "neostigmine"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r8",
+        "label": "Succinylcholine: Metabolised by plasma cholinesterase (butyrylcholinesterase); not overcome by neostigmine (additive/no reversal, may prolon",
+        "marks": 0.5,
+        "keywords": [
+          "succinylcholine",
+          "metabolised",
+          "plasma",
+          "cholinesterase",
+          "overcome",
+          "neostigmine"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r9",
+        "label": "Pathophysiology : Autosomal dominant genetic susceptibility with abnormal ryanodine receptors (RyR) in skeletal muscle sarcoplasmic reticulu",
+        "marks": 1,
+        "keywords": [
+          "pathophysiology",
+          "autosomal",
+          "dominant",
+          "genetic",
+          "susceptibility",
+          "abnormal"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r10",
+        "label": "Clinical presentation : 0.5 M for any 2, max 1 M for ≥4: Very high fever (hyperthermia), rigid muscles, tachycardia, tachypnoea, metabolic a",
+        "marks": 1,
+        "keywords": [
+          "clinical",
+          "presentation",
+          "very",
+          "high",
+          "fever",
+          "rigid"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_1_r11",
+        "label": "Specific treatment & MOA : Dantrolene — acts directly on RyR Ca²⁺ channels in the sarcoplasmic reticulum of skeletal muscle to prevent their",
+        "marks": 1,
+        "keywords": [
+          "specific",
+          "treatment",
+          "dantrolene",
+          "acts",
+          "directly",
+          "channels"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Aspirin Overdose & Adverse Effects (L5)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 27-year-old man is admitted with moderate-to-severe aspirin poisoning (tinnitus, vomiting, hyperpyrexia, tachypnoea, and plasma salicylate 720 mg/L). The medical team initiates intravenous sodium bicarbonate infusion for urinary alkalinisation. (a) Explain the pharmacokinetic mechanism (ion trapping) by which urinary alkalinisation enhances salicylate elimination. (3 M) (b) Explain the dose-dependent effect of aspirin on serum uric acid levels (2 M) and state ONE (1) reason aspirin is avoided in children with viral infections and ONE (1) reason it is contraindicated in pregnancy (1 M).",
+    "totalMarks": 9,
+    "modelAnswer": "Salicylate is a weak acid that enters the renal tubule via glomerular filtration and active secretion (at high plasma levels >700 mg/L, hepatic metabolic pathways saturate and renal excretion becomes critical). (1 M)\nIntravenous sodium bicarbonate (NaHCO3) raises urine pH to ≥7.5 (target 7.5–8.5) → shifts weak acid equilibrium so salicylic acid remains in its ionized form (Sal⁻) within the tubular lumen. (1 M)\nIonized salicylate cannot cross back across the lipid tubular membrane into peritubular blood → blocked reabsorption (\"ion trapping\") → markedly ↑ renal clearance / urinary excretion and ↓ plasma half-life. (1 M)\n(b) Uric acid effects & contraindications (3 M):\nDose-dependent uric acid effect (2 M):\nLow-dose aspirin (≤325 mg/day, antiplatelet dose): Inhibits tubular uric acid secretion → hyperuricaemia → precipitates gout. (1 M)\nHigh-dose aspirin (>3 g/day, anti-inflammatory dose): Inhibits tubular reabsorption of uric acid → uricosuric effect (prevents gout). (1 M)\nContraindications (1 M):\nChildren with viral infections: Risk of Reye's syndrome (hepatic mitochondrial toxicity → impaired urea cycle → hyperammonaemia → cerebral oedema & encephalopathy). (0.5 M)\nPregnancy: Inhibits physiological prostaglandins → premature closure of ductus arteriosus (↓ PGE2/PGI2), impaired implantation/foetal renal perfusion, or prolonged labour (↓ PGE2/PGF2α). (0.5 M)\n---",
+    "rubric": [
+      {
+        "id": "msk_phm_l4_6_seq_2_r1",
+        "label": "Salicylate is a weak acid that enters the renal tubule via glomerular filtration and active secretion (at high plasma levels >700 mg/L, hepa",
+        "marks": 1,
+        "keywords": [
+          "salicylate",
+          "weak",
+          "acid",
+          "enters",
+          "renal",
+          "tubule"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r2",
+        "label": "Intravenous sodium bicarbonate (NaHCO3) raises urine pH to ≥7.5 (target 7.5–8.5) → shifts weak acid equilibrium so salicylic acid remains in",
+        "marks": 1,
+        "keywords": [
+          "intravenous",
+          "sodium",
+          "bicarbonate",
+          "raises",
+          "urine",
+          "shifts"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r3",
+        "label": "Ionized salicylate cannot cross back across the lipid tubular membrane into peritubular blood → blocked reabsorption (\"ion trapping\") → mark",
+        "marks": 1,
+        "keywords": [
+          "ionized",
+          "salicylate",
+          "cannot",
+          "cross",
+          "back",
+          "across"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r4",
+        "label": "Dose-dependent uric acid effect :",
+        "marks": 2,
+        "keywords": [
+          "dose-dependent",
+          "uric",
+          "acid",
+          "effect"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r5",
+        "label": "Low-dose aspirin (≤325 mg/day, antiplatelet dose): Inhibits tubular uric acid secretion → hyperuricaemia → precipitates gout.",
+        "marks": 1,
+        "keywords": [
+          "low-dose",
+          "aspirin",
+          "inhibits",
+          "tubular",
+          "uric",
+          "acid"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r6",
+        "label": "High-dose aspirin (>3 g/day, anti-inflammatory dose): Inhibits tubular reabsorption of uric acid → uricosuric effect (prevents gout).",
+        "marks": 1,
+        "keywords": [
+          "high-dose",
+          "aspirin",
+          "inhibits",
+          "tubular",
+          "reabsorption",
+          "uric"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r7",
+        "label": "Contraindications :",
+        "marks": 1,
+        "keywords": [
+          "contraindications"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r8",
+        "label": "Children with viral infections: Risk of Reye's syndrome (hepatic mitochondrial toxicity → impaired urea cycle → hyperammonaemia → cerebral o",
+        "marks": 0.5,
+        "keywords": [
+          "children",
+          "viral",
+          "infections",
+          "risk",
+          "reye",
+          "syndrome"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_2_r9",
+        "label": "Pregnancy: Inhibits physiological prostaglandins → premature closure of ductus arteriosus (↓ PGE2/PGI2), impaired implantation/foetal renal ",
+        "marks": 0.5,
+        "keywords": [
+          "pregnancy",
+          "inhibits",
+          "physiological",
+          "prostaglandins",
+          "premature",
+          "closure"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_seq_3",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Paracetamol Poisoning & N-Acetylcysteine (L5)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 20-year-old woman presents 5 hours after ingesting a toxic overdose of paracetamol tablets. (a) Compare the hepatic metabolism of paracetamol at therapeutic doses versus toxic/overdose levels, explaining how hepatocellular necrosis occurs. (4 M) (b) Explain the pharmacological role of N-acetylcysteine (NAC) as the primary antidote (1 M) and state TWO (2) adjunctive/supportive management measures in paracetamol poisoning (1 M).",
+    "totalMarks": 14,
+    "modelAnswer": "Therapeutic doses (2 M):\n80–90% undergoes glucuronide conjugation and sulphate conjugation (major safe route → non-toxic paracetamol conjugates). (1 M)\n5–10% undergoes oxidation/hydroxylation by cytochrome P450 (CYP450) to form NAPQI (N-acetyl-p-benzoquinone imine), which reacts with the -SH group of glutathione (GSH) to form non-toxic NAPQI conjugate / mercapturic acid. (1 M)\nToxic/overdose levels (2 M):\nGlucuronide and sulphate conjugation pathways become oversaturated → higher conversion via CYP450 to NAPQI. (1 M)\nGlutathione (GSH) stores become depleted/insufficient → excess free NAPQI reacts with -SH groups in cellular/mitochondrial proteins → liver cell damage / hepatocellular necrosis. (1 M)\n(b) Role of N-acetylcysteine & adjunctive management (2 M):\nRole of NAC (1 M): Acts like glutathione (replenishes/provides sufficient glutathione/-SH groups) → binds to NAPQI and converts it into non-toxic NAPQI conjugate, preventing liver cell damage. (1 M)\nAdjunctive/supportive measures (0.5 M each, max 1 M — accept any 2):\nActivated charcoal (early decontamination within 1–2 hours to adsorb paracetamol in the gut)\nFluid resuscitation (maintain hydration and blood pressure)\nMonitoring of LFTs (ALT, AST, INR), electrolytes, and renal function\nAnti-emetics (e.g., ondansetron to control vomiting)\nGastric lavage (massive overdose <1 h) / haemodialysis or liver transplantation (for fulminant hepatic failure)\n---",
+    "rubric": [
+      {
+        "id": "msk_phm_l4_6_seq_3_r1",
+        "label": "Therapeutic doses :",
+        "marks": 2,
+        "keywords": [
+          "therapeutic",
+          "doses"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r2",
+        "label": "80–90% undergoes glucuronide conjugation and sulphate conjugation (major safe route → non-toxic paracetamol conjugates).",
+        "marks": 1,
+        "keywords": [
+          "undergoes",
+          "glucuronide",
+          "conjugation",
+          "sulphate"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r3",
+        "label": "5–10% undergoes oxidation/hydroxylation by cytochrome P450 (CYP450) to form NAPQI (N-acetyl-p-benzoquinone imine), which reacts with the -SH",
+        "marks": 1,
+        "keywords": [
+          "undergoes",
+          "oxidation",
+          "hydroxylation",
+          "cytochrome",
+          "p450",
+          "form"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r4",
+        "label": "Toxic/overdose levels :",
+        "marks": 2,
+        "keywords": [
+          "toxic",
+          "overdose",
+          "levels"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r5",
+        "label": "Glucuronide and sulphate conjugation pathways become oversaturated → higher conversion via CYP450 to NAPQI.",
+        "marks": 1,
+        "keywords": [
+          "glucuronide",
+          "sulphate",
+          "conjugation",
+          "pathways",
+          "become",
+          "oversaturated"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r6",
+        "label": "Glutathione (GSH) stores become depleted/insufficient → excess free NAPQI reacts with -SH groups in cellular/mitochondrial proteins → liver ",
+        "marks": 1,
+        "keywords": [
+          "glutathione",
+          "stores",
+          "become",
+          "depleted",
+          "insufficient",
+          "excess"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r7",
+        "label": "Role of NAC : Acts like glutathione (replenishes/provides sufficient glutathione/-SH groups) → binds to NAPQI and converts it into non-toxic",
+        "marks": 1,
+        "keywords": [
+          "role",
+          "acts",
+          "like",
+          "glutathione",
+          "binds",
+          "napqi"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r8",
+        "label": "Activated charcoal (early decontamination within 1–2 hours to adsorb paracetamol in the gut)",
+        "marks": 1,
+        "keywords": [
+          "activated",
+          "charcoal"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r9",
+        "label": "Fluid resuscitation (maintain hydration and blood pressure)",
+        "marks": 1,
+        "keywords": [
+          "fluid",
+          "resuscitation"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r10",
+        "label": "Monitoring of LFTs (ALT, AST, INR), electrolytes, and renal function",
+        "marks": 1,
+        "keywords": [
+          "monitoring",
+          "lfts",
+          "electrolytes",
+          "renal",
+          "function"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r11",
+        "label": "Anti-emetics (e.g., ondansetron to control vomiting)",
+        "marks": 1,
+        "keywords": [
+          "anti-emetics"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_3_r12",
+        "label": "Gastric lavage (massive overdose <1 h) / haemodialysis or liver transplantation (for fulminant hepatic failure)",
+        "marks": 1,
+        "keywords": [
+          "gastric",
+          "lavage",
+          "haemodialysis",
+          "liver",
+          "transplantation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Gout Pharmacotherapy & Allopurinol Interaction (L6)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Encik Ahmad, a 54-year-old man with chronic gout, develops an acute painful flare of his ankle 10 days after starting allopurinol without anti-inflammatory prophylaxis. (a) Explain the stepwise mechanism by which antihyperuricaemic drugs (such as allopurinol or probenecid) can paradoxically precipitate an acute gout attack when first initiated. (3 M) (b) Compare the mechanisms of action of allopurinol and probenecid in chronic gout (2 M) and explain the mechanism and clinical rule for the drug–drug interaction between allopurinol and azathioprine / 6-mercaptopurine (1 M).",
+    "totalMarks": 6,
+    "modelAnswer": "Step 1 — Rapid reduction in serum uric acid: Initiating allopurinol/probenecid causes a sudden drop in serum urate levels. (1 M)\nStep 2 — Mobilisation of tissue urate deposits: Shifting equilibrium destabilizes pre-existing monosodium urate (MSU) deposits in cartilage, synovium, and tophi → crystals partially dissolve and shed/mobilise into the joint space. (1 M)\nStep 3 — Activation of inflammatory cascade: Free synovial crystals are phagocytosed by macrophages → activate NLRP3 inflammasome → ↑ IL-1β production → recruit neutrophils → acute inflammatory gout flare. (1 M)\n(b) Allopurinol vs. probenecid & azathioprine interaction (3 M):\nAllopurinol MOA (1 M): Competitively inhibits xanthine oxidase → ↓ uric acid synthesis (from hypoxanthine/xanthine; active metabolite oxypurinol; increases water-soluble hypoxanthine excretion). (1 M)\nProbenecid MOA (1 M): Competitively inhibits URAT-1 in the renal proximal convoluted tubule → ↓ tubular reabsorption of uric acid → ↑ urinary uric acid excretion (uricosuric). (1 M)\nAllopurinol + Azathioprine / 6-MP interaction (1 M): Allopurinol inhibits xanthine oxidase → ↓ breakdown/inactivation of 6-mercaptopurine → ↑ active 6-TGN metabolites → ↑ toxicity / myelosuppression (0.5 M); Clinical rule: Reduce azathioprine dose when combined (0.5 M).\n---",
+    "rubric": [
+      {
+        "id": "msk_phm_l4_6_seq_4_r1",
+        "label": "Step 1 — Rapid reduction in serum uric acid: Initiating allopurinol/probenecid causes a sudden drop in serum urate levels.",
+        "marks": 1,
+        "keywords": [
+          "step",
+          "rapid",
+          "reduction",
+          "serum",
+          "uric",
+          "acid"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_4_r2",
+        "label": "Step 2 — Mobilisation of tissue urate deposits: Shifting equilibrium destabilizes pre-existing monosodium urate (MSU) deposits in cartilage,",
+        "marks": 1,
+        "keywords": [
+          "step",
+          "mobilisation",
+          "tissue",
+          "urate",
+          "deposits",
+          "shifting"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_4_r3",
+        "label": "Step 3 — Activation of inflammatory cascade: Free synovial crystals are phagocytosed by macrophages → activate NLRP3 inflammasome → ↑ IL-1β ",
+        "marks": 1,
+        "keywords": [
+          "step",
+          "activation",
+          "inflammatory",
+          "cascade",
+          "free",
+          "synovial"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_4_r4",
+        "label": "Allopurinol MOA : Competitively inhibits xanthine oxidase → ↓ uric acid synthesis (from hypoxanthine/xanthine; active metabolite oxypurinol;",
+        "marks": 1,
+        "keywords": [
+          "allopurinol",
+          "competitively",
+          "inhibits",
+          "xanthine",
+          "oxidase",
+          "uric"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_4_r5",
+        "label": "Probenecid MOA : Competitively inhibits URAT-1 in the renal proximal convoluted tubule → ↓ tubular reabsorption of uric acid → ↑ urinary uri",
+        "marks": 1,
+        "keywords": [
+          "probenecid",
+          "competitively",
+          "inhibits",
+          "urat-1",
+          "renal",
+          "proximal"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_4_r6",
+        "label": "Allopurinol + Azathioprine / 6-MP interaction : Allopurinol inhibits xanthine oxidase → ↓ breakdown/inactivation of 6-mercaptopurine → ↑ act",
+        "marks": 1,
+        "keywords": [
+          "allopurinol",
+          "azathioprine",
+          "6-mp",
+          "interaction",
+          "inhibits",
+          "xanthine"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phm_l4_6_seq_5",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHM",
+    "semester": 1,
+    "lectureId": "lec-msk-l4-l6-muscle-relaxants-nsaids-paracetamol-gout-r",
+    "lectureTitle": "L4–L6: Muscle Relaxants, NSAIDs, Paracetamol, Gout & RA",
+    "title": "Rheumatoid Arthritis & DMARDs (L6)",
+    "sourceTag": "UiTM MSK · PHM L4–L6",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Puan Halimah, a 46-year-old woman with moderate-to-severe rheumatoid arthritis, is managed with methotrexate and short-term oral prednisolone, with a plan to escalate to an anti-TNF-α biological DMARD if disease activity remains high. (a) State TWO (2) main treatment goals in rheumatoid arthritis (1 M) and explain why glucocorticoids (prednisolone) are used as short-term bridging therapy when initiating csDMARDs (1 M). (b) State the mechanism of action and ONE (1) key adverse effect for each of the following drugs, including the mandatory pre-treatment safety precaution for anti-TNF-α agents: (4 M) (i) Methotrexate (ii) Leflunomide (iii) Anti-TNF-α agents (infliximab / etanercept / adalimumab)",
+    "totalMarks": 12,
+    "modelAnswer": "Treatment goals (0.5 M each, max 1 M — accept any 2):\nPain relief and control of inflammation\nPreservation of joint function / integrity and quality of life (QoL)\nAchieve remission or low disease activity\nMinimise systemic complications and manage co-morbidities\nRationale for bridging therapy (1 M): DMARDs have a slow onset of action (weeks to months, up to 8 weeks) (0.5 M); glucocorticoids (prednisolone) provide rapid control of acute inflammation and pain (via cytosolic GR → GRE → ↓ pro-inflammatory cytokines) while waiting for DMARDs to take effect (0.5 M).\n(b) DMARD mechanisms, ADRs & safety (4 M):\n(i) Methotrexate (1 M):\nMOA: Inhibits dihydrofolate reductase (DHFR) → ↓ THF → ↓ purine/thymidylate & DNA synthesis → ↓ activated T and B lymphocyte proliferation (0.5 M).\nKey ADR (any 1): Bone marrow suppression, hepatotoxicity, or stomatitis (0.5 M).\n(ii) Leflunomide (1 M):\nMOA: Inhibits dihydroorotate dehydrogenase → ↓ pyrimidine synthesis → ↓ lymphocyte proliferation (0.5 M).\nKey ADR (any 1): Hepatotoxicity, hypertension, or teratogenicity (0.5 M).\n(iii) Anti-TNF-α agents — infliximab / etanercept / adalimumab (2 M):\nMOA: Neutralise TNF-α → ↓ synovial inflammation and joint destruction (0.5 M).\nKey ADR (any 1): Increased risk of infections, reactivation of latent tuberculosis, or injection site reactions (0.5 M).\nMandatory pre-treatment screening: Tuberculosis (TB) screening is required before initiation (1 M).",
+    "rubric": [
+      {
+        "id": "msk_phm_l4_6_seq_5_r1",
+        "label": "Pain relief and control of inflammation",
+        "marks": 1,
+        "keywords": [
+          "pain",
+          "relief",
+          "control",
+          "inflammation"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r2",
+        "label": "Preservation of joint function / integrity and quality of life (QoL)",
+        "marks": 1,
+        "keywords": [
+          "preservation",
+          "joint",
+          "function",
+          "integrity",
+          "quality",
+          "life"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r3",
+        "label": "Achieve remission or low disease activity",
+        "marks": 1,
+        "keywords": [
+          "achieve",
+          "remission",
+          "disease",
+          "activity"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r4",
+        "label": "Minimise systemic complications and manage co-morbidities",
+        "marks": 1,
+        "keywords": [
+          "minimise",
+          "systemic",
+          "complications",
+          "manage",
+          "co-morbidities"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r5",
+        "label": "Rationale for bridging therapy : DMARDs have a slow onset of action (weeks to months, up to 8 weeks) ; glucocorticoids (prednisolone) provid",
+        "marks": 1,
+        "keywords": [
+          "rationale",
+          "bridging",
+          "therapy",
+          "dmards",
+          "slow",
+          "onset"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r6",
+        "label": "MOA: Inhibits dihydrofolate reductase (DHFR) → ↓ THF → ↓ purine/thymidylate & DNA synthesis → ↓ activated T and B lymphocyte proliferation",
+        "marks": 0.5,
+        "keywords": [
+          "inhibits",
+          "dihydrofolate",
+          "reductase",
+          "purine",
+          "thymidylate",
+          "synthesis"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r7",
+        "label": "Key ADR (any 1): Bone marrow suppression, hepatotoxicity, or stomatitis",
+        "marks": 0.5,
+        "keywords": [
+          "bone",
+          "marrow",
+          "suppression",
+          "hepatotoxicity",
+          "stomatitis"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r8",
+        "label": "(ii) Leflunomide :",
+        "marks": 1,
+        "keywords": [
+          "leflunomide"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r9",
+        "label": "MOA: Inhibits dihydroorotate dehydrogenase → ↓ pyrimidine synthesis → ↓ lymphocyte proliferation",
+        "marks": 0.5,
+        "keywords": [
+          "inhibits",
+          "dihydroorotate",
+          "dehydrogenase",
+          "pyrimidine",
+          "synthesis",
+          "lymphocyte"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r10",
+        "label": "Key ADR (any 1): Hepatotoxicity, hypertension, or teratogenicity",
+        "marks": 0.5,
+        "keywords": [
+          "hepatotoxicity",
+          "hypertension",
+          "teratogenicity"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r11",
+        "label": "(iii) Anti-TNF-α agents — infliximab / etanercept / adalimumab :",
+        "marks": 2,
+        "keywords": [
+          "anti-tnf-",
+          "agents",
+          "infliximab",
+          "etanercept",
+          "adalimumab"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r12",
+        "label": "MOA: Neutralise TNF-α → ↓ synovial inflammation and joint destruction",
+        "marks": 0.5,
+        "keywords": [
+          "neutralise",
+          "tnf-",
+          "synovial",
+          "inflammation",
+          "joint",
+          "destruction"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r13",
+        "label": "Key ADR (any 1): Increased risk of infections, reactivation of latent tuberculosis, or injection site reactions",
+        "marks": 0.5,
+        "keywords": [
+          "increased",
+          "risk",
+          "infections",
+          "reactivation",
+          "latent",
+          "tuberculosis"
+        ]
+      },
+      {
+        "id": "msk_phm_l4_6_seq_5_r14",
+        "label": "Mandatory pre-treatment screening: Tuberculosis (TB) screening is required before initiation",
+        "marks": 1,
+        "keywords": [
+          "mandatory",
+          "pre-treatment",
+          "screening",
+          "tuberculosis",
+          "required",
+          "before"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_1",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding the neuromuscular junction (NMJ):",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_1_a",
+        "label": "A",
+        "text": "F — Skeletal muscle fibers are innervated by myelinated somatic motor neurons. (Trap word: \"unmyelinated\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_1_b",
+        "label": "B",
+        "text": "T — Action potential arrival depolarizes the axon terminal, opening voltage-gated Ca²⁺ channels. (Trap word: \"Voltage-gated\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_1_c",
+        "label": "C",
+        "text": "T — Ca²⁺-protein complex triggers synaptic vesicle fusion and ACh exocytosis. (Trap word: \"exocytosis\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_1_d",
+        "label": "D",
+        "text": "F — ACh binds to nicotinic receptors on the motor end plate. (Trap word: \"muscarinic\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_1_e",
+        "label": "E",
+        "text": "T — Large Na⁺ influx and small K⁺ efflux create a net positive charge (EPP). (Trap words: \"large Na⁺ influx\", \"small K⁺ efflux\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_2",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding end plate potential (EPP), MEPP, and ACh degradation:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_2_a",
+        "label": "A",
+        "text": "T — Each impulse releases ~100 quanta of ACh. (Trap word: \"100 quanta\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_2_b",
+        "label": "B",
+        "text": "F — Only 25 quanta of ACh are required to excite muscle fibers. (Trap word: \"50 quanta\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_2_c",
+        "label": "C",
+        "text": "F — One MEPP is NOT enough to form an AP; multiple MEPPs must summate into an EPP reaching threshold. (Trap word: \"sufficient\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_2_d",
+        "label": "D",
+        "text": "T — Spontaneous ACh release at rest produces MEPPs that maintain resting muscle tonus. (Trap word: \"tonus\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_2_e",
+        "label": "E",
+        "text": "F — Choline (not acetate) is transported back via reuptake to synthesize new ACh with acetyl-CoA. (Trap word: \"Acetate\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_3",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: The following neuromuscular agents and their mechanisms of action are correctly matched:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_3_a",
+        "label": "A",
+        "text": "T — Botulinum toxin (C. botulinum) prevents synaptic vesicle exocytosis, causing flaccid paralysis. (Trap word: \"exocytosis\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_3_b",
+        "label": "B",
+        "text": "T — Tetanus toxin (C. tetani) acts on inhibitory neurons to block GABA and glycine, causing spastic paralysis. (Trap words: \"GABA and glycine\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_3_c",
+        "label": "C",
+        "text": "F — Hemicholine blocks reuptake of choline (reducing ACh synthesis), not AChE. (Trap word: \"acetylcholinesterase\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_3_d",
+        "label": "D",
+        "text": "F — Suxamethonium (succinylcholine) is a non-competitive depolarizing blocker; tubocurarine is the competitive non-depolarizing blocker. (Trap words: \"Competitive non-depolarizing\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_3_e",
+        "label": "E",
+        "text": "T — Neostigmine and physostigmine are anticholinesterases that inhibit AChE at the postsynaptic membrane. (Trap word: \"hydrolysis of ACh\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_4",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding myasthenia gravis:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_4_a",
+        "label": "A",
+        "text": "T — Antibodies bind to and destroy postsynaptic nicotinic ACh receptors. (Trap word: \"nicotinic\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_4_b",
+        "label": "B",
+        "text": "T — Antibodies against nicotinic ACh receptors occur in 85% of patients. (Trap word: \"85%\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_4_c",
+        "label": "C",
+        "text": "F — Symptoms typically get worse at the end of the day. (Trap word: \"morning\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_4_d",
+        "label": "D",
+        "text": "T — Extraocular muscles are primarily affected, leading to drooping of the eyelid (ptosis). (Trap word: \"Extraocular\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_4_e",
+        "label": "E",
+        "text": "F — It causes widening of synaptic clefts and destruction of postsynaptic folds (reducing receptor surface area). (Trap word: \"Narrowing\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_5",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding motor units and recruitment:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_5_a",
+        "label": "A",
+        "text": "T — Each motor neuron innervates only one type of muscle fiber. (Trap word: \"same type\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_5_b",
+        "label": "B",
+        "text": "F — Fine movement muscles (hand, eye) have <10 fibers per motor unit; gross movement muscles (leg) have >100. (Trap words: \"more than 100\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_5_c",
+        "label": "C",
+        "text": "T — Slow units = small, slowly conducting neurons; fast units = large, rapidly conducting neurons. (Trap words: \"small, slowly conducting\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_5_d",
+        "label": "D",
+        "text": "F — Small, slow fatigue-resistant units are recruited first; fast units are recruited with more forceful stimulation. (Trap word: \"first\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_5_e",
+        "label": "E",
+        "text": "T — Activating more motor neurons increases activated muscle fibers and total force. (Trap word: \"more motor neurons\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_6",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding muscle twitch, summation, and tetanus:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_6_a",
+        "label": "A",
+        "text": "F — Contraction occurs after the AP is completed, separated by the latent period (delay). (Trap word: \"before\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_6_b",
+        "label": "B",
+        "text": "T — Absence of a refractory period in the contraction phase allows wave summation. (Trap word: \"no refractory period\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_6_c",
+        "label": "C",
+        "text": "T — In unfused (incomplete) tetanus, stimulation frequency rises but fibers still partially relax between stimuli. (Trap word: \"partially relax\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_6_d",
+        "label": "D",
+        "text": "T — Very high stimulation frequency leaves no time to relax, fusing twitches into smooth complete tetanus. (Trap words: \"smooth, continuous\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_6_e",
+        "label": "E",
+        "text": "F — Tension in complete tetanus is greater than in incomplete tetanus. (Trap word: \"exceeds\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_7",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding isotonic contraction, isometric contraction, and the force-velocity curve:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_7_a",
+        "label": "A",
+        "text": "F — Concentric shortens; eccentric develops tension while the muscle lengthens. (Trap word: \"shortens\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_7_b",
+        "label": "B",
+        "text": "T — External Work (W) = Force × Distance; since distance = 0, W = 0. (Trap word: \"zero\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_7_c",
+        "label": "C",
+        "text": "T — Contraction >70% max occludes blood flow, reducing O₂/nutrients and causing quicker fatigue. (Trap word: \"70%\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_7_d",
+        "label": "D",
+        "text": "T — Velocity of shortening decreases as opposing load increases (Vmax at load = 0). (Trap word: \"inversely\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_7_e",
+        "label": "E",
+        "text": "T — At maximum load, the sarcomere cannot shorten (velocity = 0), yielding an isometric contraction. (Trap word: \"zero\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_8",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: The following skeletal muscle fiber types and their features are correctly matched:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_8_a",
+        "label": "A",
+        "text": "T — Type I (red) fibers have wide Z-lines, small diameter, high myoglobin, and many capillaries. (Trap words: \"Wide Z-line\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_8_b",
+        "label": "B",
+        "text": "F — Type I fibers have low glycogen and high resistance to fatigue. (Trap words: \"High glycogen\", \"low fatigue resistance\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_8_c",
+        "label": "C",
+        "text": "T — Type IIA (red) fibers have many capillaries, high myoglobin, high oxidative and glycolytic capacity, and high myosin ATPase. (Trap words: \"Many capillaries\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_8_d",
+        "label": "D",
+        "text": "T — Type IIX (white) fibers have large diameter, narrow Z-line, few capillaries, and anaerobic respiration. (Trap words: \"Large diameter\", \"anaerobic\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_8_e",
+        "label": "E",
+        "text": "F — Extraocular muscle (fast-fiber-rich) reaches max tension in 7 ms; soleus (slow-fiber-rich) takes 100 ms. (Trap word: \"Soleus\" / \"7 ms\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_9",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2 & L3",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: Regarding skeletal muscle training, pathology, and sarcomere structure:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_9_a",
+        "label": "A",
+        "text": "T — Endurance training increases oxidative enzymes/mitochondria and fat oxidation, lowering lactic acid and glycogen depletion. (Trap word: \"decreases\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_9_b",
+        "label": "B",
+        "text": "T — Strength training increases actin/myosin synthesis, sarcomere count, fiber size (hypertrophy), and anaerobic glycolysis. (Trap word: \"hypertrophy\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_9_c",
+        "label": "C",
+        "text": "F — Denervation hypersensitivity is caused by upregulation of nicotinic ACh receptors (plus reduced nerve ACh uptake). (Trap word: \"downregulation\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_9_d",
+        "label": "D",
+        "text": "T — Titin stabilizes myosin thick filaments, prevents overstretching, and aids elastic recoil. (Trap word: \"thick filaments\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_9_e",
+        "label": "E",
+        "text": "T — TnC binds Ca²⁺; TnT binds tropomyosin; TnI inhibits cross-bridge formation. (Trap word: \"Troponin C\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_mtf_10",
+    "format": "MTF",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Stem: During skeletal muscle contraction, relaxation, and energy utilization:",
+    "statements": [
+      {
+        "id": "msk_phy_l1_3_mtf_10_a",
+        "label": "A",
+        "text": "T — Z-lines move closer, narrowing I band and H zone, while A band stays constant. (Trap words: \"A band remains constant\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_10_b",
+        "label": "B",
+        "text": "F — Under the sliding filament theory, filament lengths do not change; thin filaments slide over thick filaments. (Trap word: \"decrease in length\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_10_c",
+        "label": "C",
+        "text": "T — T-tubule AP alters DHP receptor conformation, opening SR RyR Ca²⁺ release channels. (Trap words: \"DHP\", \"ryanodine\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_10_d",
+        "label": "D",
+        "text": "T — Ca²⁺-Mg²⁺ ATPase actively pumps Ca²⁺ into the SR using ATP; inhibiting it causes contracture. (Trap word: \"requires ATP\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "msk_phy_l1_3_mtf_10_e",
+        "label": "E",
+        "text": "F — Anaerobic glycolysis yields 2 ATP net (+ lactic acid, 30–60 s); aerobic respiration yields 38 ATP per glucose. (Trap word: \"38 ATP\")",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_1",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Puan Siti, a 32-year-old teacher, presents with progressive drooping of both eyelids and double vision that worsen every evening after work. Neurological examination confirms fatigable extraocular muscle weakness with normal sensation.",
+    "question": "The MOST likely target of autoantibodies in this patient is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Presynaptic voltage-gated Ca²⁺ channels",
+        "rationale": "Presynaptic Ca²⁺ channel blockade is not the autoimmune target in myasthenia gravis."
+      },
+      {
+        "letter": "B",
+        "text": "Synaptic cleft acetylcholinesterase",
+        "rationale": "Inhibiting AChE increases synaptic ACh and would not cause receptor-destruction weakness."
+      },
+      {
+        "letter": "C",
+        "text": "Postsynaptic nicotinic ACh receptors",
+        "rationale": "In 85% of myasthenia gravis patients, autoantibodies bind and destroy postsynaptic nicotinic ACh receptors, causing fatigable end-of-day weakness starting in extraocular muscles."
+      },
+      {
+        "letter": "D",
+        "text": "Sarcoplasmic reticulum ryanodine receptors",
+        "rationale": "RyR channels are intracellular on the SR and are unaffected in myasthenia gravis."
+      }
+    ],
+    "clinicalPearl": "Severe myasthenia gravis can progress to diaphragm weakness and life-threatening respiratory failure."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_2",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Kamal, a 45-year-old man, arrives at the Emergency Department with blurred vision, slurred speech, and symmetric flaccid limb paralysis 24 hours after eating home-canned food. Stool testing confirms Clostridium botulinum toxin.",
+    "question": "The MOST likely mechanism causing his paralysis is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Blocked release of GABA and glycine",
+        "rationale": "Blocking inhibitory GABA and glycine release is the mechanism of tetanus toxin (C. tetani), which causes spastic paralysis and muscle spasms."
+      },
+      {
+        "letter": "B",
+        "text": "Inhibition of choline reuptake",
+        "rationale": "Blocking presynaptic choline reuptake is the mechanism of hemicholine."
+      },
+      {
+        "letter": "C",
+        "text": "Competitive blockade of nicotinic receptors",
+        "rationale": "Competitive nicotinic receptor blockade is the mechanism of tubocurarine."
+      },
+      {
+        "letter": "D",
+        "text": "Blocked exocytosis of ACh vesicles",
+        "rationale": "Botulinum toxin prevents exocytosis of ACh-containing synaptic vesicles at the motor axon terminal, blocking muscle stimulation and causing flaccid paralysis."
+      }
+    ],
+    "clinicalPearl": "Botulinum toxin causes flaccid paralysis (no ACh exocytosis), whereas tetanus toxin causes spastic paralysis (no GABA/glycine release)."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_3",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 28-year-old motorcyclist requires rapid endotracheal intubation after a road traffic accident. Immediately after receiving an intravenous neuromuscular blocker, he exhibits brief muscle contractions before becoming completely unresponsive to nerve stimulation.",
+    "question": "The MOST likely drug administered is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Suxamethonium",
+        "rationale": "Suxamethonium (succinylcholine) is a depolarizing (non-competitive) blocker that mimics ACh, persists at high concentration, causes repeated depolarization/contractions, and then renders the receptor unresponsive."
+      },
+      {
+        "letter": "B",
+        "text": "Hemicholine",
+        "rationale": "Hemicholine blocks choline reuptake to deplete ACh synthesis slowly rather than causing rapid depolarizing blockade."
+      },
+      {
+        "letter": "C",
+        "text": "Tubocurarine",
+        "rationale": "Tubocurarine is a non-depolarizing competitive blocker that prevents depolarization and produces no initial contractions."
+      },
+      {
+        "letter": "D",
+        "text": "Neostigmine",
+        "rationale": "Neostigmine is an anticholinesterase used to inhibit AChE, not a surgical muscle relaxant."
+      }
+    ],
+    "clinicalPearl": "Depolarizing blockers (suxamethonium) initially depolarize the motor end plate before desensitizing it, unlike competitive blockers (tubocurarine)."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_4",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 50-year-old woman has residual skeletal muscle weakness in recovery following surgery in which tubocurarine was given. The anesthetist administers intravenous neostigmine, and her muscle strength rapidly recovers.",
+    "question": "The MAIN mechanism by which neostigmine reverses her weakness is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Opening presynaptic Ca²⁺ channels",
+        "rationale": "Neostigmine does not directly open presynaptic voltage-gated Ca²⁺ channels."
+      },
+      {
+        "letter": "B",
+        "text": "Inhibiting acetylcholinesterase",
+        "rationale": "Neostigmine inhibits AChE at the postsynaptic membrane, preventing ACh hydrolysis and elevating synaptic ACh concentration to overcome competitive blockade."
+      },
+      {
+        "letter": "C",
+        "text": "Increasing choline reuptake",
+        "rationale": "Neostigmine acts on postsynaptic AChE rather than presynaptic choline transport."
+      },
+      {
+        "letter": "D",
+        "text": "Activating myosin ATPase",
+        "rationale": "Myosin ATPase is intracellular inside the myofibril and is not a target of neostigmine."
+      }
+    ],
+    "clinicalPearl": "Physostigmine and neostigmine are anticholinesterases that raise synaptic ACh by halting AChE-mediated hydrolysis."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_5",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Ahmad, a 22-year-old medical student, tries to push a stalled car at maximal effort, but the car does not move. His arm and leg muscles fatigue rapidly within a minute, whereas he can jog smoothly for 30 minutes without acute failure.",
+    "question": "The BEST explanation for his rapid fatigue while pushing the stationary car is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Rapid loss of motor unit recruitment",
+        "rationale": "Maximal effort recruits both slow and fast motor units; fatigue is driven by ischemia from vascular compression."
+      },
+      {
+        "letter": "B",
+        "text": "Absence of Ca²⁺ release from SR",
+        "rationale": "Isometric contraction actively cycles cross-bridges using SR Ca²⁺; the rapid fatigue stems from >70% blood flow occlusion."
+      },
+      {
+        "letter": "C",
+        "text": "Occlusion of intramuscular blood flow",
+        "rationale": "Pushing a stationary car is an isometric contraction; above 70% of maximum contraction, blood flow is occluded, reducing O₂ and nutrient supply and causing rapid fatigue."
+      },
+      {
+        "letter": "D",
+        "text": "High external mechanical work performed",
+        "rationale": "External Work = Force × Distance; because the car does not move (distance = 0), external work is zero."
+      }
+    ],
+    "clinicalPearl": "Isometric contractions perform zero external work (distance = 0) yet fatigue faster than isotonic contractions once tension exceeds 70% of maximum."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_6",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A physiology lab compares twitch recordings from two human skeletal muscles. Muscle X reaches peak tension in 100 ms, is rich in myoglobin and capillaries, and resists fatigue during prolonged stimulation.",
+    "question": "The MOST likely predominant fiber type in Muscle X is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mixed white glycolytic",
+        "rationale": "White glycolytic fibers have low myoglobin and poor fatigue resistance, opposite to Muscle X."
+      },
+      {
+        "letter": "B",
+        "text": "Type IIA (Fast oxidative)",
+        "rationale": "Type IIA fibers are fast-twitch with high myosin ATPase and only intermediate fatigue resistance."
+      },
+      {
+        "letter": "C",
+        "text": "Type IIX (Fast glycolytic)",
+        "rationale": "Type IIX (white) fibers are fast-twitch, low in myoglobin and capillaries, anaerobic, and fatigue rapidly."
+      },
+      {
+        "letter": "D",
+        "text": "Type I (Slow oxidative)",
+        "rationale": "Type I (slow oxidative, red) fibers—abundant in the soleus—take ~100 ms to reach max tension and have high myoglobin, many capillaries, aerobic metabolism, and high fatigue resistance."
+      }
+    ],
+    "clinicalPearl": "Soleus (~100 ms, Type I-rich) is engineered for endurance and posture; extraocular muscles (~7 ms, fast-fiber-rich) are engineered for rapid precision."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_7",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Encik Hafiz, a 35-year-old carpenter, suffers a complete radial nerve transection in a workplace accident. Ten days later, his denervated forearm extensors show markedly exaggerated responsiveness to acetylcholine, followed months later by severe muscle wasting and loss of reflexes.",
+    "question": "The MOST likely cause of the heightened ACh sensitivity at day 10 is:",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Upregulation of nicotinic ACh receptors",
+        "rationale": "Denervation hypersensitivity develops immediately or ~1 week after nerve transection due to upregulation of nicotinic ACh receptors at the motor end plate and reduced ACh uptake by the nerve."
+      },
+      {
+        "letter": "B",
+        "text": "Loss of postsynaptic acetylcholinesterase",
+        "rationale": "The lecture attributes denervation hypersensitivity to receptor upregulation and reduced nerve uptake, not AChE loss."
+      },
+      {
+        "letter": "C",
+        "text": "Increased myosin ATPase expression",
+        "rationale": "Prolonged denervation decreases actin and myosin content (denervation atrophy) rather than increasing myosin ATPase."
+      },
+      {
+        "letter": "D",
+        "text": "Spontaneous SR calcium leakage",
+        "rationale": "SR Ca²⁺ leakage does not explain heightened motor end plate sensitivity to ACh."
+      }
+    ],
+    "clinicalPearl": "Motor nerve transection causes denervation hypersensitivity within ~1 week (nicotinic AChR upregulation) and later neurogenic atrophy (reduced actin/myosin, flaccid paralysis, no reflexes)."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_8",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During skeletal muscle excitation-contraction coupling, an action potential travels down the T-tubule, activates DHP receptors, and opens ryanodine channels to release Ca²⁺ from the sarcoplasmic reticulum into the sarcoplasm.",
+    "question": "The MOST likely protein to which Ca²⁺ directly binds to uncover actin binding sites is:",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Troponin I",
+        "rationale": "Troponin I (TnI) binds actin and tropomyosin to inhibit cross-bridge formation at rest."
+      },
+      {
+        "letter": "B",
+        "text": "Troponin C",
+        "rationale": "Ca²⁺ binds directly to Troponin C (TnC), causing a conformational change that moves tropomyosin away from myosin-binding sites on actin."
+      },
+      {
+        "letter": "C",
+        "text": "Troponin T",
+        "rationale": "Troponin T (TnT) binds the troponin complex to tropomyosin."
+      },
+      {
+        "letter": "D",
+        "text": "Tropomyosin",
+        "rationale": "Tropomyosin covers myosin-binding sites at rest and shifts away only after Ca²⁺ binds troponin."
+      }
+    ],
+    "clinicalPearl": "Troponin subunits: TnC binds Ca²⁺, TnT binds Tropomyosin, and TnI Inhibits cross-bridge formation."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_9",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2 & L3",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 60-year-old man is found deceased 8 hours after death with generalized muscular stiffness resisting passive joint flexion (rigor mortis).",
+    "question": "The BEST molecular explanation for this postmortem contracture is:",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Accumulation of intracellular lactic acid",
+        "rationale": "Lactic acid contributes to live muscle fatigue, not postmortem rigor complexes."
+      },
+      {
+        "letter": "B",
+        "text": "Continuous motor neuron firing",
+        "rationale": "Neural action potentials cease at death; rigor mortis occurs without motor nerve stimulation."
+      },
+      {
+        "letter": "C",
+        "text": "Loss of ATP preventing cross-bridge detachment",
+        "rationale": "A new ATP molecule must bind the myosin head for cross-bridge detachment; without ATP after death, ADP stays bound and myosin remains locked to actin as rigor complexes until proteins decompose."
+      },
+      {
+        "letter": "D",
+        "text": "Inactivation of synaptic acetylcholinesterase",
+        "rationale": "Rigor mortis is an intracellular sarcomeric contracture caused by ATP loss, not AChE failure."
+      }
+    ],
+    "clinicalPearl": "Skeletal muscle needs ATP for both contraction and relaxation (cross-bridge detachment and SR Ca²⁺ pumping)."
+  },
+  {
+    "id": "msk_phy_l1_3_sbaq_10",
+    "format": "SBAQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L3",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 20-year-old UiTM sprinter completes a 100-meter dash in 10.9 seconds at maximal intensity.",
+    "question": "The MAIN energy system supplying ATP to his quadriceps during this race is:",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Anaerobic glycolysis",
+        "rationale": "Anaerobic glycolysis (2 ATP/glucose + lactic acid, no O₂) sustains short-term activity lasting ~30–60 seconds."
+      },
+      {
+        "letter": "B",
+        "text": "Aerobic cellular respiration",
+        "rationale": "Aerobic respiration (38 ATP/glucose, requires O₂) sustains prolonged endurance exercise lasting hours."
+      },
+      {
+        "letter": "C",
+        "text": "Free fatty acid oxidation",
+        "rationale": "Fatty acid oxidation is a long-term aerobic pathway, not an immediate 10-second sprint source."
+      },
+      {
+        "letter": "D",
+        "text": "Creatine phosphate system",
+        "rationale": "Direct phosphorylation via creatine phosphate (phosphagen system) supplies immediate ATP (1 ATP/CP, no O₂) for ~15 seconds of maximal activity."
+      }
+    ],
+    "clinicalPearl": "Muscle energy timeline: ~15 s = Creatine phosphate (1 ATP); 30–60 s = Anaerobic glycolysis (2 ATP); Hours = Aerobic respiration (38 ATP)."
+  },
+  {
+    "id": "msk_phy_l1_3_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1 — With aid of a flow chart or numbered sequence, outline the transmiss",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) With aid of a flow chart or numbered sequence, outline the transmission of an impulse at the neuromuscular junction from arrival of an action potential at the axon terminal to propagation of a muscle action potential. (4 M)\n(b) Briefly explain how acetylcholinesterase (AChE) terminates muscle contraction and maintains presynaptic ACh supply. (2 M)\nGranular Marking Rubric:\nPart (a) — 4 M (0.5 M per step; max 4 M):\n- AP arrives at axon terminal → opens voltage-gated Ca²⁺ channels → Ca²⁺ influx into terminal. (0.5 M — keywords: voltage-gated Ca²⁺ channels, Ca²⁺ influx/entry)\n- Ca²⁺ binds cytoplasmic sensor protein → forms Ca²⁺-protein complex. (0.5 M — keywords: sensor protein, Ca²⁺-protein complex)\n- Stimulates fusion of ACh synaptic vesicles to presynaptic membrane → ACh released by exocytosis into synaptic cleft. (0.5 M — keywords: vesicle fusion, exocytosis, synaptic cleft)\n- ACh diffuses across cleft and binds nicotinic receptors on the motor end plate. (0.5 M — keywords: nicotinic receptors, motor end plate)\n- Opens ligand-gated ion channels → large Na⁺ influx and small K⁺ efflux. (0.5 M — keywords: ligand-gated, Na⁺ influx, K⁺ efflux)\n- Net positive charge inside end plate → depolarization → end plate potential (EPP). (0.5 M — keywords: depolarization, EPP)\n- EPP reaches threshold → opens voltage-gated Na⁺ channels in adjacent sarcolemma. (0.5 M — keywords: threshold, voltage-gated Na⁺ channels)\n- Further Na⁺ entry generates muscle AP that propagates throughout the muscle fiber. (0.5 M — keywords: action potential, propagates)\nPart (b) — 2 M (0.5 M per point; max 2 M):\n- AChE breaks down ACh into acetate and choline. (0.5 M — keywords: acetate, choline)\n- Degradation of ACh prevents re-excitation of the muscle fiber. (0.5 M — keywords: prevents re-excitation)\n- Postsynaptic ion channels close → membrane repolarizes → muscle relaxes. (0.5 M — keywords: channels close, repolarize, relaxation)\n- Choline is recycled via reuptake into presynaptic terminal to synthesize new ACh (with acetyl-CoA). (0.5 M — keywords: choline reuptake/recycled, new ACh)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) With aid of a flow chart or numbered sequence, outline the transmission of an impulse at the neuromuscular junction from arrival of an action potential at the axon terminal to propagation of a muscle action potential. (4 M)\n(b) Briefly explain how acetylcholinesterase (AChE) terminates muscle contraction and maintains presynaptic ACh supply. (2 M)\nGranular Marking Rubric:\nPart (a) — 4 M (0.5 M per step; max 4 M):\n- AP arrives at axon terminal → opens voltage-gated Ca²⁺ channels → Ca²⁺ influx into terminal. (0.5 M — keywords: voltage-gated Ca²⁺ channels, Ca²⁺ influx/entry)\n- Ca²⁺ binds cytoplasmic sensor protein → forms Ca²⁺-protein complex. (0.5 M — keywords: sensor protein, Ca²⁺-protein complex)\n- Stimulates fusion of ACh synaptic vesicles to presynaptic membrane → ACh released by exocytosis into synaptic cleft. (0.5 M — keywords: vesicle fusion, exocytosis, synaptic cleft)\n- ACh diffuses across cleft and binds nicotinic receptors on the motor end plate. (0.5 M — keywords: nicotinic receptors, motor end plate)\n- Opens ligand-gated ion channels → large Na⁺ influx and small K⁺ efflux. (0.5 M — keywords: ligand-gated, Na⁺ influx, K⁺ efflux)\n- Net positive charge inside end plate → depolarization → end plate potential (EPP). (0.5 M — keywords: depolarization, EPP)\n- EPP reaches threshold → opens voltage-gated Na⁺ channels in adjacent sarcolemma. (0.5 M — keywords: threshold, voltage-gated Na⁺ channels)\n- Further Na⁺ entry generates muscle AP that propagates throughout the muscle fiber. (0.5 M — keywords: action potential, propagates)\nPart (b) — 2 M (0.5 M per point; max 2 M):\n- AChE breaks down ACh into acetate and choline. (0.5 M — keywords: acetate, choline)\n- Degradation of ACh prevents re-excitation of the muscle fiber. (0.5 M — keywords: prevents re-excitation)\n- Postsynaptic ion channels close → membrane repolarizes → muscle relaxes. (0.5 M — keywords: channels close, repolarize, relaxation)\n- Choline is recycled via reuptake into presynaptic terminal to synthesize new ACh (with acetyl-CoA). (0.5 M — keywords: choline reuptake/recycled, new ACh)",
+    "rubric": [
+      {
+        "id": "msk_phy_l1_3_seq_1_r1",
+        "label": "Complete answer covering key points of (L1) [Total: 6 M]",
+        "marks": 6,
+        "keywords": [
+          "(l1) [total: 6 m]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_seq_2",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L1 — Puan Aminah, a 30-year-old clerk, is diagnosed with myasthenia gravi",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Puan Aminah, a 30-year-old clerk, is diagnosed with myasthenia gravis after presenting with bilateral ptosis that worsens every evening.\n(a) Briefly describe the pathophysiology of muscle weakness and motor end plate structural changes in Puan Aminah. (3 M)\n(b) Compare and contrast the mechanisms of action of suxamethonium (succinylcholine) and tubocurarine at the neuromuscular junction. (3 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per point; max 3 M):\n- Autoimmune disease with autoantibodies against postsynaptic nicotinic ACh receptors (~85% of patients). (0.5 M — keywords: autoimmune, antibodies, nicotinic ACh receptors)\n- Antibodies bind to and destroy ACh receptors → ↓ number of ACh receptors. (0.5 M — keywords: destroy, ↓ ACh receptors)\n- ↓ ACh–receptor interaction → failure of neuromuscular transmission → muscle weakness. (0.5 M — keywords: ↓ interaction, transmission failure)\n- Destruction of postsynaptic folds. (0.5 M — keywords: postsynaptic folds)\n- Widening of synaptic clefts. (0.5 M — keywords: widening of synaptic cleft)\n- Reduced surface area for ACh receptors (or severe diaphragm involvement → respiratory failure as alternative 0.5 M). (0.5 M — keywords: reduced surface area)\nPart (b) — 3 M (1.5 M per drug; 0.5 M per point):\n- Suxamethonium (Succinylcholine):\n- Depolarizing (non-competitive) blocker. (0.5 M)\n- Acts like ACh and persists at the synapse at high concentration for longer duration. (0.5 M)\n- Causes repeated depolarization of motor end plate → receptor becomes unresponsive / unable to transmit further impulses. (0.5 M)\n- Tubocurarine:\n- Non-depolarizing (competitive) blocker. (0.5 M)\n- Competes with ACh for nicotinic receptors → prevents ACh binding. (0.5 M)\n- Prevents receptor opening and depolarization → no EPP, no AP, no muscle contraction. (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Puan Aminah, a 30-year-old clerk, is diagnosed with myasthenia gravis after presenting with bilateral ptosis that worsens every evening.\n(a) Briefly describe the pathophysiology of muscle weakness and motor end plate structural changes in Puan Aminah. (3 M)\n(b) Compare and contrast the mechanisms of action of suxamethonium (succinylcholine) and tubocurarine at the neuromuscular junction. (3 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per point; max 3 M):\n- Autoimmune disease with autoantibodies against postsynaptic nicotinic ACh receptors (~85% of patients). (0.5 M — keywords: autoimmune, antibodies, nicotinic ACh receptors)\n- Antibodies bind to and destroy ACh receptors → ↓ number of ACh receptors. (0.5 M — keywords: destroy, ↓ ACh receptors)\n- ↓ ACh–receptor interaction → failure of neuromuscular transmission → muscle weakness. (0.5 M — keywords: ↓ interaction, transmission failure)\n- Destruction of postsynaptic folds. (0.5 M — keywords: postsynaptic folds)\n- Widening of synaptic clefts. (0.5 M — keywords: widening of synaptic cleft)\n- Reduced surface area for ACh receptors (or severe diaphragm involvement → respiratory failure as alternative 0.5 M). (0.5 M — keywords: reduced surface area)\nPart (b) — 3 M (1.5 M per drug; 0.5 M per point):\n- Suxamethonium (Succinylcholine):\n- Depolarizing (non-competitive) blocker. (0.5 M)\n- Acts like ACh and persists at the synapse at high concentration for longer duration. (0.5 M)\n- Causes repeated depolarization of motor end plate → receptor becomes unresponsive / unable to transmit further impulses. (0.5 M)\n- Tubocurarine:\n- Non-depolarizing (competitive) blocker. (0.5 M)\n- Competes with ACh for nicotinic receptors → prevents ACh binding. (0.5 M)\n- Prevents receptor opening and depolarization → no EPP, no AP, no muscle contraction. (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_phy_l1_3_seq_2_r1",
+        "label": "Complete answer covering key points of (L1) [Total: 6 M]",
+        "marks": 6,
+        "keywords": [
+          "(l1) [total: 6 m]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2 — Define resting length of skeletal muscle and explain why active tens",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) Define resting length of skeletal muscle and explain why active tension falls when a sarcomere is greatly shortened or excessively stretched. (3 M)\n(b) State SIX (6) differences between Type I (Slow Oxidative) and Type IIX/IIB (Fast Glycolytic) muscle fibers. (3 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per point; max 3 M):\n- Resting length: Length at which muscle generates greatest force (maximum active tension) when stimulated. (0.5 M — keywords: maximum active tension, greatest force)\n- Optimal sarcomere operating length (80%–120% of resting length) allows maximum cross-bridge formation. (0.5 M — keywords: 80%–120%, maximum cross-bridges)\n- Greatly shortened (e.g. 75%): Thin (actin) filaments overlap. (0.5 M — keywords: thin filaments overlap)\n- Overlap causes ↓ number of cross-bridges → ↓ active tension. (0.5 M — keywords: ↓ cross-bridges, ↓ tension)\n- Excessively stretched (e.g. 170%): Sarcomere is overstretched (filaments pulled apart). (0.5 M — keywords: overstretched)\n- Results in fewer or no cross-bridges → ↓ / no tension. (0.5 M — keywords: no cross-bridges, no tension)\nPart (b) — 3 M (0.5 M per valid paired comparison; any 6):\n- Myoglobin / Color: Type I = High (Red) vs. Type IIX = Low (White). (0.5 M)\n- Diameter: Type I = Small vs. Type IIX = Large. (0.5 M)\n- Z-line thickness: Type I = Wide vs. Type IIX = Narrow. (0.5 M)\n- Capillaries: Type I = Many vs. Type IIX = Few. (0.5 M)\n- Glycogen content: Type I = Low vs. Type IIX = High. (0.5 M)\n- Respiration / Oxidative capacity: Type I = Aerobic / High vs. Type IIX = Anaerobic / Low. (0.5 M)\n- Glycolytic ability: Type I = Low vs. Type IIX = High. (0.5 M)\n- Twitch rate / Myosin ATPase: Type I = Slow / Low vs. Type IIX = Fast / High. (0.5 M)\n- Fatigue resistance: Type I = High vs. Type IIX = Low. (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) Define resting length of skeletal muscle and explain why active tension falls when a sarcomere is greatly shortened or excessively stretched. (3 M)\n(b) State SIX (6) differences between Type I (Slow Oxidative) and Type IIX/IIB (Fast Glycolytic) muscle fibers. (3 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per point; max 3 M):\n- Resting length: Length at which muscle generates greatest force (maximum active tension) when stimulated. (0.5 M — keywords: maximum active tension, greatest force)\n- Optimal sarcomere operating length (80%–120% of resting length) allows maximum cross-bridge formation. (0.5 M — keywords: 80%–120%, maximum cross-bridges)\n- Greatly shortened (e.g. 75%): Thin (actin) filaments overlap. (0.5 M — keywords: thin filaments overlap)\n- Overlap causes ↓ number of cross-bridges → ↓ active tension. (0.5 M — keywords: ↓ cross-bridges, ↓ tension)\n- Excessively stretched (e.g. 170%): Sarcomere is overstretched (filaments pulled apart). (0.5 M — keywords: overstretched)\n- Results in fewer or no cross-bridges → ↓ / no tension. (0.5 M — keywords: no cross-bridges, no tension)\nPart (b) — 3 M (0.5 M per valid paired comparison; any 6):\n- Myoglobin / Color: Type I = High (Red) vs. Type IIX = Low (White). (0.5 M)\n- Diameter: Type I = Small vs. Type IIX = Large. (0.5 M)\n- Z-line thickness: Type I = Wide vs. Type IIX = Narrow. (0.5 M)\n- Capillaries: Type I = Many vs. Type IIX = Few. (0.5 M)\n- Glycogen content: Type I = Low vs. Type IIX = High. (0.5 M)\n- Respiration / Oxidative capacity: Type I = Aerobic / High vs. Type IIX = Anaerobic / Low. (0.5 M)\n- Glycolytic ability: Type I = Low vs. Type IIX = High. (0.5 M)\n- Twitch rate / Myosin ATPase: Type I = Slow / Low vs. Type IIX = Fast / High. (0.5 M)\n- Fatigue resistance: Type I = High vs. Type IIX = Low. (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_phy_l1_3_seq_3_r1",
+        "label": "Complete answer covering key points of (L2) [Total: 6 M]",
+        "marks": 6,
+        "keywords": [
+          "(l2) [total: 6 m]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_seq_4",
+    "format": "SEQ",
+    "kind": "PBQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L2 — Farid trains for a half-marathon , whereas Danial trains for competi",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Farid trains for a half-marathon (running and cycling), whereas Danial trains for competitive weight-lifting over 12 weeks.\n(a) State FOUR (4) skeletal muscle adaptations expected in Farid (endurance training) and TWO (2) adaptations expected in Danial (resistance training). (3 M)\n(b) Define muscle fatigue and state FOUR (4) physiological causes of muscle fatigue. (3 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per point; max 2 M Farid, max 1 M Danial):\n- Farid — Endurance training (any 4 × 0.5 M = 2 M):\n- ↑ number and size of mitochondria. (0.5 M)\n- ↑ oxidative enzymes / ↑ ATP from oxidative phosphorylation. (0.5 M)\n- ↑ myoglobin concentration and ↑ O₂ content / extraction from blood. (0.5 M)\n- ↑ fat mobilization and oxidation (↑ TG; more energy from fat, less from carbohydrate). (0.5 M)\n- ↓ lactic acid production for a given workload and ↓ rate of glycogen depletion. (0.5 M)\n- Danial — Resistance training (any 2 × 0.5 M = 1 M):\n- ↑ synthesis of actin and myosin. (0.5 M)\n- ↑ muscle/fiber size (hypertrophy) and ↑ number of sarcomeres. (0.5 M)\n- ↑ motor neuron excitability and/or ↑ anaerobic glycolysis. (0.5 M)\nPart (b) — 3 M (1 M definition + 4 × 0.5 M causes):\n- Definition (1 M): Weakening of contraction and reduced ability to generate force after prolonged activity (0.5 M) despite normal motor neuron function, NMJ transmission, and muscle fibers (0.5 M).\n- Causes (4 × 0.5 M = 2 M):\n- Inadequate release of Ca²⁺. (0.5 M)\n- Depletion of energy sources (ATP/glycogen). (0.5 M)\n- Lack of oxygen (O₂). (0.5 M)\n- Build-up of lactic acid or other metabolic wastes. (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Farid trains for a half-marathon (running and cycling), whereas Danial trains for competitive weight-lifting over 12 weeks.\n(a) State FOUR (4) skeletal muscle adaptations expected in Farid (endurance training) and TWO (2) adaptations expected in Danial (resistance training). (3 M)\n(b) Define muscle fatigue and state FOUR (4) physiological causes of muscle fatigue. (3 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per point; max 2 M Farid, max 1 M Danial):\n- Farid — Endurance training (any 4 × 0.5 M = 2 M):\n- ↑ number and size of mitochondria. (0.5 M)\n- ↑ oxidative enzymes / ↑ ATP from oxidative phosphorylation. (0.5 M)\n- ↑ myoglobin concentration and ↑ O₂ content / extraction from blood. (0.5 M)\n- ↑ fat mobilization and oxidation (↑ TG; more energy from fat, less from carbohydrate). (0.5 M)\n- ↓ lactic acid production for a given workload and ↓ rate of glycogen depletion. (0.5 M)\n- Danial — Resistance training (any 2 × 0.5 M = 1 M):\n- ↑ synthesis of actin and myosin. (0.5 M)\n- ↑ muscle/fiber size (hypertrophy) and ↑ number of sarcomeres. (0.5 M)\n- ↑ motor neuron excitability and/or ↑ anaerobic glycolysis. (0.5 M)\nPart (b) — 3 M (1 M definition + 4 × 0.5 M causes):\n- Definition (1 M): Weakening of contraction and reduced ability to generate force after prolonged activity (0.5 M) despite normal motor neuron function, NMJ transmission, and muscle fibers (0.5 M).\n- Causes (4 × 0.5 M = 2 M):\n- Inadequate release of Ca²⁺. (0.5 M)\n- Depletion of energy sources (ATP/glycogen). (0.5 M)\n- Lack of oxygen (O₂). (0.5 M)\n- Build-up of lactic acid or other metabolic wastes. (0.5 M)",
+    "rubric": [
+      {
+        "id": "msk_phy_l1_3_seq_4_r1",
+        "label": "Complete answer covering key points of (L2) [Total: 6 M]",
+        "marks": 6,
+        "keywords": [
+          "(l2) [total: 6 m]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "msk_phy_l1_3_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "MSK",
+    "discipline": "PHY",
+    "semester": 1,
+    "lectureId": "lec-msk-l1-l3-neuromuscular-junction-skeletal-muscle-con",
+    "lectureTitle": "L1–L3: Neuromuscular Junction & Skeletal Muscle Contraction",
+    "title": "L3 — With aid of a flow chart or numbered steps, describe excitation-cont",
+    "sourceTag": "UiTM MSK · PHY L1–L3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "(a) With aid of a flow chart or numbered steps, describe excitation-contraction coupling from sarcolemmal AP spread to the power stroke. (3 M)\n(b) State what happens to the Z-lines, I band, H zone, and A band during sarcomere contraction. (2 M)\n(c) Briefly explain muscle relaxation and state the consequence if Ca²⁺ transport into the sarcoplasmic reticulum is inhibited. (2 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per step; max 3 M):\n- AP spreads along sarcolemma → down T-tubules (T-tubule depolarization). (0.5 M — keywords: sarcolemma, T-tubules)\n- Activates DHP receptors → opens ryanodine (RyR) receptors in sarcoplasmic reticulum (SR). (0.5 M — keywords: DHP, RyR, SR)\n- Ca²⁺ released into sarcoplasm → binds troponin C (TnC). (0.5 M — keywords: Ca²⁺ release, troponin C)\n- Conformational change moves tropomyosin away from myosin-binding sites on actin. (0.5 M — keywords: tropomyosin, myosin-binding sites)\n- Ca²⁺ activates myosin ATPase (hydrolyzes ATP → ADP + Pi) → myosin head binds actin (cross-bridge formation). (0.5 M — keywords: myosin ATPase, cross-bridge)\n- Pi and ADP released → myosin head pivots (power stroke) → slides actin toward M line. (0.5 M — keywords: Pi/ADP release, power stroke, M line)\nPart (b) — 2 M (0.5 M each):\n- Z-lines: Move closer together (sarcomere shortens). (0.5 M)\n- I band: Shortens. (0.5 M)\n- H zone: Shortens. (0.5 M)\n- A band: Remains constant (unchanged). (0.5 M)\nPart (c) — 2 M (0.5 M per point; max 2 M):\n- AChE destroys ACh at NMJ → T-tubule AP ceases → SR Ca²⁺ release channels close. (0.5 M — keywords: AChE, AP ceases, channels close)\n- Ca²⁺-Mg²⁺ ATPase pump actively pumps Ca²⁺ back into SR using ATP. (0.5 M — keywords: Ca²⁺-Mg²⁺ ATPase, ATP, SR)\n- ↓ cytosolic [Ca²⁺] → Ca²⁺ unbinds from troponin → tropomyosin re-covers binding sites → muscle relaxes. (0.5 M — keywords: unbinds, tropomyosin re-covers)\n- If Ca²⁺ transport into SR is inhibited → relaxation fails even without AP → sustained contraction (contracture). (0.5 M — keywords: sustained contraction, contracture)",
+    "totalMarks": 6,
+    "modelAnswer": "(a) With aid of a flow chart or numbered steps, describe excitation-contraction coupling from sarcolemmal AP spread to the power stroke. (3 M)\n(b) State what happens to the Z-lines, I band, H zone, and A band during sarcomere contraction. (2 M)\n(c) Briefly explain muscle relaxation and state the consequence if Ca²⁺ transport into the sarcoplasmic reticulum is inhibited. (2 M)\nGranular Marking Rubric:\nPart (a) — 3 M (0.5 M per step; max 3 M):\n- AP spreads along sarcolemma → down T-tubules (T-tubule depolarization). (0.5 M — keywords: sarcolemma, T-tubules)\n- Activates DHP receptors → opens ryanodine (RyR) receptors in sarcoplasmic reticulum (SR). (0.5 M — keywords: DHP, RyR, SR)\n- Ca²⁺ released into sarcoplasm → binds troponin C (TnC). (0.5 M — keywords: Ca²⁺ release, troponin C)\n- Conformational change moves tropomyosin away from myosin-binding sites on actin. (0.5 M — keywords: tropomyosin, myosin-binding sites)\n- Ca²⁺ activates myosin ATPase (hydrolyzes ATP → ADP + Pi) → myosin head binds actin (cross-bridge formation). (0.5 M — keywords: myosin ATPase, cross-bridge)\n- Pi and ADP released → myosin head pivots (power stroke) → slides actin toward M line. (0.5 M — keywords: Pi/ADP release, power stroke, M line)\nPart (b) — 2 M (0.5 M each):\n- Z-lines: Move closer together (sarcomere shortens). (0.5 M)\n- I band: Shortens. (0.5 M)\n- H zone: Shortens. (0.5 M)\n- A band: Remains constant (unchanged). (0.5 M)\nPart (c) — 2 M (0.5 M per point; max 2 M):\n- AChE destroys ACh at NMJ → T-tubule AP ceases → SR Ca²⁺ release channels close. (0.5 M — keywords: AChE, AP ceases, channels close)\n- Ca²⁺-Mg²⁺ ATPase pump actively pumps Ca²⁺ back into SR using ATP. (0.5 M — keywords: Ca²⁺-Mg²⁺ ATPase, ATP, SR)\n- ↓ cytosolic [Ca²⁺] → Ca²⁺ unbinds from troponin → tropomyosin re-covers binding sites → muscle relaxes. (0.5 M — keywords: unbinds, tropomyosin re-covers)\n- If Ca²⁺ transport into SR is inhibited → relaxation fails even without AP → sustained contraction (contracture). (0.5 M — keywords: sustained contraction, contracture)",
+    "rubric": [
+      {
+        "id": "msk_phy_l1_3_seq_5_r1",
+        "label": "Complete answer covering key points of (L3) [Total: 7 M]",
+        "marks": 6,
+        "keywords": [
+          "(l3) [total: 7 m]"
         ]
       }
     ]

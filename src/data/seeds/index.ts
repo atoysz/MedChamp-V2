@@ -1,11 +1,11 @@
 import type { ModuleId, StudyCard } from '../../types/medchamp';
 
 // Built-in seed bank:
-// - MSK (Sem 1): 300 curated UiTM MBBS cards (12 docs: ANA L1–L12, PAT L1–L7, BMM L1–L3, MMP L4–L8)
-// - GIT (Sem 3): 500 curated UiTM MBBS cards (20 docs: ANA/Histo/Embryo, PHY, PHM, PH, MMP, BMM)
+// - MSK (Sem 1): 375 curated UiTM MBBS cards (15 docs: ANA, PAT, BMM, MMP, PHM, PHY)
+// - GIT (Sem 3): 675 curated UiTM MBBS cards (27 docs: ANA/Histo/Embryo, PHY, PHM, PH, MMP, BMM, PAT)
 export const SEED_MODULE_COUNTS: Record<ModuleId, number> = {
-  MSK: 300,
-  GIT: 500,
+  MSK: 375,
+  GIT: 675,
   CVS: 0,
   URS: 0,
   CNS: 0,

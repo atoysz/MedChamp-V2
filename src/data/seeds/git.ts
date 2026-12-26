@@ -1,8 +1,7 @@
 import type { StudyCard } from '../../types/medchamp';
 
-// Built-in GIT seed bank imported from 20 UiTM MBBS Google Docs
-// (ANA/Histo/Embryo LEC 1–11, PHY LEC 1–6, PHM LEC 1–6, PH LEC 1–3, MMP LEC 1–7, BMM LEC 1–12).
-// Total: 500 curated questions (100 MTF A–E, 300 SBAQ A–D evenly balanced, 100 SEQ/PBQ mark-by-mark rubrics).
+// Built-in GIT seed bank imported from 27 UiTM MBBS Google Docs.
+// Total: 675 curated questions.
 const GIT_SEEDS: StudyCard[] = [
   {
     "id": "git_ana_l1_2_mtf_1",
@@ -28179,6 +28178,7486 @@ const GIT_SEEDS: StudyCard[] = [
           "accumulation",
           "buildup",
           "bile"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Carcinogenesis, DNA Methylation & Folate/MTHFR Cycle (LEC 10)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the biochemical mechanisms of carcinogenesis and DNA methylation:",
+    "statements": [
+      {
+        "id": "git_bmm_l2_3_10_mtf_1_a",
+        "label": "A",
+        "text": "Environmental factors account for approximately 90–95% of cancers, whereas inherited genes account for 5–10%.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_1_b",
+        "label": "B",
+        "text": "The promotion stage of carcinogenesis is irreversible and directly produces malignant metastases.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_1_c",
+        "label": "C",
+        "text": "DNA methyltransferase (DNMT) transfers a methyl group from S-adenosylmethionine (SAM) to the C-5 position of cytosine.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_1_d",
+        "label": "D",
+        "text": "Global DNA hypomethylation in cancer cells activates proto-oncogenes into oncogenes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_1_e",
+        "label": "E",
+        "text": "The MTHFR C677T polymorphism increases 5-methyl-THF synthesis and lowers plasma homocysteine levels.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Genotoxic Food Carcinogens & Tea Polyphenols (LEC 10)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding food-borne carcinogens and dietary chemoprevention:",
+    "statements": [
+      {
+        "id": "git_bmm_l2_3_10_mtf_2_a",
+        "label": "A",
+        "text": "Aflatoxin B1 is bioactivated by hepatic CYP450 into aflatoxin B1-8,9-exo-epoxide, which forms guanine DNA adducts and induces p53 point mutations.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_2_b",
+        "label": "B",
+        "text": "According to IARC, red meats such as beef, pork, and lamb are classified as Group 1 carcinogens.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_2_c",
+        "label": "C",
+        "text": "Heterocyclic amines (HCAs) such as PhIP are formed when muscle meat rich in creatine and amino acids is cooked at high temperatures over an open flame.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_2_d",
+        "label": "D",
+        "text": "Acrylamide forms in starchy foods cooked above 120°C via a Maillard reaction between asparagine and reducing sugars.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_2_e",
+        "label": "E",
+        "text": "Green tea catechins (such as EGCG) promote tumour-suppressor gene silencing by stimulating DNA methyltransferase (DNMT) activity.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Undernutrition, PEM & Obesity Assessment (LEC 3)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding clinical malnutrition and anthropometric assessment:",
+    "statements": [
+      {
+        "id": "git_bmm_l2_3_10_mtf_3_a",
+        "label": "A",
+        "text": "Marasmus results primarily from severe calorie deficiency in infants (<1 year) and typically presents with severe muscle wasting without oedema.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_3_b",
+        "label": "B",
+        "text": "Kwashiorkor is characterized by severe protein deficiency exceeding calorie reduction, presenting with oedema, fatty liver, and decreased plasma albumin.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_3_c",
+        "label": "C",
+        "text": "In child anthropometry, wasting is defined as low height for age.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_3_d",
+        "label": "D",
+        "text": "Under Asian BMI criteria, an adult with a BMI of 26.0 kg/m² is classified as Obese Class I.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_3_e",
+        "label": "E",
+        "text": "After significant weight reduction, an individual's energy requirement is approximately 25% higher than before weight loss.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Malaysian Dietary Guidelines 2020, Healthy Plate & Diet Therapy (LEC 2)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the Malaysian Dietary Guidelines (MDG) 2020 and therapeutic hospital diets:",
+    "statements": [
+      {
+        "id": "git_bmm_l2_3_10_mtf_4_a",
+        "label": "A",
+        "text": "The Malaysian Food Pyramid 2020 recommends 50–65% of daily energy from carbohydrates, lower than the 55–75% recommended in 2010.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_4_b",
+        "label": "B",
+        "text": "The Malaysian Healthy Plate (\"Suku Suku Separuh\") allocates half the plate to grains and carbohydrates.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_4_c",
+        "label": "C",
+        "text": "A clear liquid hospital diet is nutritionally inadequate and should not be used for more than 3 days without supplementation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_4_d",
+        "label": "D",
+        "text": "A high-protein diet is indicated for patients with hepatic encephalopathy to restore plasma albumin.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_4_e",
+        "label": "E",
+        "text": "Patients with renal disease typically require protein restriction alongside low potassium and low sodium intake.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Functional Foods, Biotics & Dietary Reference Intakes (LEC 2)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding functional foods, biotics, regulation in Malaysia, and Dietary Reference Intakes (DRIs):",
+    "statements": [
+      {
+        "id": "git_bmm_l2_3_10_mtf_5_a",
+        "label": "A",
+        "text": "Functional foods represent the tertiary function of food, which modulates physiological functions beyond basic nutrition and sensory appeal.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_5_b",
+        "label": "B",
+        "text": "All dietary fibres qualify as prebiotics because they are indigestible by human enzymes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_5_c",
+        "label": "C",
+        "text": "In Malaysia, nutraceuticals sold in pharmaceutical dosage forms such as capsules and tablets are regulated by the National Pharmaceutical Regulatory Agency (NPRA).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_5_d",
+        "label": "D",
+        "text": "The Estimated Average Requirement (EAR) meets the nutrient needs of 97–98% of healthy individuals in a life-stage group.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l2_3_10_mtf_5_e",
+        "label": "E",
+        "text": "The Tolerable Upper Intake Level (UL) represents the highest daily intake unlikely to cause adverse health effects and is not a recommended target intake.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 10 — Aflatoxin B1 Bioactivation & HCC",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 54-year-old farmer from a warm, humid rural region presents with progressive right upper quadrant pain, weight loss, and a solitary liver mass confirmed as hepatocellular carcinoma. His staple diet consists heavily of home-stored peanuts and corn contaminated with Aspergillus flavus. Molecular analysis of the tumour reveals a characteristic point mutation in the p53 tumour-suppressor gene.",
+    "question": "Which of the following is The MOST likely reactive intermediate responsible for forming guanine DNA adducts in this patient?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aflatoxin B1-8,9-exo-epoxide",
+        "rationale": "Hepatic CYP450 oxidizes aflatoxin B1 to aflatoxin B1-8,9-exo-epoxide, which binds guanine (AFB1-N7-Gua adduct) and causes p53 point mutations (~50% of aflatoxin-linked HCC)."
+      },
+      {
+        "letter": "B",
+        "text": "Arylnitrenium ion",
+        "rationale": "Arylnitrenium ions are the ultimate electrophilic intermediates formed from heterocyclic amines (e.g. PhIP) via CYP1A2 and NAT2."
+      },
+      {
+        "letter": "C",
+        "text": "N-hydroxy-PhIP",
+        "rationale": "N-OH-PhIP is the Phase I CYP1A2 oxidation product of PhIP from grilled muscle meat, not aflatoxin B1."
+      },
+      {
+        "letter": "D",
+        "text": "Schiff base intermediate",
+        "rationale": "Schiff base is an intermediate in the Maillard reaction forming acrylamide from asparagine and reducing sugars."
+      }
+    ],
+    "clinicalPearl": "Aflatoxin B1 (from Aspergillus flavus/parasiticus) is the most toxic mycotoxin; hepatic CYP450 epoxidation creates AFB1-8,9-exo-epoxide → AFB1-N7-Gua adducts → p53 mutation → HCC."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 10 — Folate/MTHFR Polymorphism & Epigenetics",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old man undergoing workup for early-onset colorectal carcinoma is found to have elevated plasma homocysteine and global DNA hypomethylation in colonic mucosal biopsies. Genetic testing identifies a C→T substitution at nucleotide 677 (Ala→Val) in the methylenetetrahydrofolate reductase (MTHFR) gene.",
+    "question": "Which of the following biochemical changes is The MOST direct consequence of this polymorphism?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enhanced transfer of methyl groups by DNMT to tumour-suppressor promoters",
+        "rationale": "Depletion of SAM reduces global DNA methylation (activating proto-oncogenes), rather than enhancing DNMT activity."
+      },
+      {
+        "letter": "B",
+        "text": "Reduced conversion of 5,10-methylene-THF to 5-methyl-THF",
+        "rationale": "MTHFR irreversibly converts 5,10-methylene-THF → 5-methyl-THF; the C677T polymorphism lowers 5-methyl-THF, impairing homocysteine remethylation to methionine/SAM and causing global hypomethylation."
+      },
+      {
+        "letter": "C",
+        "text": "Direct inhibition of hepatic CYP1A2 Phase I oxidation",
+        "rationale": "CYP1A2 activates heterocyclic amines and is unrelated to folate/MTHFR one-carbon metabolism."
+      },
+      {
+        "letter": "D",
+        "text": "Increased conversion of homocysteine to cystathionine via CBS",
+        "rationale": "Cystathionine β-synthase (CBS, vitamin B6-dependent) converts homocysteine to cystathionine; MTHFR polymorphism does not increase CBS activity."
+      }
+    ],
+    "clinicalPearl": "MTHFR C677T (Ala→Val) impairs 5-methyl-THF generation → ↑ homocysteine (CVD/NTD) and ↓ SAM → global DNA hypomethylation → proto-oncogene activation (colon cancer, acute leukaemia)."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 10 — Heterocyclic Amines & Meat Cooking",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 60-year-old man who consumes charred, open-flame grilled beef and chicken almost daily is diagnosed with colorectal adenocarcinoma. His oncologist explains that cooking muscle meat at high temperatures generates heterocyclic amines (most commonly PhIP) from creatine, sugars, and amino acids.",
+    "question": "Which pair of hepatic enzymes is The MOST important for bioactivating PhIP into DNA-reactive arylnitrenium ions?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Methionine synthase and CYP450 epoxidase",
+        "rationale": "Methionine synthase remethylates homocysteine (vitamin B12-dependent); CYP450 epoxidase bioactivates aflatoxin B1."
+      },
+      {
+        "letter": "B",
+        "text": "DNMT and MTHFR",
+        "rationale": "DNMT and MTHFR regulate DNA methylation and folate metabolism, not HCA bioactivation."
+      },
+      {
+        "letter": "C",
+        "text": "CYP1A2 and NAT2",
+        "rationale": "PhIP undergoes Phase I oxidation by hepatic CYP1A2 to N-OH-PhIP, followed by Phase II esterification by NAT2 to form unstable esters that yield DNA-binding arylnitrenium ions."
+      },
+      {
+        "letter": "D",
+        "text": "Asparaginase and CBS",
+        "rationale": "Asparaginase reduces acrylamide formation in food processing; CBS converts homocysteine to cystathionine."
+      }
+    ],
+    "clinicalPearl": "Grilled muscle meat generates HCAs (PhIP), which require sequential CYP1A2 oxidation and NAT2 esterification to form guanine-binding arylnitrenium ions."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 10 — Acrylamide & Prevention",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A food biochemist is advising a commercial snack manufacturer on lowering levels of a probable human carcinogen and neurotoxin generated when potato strips are deep-fried above 120°C. Over 30% of the free amino acids in the raw potatoes consist of the key precursor amino acid that reacts with reducing sugars during the Maillard reaction.",
+    "question": "Which of the following interventions is The BEST enzymatic strategy to prevent formation of this compound?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Adding sodium nitrite (E250) before frying",
+        "rationale": "Sodium nitrite (E250) in cured meats leads to carcinogenic N-nitrosamines and does not inhibit acrylamide."
+      },
+      {
+        "letter": "B",
+        "text": "Supplementing the frying oil with creatine",
+        "rationale": "Creatine is a precursor for heterocyclic amines in muscle meats, not an acrylamide inhibitor."
+      },
+      {
+        "letter": "C",
+        "text": "Inhibiting Phase II N-acetyltransferase (NAT2)",
+        "rationale": "NAT2 is a human hepatic enzyme involved in HCA activation, not a food-processing intervention."
+      },
+      {
+        "letter": "D",
+        "text": "Pretreating the potatoes with asparaginase",
+        "rationale": "Acrylamide forms from free asparagine + reducing sugars >120°C; asparaginase converts asparagine into aspartic acid + NH₃, preventing acrylamide formation (alongside blanching at 82°C and using low-asparagine potatoes)."
+      }
+    ],
+    "clinicalPearl": "Acrylamide (>120°C Maillard reaction between asparagine + reducing sugar) is mitigated by low-asparagine potatoes, 82°C blanching, shorter cooking, and asparaginase treatment."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 10 — Green Tea Polyphenols & Chemoprevention",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 52-year-old woman asks about the biochemical basis for the chemopreventive properties of green tea catechins (such as EGCG), which are reported to have antioxidant activity 100 times greater than vitamin C. Laboratory studies show that green tea polyphenols restore expression of silenced tumour-suppressor genes in precancerous cells.",
+    "question": "Which of the following mechanisms is The MOST accurate explanation for this epigenetic effect?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inhibition of DNA methyltransferase (DNMT)",
+        "rationale": "Green tea catechins (EC, EGC, ECG, EGCG) inhibit DNMT, reversing pathological hypermethylation of tumour-suppressor genes while also suppressing Phase I activation, activating Phase II detoxifying enzymes, inhibiting angiogenesis/invasion, and inducing apoptosis."
+      },
+      {
+        "letter": "B",
+        "text": "Promotion of angiogenesis in early lesions",
+        "rationale": "Tea polyphenols inhibit angiogenesis and tumour invasion."
+      },
+      {
+        "letter": "C",
+        "text": "Acceleration of global DNA hypomethylation of proto-oncogenes",
+        "rationale": "Global hypomethylation activates proto-oncogenes and promotes carcinogenesis, the opposite of chemoprevention."
+      },
+      {
+        "letter": "D",
+        "text": "Stimulation of Phase I pro-carcinogen activation",
+        "rationale": "Tea polyphenols suppress (not stimulate) Phase I pro-carcinogen activation."
+      }
+    ],
+    "clinicalPearl": "Green tea catechins (EGCG) act as potent antioxidants (100× vitamin C), inhibit DNMT (reversing tumour-suppressor hypermethylation), suppress Phase I activation, and induce Phase II detoxification."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 3 — Kwashiorkor vs Marasmus",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 2-year-old boy from a low-income rural settlement is brought to the clinic with bilateral pitting pedal oedema, a protuberant abdomen, sparse hypopigmented hair, anorexia, and stunted growth. His diet after weaning consisted almost exclusively of starchy porridge with minimal protein. Laboratory studies reveal markedly reduced plasma albumin and prealbumin, and ultrasound demonstrates hepatomegaly with fatty infiltration.",
+    "question": "Which of the following is The MOST likely diagnosis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Prader-Willi syndrome",
+        "rationale": "Prader-Willi syndrome is a genetic cause of hyperphagia and obesity, not oedematous protein-energy malnutrition."
+      },
+      {
+        "letter": "B",
+        "text": "Kwashiorkor",
+        "rationale": "Kwashiorkor is caused by severe protein deficiency exceeding calorie reduction, classically presenting with oedema (abdomen/legs), fatty liver, hypopigmented hair, anorexia, stunted growth, and ↓ plasma albumin/prealbumin."
+      },
+      {
+        "letter": "C",
+        "text": "Marasmus",
+        "rationale": "Marasmus reflects severe total calorie deficiency (typically <1 year) with extreme muscle wasting and NO oedema."
+      },
+      {
+        "letter": "D",
+        "text": "Simple underweight",
+        "rationale": "Simple underweight (≥15–20% below standard weight) does not explain severe hypoalbuminaemic oedema, fatty liver, and hair depigmentation."
+      }
+    ],
+    "clinicalPearl": "Oedema + fatty liver + hypopigmented hair + ↓ plasma albumin/prealbumin = Kwashiorkor (protein deficiency > calorie deficit); severe wasting without oedema = Marasmus."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 3 — Child Anthropometry Definitions",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "During a community nutrition survey in a rural district, a 3-year-old girl is measured and plotted against WHO child growth standards. Her weight is significantly below the expected reference for her measured height, whereas her height for her chronological age remains within normal limits.",
+    "question": "Which of the following terms is The MOST accurate classification for this child's anthropometric finding?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Stunting",
+        "rationale": "Stunting is defined as low height for age (chronic undernutrition), which is normal in this child."
+      },
+      {
+        "letter": "B",
+        "text": "Underweight",
+        "rationale": "Underweight is defined as low weight for age, not specifically low weight for height."
+      },
+      {
+        "letter": "C",
+        "text": "Wasting",
+        "rationale": "Wasting is specifically defined as low weight for height, reflecting acute or recent weight loss/undernutrition."
+      },
+      {
+        "letter": "D",
+        "text": "Marasmic kwashiorkor",
+        "rationale": "Marasmic kwashiorkor requires combined clinical features of severe wasting and nutritional oedema."
+      }
+    ],
+    "clinicalPearl": "Remember the anthropometric triad: Wasting = low weight-for-height; Stunting = low height-for-age; Underweight = low weight-for-age."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 3 — Asian BMI & Waist-Hip Ratio",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 36-year-old Malaysian man attends a health screening clinic. His weight is 78 kg and his height is 1.72 m (BMI 26.4 kg/m²), with a waist-to-hip ratio (WHR) of 0.96 and central (\"apple-shaped\") fat distribution. Using Asian BMI criteria and WHO waist-hip ratio thresholds, which of the following is The MOST accurate classification of his nutritional status?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Obese Class II with gynoid obesity",
+        "rationale": "Asian Obese Class II requires BMI ≥30.0 kg/m², and gynoid (\"pear\") distribution is predominantly peripheral/gluteofemoral."
+      },
+      {
+        "letter": "B",
+        "text": "Normal BMI with unhealthy android obesity",
+        "rationale": "Asian normal BMI is 18.5–22.9 kg/m²."
+      },
+      {
+        "letter": "C",
+        "text": "Overweight with healthy waist-to-hip ratio",
+        "rationale": "26.4 kg/m² is Overweight under international WHO criteria, NOT Asian criteria, and his WHR (0.96) exceeds the healthy male limit (≤0.90)."
+      },
+      {
+        "letter": "D",
+        "text": "Obese Class I with unhealthy android obesity",
+        "rationale": "Under Asian BMI criteria, 25.0–29.9 kg/m² is Obese Class I (whereas WHO international cut-offs classify 25–29.9 as overweight), and a male WHR >0.90 indicates unhealthy android (apple) central adiposity."
+      }
+    ],
+    "clinicalPearl": "Asian BMI cut-offs shift lower (Normal 18.5–22.9; Overweight 23–24.9; Obese Class I 25–29.9; Obese Class II ≥30), and healthy WHO WHR is ≤0.90 (male) and ≤0.85 (female)."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 3 — Chronic Infection Anorexia & Weight-Loss Physiology",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 42-year-old man with chronic pulmonary tuberculosis experiences marked unintended weight loss, persistent fever, and severe loss of appetite despite having access to adequate food. His physician explains that chronic infection elevates basal metabolic rate (BMR) while proinflammatory cytokines act on the central nervous system to suppress hunger.",
+    "question": "Which of the following hypothalamic mediators is The MOST likely target through which proinflammatory cytokines suppress appetite in chronic infection?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Neuropeptide Y",
+        "rationale": "In chronic infection, fever increases BMR while proinflammatory cytokines suppress appetite via neuropeptide Y, driving secondary undernutrition."
+      },
+      {
+        "letter": "B",
+        "text": "Ketone bodies",
+        "rationale": "Ketone bodies accumulate during prolonged starvation (ketosis) rather than mediating cytokine-induced anorexia in chronic infection."
+      },
+      {
+        "letter": "C",
+        "text": "Leptin receptor mutation",
+        "rationale": "Leptin receptor mutations are a genetic cause of hyperphagia and obesity, not infection-induced anorexia."
+      },
+      {
+        "letter": "D",
+        "text": "Plasma prealbumin",
+        "rationale": "Plasma prealbumin is a biochemical marker of protein nutritional status (decreased in kwashiorkor), not a hypothalamic appetite mediator."
+      }
+    ],
+    "clinicalPearl": "Chronic infection worsens malnutrition via two hits—fever increases BMR while proinflammatory cytokines suppress appetite via neuropeptide Y."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 3 — Nutritional Rehabilitation of Undernutrition",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 28-year-old woman recovering from severe prolonged diarrhoea and undernutrition (BMI 15.8 kg/m²) is started on an outpatient nutritional rehabilitation plan. Her dietitian emphasizes gradual caloric escalation alongside frequent small meals, high-protein/high-fibre snacks, and liquid nutritional supplements.",
+    "question": "Which of the following daily caloric additions is The BEST target recommended for gradual weight restoration in undernutrition?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "+100 to 200 additional kcal/day",
+        "rationale": "An extra 100–200 kcal/day is insufficient to achieve meaningful weight restoration in undernourished patients."
+      },
+      {
+        "letter": "B",
+        "text": "+500 to 1,000 additional kcal/day",
+        "rationale": "Undernutrition management recommends adding +500 to 1,000 additional kcal/day gradually using frequent small meals, high-protein/fibre snacks, and liquid supplements."
+      },
+      {
+        "letter": "C",
+        "text": "+250 to 350 additional kcal/day",
+        "rationale": "+250 to 350 kcal/day falls below the standard +500 to 1,000 additional kcal/day target taught for undernutrition management."
+      },
+      {
+        "letter": "D",
+        "text": "+2,000 to 2,500 additional kcal/day",
+        "rationale": "Abruptly adding 2,000–2,500 kcal/day is excessive and poorly tolerated in a patient with GIT mucosal atrophy from prolonged undernutrition."
+      }
+    ],
+    "clinicalPearl": "Manage undernutrition by gradually adding +500 to 1,000 kcal/day via small frequent meals, high-protein/fibre snacks, and liquid supplements."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 2 — Clear Liquid Hospital Diet",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man is admitted for bowel preparation prior to abdominal surgery and placed on a clear liquid hospital diet (very low fibre, lactose-free, and fat-free) to minimize biliary and pancreatic stimulation. His surgery is postponed twice, and by hospital day 4 he remains exclusively on clear liquids without parenteral or enteral supplementation.",
+    "question": "Which of the following statements is The MOST accurate regarding this patient's current dietary regimen?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Clear liquid diets are high in lactose to preserve colonic flora",
+        "rationale": "Clear liquid diets are lactose-free, fat-free, and very low in fibre."
+      },
+      {
+        "letter": "B",
+        "text": "Clear liquid diets strongly stimulate biliary and pancreatic secretions",
+        "rationale": "They are specifically chosen during NPO transition and bowel preparation because they cause minimal biliary and pancreatic stimulation."
+      },
+      {
+        "letter": "C",
+        "text": "Clear liquid diets should not be used for more than 3 days without supplementation",
+        "rationale": "Clear liquid diets are nutritionally inadequate and should NOT be used for >3 days without nutritional supplementation."
+      },
+      {
+        "letter": "D",
+        "text": "Clear liquid diets provide complete macro- and micronutrients for up to 14 days",
+        "rationale": "Clear liquid diets are nutritionally inadequate and cannot sustain a patient for 14 days without supplementation."
+      }
+    ],
+    "clinicalPearl": "A clear liquid diet (very low fibre, lactose-free, fat-free) minimizes biliary/pancreatic stimulation but is nutritionally inadequate—never continue >3 days without supplementation."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 2 — Disease-Specific Diet Therapy",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 63-year-old man with chronic obstructive pulmonary disease (COPD) and worsening hypercapnia is referred for medical nutrition therapy alongside a ward patient with acute cholecystitis and another patient with symptomatic diverticular disease.",
+    "question": "Which of the following disease–diet pairings is The MOST appropriate match according to clinical diet therapy guidelines?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepatic encephalopathy → high protein; Peptic ulcer → spicy diet",
+        "rationale": "Hepatic encephalopathy requires a low-protein diet, and peptic ulcer disease requires a non-spicy diet."
+      },
+      {
+        "letter": "B",
+        "text": "Respiratory disease → high carbohydrate; Cholecystitis → high fat",
+        "rationale": "Respiratory disease requires a LOW-carbohydrate diet (reducing CO₂ load), and cholecystitis requires a LOW-fat diet (limiting gallbladder contraction)."
+      },
+      {
+        "letter": "C",
+        "text": "Flatulence → high fibre; Constipation → low fibre",
+        "rationale": "This reverses the indications—flatulence is managed with a low-fibre diet, whereas constipation and diverticular disease require a high-fibre diet."
+      },
+      {
+        "letter": "D",
+        "text": "Respiratory disease → low carbohydrate; Cholecystitis → low fat",
+        "rationale": "Clinical diet therapy matches respiratory disease with a low-carbohydrate diet and cholecystitis with a low-fat diet."
+      }
+    ],
+    "clinicalPearl": "High-yield hospital diet pairs: Respiratory → low CHO; Cholecystitis/CVD → low fat; Renal → protein-restricted, low K, low salt; Hepatic encephalopathy → low protein; Constipation/diverticular → high fibre."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 2 — Diabetes Mellitus Nutritional Targets",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 51-year-old Malaysian woman with newly diagnosed type 2 diabetes mellitus meets a dietitian to design a meal plan that controls postprandial glycaemia and lowers cardiovascular risk. She wants to know the specific daily nutrient limits and glycaemic index (GI) cutoff for low-GI foods recommended in diabetes diet therapy.",
+    "question": "Which of the following sets of targets is The MOST accurate?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "CHO ≤50%, saturated fat <7%, sodium ≤2,000 mg/day, low GI ≤55",
+        "rationale": "Diabetes diet therapy targets CHO ≤50%, total fat <30%, saturated fat <7%, complete avoidance of trans fats, cholesterol ≤200 mg/day, sodium ≤2,000 mg/day, and Low GI ≤55 (Medium 56–69, High ≥70)."
+      },
+      {
+        "letter": "B",
+        "text": "CHO ≥65%, saturated fat <15%, sodium ≤4,000 mg/day, low GI ≤69",
+        "rationale": "CHO ≥65%, saturated fat <15%, and sodium ≤4,000 mg/day all exceed diabetic limits, and 56–69 is Medium GI."
+      },
+      {
+        "letter": "C",
+        "text": "CHO ≤50%, saturated fat <10%, cholesterol ≤400 mg/day, low GI ≤70",
+        "rationale": "Saturated fat limit is <7% (not <10%), cholesterol limit is ≤200 mg/day (not ≤400 mg/day), and ≥70 is High GI."
+      },
+      {
+        "letter": "D",
+        "text": "CHO 55–75%, saturated fat <7%, trans fat <5%, low GI ≤55",
+        "rationale": "55–75% CHO was the old 2010 general Food Pyramid target, and trans fats must be avoided completely."
+      }
+    ],
+    "clinicalPearl": "Diabetes diet therapy benchmarks: CHO ≤50%, total fat <30%, saturated fat <7%, zero trans fat, cholesterol ≤200 mg/day, sodium ≤2,000 mg/day, and Low GI ≤55."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 2 — Prebiotics & Malaysian Regulation",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A local Malaysian health company launches two products containing fructo-oligosaccharides (FOS) and inulin to promote growth of colonic Bifidobacteria and Lactobacilli: Product X is a fermented yoghurt beverage, while Product Y is an encapsulated nutraceutical tablet.",
+    "question": "Which of the following combinations is The MOST accurate regarding the colonic mechanism of prebiotics and the respective Malaysian regulatory authorities for Product X and Product Y?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Supplies live bacteria directly to the colon; Product X → NPRA, Product Y → NPRA",
+        "rationale": "Live microorganisms define probiotics (not prebiotics), and food-form beverages fall under FSQD (MOH), not NPRA."
+      },
+      {
+        "letter": "B",
+        "text": "Lowers colonic pH to enhance Ca, Mg, Zn, and Fe absorption; Product X → FSQD (MOH), Product Y → NPRA",
+        "rationale": "Prebiotics (FOS, inulin, β-glucan, guar gum, synthetic lactulose) are indigestible carbohydrates fermented by Lactobacilli/Bifidobacteria, lowering colonic pH and enhancing Ca, Mg, Zn, and Fe absorption. In Malaysia, original food forms (beverages, powders) are regulated by FSQD (MOH), whereas pharmaceutical dosage forms (tablets, capsules) are regulated by NPRA under the Drugs and Cosmetics Act 1984."
+      },
+      {
+        "letter": "C",
+        "text": "Digested by pancreatic amylase in the duodenum; Product X → FSQD (MOH), Product Y → FSQD (MOH)",
+        "rationale": "Prebiotics are indigestible by human upper-GIT enzymes, and capsules/tablets fall under NPRA."
+      },
+      {
+        "letter": "D",
+        "text": "Raises colonic pH to reduce mineral uptake; Product X → NPRA, Product Y → FSQD (MOH)",
+        "rationale": "Prebiotics LOWER (not raise) colonic pH to increase mineral absorption, and the regulatory agencies are swapped."
+      }
+    ],
+    "clinicalPearl": "Prebiotics lower colonic pH → ↑ Ca, Mg, Zn, Fe absorption; in Malaysia, food forms (beverages/powders) → FSQD (MOH), while tablets/capsules → NPRA."
+  },
+  {
+    "id": "git_bmm_l2_3_10_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "LEC 2 — Dietary Reference Intakes",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A public health nutritionist is reviewing Dietary Reference Intake (DRI) values for healthy Malaysian adults to set a daily intake target for vitamin C that is sufficient to meet the physiological requirements of nearly all (97–98%) healthy individuals in a specific age and sex group.",
+    "question": "Which of the following DRI metrics is The MOST appropriate value for this goal?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tolerable Upper Intake Level (UL)",
+        "rationale": "UL is the maximum daily intake unlikely to cause adverse health effects (a safety ceiling, not a recommended intake)."
+      },
+      {
+        "letter": "B",
+        "text": "Estimated Average Requirement (EAR)",
+        "rationale": "EAR meets the nutrient requirement of only 50% of healthy individuals in a life-stage group."
+      },
+      {
+        "letter": "C",
+        "text": "Recommended Dietary Allowance (RDA)",
+        "rationale": "RDA is set above the EAR to meet the nutrient needs of 97–98% of healthy individuals in a given life-stage and sex group (note: DRIs apply to healthy individuals, not disease management)."
+      },
+      {
+        "letter": "D",
+        "text": "Adequate Intake (AI)",
+        "rationale": "AI is used only when sufficient scientific evidence is unavailable to establish an EAR and RDA."
+      }
+    ],
+    "clinicalPearl": "DRI hierarchy for healthy populations: EAR covers 50%, RDA covers 97–98%, AI substitutes when EAR/RDA cannot be set, and UL is strictly a safety ceiling. ---"
+  },
+  {
+    "id": "git_bmm_l2_3_10_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Carcinogenesis Stages, DNA Methylation & MTHFR Polymorphism (LEC 10)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 50-year-old man with a strong dietary history of low folate intake is diagnosed with colorectal cancer. Molecular workup reveals global DNA hypomethylation, focal promoter hypermethylation of p53, and a homozygous MTHFR C677T polymorphism. (a) Outline the three stages of carcinogenesis, specifying the reversibility and key cellular event of each stage. (2 M) (b) Explain the biochemical role of DNA methyltransferase (DNMT) and contrast how global hypomethylation and focal hypermethylation contribute to cancer development. (2 M) (c) Describe how the MTHFR C677T polymorphism disrupts the folate/homocysteine cycle and increases cancer and vascular disease risk. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Three stages of carcinogenesis (2 M):\n- Initiation: IRREVERSIBLE DNA damage / genetic mutation in a normal cell (0.5 M)\n- Promotion: REVERSIBLE clonal proliferation / expansion of initiated cells (0.5 M)\n- Progression: IRREVERSIBLE accumulation of additional mutations → malignant transformation and metastases (1.0 M; 0.5 M for irreversible + 0.5 M for additional mutations/malignant metastases)\nPart (b) — DNMT & aberrant methylation in cancer (2 M):\n- DNMT mechanism: Transfers a methyl group from S-adenosylmethionine (SAM) to the C-5 position of cytosine to form 5-methylcytosine (1.0 M; 0.5 M for SAM donor + 0.5 M for C-5 cytosine/5-methylcytosine)\n- Global hypomethylation: Activates proto-oncogenes (e.g. HER2, KRAS) into oncogenes (0.5 M)\n- Focal DNA hypermethylation: Inactivates / silences tumour-suppressor genes (e.g. p16, p53, BRCA1) and DNA repair genes (0.5 M)\nPart (c) — MTHFR C677T polymorphism (2 M):\n- Normal MTHFR reaction: Irreversibly converts 5,10-methylene-THF → 5-methyl-THF (0.5 M)\n- Effect of C677T (Ala→Val) polymorphism: Decreases 5-methyl-THF availability (0.5 M)\n- Homocysteine/vascular link: Impairs remethylation of homocysteine to methionine (via methionine synthase + vitamin B12) → elevated homocysteine → atherosclerosis / cardiovascular disease / neural tube defects (0.5 M)\n- Methylation/cancer link: Decreased SAM → global DNA hypomethylation and proto-oncogene activation → increased risk of colon cancer and acute leukaemia (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "A 50-year-old man with a strong dietary history of low folate intake is diagnosed with colorectal cancer. Molecular workup reveals global DNA hypomethylation, focal promoter hypermethylation of p53, and a homozygous MTHFR C677T polymorphism. (a) Outline the three stages of carcinogenesis, specifying the reversibility and key cellular event of each stage. (2 M) (b) Explain the biochemical role of DNA methyltransferase (DNMT) and contrast how global hypomethylation and focal hypermethylation contribute to cancer development. (2 M) (c) Describe how the MTHFR C677T polymorphism disrupts the folate/homocysteine cycle and increases cancer and vascular disease risk. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Three stages of carcinogenesis (2 M):\n- Initiation: IRREVERSIBLE DNA damage / genetic mutation in a normal cell (0.5 M)\n- Promotion: REVERSIBLE clonal proliferation / expansion of initiated cells (0.5 M)\n- Progression: IRREVERSIBLE accumulation of additional mutations → malignant transformation and metastases (1.0 M; 0.5 M for irreversible + 0.5 M for additional mutations/malignant metastases)\nPart (b) — DNMT & aberrant methylation in cancer (2 M):\n- DNMT mechanism: Transfers a methyl group from S-adenosylmethionine (SAM) to the C-5 position of cytosine to form 5-methylcytosine (1.0 M; 0.5 M for SAM donor + 0.5 M for C-5 cytosine/5-methylcytosine)\n- Global hypomethylation: Activates proto-oncogenes (e.g. HER2, KRAS) into oncogenes (0.5 M)\n- Focal DNA hypermethylation: Inactivates / silences tumour-suppressor genes (e.g. p16, p53, BRCA1) and DNA repair genes (0.5 M)\nPart (c) — MTHFR C677T polymorphism (2 M):\n- Normal MTHFR reaction: Irreversibly converts 5,10-methylene-THF → 5-methyl-THF (0.5 M)\n- Effect of C677T (Ala→Val) polymorphism: Decreases 5-methyl-THF availability (0.5 M)\n- Homocysteine/vascular link: Impairs remethylation of homocysteine to methionine (via methionine synthase + vitamin B12) → elevated homocysteine → atherosclerosis / cardiovascular disease / neural tube defects (0.5 M)\n- Methylation/cancer link: Decreased SAM → global DNA hypomethylation and proto-oncogene activation → increased risk of colon cancer and acute leukaemia (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l2_3_10_seq_1_r1",
+        "label": "Complete answer covering key points of Carcinogenesis Stages, DNA Methylation & MTHFR Polymorphism (LEC 10)",
+        "marks": 6,
+        "keywords": [
+          "carcinogenesis",
+          "stages",
+          "methylation",
+          "mthfr",
+          "polymorphism"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Genotoxic Food Carcinogens & Green Tea Chemoprevention (LEC 10)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Dietary carcinogens formed during food storage or high-temperature cooking are major contributors to environmentally driven cancers. (a) Compare the food sources, hepatic bioactivation pathways, and DNA-damaging mechanisms of Aflatoxin B1 and Heterocyclic Amines (PhIP). (4 M) (b) State FOUR chemopreventive mechanisms by which green tea polyphenols (catechins such as EGCG) inhibit carcinogenesis. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Aflatoxin B1 vs Heterocyclic Amines (PhIP) (4 M):\n- Aflatoxin B1 source: Mycotoxin produced by Aspergillus flavus and A. parasiticus contaminating warm/humid peanuts, corn, legumes, rice, milk, or cheese (0.5 M)\n- Aflatoxin B1 bioactivation & DNA damage: Hepatic CYP450 epoxidation → aflatoxin B1-8,9-exo-epoxide (0.5 M) → reacts with guanine to form AFB1-N7-Gua adducts (0.5 M) → p53 point mutation (~half of aflatoxin-linked hepatocellular carcinoma) (0.5 M)\n- Heterocyclic Amines (PhIP) source: Formed in muscle meat (beef, pork, fish, chicken; rich in creatine, Phe, Thr, Tyr + sugars) cooked at high temperature (grilling/frying over open flame) (0.5 M)\n- PhIP bioactivation & DNA damage: Hepatic CYP1A2 Phase I oxidation → N-OH-PhIP (0.5 M) → Phase II NAT2 esterification → arylnitrenium ions (0.5 M) → guanine DNA adducts linked to colon, breast, prostate, and stomach cancers (0.5 M)\nPart (b) — Green tea polyphenol (catechin/EGCG) chemopreventive mechanisms (2 M; 0.5 M each, max 2 M):\n- Potent antioxidant activity (100× more effective than vitamin C) (0.5 M)\n- Inhibits cancer cell proliferation and induces apoptosis (0.5 M)\n- Inhibits angiogenesis and tumour invasion (0.5 M)\n- Inhibits DNMT (reducing tumour-suppressor gene hypermethylation) (0.5 M)\n- Suppresses Phase I pro-carcinogen activation and/or activates Phase II detoxifying/antioxidant enzymes (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Dietary carcinogens formed during food storage or high-temperature cooking are major contributors to environmentally driven cancers. (a) Compare the food sources, hepatic bioactivation pathways, and DNA-damaging mechanisms of Aflatoxin B1 and Heterocyclic Amines (PhIP). (4 M) (b) State FOUR chemopreventive mechanisms by which green tea polyphenols (catechins such as EGCG) inhibit carcinogenesis. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Aflatoxin B1 vs Heterocyclic Amines (PhIP) (4 M):\n- Aflatoxin B1 source: Mycotoxin produced by Aspergillus flavus and A. parasiticus contaminating warm/humid peanuts, corn, legumes, rice, milk, or cheese (0.5 M)\n- Aflatoxin B1 bioactivation & DNA damage: Hepatic CYP450 epoxidation → aflatoxin B1-8,9-exo-epoxide (0.5 M) → reacts with guanine to form AFB1-N7-Gua adducts (0.5 M) → p53 point mutation (~half of aflatoxin-linked hepatocellular carcinoma) (0.5 M)\n- Heterocyclic Amines (PhIP) source: Formed in muscle meat (beef, pork, fish, chicken; rich in creatine, Phe, Thr, Tyr + sugars) cooked at high temperature (grilling/frying over open flame) (0.5 M)\n- PhIP bioactivation & DNA damage: Hepatic CYP1A2 Phase I oxidation → N-OH-PhIP (0.5 M) → Phase II NAT2 esterification → arylnitrenium ions (0.5 M) → guanine DNA adducts linked to colon, breast, prostate, and stomach cancers (0.5 M)\nPart (b) — Green tea polyphenol (catechin/EGCG) chemopreventive mechanisms (2 M; 0.5 M each, max 2 M):\n- Potent antioxidant activity (100× more effective than vitamin C) (0.5 M)\n- Inhibits cancer cell proliferation and induces apoptosis (0.5 M)\n- Inhibits angiogenesis and tumour invasion (0.5 M)\n- Inhibits DNMT (reducing tumour-suppressor gene hypermethylation) (0.5 M)\n- Suppresses Phase I pro-carcinogen activation and/or activates Phase II detoxifying/antioxidant enzymes (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l2_3_10_seq_2_r1",
+        "label": "Complete answer covering key points of Genotoxic Food Carcinogens & Green Tea Chemoprevention (LEC 10)",
+        "marks": 6,
+        "keywords": [
+          "genotoxic",
+          "food",
+          "carcinogens",
+          "green",
+          "chemoprevention"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Protein-Energy Malnutrition & Nutritional Rehabilitation (LEC 3)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A rural health clinic encounters two severely undernourished young children: Child A is an 8-month-old infant fed watery cereal gruel with extreme muscle wasting and no oedema, while Child B is a 2-year-old toddler with bilateral leg oedema, hepatomegaly, and sparse depigmented hair. (a) Identify the diagnosis for Child A and Child B, and contrast their underlying nutritional deficiencies and clinical/biochemical features. (4 M) (b) Outline the nutritional management plan for undernutrition, including the recommended daily caloric increment and practical feeding strategies. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Marasmus vs Kwashiorkor (4 M):\n- Child A diagnosis: Marasmus (\"to waste away\") (0.5 M)\n- Child A deficiency & features: Severe total calorie/energy deficiency (typically <1 yr on watery cereals) (0.5 M); presents with extreme muscle wasting, arrested growth, anaemia, susceptibility to infections, and ABSENCE of oedema (1.0 M; 0.5 M for severe wasting/arrested growth + 0.5 M for no oedema)\n- Child B diagnosis: Kwashiorkor (0.5 M)\n- Child B deficiency & features: Severe protein deficiency exceeding calorie reduction (0.5 M); presents with abdominal/leg oedema, fatty liver, less pigmented/sparse hair, stunted growth, anorexia, and decreased plasma albumin and prealbumin (1.0 M; 0.5 M for oedema + fatty liver/hair changes + 0.5 M for ↓ plasma albumin/prealbumin)\nPart (b) — Nutritional management of undernutrition (2 M):\n- Gradual caloric increase of +500 to 1,000 additional kcal/day (1.0 M; 0.5 M for gradual + 0.5 M for +500 to 1,000 kcal/day)\n- Frequent small meals (0.5 M)\n- High-protein / high-fibre snacks and/or liquid nutritional supplements (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "A rural health clinic encounters two severely undernourished young children: Child A is an 8-month-old infant fed watery cereal gruel with extreme muscle wasting and no oedema, while Child B is a 2-year-old toddler with bilateral leg oedema, hepatomegaly, and sparse depigmented hair. (a) Identify the diagnosis for Child A and Child B, and contrast their underlying nutritional deficiencies and clinical/biochemical features. (4 M) (b) Outline the nutritional management plan for undernutrition, including the recommended daily caloric increment and practical feeding strategies. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Marasmus vs Kwashiorkor (4 M):\n- Child A diagnosis: Marasmus (\"to waste away\") (0.5 M)\n- Child A deficiency & features: Severe total calorie/energy deficiency (typically <1 yr on watery cereals) (0.5 M); presents with extreme muscle wasting, arrested growth, anaemia, susceptibility to infections, and ABSENCE of oedema (1.0 M; 0.5 M for severe wasting/arrested growth + 0.5 M for no oedema)\n- Child B diagnosis: Kwashiorkor (0.5 M)\n- Child B deficiency & features: Severe protein deficiency exceeding calorie reduction (0.5 M); presents with abdominal/leg oedema, fatty liver, less pigmented/sparse hair, stunted growth, anorexia, and decreased plasma albumin and prealbumin (1.0 M; 0.5 M for oedema + fatty liver/hair changes + 0.5 M for ↓ plasma albumin/prealbumin)\nPart (b) — Nutritional management of undernutrition (2 M):\n- Gradual caloric increase of +500 to 1,000 additional kcal/day (1.0 M; 0.5 M for gradual + 0.5 M for +500 to 1,000 kcal/day)\n- Frequent small meals (0.5 M)\n- High-protein / high-fibre snacks and/or liquid nutritional supplements (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l2_3_10_seq_3_r1",
+        "label": "Complete answer covering key points of Protein-Energy Malnutrition & Nutritional Rehabilitation (LEC 3)",
+        "marks": 6,
+        "keywords": [
+          "protein-energy",
+          "malnutrition",
+          "nutritional",
+          "rehabilitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Malaysian Dietary Guidelines 2020, Healthy Plate & Diet Therapy (LEC 2)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A Malaysian primary care clinic is updating its patient education posters on healthy eating and therapeutic diets for common chronic conditions. (a) Describe the key updates in the Malaysian Food Pyramid 2020 (carbohydrate proportion and daily servings of vegetables, fruits, grains, and plain water) and explain the proportions of the Malaysian Healthy Plate (\"Suku Suku Separuh\"). (3 M) (b) State the specific therapeutic diet modification indicated for EACH of the following six conditions: (i) Peptic ulcer, (ii) Flatulence, (iii) Constipation/diverticular disease, (iv) Hypertension, (v) Renal disease, and (vi) Hepatic encephalopathy. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Malaysian Food Pyramid 2020 & Healthy Plate (3 M):\n- Carbohydrate target lowered to 50–65% of daily energy (down from 55–75% in 2010) (0.5 M)\n- Pyramid servings: Vegetables >3 servings, Fruits 2 servings, Grains/tubers 3–5 servings, Plain water 6–8 glasses (1.0 M; 0.5 M for veg >3 & fruit 2 + 0.5 M for grains 3–5 & 6–8 glasses water; accept dairy 2, fish 1, poultry/egg/meat 1–2, legumes 1 as valid supporting points)\n- Malaysian Healthy Plate (\"Suku Suku Separuh\" / Quarter-Quarter-Half): ¼ grains/carbohydrates (0.5 M), ¼ fish/poultry/meat/legumes (0.5 M), ½ fruits and vegetables (0.5 M)\nPart (b) — Disease-specific diet therapy (3 M; 0.5 M each):\n- (i) Peptic ulcer: Non-spicy diet (0.5 M)\n- (ii) Flatulence: Low-fibre diet (0.5 M)\n- (iii) Constipation / diverticular disease: High-fibre diet (0.5 M)\n- (iv) Hypertension: Low-fat, low-salt (low-sodium) diet (0.5 M)\n- (v) Renal disease: Protein-restricted, low-potassium, low-salt diet (0.5 M)\n- (vi) Hepatic encephalopathy: Low-protein diet (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "A Malaysian primary care clinic is updating its patient education posters on healthy eating and therapeutic diets for common chronic conditions. (a) Describe the key updates in the Malaysian Food Pyramid 2020 (carbohydrate proportion and daily servings of vegetables, fruits, grains, and plain water) and explain the proportions of the Malaysian Healthy Plate (\"Suku Suku Separuh\"). (3 M) (b) State the specific therapeutic diet modification indicated for EACH of the following six conditions: (i) Peptic ulcer, (ii) Flatulence, (iii) Constipation/diverticular disease, (iv) Hypertension, (v) Renal disease, and (vi) Hepatic encephalopathy. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Malaysian Food Pyramid 2020 & Healthy Plate (3 M):\n- Carbohydrate target lowered to 50–65% of daily energy (down from 55–75% in 2010) (0.5 M)\n- Pyramid servings: Vegetables >3 servings, Fruits 2 servings, Grains/tubers 3–5 servings, Plain water 6–8 glasses (1.0 M; 0.5 M for veg >3 & fruit 2 + 0.5 M for grains 3–5 & 6–8 glasses water; accept dairy 2, fish 1, poultry/egg/meat 1–2, legumes 1 as valid supporting points)\n- Malaysian Healthy Plate (\"Suku Suku Separuh\" / Quarter-Quarter-Half): ¼ grains/carbohydrates (0.5 M), ¼ fish/poultry/meat/legumes (0.5 M), ½ fruits and vegetables (0.5 M)\nPart (b) — Disease-specific diet therapy (3 M; 0.5 M each):\n- (i) Peptic ulcer: Non-spicy diet (0.5 M)\n- (ii) Flatulence: Low-fibre diet (0.5 M)\n- (iii) Constipation / diverticular disease: High-fibre diet (0.5 M)\n- (iv) Hypertension: Low-fat, low-salt (low-sodium) diet (0.5 M)\n- (v) Renal disease: Protein-restricted, low-potassium, low-salt diet (0.5 M)\n- (vi) Hepatic encephalopathy: Low-protein diet (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l2_3_10_seq_4_r1",
+        "label": "Complete answer covering key points of Malaysian Dietary Guidelines 2020, Healthy Plate & Diet Therapy (LEC 2)",
+        "marks": 6,
+        "keywords": [
+          "malaysian",
+          "dietary",
+          "guidelines",
+          "2020",
+          "healthy",
+          "plate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l2_3_10_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-10-diet-cancer-malnutrition-malaysian-di",
+    "lectureTitle": "LEC 2, 3 & 10: Diet & Cancer, Malnutrition, Malaysian Dietary Guidelines & Functional Foods",
+    "title": "Functional Foods, Biotics, Malaysian Regulation & DRIs (LEC 2)",
+    "sourceTag": "UiTM GIT · BMM LEC 2, 3 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Consumer interest in gut-health supplements and fortified beverages has grown rapidly in Malaysia, raising questions about physiological mechanisms, regulatory oversight, and safe nutrient intake thresholds. (a) Define prebiotics, probiotics, and synbiotics, giving ONE example of each, and explain how prebiotics improve colonic mineral absorption. (3 M) (b) Distinguish the Malaysian regulatory authorities governing functional foods/nutraceuticals based on product form. (1 M) (c) Define EAR, RDA, AI, and UL under the Dietary Reference Intake (DRI) framework. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Prebiotics, Probiotics & Synbiotics (3 M):\n- Prebiotics: Indigestible carbohydrates selectively utilized by beneficial colonic flora (Lactobacilli/Bifidobacteria); example: FOS, inulin, β-glucan, guar gum, or synthetic lactulose (0.75 M; accept 0.5 M definition + 0.5 M example capped at part total)\n- Prebiotic mineral mechanism: Colonic fermentation lowers colonic pH → enhances absorption of Ca, Mg, Zn, and Fe (0.75 M; 0.5 M for ↓ colonic pH + 0.25 M for naming Ca/Mg/Zn/Fe)\n- Probiotics: Live microorganisms conferring strain-specific health benefits (e.g. Lactobacilli / Bifidobacteria for diarrhoea, H. pylori adjunct, or IBD remission; caution in immunocompromised/critically ill) (0.75 M)\n- Synbiotics: Combination of a probiotic + prebiotic; example: Bifidobacterium + FOS or Lactobacillus rhamnosus + inulin (0.75 M)\nPart (b) — Malaysian regulatory distinction (1 M):\n- Original food forms (beverages, powders) → Food Safety and Quality Division, FSQD (Ministry of Health / MOH) (0.5 M)\n- Pharmaceutical dosage forms (tablets, capsules) → National Pharmaceutical Regulatory Agency (NPRA) under the Drugs and Cosmetics Act 1984 (0.5 M)\nPart (c) — Dietary Reference Intakes for healthy individuals (2 M; 0.5 M each):\n- EAR (Estimated Average Requirement): Daily intake meeting the needs of 50% of healthy individuals in a life-stage group (0.5 M)\n- RDA (Recommended Dietary Allowance): Daily intake meeting the needs of 97–98% of healthy individuals (higher than EAR) (0.5 M)\n- AI (Adequate Intake): Recommended intake used when sufficient evidence is lacking to establish EAR/RDA (0.5 M)\n- UL (Tolerable Upper Intake Level): Highest daily intake unlikely to cause adverse health effects (safety ceiling, NOT a recommended intake) (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Consumer interest in gut-health supplements and fortified beverages has grown rapidly in Malaysia, raising questions about physiological mechanisms, regulatory oversight, and safe nutrient intake thresholds. (a) Define prebiotics, probiotics, and synbiotics, giving ONE example of each, and explain how prebiotics improve colonic mineral absorption. (3 M) (b) Distinguish the Malaysian regulatory authorities governing functional foods/nutraceuticals based on product form. (1 M) (c) Define EAR, RDA, AI, and UL under the Dietary Reference Intake (DRI) framework. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Prebiotics, Probiotics & Synbiotics (3 M):\n- Prebiotics: Indigestible carbohydrates selectively utilized by beneficial colonic flora (Lactobacilli/Bifidobacteria); example: FOS, inulin, β-glucan, guar gum, or synthetic lactulose (0.75 M; accept 0.5 M definition + 0.5 M example capped at part total)\n- Prebiotic mineral mechanism: Colonic fermentation lowers colonic pH → enhances absorption of Ca, Mg, Zn, and Fe (0.75 M; 0.5 M for ↓ colonic pH + 0.25 M for naming Ca/Mg/Zn/Fe)\n- Probiotics: Live microorganisms conferring strain-specific health benefits (e.g. Lactobacilli / Bifidobacteria for diarrhoea, H. pylori adjunct, or IBD remission; caution in immunocompromised/critically ill) (0.75 M)\n- Synbiotics: Combination of a probiotic + prebiotic; example: Bifidobacterium + FOS or Lactobacillus rhamnosus + inulin (0.75 M)\nPart (b) — Malaysian regulatory distinction (1 M):\n- Original food forms (beverages, powders) → Food Safety and Quality Division, FSQD (Ministry of Health / MOH) (0.5 M)\n- Pharmaceutical dosage forms (tablets, capsules) → National Pharmaceutical Regulatory Agency (NPRA) under the Drugs and Cosmetics Act 1984 (0.5 M)\nPart (c) — Dietary Reference Intakes for healthy individuals (2 M; 0.5 M each):\n- EAR (Estimated Average Requirement): Daily intake meeting the needs of 50% of healthy individuals in a life-stage group (0.5 M)\n- RDA (Recommended Dietary Allowance): Daily intake meeting the needs of 97–98% of healthy individuals (higher than EAR) (0.5 M)\n- AI (Adequate Intake): Recommended intake used when sufficient evidence is lacking to establish EAR/RDA (0.5 M)\n- UL (Tolerable Upper Intake Level): Highest daily intake unlikely to cause adverse health effects (safety ceiling, NOT a recommended intake) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l2_3_10_seq_5_r1",
+        "label": "Complete answer covering key points of Functional Foods, Biotics, Malaysian Regulation & DRIs (LEC 2)",
+        "marks": 6,
+        "keywords": [
+          "functional",
+          "foods",
+          "biotics",
+          "malaysian",
+          "regulation",
+          "dris"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Digestive Secretions & Pancreatic Exocrine Regulation (LEC 11)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding gastrointestinal digestive secretions and pancreatic exocrine control:",
+    "statements": [
+      {
+        "id": "git_bmm_l8_11_mtf_1_a",
+        "label": "A",
+        "text": "Gastric juice has a pH of approximately 1 and contains intrinsic factor to protect vitamin B12.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_1_b",
+        "label": "B",
+        "text": "Pancreatic acinar cells store digestive zymogens in apical granules and are regulated by acetylcholine and cholecystokinin (CCK).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_1_c",
+        "label": "C",
+        "text": "Pancreatic centroacinar cells are regulated by secretin to stimulate the secretion of Na⁺ and HCO₃⁻.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_1_d",
+        "label": "D",
+        "text": "Colipase is secreted by the small intestinal brush border to activate pepsinogen.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_1_e",
+        "label": "E",
+        "text": "Salivary lysozyme cleaves dietary starch into maltose and dextrins.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Generalized Maldigestion: Pancreatitis, Cystic Fibrosis & Crohn's Disease (LEC 11)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding generalized causes of impaired digestion:",
+    "statements": [
+      {
+        "id": "git_bmm_l8_11_mtf_2_a",
+        "label": "A",
+        "text": "Lipoprotein lipase deficiency can cause hereditary pancreatitis due to marked accumulation of chylomicrons and VLDL.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_2_b",
+        "label": "B",
+        "text": "Cystic fibrosis is an autosomal recessive mutation in the CFTR Cl⁻ channel that causes retention of digestive enzymes within the pancreas.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_2_c",
+        "label": "C",
+        "text": "In Crohn's disease (regional enteritis), mucosal destruction increases cholecystokinin (CCK) release into the circulation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_2_d",
+        "label": "D",
+        "text": "Proximal jejunal biopsies in Crohn's disease show reduced brush-border disaccharidase activity alongside normal cytoplasmic dipeptidase activity.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_2_e",
+        "label": "E",
+        "text": "Zollinger-Ellison syndrome impairs digestion through excessive gastrin secretion leading to excess gastric acid production.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Disaccharidase, Protein & Lipid Digestion Disorders & Lab Tests (LEC 11)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding specific macronutrient digestion disorders and laboratory investigations:",
+    "statements": [
+      {
+        "id": "git_bmm_l8_11_mtf_3_a",
+        "label": "A",
+        "text": "Developmental lactase deficiency is commonly seen in premature infants, whereas congenital lactase deficiency is a rare autosomal recessive disorder.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_3_b",
+        "label": "B",
+        "text": "Congenital enteropeptidase deficiency is diagnosed by the absence of trypsin activity in duodenal fluid.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_3_c",
+        "label": "C",
+        "text": "In the lactose tolerance test, a patient with lactose intolerance shows a sharp rise in blood glucose after an oral lactose load.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_3_d",
+        "label": "D",
+        "text": "In the fecal reducing sugars test for lactose intolerance, adding Fehling's solution turns the stool sample from blue to red.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_3_e",
+        "label": "E",
+        "text": "In disaccharide intolerance, bacterial fermentation in the colon produces acidic stools with a fecal pH below 6.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Bile Acid Chemistry, Synthesis & Conjugation (LEC 8)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the structure, hepatic synthesis, and conjugation of bile acids:",
+    "statements": [
+      {
+        "id": "git_bmm_l8_11_mtf_4_a",
+        "label": "A",
+        "text": "The steroid nucleus of cholesterol can be completely metabolized to CO₂ and H₂O in human hepatocytes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_4_b",
+        "label": "B",
+        "text": "Cholic acid and chenodeoxycholic acid are primary bile acids synthesized in the liver.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_4_c",
+        "label": "C",
+        "text": "7α-Hydroxylase catalyses the rate-limiting step of primary bile acid synthesis and is inhibited by increased bile acid concentrations.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_4_d",
+        "label": "D",
+        "text": "Conjugation of bile acids with glycine or taurine raises their pKa from 2–4 to approximately 6.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_4_e",
+        "label": "E",
+        "text": "Only conjugated bile acids (bile salts) are normally found in bile, making them more effective detergents at intestinal lumen pH 6.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Enterohepatic Circulation, Sequestrants & Gallstones (LEC 8)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding intestinal bile acid metabolism, enterohepatic circulation, and clinical pharmacology:",
+    "statements": [
+      {
+        "id": "git_bmm_l8_11_mtf_5_a",
+        "label": "A",
+        "text": "Intestinal bacteria convert primary bile acids into secondary bile acids (deoxycholic acid and lithocholic acid) via deconjugation and dehydroxylation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_5_b",
+        "label": "B",
+        "text": "More than 95% of bile salts are reabsorbed and returned to the liver, with the 2–4 g bile salt pool recycling 6–8 times per day.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_5_c",
+        "label": "C",
+        "text": "When secondary bile acids return to the liver via the portal vein, they are both reconjugated and rehydroxylated back into primary bile acids.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_5_d",
+        "label": "D",
+        "text": "Bile acid sequestrants such as cholestyramine lower plasma LDL cholesterol by binding negatively charged bile acids in the gut and preventing their reabsorption.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_bmm_l8_11_mtf_5_e",
+        "label": "E",
+        "text": "Mixed micelles transport fat-soluble vitamins (A, D, E, K) to the intestinal mucosa and prevent low-solubility cholesterol from precipitating as gallstones.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Pancreatic Acinar vs Centroacinar Control",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 45-year-old man consumes a fatty meal, triggering duodenal endocrine cells to release cholecystokinin (CCK) and secretin into the bloodstream. While acinar cells release zymogen granules containing digestive proenzymes into the pancreatic duct, adjacent centroacinar cells simultaneously secrete an alkaline fluid rich in Na⁺ and HCO₃⁻ to neutralize acidic chyme entering the duodenum.",
+    "question": "Which of the following regulators is The MOST direct stimulus for Na⁺ and HCO₃⁻ secretion by pancreatic centroacinar cells?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gastrin",
+        "rationale": "Gastrin stimulates gastric acid (HCl) secretion; excess gastrin (Zollinger-Ellison syndrome) increases duodenal acid load rather than stimulating centroacinar bicarbonate release."
+      },
+      {
+        "letter": "B",
+        "text": "Acetylcholine",
+        "rationale": "Acetylcholine regulates pancreatic acinar cells (enzyme/zymogen release), not centroacinar bicarbonate secretion."
+      },
+      {
+        "letter": "C",
+        "text": "Cholecystokinin (CCK)",
+        "rationale": "Cholecystokinin (CCK) stimulates pancreatic acinar cells to secrete digestive enzymes from apical zymogen granules."
+      },
+      {
+        "letter": "D",
+        "text": "Secretin",
+        "rationale": "Secretin specifically regulates pancreatic centroacinar cells to stimulate the secretion of ions such as Na⁺ and HCO₃⁻ (pancreatic juice pH 7.5–8.8)."
+      }
+    ],
+    "clinicalPearl": "Pancreatic exocrine division of labour: Acinar cells (zymogens) → regulated by acetylcholine & CCK; Centroacinar cells (Na⁺ & HCO₃⁻) → regulated by secretin."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Pancreatitis & Hypertriglyceridaemia",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 32-year-old man with no history of alcohol use or gallstones presents to the emergency department with severe epigastric pain radiating to the back, nausea, vomiting, and bulky, foul-smelling fatty stools (steatorrhoea). Laboratory investigations show markedly elevated serum amylase and lipase, milky lipaemic serum with very high triglycerides, and accumulation of chylomicrons and VLDL.",
+    "question": "Which of the following hereditary defects is The MOST likely underlying cause of his pancreatitis?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lipoprotein lipase deficiency",
+        "rationale": "Lipoprotein lipase deficiency is a genetic cause of pancreatitis characterized by chylomicron and VLDL accumulation leading to very high triglyceride concentrations, presenting with severe abdominal pain, nausea, vomiting, steatorrhoea, and ↑ serum amylase/lipase."
+      },
+      {
+        "letter": "B",
+        "text": "Sucrase-isomaltase deficiency",
+        "rationale": "Sucrase-isomaltase deficiency (CSID) causes osmotic diarrhoea and gas after sucrose ingestion without hypertriglyceridaemia."
+      },
+      {
+        "letter": "C",
+        "text": "CFTR chloride channel mutation",
+        "rationale": "CFTR mutation causes pancreatic enzyme retention in cystic fibrosis, not chylomicron/VLDL accumulation."
+      },
+      {
+        "letter": "D",
+        "text": "Congenital enteropeptidase deficiency",
+        "rationale": "Congenital enteropeptidase deficiency causes failure of trypsinogen activation and protein maldigestion, not hypertriglyceridaemia or pancreatitis."
+      }
+    ],
+    "clinicalPearl": "Besides gallstones and alcohol, hereditary lipoprotein lipase deficiency (↑ chylomicrons & VLDL → severe hypertriglyceridaemia) is a classic biochemical cause of pancreatitis (↑ serum amylase & lipase)."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Cystic Fibrosis Pancreatic Pathophysiology",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 6-month-old infant with recurrent respiratory infections, salty skin, and poor weight gain develops greasy, foul-smelling stools consistent with pancreatic exocrine insufficiency. Genetic testing confirms an autosomal recessive mutation in the CFTR gene.",
+    "question": "Which of the following mechanisms is The MOST accurate explanation for how this mutation impairs pancreatic digestive function?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Defective hepatic 7α-hydroxylase halts primary bile acid synthesis",
+        "rationale": "7α-Hydroxylase regulates hepatic bile acid synthesis and is unaffected by CFTR mutations."
+      },
+      {
+        "letter": "B",
+        "text": "Impaired apical Cl⁻ channels in ductal epithelia prevent salt and water secretion, causing enzyme retention",
+        "rationale": "In cystic fibrosis, defective CFTR Cl⁻ channels in the apical membrane of pancreatic ductal epithelial cells impair salt and water secretion into the duct, causing viscous secretions and retention of digestive enzymes within the pancreas."
+      },
+      {
+        "letter": "C",
+        "text": "Autoimmune destruction of duodenal villi eliminates brush-border enteropeptidase",
+        "rationale": "Autoimmune villous destruction describes celiac disease (gluten intolerance), not cystic fibrosis."
+      },
+      {
+        "letter": "D",
+        "text": "Excessive gastrin secretion inactivates pancreatic lipase in the duodenal lumen",
+        "rationale": "Excessive gastrin secretion defines Zollinger-Ellison syndrome."
+      }
+    ],
+    "clinicalPearl": "Cystic fibrosis (autosomal recessive CFTR Cl⁻ channel defect) impairs pancreatic ductal salt/water secretion → thickened secretions → intrapancreatic enzyme retention and maldigestion."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Crohn's Disease Enzyme Profile",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 27-year-old woman with regional enteritis (Crohn's disease) presenting with chronic diarrhoea, vomiting, and weight loss undergoes proximal jejunal mucosal biopsy for enzymatic assessment. Histological appearance is nearly normal, yet biochemical assays demonstrate a characteristic pattern of mucosal enzyme impairment that distinguishes Crohn's disease from ulcerative colitis.",
+    "question": "Which of the following enzymatic findings is The MOST likely result on her jejunal biopsy?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Normal brush-border disaccharidases with absent cytoplasmic dipeptidases",
+        "rationale": "Cytoplasmic dipeptidase activity remains normal in Crohn's disease while brush-border disaccharidases decline."
+      },
+      {
+        "letter": "B",
+        "text": "Elevated brush-border lactase with increased CCK secretion",
+        "rationale": "Both brush-border lactase and CCK release are decreased, not elevated."
+      },
+      {
+        "letter": "C",
+        "text": "Reduced brush-border disaccharidases (especially lactase) with normal cytoplasmic dipeptidases",
+        "rationale": "Crohn's disease acts as a diffuse GIT lesion showing significantly reduced brush-border disaccharidases (especially lactase) alongside unchanged cytoplasmic dipeptidases, plus decreased CCK release due to mucosal destruction."
+      },
+      {
+        "letter": "D",
+        "text": "Identical enzyme profile to ulcerative colitis and healthy controls",
+        "rationale": "Ulcerative colitis enzyme levels do not differ from healthy controls, whereas Crohn's disease shows a significant reduction in brush-border disaccharidases."
+      }
+    ],
+    "clinicalPearl": "In Crohn's disease, jejunal biopsy reveals ↓ brush-border disaccharidases (especially lactase) with preserved cytoplasmic dipeptidases, plus ↓ CCK release."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Primary Lactose Intolerance & Fermentation",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 19-year-old university student develops abdominal cramps, bloating, flatulence, nausea, and acid reflux within two hours of drinking fresh cow's milk. He tolerated dairy without difficulty throughout early childhood, and his older sister developed similar symptoms in late adolescence.",
+    "question": "Which of the following mechanisms is The MOST likely cause of his gastrointestinal symptoms?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Absence of duodenal trypsin activity due to a proenteropeptidase gene mutation",
+        "rationale": "Proenteropeptidase mutation causes congenital enteropeptidase deficiency (protein maldigestion in infancy)."
+      },
+      {
+        "letter": "B",
+        "text": "Deficiency of pancreatic lipase preventing long-chain triacylglycerol hydrolysis",
+        "rationale": "Pancreatic lipase deficiency causes severe steatorrhoea in infancy/early childhood."
+      },
+      {
+        "letter": "C",
+        "text": "Autoimmune destruction of jejunal microvilli triggered by dietary wheat proteins",
+        "rationale": "Autoimmune villous damage from wheat/rye/barley proteins defines celiac disease (gluten intolerance), not primary lactose intolerance."
+      },
+      {
+        "letter": "D",
+        "text": "Colonic bacterial fermentation of uncleaved lactose generating H₂, CO₂, and methane gas",
+        "rationale": "Primary lactose intolerance (accounting for ~75% of world cases, typically evident at puberty/late adolescence) results from maturational decline of lactase; uncleaved lactose reaches the colon where bacterial in vivo fermentation produces H₂, CO₂, and methane, causing cramps, bloating, nausea, acid reflux, and flatulence."
+      }
+    ],
+    "clinicalPearl": "Primary lactose intolerance (~75% of cases, presenting at puberty/late adolescence) leaves lactose uncleaved → colonic bacterial fermentation → H₂, CO₂, and methane gas."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Celiac Disease vs Tropical Sprue",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old woman presents with chronic diarrhoea, progressive weight loss, and biochemical evidence of malnutrition. Small intestinal biopsy shows flattening and destruction of intestinal villi with reduced brush-border disaccharidase activity, and her symptoms resolve completely after eliminating wheat, rye, and barley from her diet.",
+    "question": "Which of the following is The MOST likely diagnosis?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Celiac disease (celiac sprue)",
+        "rationale": "Celiac disease (celiac sprue) is an autoimmune disorder triggered by gluten (a protein in wheat, rye, and barley) that destroys small intestinal villi, interferes with disaccharidase production, and can cause long-term malnutrition even in minimally symptomatic patients."
+      },
+      {
+        "letter": "B",
+        "text": "Developmental lactase deficiency",
+        "rationale": "Developmental lactase deficiency occurs in premature infants due to gut immaturity."
+      },
+      {
+        "letter": "C",
+        "text": "Tropical sprue",
+        "rationale": "Tropical sprue has strikingly similar GI manifestations and generalized digestive impairment among residents of tropical areas, but has unknown aetiology and is not driven by dietary gluten."
+      },
+      {
+        "letter": "D",
+        "text": "Congenital sucrase-isomaltase deficiency",
+        "rationale": "CSID is a rare autosomal disorder causing gas and diarrhoea after sucrose intake without autoimmune villous destruction."
+      }
+    ],
+    "clinicalPearl": "Celiac disease (autoimmune intolerance to gluten in wheat, rye, and barley) destroys small intestinal villi and impairs brush-border disaccharidases; tropical sprue mimics it clinically in tropical residents."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Congenital Enteropeptidase Deficiency",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 3-month-old infant presents with severe failure to thrive, hypoproteinaemic oedema, and chronic diarrhoea despite normal pancreatic exocrine structure and normal sweat chloride testing. Genetic analysis reveals a pathogenic mutation in the proenteropeptidase gene, halting the activation of the pancreatic proteolytic enzyme cascade.",
+    "question": "Which of the following laboratory findings is The BEST diagnostic confirmation for this disorder?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elevated serum amylase and lipase",
+        "rationale": "Elevated serum amylase and lipase confirm acute pancreatitis, not congenital enteropeptidase deficiency."
+      },
+      {
+        "letter": "B",
+        "text": "Absence of trypsin activity in duodenal fluid",
+        "rationale": "Enteropeptidase converts trypsinogen to trypsin, which in turn activates the cascade of pancreatic proteases; congenital enteropeptidase deficiency (proenteropeptidase mutation) is diagnosed by the absence of trypsin activity in duodenal fluid."
+      },
+      {
+        "letter": "C",
+        "text": "Acidic stool pH below 6 with positive Fehling's test",
+        "rationale": "Acidic stool (< pH 6) and positive Fehling's test (blue → red) diagnose carbohydrate/disaccharide maldigestion (e.g. lactose intolerance)."
+      },
+      {
+        "letter": "D",
+        "text": "Elevated breath hydrogen after oral sucrose load",
+        "rationale": "Breath hydrogen rise after sucrose indicates sucrase-isomaltase deficiency."
+      }
+    ],
+    "clinicalPearl": "Enteropeptidase activates trypsinogen → trypsin (master switch for pancreatic proteases); congenital deficiency is diagnosed by absent trypsin activity in duodenal fluid."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Best Lab Test for Lactose Intolerance",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 22-year-old woman reports recurrent bloating and flatulence after consuming dairy products, and her physician wants a simple, safe, non-invasive test to confirm lactose intolerance.",
+    "question": "Which of the following laboratory investigations is considered The BEST diagnostic test for disaccharide intolerance?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Occult stool blood test",
+        "rationale": "Occult stool testing detects microscopic/invisible blood (e.g. in Crohn's disease), not disaccharide maldigestion."
+      },
+      {
+        "letter": "B",
+        "text": "Serum lipase assay",
+        "rationale": "Serum lipase is used to diagnose pancreatitis, not disaccharide intolerance."
+      },
+      {
+        "letter": "C",
+        "text": "Hydrogen breath test",
+        "rationale": "The hydrogen breath test is considered the BEST test to diagnose disaccharide intolerance (especially lactose intolerance) because it is simple, safe, and non-invasive, detecting H₂ produced by colonic bacterial fermentation of undigested sugar."
+      },
+      {
+        "letter": "D",
+        "text": "Small intestinal mucosal biopsy",
+        "rationale": "Intestinal biopsy directly measures enzyme activity, but it is invasive and not the first-line best screening/diagnostic test for routine lactose intolerance."
+      }
+    ],
+    "clinicalPearl": "The hydrogen breath test (simple, safe, non-invasive) is the BEST test for disaccharide/lactose intolerance; supportive tests include the lactose tolerance test (flat blood glucose) and stool acidity (< pH 6, Fehling's blue → red)."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Stool Acidity & Lactose Tolerance Tests",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 10-month-old infant recovers from viral gastroenteritis but continues to pass watery, acidic stools after milk feeds, raising suspicion for secondary lactase deficiency. Because breath testing is difficult in young infants, the paediatrician orders a stool acidity test (fecal reducing sugars and fecal pH) following a lactose-containing feed.",
+    "question": "Which of the following laboratory results is The MOST consistent with lactose maldigestion?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Positive occult stool blood with normal fecal pH",
+        "rationale": "Occult stool blood indicates microscopic gastrointestinal bleeding (as in Crohn's disease), not secondary lactase deficiency."
+      },
+      {
+        "letter": "B",
+        "text": "Fecal pH > 7.5 with Fehling's solution remaining blue",
+        "rationale": "Alkaline stool and a negative (blue) Fehling's test exclude unabsorbed reducing sugars and colonic fermentation."
+      },
+      {
+        "letter": "C",
+        "text": "Sharp elevation in blood glucose after oral lactose (<50 g)",
+        "rationale": "A rise in blood glucose after oral lactose (<50 g) is the NORMAL response; lactose intolerance produces a decreased or flat blood glucose response."
+      },
+      {
+        "letter": "D",
+        "text": "Fecal pH < 6 with Fehling's solution turning from blue to red",
+        "rationale": "Undigested lactose fermented by colonic bacteria produces acidic stools (< pH 6), and unabsorbed lactose acts as a fecal reducing sugar that turns Fehling's solution from blue → red."
+      }
+    ],
+    "clinicalPearl": "Secondary lactase deficiency (post-gastroenteritis) yields acidic stools (< pH 6), a positive Fehling's test (blue → red), and a flat/reduced blood glucose curve on lactose tolerance testing."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 11 — Congenital Pancreatic Lipase Deficiency",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 7-month-old infant presents with severe, persistent oily diarrhoea (steatorrhoea) since starting solid foods, despite normal growth in linear height, normal sweat chloride levels, and preserved duodenal trypsin and amylase activities. Biochemical testing confirms an isolated autosomal recessive deficiency of the enzyme responsible for hydrolysing long-chain dietary triacylglycerols.",
+    "question": "Which of the following enzymes is The MOST likely deficient enzyme?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pancreatic triacylglycerol lipase",
+        "rationale": "Pancreatic lipase hydrolyses long-chain dietary triacylglycerols; congenital pancreatic lipase deficiency is a rare autosomal recessive disorder (also seen secondary to chronic pancreatitis or cystic fibrosis) presenting with severe steatorrhoea in infancy or early childhood."
+      },
+      {
+        "letter": "B",
+        "text": "Salivary α-amylase",
+        "rationale": "Salivary α-amylase cleaves dietary starch and does not hydrolyse triacylglycerols."
+      },
+      {
+        "letter": "C",
+        "text": "Brush-border enteropeptidase",
+        "rationale": "Enteropeptidase activates trypsinogen to trypsin for protein digestion, and duodenal trypsin activity is preserved here."
+      },
+      {
+        "letter": "D",
+        "text": "Gastric chymosin",
+        "rationale": "Gastric chymosin precipitates casein in milk rather than hydrolysing long-chain dietary triacylglycerols."
+      }
+    ],
+    "clinicalPearl": "Pancreatic lipase hydrolyses long-chain dietary triacylglycerols; isolated autosomal recessive deficiency presents with severe steatorrhoea in infancy or early childhood."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 8 — Rate-Limiting Step of Primary Bile Acid Synthesis",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 55-year-old man with cholestatic liver disease accumulates high intrahepatic concentrations of bile acids, which exert strong negative feedback on de novo hepatic synthesis of primary bile acids from cholesterol.",
+    "question": "Which of the following hepatic enzymes is The MOST important rate-limiting enzyme inhibited by elevated bile acid concentrations?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lipoprotein lipase",
+        "rationale": "Lipoprotein lipase hydrolyses triglycerides in chylomicrons and VLDL in peripheral capillaries."
+      },
+      {
+        "letter": "B",
+        "text": "7α-Hydroxylase",
+        "rationale": "7α-Hydroxylase catalyses the first and rate-limiting step of primary bile acid synthesis in the liver (cholesterol → 7α-hydroxycholesterol) and is feedback-inhibited by increased bile acid concentrations."
+      },
+      {
+        "letter": "C",
+        "text": "Enteropeptidase",
+        "rationale": "Enteropeptidase is a small intestinal brush-border enzyme that activates trypsinogen."
+      },
+      {
+        "letter": "D",
+        "text": "Pancreatic sterol esterase",
+        "rationale": "Pancreatic sterol esterase hydrolyses dietary cholesterol esters in the intestinal lumen, not hepatic bile acid synthesis."
+      }
+    ],
+    "clinicalPearl": "7α-Hydroxylase (cholesterol → 7α-hydroxycholesterol) is the rate-limiting enzyme of primary bile acid synthesis and is negatively regulated by rising bile acid levels."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 8 — Bile Acid Conjugation & pKa",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A medical student is comparing the physicochemical properties of unconjugated cholic acid with taurocholic acid and glycocholic acid inside the small intestinal lumen (pH ~6). Hepatic conjugation with taurine or glycine is essential because only conjugated forms (bile salts) are secreted into bile and act efficiently as biological detergents.",
+    "question": "Which of the following statements is The MOST accurate explanation of why conjugation improves detergent efficiency?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It removes all hydroxyl groups to make the molecule strictly nonpolar",
+        "rationale": "Bile salts must remain amphipathic (both polar and nonpolar faces) to act as emulsifying detergents."
+      },
+      {
+        "letter": "B",
+        "text": "It converts the 24-carbon steroid nucleus into CO₂ and H₂O",
+        "rationale": "Humans cannot degrade the steroid nucleus of cholesterol to CO₂ and H₂O."
+      },
+      {
+        "letter": "C",
+        "text": "It lowers the pKa from ~6 to ~2–4 so the bile salt is more ionized at intestinal pH 6",
+        "rationale": "Unconjugated bile acids have pKa ~6; conjugation with taurine (taurocholic acid, pKa ~2) or glycine (glycocholic acid, pKa ~4) lowers the pKa to ~2–4, ensuring greater ionization (-COO⁻ / -SO₃⁻) at intestinal pH 6 and superior detergent action."
+      },
+      {
+        "letter": "D",
+        "text": "It increases the pKa from 2–4 up to 6 so the molecule stays fully protonated",
+        "rationale": "Conjugation LOWERS (not raises) the pKa, increasing ionization rather than protonation."
+      }
+    ],
+    "clinicalPearl": "Conjugation with glycine (pKa ~4) or taurine (pKa ~2) lowers bile acid pKa from ~6 to 2–4, keeping bile salts ionized and highly effective as detergents at intestinal pH 6."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 8 — Intestinal Conversion to Secondary Bile Acids",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Following a lipid-rich meal, conjugated primary bile salts (glycocholic acid and glycochenodeoxycholic acid) pass down the small intestine into the colon, where resident gut microbiota sequentially remove their amino acid conjugate and 7α-hydroxyl group.",
+    "question": "Which pair of compounds represents The MOST accurate secondary bile acids generated directly from cholic acid and chenodeoxycholic acid, respectively?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cholic acid → Taurocholic acid; Chenodeoxycholic acid → Glycochenodeoxycholic acid",
+        "rationale": "Taurocholic and glycochenodeoxycholic acids are conjugated PRIMARY bile salts formed in the liver, not bacterial secondary bile acids."
+      },
+      {
+        "letter": "B",
+        "text": "Cholic acid → Bilirubin; Chenodeoxycholic acid → Cholesterol",
+        "rationale": "Bilirubin is a bile pigment catabolite and cholesterol is the precursor of primary bile acids."
+      },
+      {
+        "letter": "C",
+        "text": "Cholic acid → Lithocholic acid; Chenodeoxycholic acid → Deoxycholic acid",
+        "rationale": "This reverses the precursor–product pairing (CA yields DCA, while CDCA yields LCA)."
+      },
+      {
+        "letter": "D",
+        "text": "Cholic acid → Deoxycholic acid; Chenodeoxycholic acid → Lithocholic acid",
+        "rationale": "Gut bacterial deconjugation and dehydroxylation convert primary cholic acid (CA) → secondary deoxycholic acid (DCA) and primary chenodeoxycholic acid (CDCA) → secondary lithocholic acid (LCA)."
+      }
+    ],
+    "clinicalPearl": "Intestinal bacteria deconjugate and dehydroxylate 1° → 2° bile acids: Cholic acid → Deoxycholic acid (DCA); Chenodeoxycholic acid → Lithocholic acid (LCA)."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 8 — Enterohepatic Circulation & Terminal Ileum",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 40-year-old woman with severe Crohn's disease undergoes surgical resection of the distal third of her ileum. Postoperatively, she develops fat malabsorption and fat-soluble vitamin deficiencies because the primary site responsible for reclaiming over 95% of secreted primary bile acids back to the liver has been removed.",
+    "question": "Which of the following transport mechanisms is The MOST important process normally responsible for reabsorbing primary bile acids in the distal ileum?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Secondary active transport",
+        "rationale": "Over 95% of bile salts (12–32 g/day; pool of 2–4 g recycling 6–8 times/day) return via enterohepatic circulation: primary bile acids are mostly reabsorbed in the distal/terminal ileum via SECONDARY ACTIVE TRANSPORT (whereas secondary bile acids are reabsorbed passively in the colon)."
+      },
+      {
+        "letter": "B",
+        "text": "Receptor-mediated chylomicron endocytosis",
+        "rationale": "Chylomicrons transport dietary triglycerides into lymphatics, not bile acids into the portal vein."
+      },
+      {
+        "letter": "C",
+        "text": "Secretin-driven bicarbonate exchange",
+        "rationale": "Secretin regulates pancreatic centroacinar Na⁺/HCO₃⁻ secretion, not ileal bile acid uptake."
+      },
+      {
+        "letter": "D",
+        "text": "Simple passive diffusion in the stomach",
+        "rationale": "Bile acids are not reabsorbed in the stomach."
+      }
+    ],
+    "clinicalPearl": ">95% of bile salts recycle via enterohepatic circulation: 1° bile acids via secondary active transport in the distal ileum, 2° bile acids passively in the colon (reconjugated, NOT rehydroxylated in liver)."
+  },
+  {
+    "id": "git_bmm_l8_11_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "LEC 8 — Bile Acid Sequestrants in Hypercholesterolaemia",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with primary hypercholesterolaemia and elevated LDL cholesterol is prescribed oral cholestyramine powder. Within several weeks, his plasma LDL cholesterol falls significantly while his daily fecal excretion of bile acids rises well above the normal 0.2–0.6 g/day.",
+    "question": "Which of the following mechanisms is The BEST explanation for how cholestyramine lowers plasma cholesterol?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased incorporation of cholesterol into gallbladder mixed micelles",
+        "rationale": "Cholestyramine acts intraluminally as a non-absorbed resin in the GIT rather than altering gallbladder micelle formation."
+      },
+      {
+        "letter": "B",
+        "text": "Binding negatively charged bile acids in the gut, relieving 7α-hydroxylase inhibition so the liver takes up plasma cholesterol",
+        "rationale": "Bile acid sequestrants (cholestyramine, colestipol, colesevelam) bind negatively charged bile acids in the gut, disrupting enterohepatic circulation and increasing fecal loss; because the rate-limiting step (cholesterol → 1° bile acids) is not inhibited, the liver takes up plasma cholesterol (lowering LDL) to meet extra bile acid synthesis demand."
+      },
+      {
+        "letter": "C",
+        "text": "Direct inhibition of hepatic 7α-hydroxylase",
+        "rationale": "Cholestyramine does NOT inhibit 7α-hydroxylase; instead, by depleting returning bile acids, it prevents feedback inhibition so 7α-hydroxylase stays active."
+      },
+      {
+        "letter": "D",
+        "text": "Enhanced passive reabsorption of lithocholic acid in the colon",
+        "rationale": "Bile acid sequestrants prevent reabsorption and promote fecal excretion rather than enhancing reabsorption."
+      }
+    ],
+    "clinicalPearl": "Cholestyramine, colestipol, and colesevelam trap gut bile acids → ↑ fecal loss → relieve 7α-hydroxylase feedback inhibition → ↑ hepatic uptake of plasma cholesterol → ↓ LDL. ---"
+  },
+  {
+    "id": "git_bmm_l8_11_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Pancreatic Exocrine Regulation & Generalized Maldigestion (LEC 11)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "The pancreas is the major organ synthesizing and secreting digestive enzymes, and diseases affecting pancreatic exocrine function frequently lead to generalized maldigestion and steatorrhoea.\n(a) Distinguish the secretory products and hormonal/neural regulators of pancreatic acinar cells versus pancreatic centroacinar cells. (2 M)\n(b) Outline the main causes, clinical presentation, and key diagnostic laboratory tests of pancreatitis. (2 M)\n(c) Explain the molecular pathophysiology of pancreatic maldigestion in cystic fibrosis. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Pancreatic acinar vs centroacinar cells (2 M):\n- Acinar cells: Store enzymes in apical zymogen granules and secrete digestive enzymes/proenzymes (lipases, pancreatic amylase, RNase, DNase, proelastase, chymotrypsinogen, trypsinogen) (0.5 M); regulated by acetylcholine and cholecystokinin (CCK) (0.5 M)\n- Centroacinar cells: Secrete ions including Na⁺ and HCO₃⁻ (to neutralize acidic gastric juice) (0.5 M); regulated by secretin (0.5 M)\nPart (b) — Pancreatitis causes, presentation & labs (2 M):\n- Causes: Gallstones, excessive alcohol, drugs, hereditary/genetic causes such as lipoprotein lipase deficiency (chylomicron & VLDL accumulation → high TGs) (0.5 M; at least two causes)\n- Clinical features: Severe abdominal pain, nausea, vomiting, steatorrhoea; long-term/metabolic complication: hyperglycaemia (0.5 M)\n- Laboratory tests: Elevated (↑) serum amylase (0.5 M) and elevated (↑) serum lipase (0.5 M)\nPart (c) — Cystic fibrosis pathophysiology (2 M):\n- Genetic defect: Autosomal recessive mutation in the CFTR (cystic fibrosis transmembrane conductance regulator) gene encoding a luminal/apical Cl⁻ channel in epithelial cells (pancreas, lung, GI tract, sweat glands) (1.0 M; 0.5 M for autosomal recessive CFTR + 0.5 M for apical Cl⁻ channel)\n- Pancreatic consequence: Impaired Cl⁻ channel in apical membrane of pancreatic ductal epithelial cells → failure to secrete salt and water into the duct (0.5 M) → retention of digestive enzymes within the pancreas causing maldigestion (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "The pancreas is the major organ synthesizing and secreting digestive enzymes, and diseases affecting pancreatic exocrine function frequently lead to generalized maldigestion and steatorrhoea.\n(a) Distinguish the secretory products and hormonal/neural regulators of pancreatic acinar cells versus pancreatic centroacinar cells. (2 M)\n(b) Outline the main causes, clinical presentation, and key diagnostic laboratory tests of pancreatitis. (2 M)\n(c) Explain the molecular pathophysiology of pancreatic maldigestion in cystic fibrosis. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Pancreatic acinar vs centroacinar cells (2 M):\n- Acinar cells: Store enzymes in apical zymogen granules and secrete digestive enzymes/proenzymes (lipases, pancreatic amylase, RNase, DNase, proelastase, chymotrypsinogen, trypsinogen) (0.5 M); regulated by acetylcholine and cholecystokinin (CCK) (0.5 M)\n- Centroacinar cells: Secrete ions including Na⁺ and HCO₃⁻ (to neutralize acidic gastric juice) (0.5 M); regulated by secretin (0.5 M)\nPart (b) — Pancreatitis causes, presentation & labs (2 M):\n- Causes: Gallstones, excessive alcohol, drugs, hereditary/genetic causes such as lipoprotein lipase deficiency (chylomicron & VLDL accumulation → high TGs) (0.5 M; at least two causes)\n- Clinical features: Severe abdominal pain, nausea, vomiting, steatorrhoea; long-term/metabolic complication: hyperglycaemia (0.5 M)\n- Laboratory tests: Elevated (↑) serum amylase (0.5 M) and elevated (↑) serum lipase (0.5 M)\nPart (c) — Cystic fibrosis pathophysiology (2 M):\n- Genetic defect: Autosomal recessive mutation in the CFTR (cystic fibrosis transmembrane conductance regulator) gene encoding a luminal/apical Cl⁻ channel in epithelial cells (pancreas, lung, GI tract, sweat glands) (1.0 M; 0.5 M for autosomal recessive CFTR + 0.5 M for apical Cl⁻ channel)\n- Pancreatic consequence: Impaired Cl⁻ channel in apical membrane of pancreatic ductal epithelial cells → failure to secrete salt and water into the duct (0.5 M) → retention of digestive enzymes within the pancreas causing maldigestion (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l8_11_seq_1_r1",
+        "label": "Complete answer covering key points of Pancreatic Exocrine Regulation & Generalized Maldigestion (LEC 11)",
+        "marks": 6,
+        "keywords": [
+          "pancreatic",
+          "exocrine",
+          "regulation",
+          "generalized",
+          "maldigestion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Lactose Intolerance & Laboratory Investigations for Maldigestion (LEC 11)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 20-year-old student presents with abdominal cramps, bloating, and flatulence after drinking milk.\n(a) State the FOUR clinical types of lactose intolerance (including their underlying cause or typical onset) and explain how undigested lactose produces gastrointestinal symptoms. (3 M)\n(b) Describe THREE laboratory tests used to diagnose disaccharide/lactose intolerance, stating the expected abnormal result in each. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Types of lactose intolerance & symptom mechanism (3 M):\n- Four types (0.5 M each, max 2.0 M):\n- 1. Primary intolerance: Most common (~75% worldwide), becomes evident at puberty or late adolescence (maturational decline of lactase expression; autosomal-dominant mutation per lecture) (0.5 M)\n- 2. Secondary lactase deficiency: Secondary to bacterial/viral infection (gastroenteritis, tropical sprue) damaging gut mucosal epithelium (0.5 M)\n- 3. Congenital lactase deficiency: Uncommon, autosomal recessive inherited defect (0.5 M)\n- 4. Developmental lactase deficiency: Common in premature babies (0.5 M)\n- Symptom mechanism (1.0 M): Lack of lactase leaves lactose uncleaved to pass into the colon (0.5 M) → in vivo bacterial fermentation produces gases (H₂, CO₂, methane) causing abdominal cramps, bloating, flatulence, nausea, and acid reflux (0.5 M)\nPart (b) — Laboratory investigations (3 M; 1.0 M each, max 3.0 M):\n- Hydrogen breath test (considered the BEST test — simple, safe, non-invasive): Undigested sugar fermented by colonic bacteria produces elevated breath hydrogen (H₂) (1.0 M)\n- Lactose tolerance test: After oral lactose (<50 g), lactose intolerance shows decreased or NO increase in blood glucose (unlike normal ↑ blood glucose) (1.0 M)\n- Stool acidity test — Fecal reducing sugars and/or Fecal pH test: Fehling's solution added to stool turns blue → red (reducing sugars present) (0.5 M) AND acidic stool pH (< pH 6) from colonic bacterial fermentation (0.5 M)\n- (Accept Intestinal biopsy to directly determine mucosal enzyme activity for 1.0 M if substituted for one of the above)",
+    "totalMarks": 6,
+    "modelAnswer": "A 20-year-old student presents with abdominal cramps, bloating, and flatulence after drinking milk.\n(a) State the FOUR clinical types of lactose intolerance (including their underlying cause or typical onset) and explain how undigested lactose produces gastrointestinal symptoms. (3 M)\n(b) Describe THREE laboratory tests used to diagnose disaccharide/lactose intolerance, stating the expected abnormal result in each. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Types of lactose intolerance & symptom mechanism (3 M):\n- Four types (0.5 M each, max 2.0 M):\n- 1. Primary intolerance: Most common (~75% worldwide), becomes evident at puberty or late adolescence (maturational decline of lactase expression; autosomal-dominant mutation per lecture) (0.5 M)\n- 2. Secondary lactase deficiency: Secondary to bacterial/viral infection (gastroenteritis, tropical sprue) damaging gut mucosal epithelium (0.5 M)\n- 3. Congenital lactase deficiency: Uncommon, autosomal recessive inherited defect (0.5 M)\n- 4. Developmental lactase deficiency: Common in premature babies (0.5 M)\n- Symptom mechanism (1.0 M): Lack of lactase leaves lactose uncleaved to pass into the colon (0.5 M) → in vivo bacterial fermentation produces gases (H₂, CO₂, methane) causing abdominal cramps, bloating, flatulence, nausea, and acid reflux (0.5 M)\nPart (b) — Laboratory investigations (3 M; 1.0 M each, max 3.0 M):\n- Hydrogen breath test (considered the BEST test — simple, safe, non-invasive): Undigested sugar fermented by colonic bacteria produces elevated breath hydrogen (H₂) (1.0 M)\n- Lactose tolerance test: After oral lactose (<50 g), lactose intolerance shows decreased or NO increase in blood glucose (unlike normal ↑ blood glucose) (1.0 M)\n- Stool acidity test — Fecal reducing sugars and/or Fecal pH test: Fehling's solution added to stool turns blue → red (reducing sugars present) (0.5 M) AND acidic stool pH (< pH 6) from colonic bacterial fermentation (0.5 M)\n- (Accept Intestinal biopsy to directly determine mucosal enzyme activity for 1.0 M if substituted for one of the above)",
+    "rubric": [
+      {
+        "id": "git_bmm_l8_11_seq_2_r1",
+        "label": "Complete answer covering key points of Lactose Intolerance & Laboratory Investigations for Maldigestion (LEC 11)",
+        "marks": 6,
+        "keywords": [
+          "lactose",
+          "intolerance",
+          "laboratory",
+          "investigations",
+          "maldigestion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Protein, Lipid & Mucosal Disorders of Digestion (LEC 11)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Compare the aetiology, biochemical mechanism, and key clinical or diagnostic features of EACH of the following three maldigestion disorders:\n(a) Congenital enteropeptidase deficiency (2 M)\n(b) Celiac disease (celiac sprue) (2 M)\n(c) Pancreatic lipase deficiency (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Congenital enteropeptidase deficiency (2 M):\n- Aetiology/mechanism: Rare autosomal disorder due to mutation in proenteropeptidase (0.5 M); enteropeptidase normally converts trypsinogen → trypsin, which activates the cascade of pancreatic proteolytic enzymes (1.0 M; 0.5 M for trypsinogen → trypsin + 0.5 M for enzyme cascade)\n- Diagnosis: Diagnosed by the absence of trypsin activity in duodenal fluid (0.5 M)\nPart (b) — Celiac disease / celiac sprue (2 M):\n- Aetiology/trigger: Autoimmune disease triggered by intolerance to gluten, a protein found in wheat, rye, and barley (genetic, environmental, and immunologic factors) (1.0 M; 0.5 M autoimmune + 0.5 M gluten in wheat/rye/barley)\n- Pathophysiology/clinical feature: Immune response damages/destroys small intestinal villi and interferes with brush-border disaccharidase production (0.5 M); can be asymptomatic yet lead to long-term malnutrition (0.5 M)\nPart (c) — Pancreatic lipase deficiency (2 M):\n- Function & causes: Pancreatic lipase hydrolyses long-chain dietary triacylglycerols (0.5 M); caused by pancreatic exocrine deficiency (chronic pancreatitis, cystic fibrosis) or rare autosomal recessive disorder (1.0 M; 0.5 M for chronic pancreatitis/CF + 0.5 M for autosomal recessive)\n- Clinical presentation: Severe steatorrhoea in infancy or early childhood (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Compare the aetiology, biochemical mechanism, and key clinical or diagnostic features of EACH of the following three maldigestion disorders:\n(a) Congenital enteropeptidase deficiency (2 M)\n(b) Celiac disease (celiac sprue) (2 M)\n(c) Pancreatic lipase deficiency (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Congenital enteropeptidase deficiency (2 M):\n- Aetiology/mechanism: Rare autosomal disorder due to mutation in proenteropeptidase (0.5 M); enteropeptidase normally converts trypsinogen → trypsin, which activates the cascade of pancreatic proteolytic enzymes (1.0 M; 0.5 M for trypsinogen → trypsin + 0.5 M for enzyme cascade)\n- Diagnosis: Diagnosed by the absence of trypsin activity in duodenal fluid (0.5 M)\nPart (b) — Celiac disease / celiac sprue (2 M):\n- Aetiology/trigger: Autoimmune disease triggered by intolerance to gluten, a protein found in wheat, rye, and barley (genetic, environmental, and immunologic factors) (1.0 M; 0.5 M autoimmune + 0.5 M gluten in wheat/rye/barley)\n- Pathophysiology/clinical feature: Immune response damages/destroys small intestinal villi and interferes with brush-border disaccharidase production (0.5 M); can be asymptomatic yet lead to long-term malnutrition (0.5 M)\nPart (c) — Pancreatic lipase deficiency (2 M):\n- Function & causes: Pancreatic lipase hydrolyses long-chain dietary triacylglycerols (0.5 M); caused by pancreatic exocrine deficiency (chronic pancreatitis, cystic fibrosis) or rare autosomal recessive disorder (1.0 M; 0.5 M for chronic pancreatitis/CF + 0.5 M for autosomal recessive)\n- Clinical presentation: Severe steatorrhoea in infancy or early childhood (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l8_11_seq_3_r1",
+        "label": "Complete answer covering key points of Protein, Lipid & Mucosal Disorders of Digestion (LEC 11)",
+        "marks": 6,
+        "keywords": [
+          "protein",
+          "lipid",
+          "mucosal",
+          "disorders",
+          "digestion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Bile Acid Synthesis, Conjugation & Enterohepatic Circulation (LEC 8)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Bile acids are the most important organic component of bile and undergo extensive hepatic synthesis, conjugation, intestinal modification, and recycling.\n(a) Describe the hepatic synthesis and conjugation of primary bile acids, naming the two primary bile acids, the rate-limiting enzyme (and its regulation), and why conjugation improves detergent efficiency. (3 M)\n(b) Explain the intestinal bacterial conversion of primary to secondary bile acids and summarize the key quantitative features of enterohepatic circulation. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Primary bile acid synthesis & conjugation (3 M):\n- Primary bile acids: Cholic acid (CA; 3α,7α,12α-triol) and chenodeoxycholic acid (CDCA; 3α,7α-diol) synthesized in liver from cholesterol (0.5 M)\n- Rate-limiting enzyme & regulation: 7α-Hydroxylase (cholesterol → 7α-hydroxycholesterol) (0.5 M); feedback-inhibited by increased bile acid concentration (0.5 M)\n- Conjugation & pKa effect: Conjugated with glycine (pKa ~4) or taurine (pKa ~2) (0.5 M); lowers pKa from ~6 (unconjugated) to ~2–4 (0.5 M) → more ionized at intestinal lumen pH 6 → more effective biological detergents (0.5 M)\nPart (b) — Intestinal metabolism & enterohepatic circulation (3 M):\n- Bacterial conversion: Gut bacteria perform deconjugation (removing glycine/taurine) and dehydroxylation (0.5 M) converting cholic acid → deoxycholic acid (DCA) and chenodeoxycholic acid → lithocholic acid (LCA) (also UDCA) (0.5 M)\n- Quantitative recycling: Bile salt pool = 2–4 g recycling 6–8 times/day (12–32 g/day reabsorbed) with >95% efficiency; <5% (0.2–0.6 g/day) lost in faeces and replaced by hepatic synthesis (1.0 M; 0.5 M for >95% efficiency / <5% fecal loss + 0.5 M for pool 2–4 g or 6–8 cycles/day)\n- Reabsorption sites & hepatic fate: Primary bile acids reabsorbed in distal/terminal ileum via secondary active transport (2° bile acids passively in colon) (0.5 M); returned secondary bile salts are reconjugated, NOT rehydroxylated in the liver (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Bile acids are the most important organic component of bile and undergo extensive hepatic synthesis, conjugation, intestinal modification, and recycling.\n(a) Describe the hepatic synthesis and conjugation of primary bile acids, naming the two primary bile acids, the rate-limiting enzyme (and its regulation), and why conjugation improves detergent efficiency. (3 M)\n(b) Explain the intestinal bacterial conversion of primary to secondary bile acids and summarize the key quantitative features of enterohepatic circulation. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Primary bile acid synthesis & conjugation (3 M):\n- Primary bile acids: Cholic acid (CA; 3α,7α,12α-triol) and chenodeoxycholic acid (CDCA; 3α,7α-diol) synthesized in liver from cholesterol (0.5 M)\n- Rate-limiting enzyme & regulation: 7α-Hydroxylase (cholesterol → 7α-hydroxycholesterol) (0.5 M); feedback-inhibited by increased bile acid concentration (0.5 M)\n- Conjugation & pKa effect: Conjugated with glycine (pKa ~4) or taurine (pKa ~2) (0.5 M); lowers pKa from ~6 (unconjugated) to ~2–4 (0.5 M) → more ionized at intestinal lumen pH 6 → more effective biological detergents (0.5 M)\nPart (b) — Intestinal metabolism & enterohepatic circulation (3 M):\n- Bacterial conversion: Gut bacteria perform deconjugation (removing glycine/taurine) and dehydroxylation (0.5 M) converting cholic acid → deoxycholic acid (DCA) and chenodeoxycholic acid → lithocholic acid (LCA) (also UDCA) (0.5 M)\n- Quantitative recycling: Bile salt pool = 2–4 g recycling 6–8 times/day (12–32 g/day reabsorbed) with >95% efficiency; <5% (0.2–0.6 g/day) lost in faeces and replaced by hepatic synthesis (1.0 M; 0.5 M for >95% efficiency / <5% fecal loss + 0.5 M for pool 2–4 g or 6–8 cycles/day)\n- Reabsorption sites & hepatic fate: Primary bile acids reabsorbed in distal/terminal ileum via secondary active transport (2° bile acids passively in colon) (0.5 M); returned secondary bile salts are reconjugated, NOT rehydroxylated in the liver (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l8_11_seq_4_r1",
+        "label": "Complete answer covering key points of Bile Acid Synthesis, Conjugation & Enterohepatic Circulation (LEC 8)",
+        "marks": 6,
+        "keywords": [
+          "bile",
+          "acid",
+          "synthesis",
+          "conjugation",
+          "enterohepatic",
+          "circulation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_bmm_l8_11_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "BMM",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-11-digestive-enzymes-deficiencies-and-bile",
+    "lectureTitle": "LEC 8 & 11: Digestive Enzymes & Deficiencies and Bile Acid Metabolism",
+    "title": "Bile Acid Sequestrants & Physiological Roles of Bile Acids (LEC 8)",
+    "sourceTag": "UiTM GIT · BMM LEC 8 & 11",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A patient with hypercholesterolaemia is started on a bile acid sequestrant, while another patient on a prolonged high-fat diet develops cholesterol gallstones obstructing the common bile duct.\n(a) Name TWO bile acid sequestrants and explain step-by-step how they lower plasma LDL cholesterol. (3 M)\n(b) List THREE major physiological roles of bile acids and explain how bile acids prevent cholesterol gallstone formation. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Bile acid sequestrants (3 M):\n- Drug examples: Any TWO of cholestyramine, colestipol, or colesevelam (0.5 M; 0.25 M each)\n- Gut binding & disruption: Resins bind negatively charged bile acids in the GIT, preventing reabsorption (disrupting enterohepatic circulation) and increasing daily fecal excretion (1.0 M; 0.5 M bind negatively charged bile acids + 0.5 M prevent reabsorption/↑ fecal loss)\n- Hepatic cholesterol clearance: Feedback inhibition on the rate-limiting step (7α-hydroxylase: cholesterol → 1° bile acids) is removed/not inhibited (0.5 M) → liver takes up plasma cholesterol (LDL) to meet extra demand for bile acid synthesis (0.5 M) → lowers plasma/LDL cholesterol (0.5 M)\nPart (b) — Physiological roles & gallstone prevention (3 M):\n- Three major roles (0.5 M each, max 1.5 M):\n- 1. Digestion and absorption of lipids and fat-soluble vitamins (A, D, E, K) via micelles (0.5 M)\n- 2. Prevent precipitation of cholesterol in the bile duct / gallbladder (0.5 M)\n- 3. Eliminate catabolites from the liver (e.g. bilirubin) (0.5 M)\n- Mechanism of gallstone prevention (1.5 M): Cholesterol has low solubility in bile (0.5 M); bile acids incorporate cholesterol into mixed micelles (with phospholipids) to prevent cholesterol precipitation/stone formation (0.5 M); when bile becomes supersaturated with cholesterol (increased cholesterol ratio from prolonged high-fat diet), cholesterol precipitates into gallstones that can block the common bile duct and pancreatic duct (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "A patient with hypercholesterolaemia is started on a bile acid sequestrant, while another patient on a prolonged high-fat diet develops cholesterol gallstones obstructing the common bile duct.\n(a) Name TWO bile acid sequestrants and explain step-by-step how they lower plasma LDL cholesterol. (3 M)\n(b) List THREE major physiological roles of bile acids and explain how bile acids prevent cholesterol gallstone formation. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Bile acid sequestrants (3 M):\n- Drug examples: Any TWO of cholestyramine, colestipol, or colesevelam (0.5 M; 0.25 M each)\n- Gut binding & disruption: Resins bind negatively charged bile acids in the GIT, preventing reabsorption (disrupting enterohepatic circulation) and increasing daily fecal excretion (1.0 M; 0.5 M bind negatively charged bile acids + 0.5 M prevent reabsorption/↑ fecal loss)\n- Hepatic cholesterol clearance: Feedback inhibition on the rate-limiting step (7α-hydroxylase: cholesterol → 1° bile acids) is removed/not inhibited (0.5 M) → liver takes up plasma cholesterol (LDL) to meet extra demand for bile acid synthesis (0.5 M) → lowers plasma/LDL cholesterol (0.5 M)\nPart (b) — Physiological roles & gallstone prevention (3 M):\n- Three major roles (0.5 M each, max 1.5 M):\n- 1. Digestion and absorption of lipids and fat-soluble vitamins (A, D, E, K) via micelles (0.5 M)\n- 2. Prevent precipitation of cholesterol in the bile duct / gallbladder (0.5 M)\n- 3. Eliminate catabolites from the liver (e.g. bilirubin) (0.5 M)\n- Mechanism of gallstone prevention (1.5 M): Cholesterol has low solubility in bile (0.5 M); bile acids incorporate cholesterol into mixed micelles (with phospholipids) to prevent cholesterol precipitation/stone formation (0.5 M); when bile becomes supersaturated with cholesterol (increased cholesterol ratio from prolonged high-fat diet), cholesterol precipitates into gallstones that can block the common bile duct and pancreatic duct (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_bmm_l8_11_seq_5_r1",
+        "label": "Complete answer covering key points of Bile Acid Sequestrants & Physiological Roles of Bile Acids (LEC 8)",
+        "marks": 6,
+        "keywords": [
+          "bile",
+          "acid",
+          "sequestrants",
+          "physiological",
+          "roles",
+          "acids"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Gastro-Oesophageal Reflux Disease (GERD) & Reflux Oesophagitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the pathogenesis, morphology, and complications of reflux oesophagitis:",
+    "statements": [
+      {
+        "id": "git_pat_l1_mtf_1_a",
+        "label": "A",
+        "text": "Reflux oesophagitis develops when gastric refluxate injures the acid-sensitive stratified squamous epithelium of the oesophagus.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_1_b",
+        "label": "B",
+        "text": "Alcohol, tobacco, obesity, pregnancy, CNS depressants, and hiatus hernia are recognized risk factors for GERD.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_1_c",
+        "label": "C",
+        "text": "Histological features of reflux oesophagitis include inflammatory cell infiltrate and squamous hyperplasia.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_1_d",
+        "label": "D",
+        "text": "Barrett oesophagus represents metaplasia from glandular epithelium into stratified squamous epithelium.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_1_e",
+        "label": "E",
+        "text": "Healing of chronic oesophageal mucosal ulceration by fibrosis can lead to oesophageal stricture formation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Acute Appendicitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the aetiology, pathogenesis, and morphology of acute appendicitis:",
+    "statements": [
+      {
+        "id": "git_pat_l1_mtf_2_a",
+        "label": "A",
+        "text": "Acute appendicitis is most commonly seen in adolescents and young adults, though it can occur at any age.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_2_b",
+        "label": "B",
+        "text": "Luminal obstruction may be caused by faecoliths, lymphoid hyperplasia, parasites, foreign bodies, or neoplasms.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_2_c",
+        "label": "C",
+        "text": "Elevated intraluminal pressure initially compresses appendiceal arteries before affecting venous outflow.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_2_d",
+        "label": "D",
+        "text": "Transmural infiltration of neutrophils is a characteristic microscopic feature of acute appendicitis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_2_e",
+        "label": "E",
+        "text": "Classic appendicitis pain begins in the right lower quadrant and later migrates to the periumbilical region.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Inflammatory Bowel Disease (IBD): Pathogenesis & Crohn Disease",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the epidemiology, pathogenesis, and pathology of Crohn disease:",
+    "statements": [
+      {
+        "id": "git_pat_l1_mtf_3_a",
+        "label": "A",
+        "text": "In Malaysia, the estimated prevalence of inflammatory bowel disease is approximately 9 per 100,000 (about 2,000–3,000 cases).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_3_b",
+        "label": "B",
+        "text": "Genetic susceptibility loci implicated in IBD pathogenesis include NOD2, ATG16L1, and IRGM genes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_3_c",
+        "label": "C",
+        "text": "Crohn disease involves the small intestine only in approximately 40% of cases, both small and large intestines in 30%, and large intestine only in 30%.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_3_d",
+        "label": "D",
+        "text": "Gross hallmarks of Crohn disease include continuous mucosal involvement, a thin bowel wall, and absence of strictures.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_3_e",
+        "label": "E",
+        "text": "Microscopic examination of Crohn disease characteristically reveals deep fissuring ulcers, transmural inflammation, and non-caseating granulomas.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Ulcerative Colitis & IBD Complications",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding ulcerative colitis and the complications of inflammatory bowel disease:",
+    "statements": [
+      {
+        "id": "git_pat_l1_mtf_4_a",
+        "label": "A",
+        "text": "Ulcerative colitis is restricted to the colon and rectum and almost always involves the rectum.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_4_b",
+        "label": "B",
+        "text": "Microscopic features of ulcerative colitis include inflammation confined to the mucosa and submucosa, crypt distortion, and crypt abscesses.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_4_c",
+        "label": "C",
+        "text": "Non-caseating granulomas and fistula formation are common complications of ulcerative colitis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_4_d",
+        "label": "D",
+        "text": "Anaemia of chronic disease in IBD is mediated by increased hepcidin, which inhibits iron release from macrophages and intestinal iron absorption.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_4_e",
+        "label": "E",
+        "text": "Toxic megacolon is a serious complication of ulcerative colitis driven by ulceration and inflammatory mediators impairing colonic smooth muscle and neuromuscular function.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Diverticular Disease & Peritonitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding diverticular disease of the colon and peritonitis:",
+    "statements": [
+      {
+        "id": "git_pat_l1_mtf_5_a",
+        "label": "A",
+        "text": "Colonic diverticula most commonly affect the sigmoid colon and consist of acquired pseudodiverticular outpouchings of mucosa and submucosa.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_5_b",
+        "label": "B",
+        "text": "Diverticula typically protrude through areas of colonic wall weakness between the taenia coli where penetrating arteries (vasa recta) pierce the circular muscle.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_5_c",
+        "label": "C",
+        "text": "Primary (spontaneous bacterial) peritonitis is more common than secondary peritonitis and always follows a perforated hollow viscus.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_5_d",
+        "label": "D",
+        "text": "Cirrhosis with ascites is a classic predisposing condition for primary (spontaneous bacterial) peritonitis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l1_mtf_5_e",
+        "label": "E",
+        "text": "Irritating sterile substances such as pancreatic juice, bile, gastric juice, or blood can cause acute chemical/sterile peritonitis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "GERD Pathogenesis & Risk Factors",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old obese man with a long history of heavy smoking and alcohol consumption complains of burning retrosternal pain and acid regurgitation that worsen after heavy meals and when lying flat in bed. Upper endoscopy shows distal oesophageal mucosal erythema and linear erosions, and biopsies confirm squamous hyperplasia with an inflammatory cell infiltrate.",
+    "question": "Which of the following mechanisms is The MOST direct pathophysiological cause of his condition?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autoimmune destruction of oesophageal myenteric ganglia",
+        "rationale": "Destruction of myenteric ganglia describes achalasia, not reflux oesophagitis."
+      },
+      {
+        "letter": "B",
+        "text": "Primary mucosal invasion by enteric Gram-negative bacteria",
+        "rationale": "Reflux oesophagitis is chemical acid injury to stratified squamous epithelium, not primary bacterial invasion."
+      },
+      {
+        "letter": "C",
+        "text": "Decreased lower oesophageal sphincter tone with increased intra-abdominal pressure",
+        "rationale": "GERD/reflux oesophagitis arises when decreased LES tone (promoted by alcohol, tobacco, CNS depressants) and/or increased intra-abdominal pressure (obesity, pregnancy, hiatus hernia) allow acidic gastric contents to overcome oesophageal mucosal defences."
+      },
+      {
+        "letter": "D",
+        "text": "Increased vagal tone causing hypertrophy of the lower oesophageal sphincter",
+        "rationale": "LES hypertrophy would impair relaxation rather than promote acid reflux."
+      }
+    ],
+    "clinicalPearl": "GERD results from ↓ LES tone ± ↑ intra-abdominal pressure; post-prandial/supine heartburn and histology showing squamous hyperplasia + inflammatory infiltrate are classic."
+  },
+  {
+    "id": "git_pat_l1_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Barrett Oesophagus & Complications of GERD",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 64-year-old man with a 15-year history of poorly controlled gastro-oesophageal reflux disease undergoes surveillance oesophagogastroduodenoscopy. Biopsy of a salmon-pink mucosal tongue extending above the gastro-oesophageal junction reveals replacement of the normal distal oesophageal epithelium by columnar glandular epithelium.",
+    "question": "Which of the following cellular adaptations is The MOST accurate description of this complication?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fibrous stricture formation from acute mucosal ischaemia",
+        "rationale": "Fibrous healing of chronic ulceration causes an oesophageal stricture, not Barrett metaplasia."
+      },
+      {
+        "letter": "B",
+        "text": "Metaplasia from glandular to stratified squamous epithelium",
+        "rationale": "The normal distal oesophagus is lined by stratified squamous epithelium, so the direction of metaplasia is squamous → glandular."
+      },
+      {
+        "letter": "C",
+        "text": "Hyperplasia of oesophageal smooth muscle fibres",
+        "rationale": "Smooth muscle hyperplasia does not produce glandular mucosal replacement."
+      },
+      {
+        "letter": "D",
+        "text": "Metaplasia from stratified squamous to glandular epithelium",
+        "rationale": "Prolonged gastric acid exposure induces Barrett oesophagus, an adaptive metaplasia from stratified squamous to glandular epithelium, which carries a risk of oesophageal dysplasia and carcinoma."
+      }
+    ],
+    "clinicalPearl": "Prolonged GERD → Barrett oesophagus (stratified squamous → glandular metaplasia), which predisposes to oesophageal dysplasia and carcinoma."
+  },
+  {
+    "id": "git_pat_l1_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Acute Appendicitis Pathogenesis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 17-year-old boy presents to the emergency department with a 14-hour history of abdominal pain that started around his umbilicus and shifted to the right lower quadrant, accompanied by anorexia, nausea, vomiting, and low-grade fever. Examination shows RLQ guarding, rebound tenderness, and leukocytosis, and CT reveals a calcified faecolith obstructing the appendiceal lumen.",
+    "question": "Which of the following sequences is The MOST accurate initial pathogenic mechanism triggered by this luminal obstruction?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elevated intraluminal pressure → venous compression → wall ischaemia → bacterial invasion",
+        "rationale": "Luminal obstruction (faecolith, lymphoid hyperplasia, parasites, foreign bodies, neoplasms) raises intraluminal pressure → compresses appendiceal veins → venous outflow obstruction → appendiceal wall ischaemia + luminal stasis → bacterial proliferation → loss of epithelial integrity → bacterial invasion of the wall."
+      },
+      {
+        "letter": "B",
+        "text": "Direct acid reflux → squamous metaplasia → fibrous stricture",
+        "rationale": "Acid reflux and squamous-to-glandular metaplasia describe GERD/Barrett oesophagus."
+      },
+      {
+        "letter": "C",
+        "text": "Arterial thrombosis → immediate mucosal regeneration → lymphoid atrophy",
+        "rationale": "Venous outflow obstruction—not primary arterial thrombosis—occurs first, and it leads to ischaemic epithelial loss rather than regeneration."
+      },
+      {
+        "letter": "D",
+        "text": "Immune complex deposition → crypt abscess formation → toxic dilatation",
+        "rationale": "Crypt abscesses and toxic dilatation are features of ulcerative colitis."
+      }
+    ],
+    "clinicalPearl": "Appendiceal obstruction → ↑ intraluminal pressure → venous compression → wall ischaemia → epithelial breakdown → bacterial invasion → transmural neutrophilic infiltrate."
+  },
+  {
+    "id": "git_pat_l1_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Acute Appendicitis Microscopic Hallmark",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 21-year-old woman undergoes emergency appendicectomy for suspected acute appendicitis after presenting with migratory RLQ pain, rigidity, and leukocytosis. Gross inspection shows a congested, dull serosa with central luminal purulent material and confluent mucosal ulceration.",
+    "question": "Which of the following histological findings is The MOST definitive microscopic confirmation of acute appendicitis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Non-caseating epithelioid granulomas in the submucosa",
+        "rationale": "Non-caseating granulomas are characteristic of Crohn disease, not acute appendicitis."
+      },
+      {
+        "letter": "B",
+        "text": "Transmural infiltration of neutrophils through the appendiceal wall",
+        "rationale": "Transmural infiltration of neutrophils (accompanied by confluent mucosal ulceration and luminal purulent exudate) is the hallmark microscopic feature of acute appendicitis."
+      },
+      {
+        "letter": "C",
+        "text": "Inflammation strictly limited to the mucosa and submucosa",
+        "rationale": "Inflammation restricted to mucosa and submucosa describes ulcerative colitis."
+      },
+      {
+        "letter": "D",
+        "text": "Herniation of mucosa and submucosa through the muscularis propria",
+        "rationale": "Mucosal/submucosal herniation through muscularis propria defines colonic pseudodiverticula."
+      }
+    ],
+    "clinicalPearl": "Acute appendicitis microscopy = transmural neutrophilic infiltrate + confluent mucosal ulceration + central luminal purulent exudate."
+  },
+  {
+    "id": "git_pat_l1_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "IBD Pathogenesis & Genetic Susceptibility",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 23-year-old man is newly diagnosed with Crohn disease after presenting with chronic diarrhoea and abdominal pain. His gastroenterologist explains that IBD develops through a self-amplifying inflammatory cycle involving altered gut microbiota, epithelial tight junction barrier defects, and dysregulated mucosal immune activation (TH1, TH17, and TNF) in genetically susceptible hosts.",
+    "question": "Which of the following gene sets is The MOST strongly associated with genetic susceptibility to IBD?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "HER2, KRAS, and MTHFR",
+        "rationale": "HER2/KRAS are proto-oncogenes and MTHFR is involved in folate metabolism."
+      },
+      {
+        "letter": "B",
+        "text": "APC, RB1, and NF1",
+        "rationale": "APC, RB1, and NF1 are hereditary tumour-suppressor genes unrelated to IBD barrier-immunity pathways."
+      },
+      {
+        "letter": "C",
+        "text": "NOD2, ATG16L1, and IRGM",
+        "rationale": "NOD2, ATG16L1, and IRGM are the key genetic susceptibility genes implicated in aberrant host–microbiota interactions and dysregulated mucosal immunity in IBD."
+      },
+      {
+        "letter": "D",
+        "text": "CFTR, BRCA1, and p53",
+        "rationale": "CFTR causes cystic fibrosis; BRCA1 and p53 are tumour-suppressor genes."
+      }
+    ],
+    "clinicalPearl": "IBD pathogenesis triad: altered gut microbiome + epithelial tight junction barrier defect + dysregulated immune response (TH1/IFN-γ, TH17/IL-17, TNF) in genetically susceptible hosts (NOD2, ATG16L1, IRGM)."
+  },
+  {
+    "id": "git_pat_l1_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Crohn Disease Macroscopy & Distribution",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 26-year-old man undergoes right hemicolectomy for recurrent small bowel obstruction caused by stricturing inflammatory bowel disease. Gross examination of the resected terminal ileum, ileocaecal valve, and caecum reveals sharply alternating segments of normal and diseased bowel, a markedly thickened bowel wall with narrowed lumen, mesenteric fat wrapping over the serosa (\"creeping fat\"), and a cobblestone mucosal surface.",
+    "question": "Which of the following is The MOST likely diagnosis?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acute appendicitis",
+        "rationale": "Acute appendicitis is an acute neutrophilic inflammation confined to the appendix."
+      },
+      {
+        "letter": "B",
+        "text": "Ulcerative colitis",
+        "rationale": "Ulcerative colitis affects only the colon/rectum continuously with a thin wall, normal serosa, and no strictures or creeping fat."
+      },
+      {
+        "letter": "C",
+        "text": "Sigmoid diverticular disease",
+        "rationale": "Diverticular disease involves acquired pseudodiverticula in the sigmoid colon without skip lesions or creeping fat."
+      },
+      {
+        "letter": "D",
+        "text": "Crohn disease",
+        "rationale": "Crohn disease most commonly involves the terminal ileum, ileocaecal valve, and caecum, showing skip lesions, thickened bowel wall, creeping fat, cobblestone mucosa, and luminal narrowing/obstruction."
+      }
+    ],
+    "clinicalPearl": "Crohn disease macroscopy = terminal ileum/ileocaecal valve/caecum + skip lesions + thickened wall + creeping fat + cobblestone mucosa + strictures/fistulas."
+  },
+  {
+    "id": "git_pat_l1_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Crohn Disease Microscopy",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 30-year-old woman with chronic intermittent diarrhoea, weight loss, and a perianal fistula undergoes ileocolonic biopsy. Histopathology demonstrates patchy mucosal involvement, deep knife-like fissuring ulcers extending into the muscularis propria, aggregated transmural chronic inflammatory infiltrates, and architectural crypt distortion.",
+    "question": "Which of the following additional microscopic findings is The MOST specific feature supporting Crohn disease over ulcerative colitis?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Non-caseating granulomas",
+        "rationale": "Non-caseating granulomas (alongside deep fissuring ulcers and transmural inflammation) are a classic microscopic feature of Crohn disease and do not occur in ulcerative colitis."
+      },
+      {
+        "letter": "B",
+        "text": "Squamous hyperplasia",
+        "rationale": "Squamous hyperplasia is a feature of reflux oesophagitis."
+      },
+      {
+        "letter": "C",
+        "text": "Inflammation confined solely to the mucosa",
+        "rationale": "Inflammation confined to mucosa/submucosa is characteristic of ulcerative colitis, whereas Crohn disease is transmural."
+      },
+      {
+        "letter": "D",
+        "text": "Complete absence of fibrosis",
+        "rationale": "Fibrosis and stricture formation are prominent in Crohn disease due to transmural inflammation."
+      }
+    ],
+    "clinicalPearl": "Crohn disease microscopy = deep knife-like fissuring ulcers + transmural chronic inflammation + non-caseating granulomas."
+  },
+  {
+    "id": "git_pat_l1_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Ulcerative Colitis Macroscopy & Microscopy",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 29-year-old woman presents with a 6-month history of relapsing bloody diarrhoea, stringy mucus, urgency, tenesmus, and lower abdominal cramps temporarily relieved by defaecation. Colonoscopy reveals continuous red, granular, inflamed mucosa extending proximally from the rectum with sharp demarcation, marked pseudopolyps, and broad-based superficial ulcers, while the bowel wall is not thickened and no strictures are present.",
+    "question": "Which of the following microscopic findings is The MOST likely feature on her colonic biopsy?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Deep knife-like fissuring ulcers penetrating to the serosa",
+        "rationale": "Deep knife-like fissuring ulcers are hallmarks of Crohn disease."
+      },
+      {
+        "letter": "B",
+        "text": "Mucosal and submucosal inflammation with crypt distortion and crypt abscesses",
+        "rationale": "Ulcerative colitis microscopy shows diffuse inflammation confined to the mucosa and submucosa (sparing muscularis propria), broad-based horizontal undermining ulcers, marked pseudopolyps, crypt distortion, and neutrophilic crypt abscesses."
+      },
+      {
+        "letter": "C",
+        "text": "Transmural neutrophilic infiltrate with luminal faecolith",
+        "rationale": "Transmural neutrophilic infiltrate with a faecolith describes acute appendicitis."
+      },
+      {
+        "letter": "D",
+        "text": "Transmural inflammation with non-caseating granulomas",
+        "rationale": "Transmural inflammation and non-caseating granulomas are features of Crohn disease."
+      }
+    ],
+    "clinicalPearl": "Ulcerative colitis = continuous rectal-to-colonic spread, thin wall, marked pseudopolyps, broad-based superficial ulcers, mucosa/submucosa-only inflammation, crypt distortion, and crypt abscesses."
+  },
+  {
+    "id": "git_pat_l1_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "IBD Complications — Anaemia of Chronic Disease",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 34-year-old man with long-standing active ulcerative colitis develops normocytic anaemia despite minimal overt rectal bleeding and adequate dietary iron intake. His physician explains that chronic intestinal inflammation stimulates hepatic production of an acute-phase peptide hormone that restricts iron availability for erythropoiesis.",
+    "question": "Which of the following mechanisms is The MOST accurate explanation for this anaemia of chronic disease?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Loss of terminal ileal intrinsic factor receptors causing isolated microcytosis",
+        "rationale": "Vitamin B12 malabsorption in terminal ileal disease causes MACROCYTIC anaemia, not microcytosis."
+      },
+      {
+        "letter": "B",
+        "text": "Decreased gastrin impairing gastric acid release",
+        "rationale": "Decreased gastrin is not the mechanism of anaemia of chronic disease in IBD."
+      },
+      {
+        "letter": "C",
+        "text": "Increased hepcidin inhibiting iron release from macrophages and intestinal iron absorption",
+        "rationale": "In IBD, chronic inflammation increases hepcidin production, which inhibits iron release from macrophages and blocks intestinal iron absorption, producing anaemia of chronic disease (alongside IDA from chronic blood loss and macrocytic anaemia from Vit B12 malabsorption)."
+      },
+      {
+        "letter": "D",
+        "text": "Excess TNF directly lysing circulating red blood cells",
+        "rationale": "TNF in IBD disrupts energy balance and suppresses appetite (driving weight loss), rather than directly lysing erythrocytes."
+      }
+    ],
+    "clinicalPearl": "Three anaemias in IBD: IDA (chronic mucosal bleeding), anaemia of chronic disease (↑ hepcidin blocking macrophage iron release & gut uptake), and macrocytic anaemia (Vit B12 deficiency in TI/stomach disease or short bowel syndrome)."
+  },
+  {
+    "id": "git_pat_l1_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Ulcerative Colitis — Toxic Megacolon",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 31-year-old woman with severe pancolitis due to ulcerative colitis is admitted with high fever, severe abdominal distension, tachycardia, and marked colonic dilatation on abdominal radiograph. Her surgical team warns that without urgent intervention, wall thinning could rapidly progress to colonic perforation.",
+    "question": "Which of the following mechanisms is The MOST accurate pathogenesis of this life-threatening complication?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Transmural fibrosis causing mechanical obstruction and proximal dilatation",
+        "rationale": "Transmural fibrosis and strictures are complications of Crohn disease, not UC toxic megacolon."
+      },
+      {
+        "letter": "B",
+        "text": "Deep knife-like fissuring ulcers creating an enterovesical fistula",
+        "rationale": "Deep fissuring ulcers and fistulas are classic complications of Crohn disease."
+      },
+      {
+        "letter": "C",
+        "text": "Luminal faecolith compressing colonic veins and inducing ischaemia",
+        "rationale": "Faecolith-induced venous compression describes acute appendicitis."
+      },
+      {
+        "letter": "D",
+        "text": "Ulceration and inflammatory mediators damaging colonic muscle and neuromuscular function",
+        "rationale": "Toxic dilatation (toxic megacolon) in ulcerative colitis occurs when ulceration affects colonic muscle viability (wall thinning) and inflammatory mediators damage muscle and impair neuromuscular function, causing colonic dilatation and high risk of perforation."
+      }
+    ],
+    "clinicalPearl": "Toxic megacolon is a classic UC complication—ulceration + inflammatory mediators impair colonic smooth muscle and neuromuscular function → wall thinning → dilatation → perforation risk."
+  },
+  {
+    "id": "git_pat_l1_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Crohn Disease — Terminal Ileal Malabsorption",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 38-year-old man with extensive Crohn disease involving the terminal ileum presents with bulky, pale, greasy floating stools (steatorrhoea), weight loss, hypoalbuminaemia, and macrocytic anaemia. Colonoscopy shows spared rectal mucosa, while small bowel imaging demonstrates strictures and an enteroenteric fistula.",
+    "question": "Which of the following is The MOST likely mechanism of his steatorrhoea and fat-soluble vitamin deficiency?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bile acid malabsorption due to terminal ileal disease",
+        "rationale": "Extensive small bowel/terminal ileal Crohn disease (or short bowel syndrome after resection, or bypassed loops from fistulas) causes bile acid deficiency/malabsorption → fat malabsorption → steatorrhoea and fat-soluble vitamin deficiency, alongside Vitamin B12 deficiency (macrocytic anaemia)."
+      },
+      {
+        "letter": "B",
+        "text": "Continuous rectal mucosal atrophy blocking fatty acid uptake",
+        "rationale": "Ulcerative colitis (continuous rectal involvement) does NOT cause fat or vitamin malabsorption."
+      },
+      {
+        "letter": "C",
+        "text": "Increased hepcidin preventing chylomicron assembly",
+        "rationale": "Hepcidin regulates iron homeostasis (anaemia of chronic disease), not chylomicron assembly."
+      },
+      {
+        "letter": "D",
+        "text": "Excessive gastrin secretion destroying pancreatic amylase",
+        "rationale": "Excessive gastrin occurs in Zollinger-Ellison syndrome, not terminal ileal Crohn disease."
+      }
+    ],
+    "clinicalPearl": "Terminal ileal Crohn disease causes bile salt malabsorption (steatorrhoea + fat-soluble vitamin deficiency) and Vitamin B12 malabsorption (macrocytic anaemia); fat/vitamin malabsorption does NOT occur in UC."
+  },
+  {
+    "id": "git_pat_l1_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Diverticular Disease — Pathogenesis & Anatomy",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old man who has followed a low-fibre diet for decades undergoes colonoscopy for intermittent left lower quadrant cramping and constipation. Multiple flask-shaped outpouchings of mucosa and submucosa are seen protruding outward from the sigmoid colon wall.",
+    "question": "Which of the following anatomical sites is The MOST likely location through which these pseudodiverticula herniate?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Through the ileocaecal valve into the terminal ileum",
+        "rationale": "Terminal ileum/ileocaecal valve is the classic site of Crohn disease, not acquired colonic diverticulosis."
+      },
+      {
+        "letter": "B",
+        "text": "Between the taenia coli where penetrating arteries (vasa recta) pierce the circular muscle",
+        "rationale": "Acquired colonic pseudodiverticula (mucosa and submucosa only, sparing muscularis propria) most commonly occur in the sigmoid colon between the taenia coli where penetrating arteries (vasa recta) pierce the circular muscle, driven by low-fibre diet → ↓ stool bulk → exaggerated peristalsis → ↑ intraluminal pressure."
+      },
+      {
+        "letter": "C",
+        "text": "Directly through the longitudinal muscle bands of the taenia coli",
+        "rationale": "The taenia coli are thickened longitudinal muscle bands; diverticula protrude BETWEEN them, not through them."
+      },
+      {
+        "letter": "D",
+        "text": "Through the serosal reflection of the distal oesophagus",
+        "rationale": "Colonic diverticular disease affects the sigmoid colon, not the oesophagus."
+      }
+    ],
+    "clinicalPearl": "Low-fibre diet → ↓ stool bulk → exaggerated peristalsis → ↑ intraluminal pressure pushes mucosa + submucosa (pseudodiverticula) out in the sigmoid colon between taenia coli at vasa recta entry sites."
+  },
+  {
+    "id": "git_pat_l1_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Diverticular Disease — Complications",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 72-year-old woman with known sigmoid diverticular disease presents with recurrent urinary tract infections and passage of air and faecal material in her urine (pneumaturia and faecaluria). CT abdomen shows an inflamed, perforated sigmoid diverticulum forming an abnormal tract connected directly to the adjacent bladder wall.",
+    "question": "Which of the following complications of diverticular disease has The MOST clearly developed?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Toxic megacolon",
+        "rationale": "Toxic megacolon is a complication of ulcerative colitis."
+      },
+      {
+        "letter": "B",
+        "text": "Barrett metaplasia",
+        "rationale": "Barrett metaplasia is a complication of chronic gastro-oesophageal reflux disease."
+      },
+      {
+        "letter": "C",
+        "text": "Enterovesical (colovesical) fistula",
+        "rationale": "Perforation of an inflamed diverticulum into an adjacent organ (such as the bladder wall) creates a fistula; other diverticular complications include diverticulitis ± abscess, perforation + peritonitis, haemorrhage (eroded adjacent vessels), and stricture (recurrent inflammation → fibrosis)."
+      },
+      {
+        "letter": "D",
+        "text": "Spontaneous bacterial peritonitis",
+        "rationale": "Spontaneous bacterial peritonitis is primary peritonitis typically seen in cirrhosis with ascites without visceral perforation."
+      }
+    ],
+    "clinicalPearl": "Five complications of diverticular disease: diverticulitis ± abscess, perforation + peritonitis, haemorrhage (eroded vasa recta), fistula (e.g. into bladder wall), and fibrous stricture."
+  },
+  {
+    "id": "git_pat_l1_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Primary vs Secondary Peritonitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 59-year-old man with decompensated liver cirrhosis and tense ascites is brought to hospital with fever, chills, anorexia, and diffuse abdominal pain exacerbated by any movement. Diagnostic paracentesis confirms bacterial peritonitis, yet abdominal CT and laparoscopy reveal no perforated hollow viscus, appendicitis, cholecystitis, or intra-abdominal abscess.",
+    "question": "Which of the following classifications is The MOST accurate diagnosis for his condition?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sterile chemical peritonitis from pancreatic juice",
+        "rationale": "Pancreatic juice causes sterile/chemical peritonitis with fat necrosis, not bacterial peritonitis in cirrhosis/ascites."
+      },
+      {
+        "letter": "B",
+        "text": "Localized subphrenic abscess from diverticulitis",
+        "rationale": "Diverticulitis causing a subphrenic abscess represents localized secondary peritonitis."
+      },
+      {
+        "letter": "C",
+        "text": "Secondary bacterial peritonitis",
+        "rationale": "Secondary peritonitis (the most common type overall) arises from a visceral pathologic process such as perforated viscus, necrotizing pancreatitis, trauma, or pelvic inflammatory disease."
+      },
+      {
+        "letter": "D",
+        "text": "Primary (spontaneous bacterial) peritonitis",
+        "rationale": "Primary (spontaneous bacterial) peritonitis occurs in the absence of an obvious source of visceral contamination and is classically associated with cirrhosis and ascites."
+      }
+    ],
+    "clinicalPearl": "Primary (spontaneous bacterial) peritonitis = no obvious contamination source, classically in cirrhosis + ascites; Secondary peritonitis (most common) = visceral pathology (perforated viscus, pancreatitis, trauma, PID)."
+  },
+  {
+    "id": "git_pat_l1_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Sterile/Chemical Peritonitis & Clinical Features",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 46-year-old man with severe acute necrotizing pancreatitis develops sudden generalized abdominal pain markedly worsened by any movement, diffuse abdominal tenderness, fever, tachycardia, and impending shock. Diagnostic peritoneal fluid aspiration shows sterile, enzyme-rich exudate with extensive peritoneal fat necrosis and no bacterial growth initially.",
+    "question": "Which of the following irritating substances is The MOST likely cause of his acute sterile peritonitis?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pancreatic juice leaking into the peritoneal cavity",
+        "rationale": "Pancreatic juice leaking in necrotizing pancreatitis causes acute sterile/chemical peritonitis characterized by fat necrosis, presenting with movement-exacerbated generalized abdominal pain, tenderness, and risk of shock and sepsis."
+      },
+      {
+        "letter": "B",
+        "text": "Gastric acid from an early perforated peptic ulcer",
+        "rationale": "Early perforated peptic ulcer leaks gastric juice (before bacterial superinfection supervenes), not pancreatic juice with fat necrosis."
+      },
+      {
+        "letter": "C",
+        "text": "Bile from a slipped cystic duct ligature",
+        "rationale": "Bile leakage (e.g. slipped ligature or common duct injury) causes bile peritonitis, not enzymatic fat necrosis."
+      },
+      {
+        "letter": "D",
+        "text": "Blood from a ruptured spleen",
+        "rationale": "Pancreatic juice leaking in necrotizing pancreatitis causes acute sterile/chemical peritonitis characterized by fat necrosis, presenting with movement-exacerbated generalized abdominal pain, tenderness, and risk of shock and sepsis."
+      }
+    ],
+    "clinicalPearl": "Peritonitis causes generalized abdominal pain exacerbated by any movement, tenderness, shock, and sepsis; sterile triggers include pancreatic juice (fat necrosis), bile, early gastric juice, and blood. ---"
+  },
+  {
+    "id": "git_pat_l1_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Gastro-Oesophageal Reflux Disease (GERD) & Reflux Oesophagitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 60-year-old obese man with a history of smoking and hiatus hernia presents with chronic post-prandial heartburn and regurgitation when lying supine.\n(a) Explain the pathogenesis of reflux oesophagitis and list FOUR recognized risk factors for GERD. (2 M)\n(b) State TWO microscopic features of reflux oesophagitis. (1 M)\n(c) List FIVE complications of reflux oesophagitis, briefly explaining the mechanism of Barrett oesophagus and stricture formation. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Pathogenesis & risk factors (2 M):\n- Pathogenesis: Decreased lower oesophageal sphincter (LES) tone ± increased intra-abdominal pressure allows acidic gastric refluxate to overcome oesophageal defences and injure acid-sensitive stratified squamous epithelium (1.0 M; 0.5 M for ↓ LES tone / ↑ intra-abdominal pressure + 0.5 M for acid injury to stratified squamous epithelium)\n- Risk factors: Any FOUR of alcohol, tobacco, obesity, CNS depressants, pregnancy, hiatus hernia, delayed gastric emptying, or increased gastric volume (1.0 M; 0.25 M each)\nPart (b) — Microscopy of reflux oesophagitis (1 M):\n- Inflammatory cell infiltrate (0.5 M)\n- Squamous hyperplasia (0.5 M)\nPart (c) — Five complications & mechanisms (3 M):\n- Five complications (0.4 M each or 0.5 M for first 4 + 0.5 M mechanisms; structured as 0.5 M per complication/mechanism up to 3 M):\n- 1. Ulceration (severe reflux → epithelial necrosis → mucosal loss) (0.5 M)\n- 2. Bleeding — haematemesis / melaena (erosion of vessels) (0.5 M)\n- 3. Stricture — chronic inflammation/mucosal ulceration healing by fibrosis causing scarring/narrowing (0.5 M)\n- 4. Barrett oesophagus — prolonged acid exposure causing adaptive metaplasia from stratified squamous to glandular epithelium (1.0 M; 0.5 M naming + 0.5 M stratified squamous → glandular metaplasia)\n- 5. Oesophageal dysplasia and carcinoma (uncommon complication of Barrett oesophagus) (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "A 60-year-old obese man with a history of smoking and hiatus hernia presents with chronic post-prandial heartburn and regurgitation when lying supine.\n(a) Explain the pathogenesis of reflux oesophagitis and list FOUR recognized risk factors for GERD. (2 M)\n(b) State TWO microscopic features of reflux oesophagitis. (1 M)\n(c) List FIVE complications of reflux oesophagitis, briefly explaining the mechanism of Barrett oesophagus and stricture formation. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Pathogenesis & risk factors (2 M):\n- Pathogenesis: Decreased lower oesophageal sphincter (LES) tone ± increased intra-abdominal pressure allows acidic gastric refluxate to overcome oesophageal defences and injure acid-sensitive stratified squamous epithelium (1.0 M; 0.5 M for ↓ LES tone / ↑ intra-abdominal pressure + 0.5 M for acid injury to stratified squamous epithelium)\n- Risk factors: Any FOUR of alcohol, tobacco, obesity, CNS depressants, pregnancy, hiatus hernia, delayed gastric emptying, or increased gastric volume (1.0 M; 0.25 M each)\nPart (b) — Microscopy of reflux oesophagitis (1 M):\n- Inflammatory cell infiltrate (0.5 M)\n- Squamous hyperplasia (0.5 M)\nPart (c) — Five complications & mechanisms (3 M):\n- Five complications (0.4 M each or 0.5 M for first 4 + 0.5 M mechanisms; structured as 0.5 M per complication/mechanism up to 3 M):\n- 1. Ulceration (severe reflux → epithelial necrosis → mucosal loss) (0.5 M)\n- 2. Bleeding — haematemesis / melaena (erosion of vessels) (0.5 M)\n- 3. Stricture — chronic inflammation/mucosal ulceration healing by fibrosis causing scarring/narrowing (0.5 M)\n- 4. Barrett oesophagus — prolonged acid exposure causing adaptive metaplasia from stratified squamous to glandular epithelium (1.0 M; 0.5 M naming + 0.5 M stratified squamous → glandular metaplasia)\n- 5. Oesophageal dysplasia and carcinoma (uncommon complication of Barrett oesophagus) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l1_seq_1_r1",
+        "label": "Complete answer covering key points of Gastro-Oesophageal Reflux Disease (GERD) & Reflux Oesophagitis",
+        "marks": 6,
+        "keywords": [
+          "gastro-oesophageal",
+          "reflux",
+          "disease",
+          "oesophagitis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Acute Appendicitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "An 18-year-old student presents with periumbilical pain migrating to the right lower quadrant, low-grade fever, anorexia, RLQ guarding, and leukocytosis.\n(a) List FOUR causes of appendiceal luminal obstruction and trace the step-by-step pathogenesis from obstruction to bacterial invasion of the appendiceal wall. (3 M)\n(b) State TWO microscopic features, TWO classic physical examination signs (besides migratory pain), and TWO complications of acute appendicitis. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Aetiology & pathogenesis (3 M):\n- Causes of luminal obstruction: Any FOUR of faecal stasis/faecoliths, lymphoid hyperplasia, parasites (especially Eastern countries), foreign bodies, or neoplasms (1.0 M; 0.25 M each)\n- Pathogenesis sequence (2.0 M; 0.5 M per key step):\n- 1. Luminal obstruction → increased intraluminal pressure (0.5 M)\n- 2. Compression of appendiceal veins → venous outflow obstruction → appendiceal wall ischaemia (0.5 M)\n- 3. Stasis of luminal contents → bacterial proliferation (0.5 M)\n- 4. Loss of epithelial integrity → bacterial invasion of the appendiceal wall (0.5 M)\nPart (b) — Microscopy, signs & complications (3 M):\n- Microscopic features (any TWO, 0.5 M each = 1.0 M): Transmural infiltration of neutrophils; confluent mucosal ulceration; central luminal purulent material/exudate\n- Physical signs (any TWO, 0.5 M each = 1.0 M): RLQ tenderness, rebound tenderness, pain on percussion, rigidity, guarding\n- Complications (any TWO, 0.5 M each = 1.0 M): Perforation (and its complications), septicaemia, mucous retention (Management: appendicectomy)",
+    "totalMarks": 6,
+    "modelAnswer": "An 18-year-old student presents with periumbilical pain migrating to the right lower quadrant, low-grade fever, anorexia, RLQ guarding, and leukocytosis.\n(a) List FOUR causes of appendiceal luminal obstruction and trace the step-by-step pathogenesis from obstruction to bacterial invasion of the appendiceal wall. (3 M)\n(b) State TWO microscopic features, TWO classic physical examination signs (besides migratory pain), and TWO complications of acute appendicitis. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Aetiology & pathogenesis (3 M):\n- Causes of luminal obstruction: Any FOUR of faecal stasis/faecoliths, lymphoid hyperplasia, parasites (especially Eastern countries), foreign bodies, or neoplasms (1.0 M; 0.25 M each)\n- Pathogenesis sequence (2.0 M; 0.5 M per key step):\n- 1. Luminal obstruction → increased intraluminal pressure (0.5 M)\n- 2. Compression of appendiceal veins → venous outflow obstruction → appendiceal wall ischaemia (0.5 M)\n- 3. Stasis of luminal contents → bacterial proliferation (0.5 M)\n- 4. Loss of epithelial integrity → bacterial invasion of the appendiceal wall (0.5 M)\nPart (b) — Microscopy, signs & complications (3 M):\n- Microscopic features (any TWO, 0.5 M each = 1.0 M): Transmural infiltration of neutrophils; confluent mucosal ulceration; central luminal purulent material/exudate\n- Physical signs (any TWO, 0.5 M each = 1.0 M): RLQ tenderness, rebound tenderness, pain on percussion, rigidity, guarding\n- Complications (any TWO, 0.5 M each = 1.0 M): Perforation (and its complications), septicaemia, mucous retention (Management: appendicectomy)",
+    "rubric": [
+      {
+        "id": "git_pat_l1_seq_2_r1",
+        "label": "Complete answer covering key points of Acute Appendicitis",
+        "marks": 6,
+        "keywords": [
+          "acute",
+          "appendicitis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Crohn Disease vs Ulcerative Colitis & IBD Pathogenesis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Chronic inflammatory bowel diseases comprise Crohn disease (CD) and ulcerative colitis (UC), which share overlapping pathogenesis but differ sharply in pathology.\n(a) Outline the four-step pathogenesis of IBD, naming THREE genetic susceptibility genes involved. (3 M)\n(b) Contrast Crohn disease and ulcerative colitis across SIX gross or microscopic pathological features. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Pathogenesis of IBD (3 M):\n- Step 1: Altered composition of gut microbiome/microbiota (0.5 M)\n- Step 2: Intestinal epithelial dysfunction / tight junction barrier defects → transepithelial influx of microorganisms/bacterial components (0.5 M)\n- Step 3: Activates dysregulated mucosal immune response (CD4+ T cells: TH1/IFN-γ, TH17/IL-17, TH2/IL-13, macrophage TNF, IL-8/neutrophils) in susceptible individuals (0.5 M)\n- Step 4: Further increases tight junction permeability → self-amplifying cycle of inflammation (0.5 M)\n- Genetic susceptibility genes: NOD2, ATG16L1, and IRGM (1.0 M; 0.5 M for any 2, 1.0 M for all 3)\nPart (b) — Comparison of CD vs UC (3 M; 0.5 M per valid contrasting pair, max 3 M):\n- Bowel region: CD anywhere mouth to anus (most common TI/ileocaecal valve/caecum) vs UC colon & rectum only (0.5 M)\n- Distribution: CD skip lesions vs UC continuous/diffuse (0.5 M)\n- Rectal involvement: CD sometimes vs UC almost always (0.5 M)\n- Bowel wall: CD thick (+ creeping fat, cobblestone mucosa) vs UC thin (serosa normal) (0.5 M)\n- Ulcers: CD deep, fissuring (knife-like) vs UC superficial, broad-based (0.5 M)\n- Depth of inflammation: CD transmural vs UC mucosa and submucosa only (0.5 M)\n- (Also accept: Granulomas [CD yes, non-caseating vs UC no]; Pseudopolyps [CD moderate vs UC marked]; Fibrosis/strictures & Fistulas/sinuses [CD yes vs UC rare]; Fat/vitamin malabsorption [CD yes vs UC no]; Recurrence after surgery [CD common vs UC rare])",
+    "totalMarks": 6,
+    "modelAnswer": "Chronic inflammatory bowel diseases comprise Crohn disease (CD) and ulcerative colitis (UC), which share overlapping pathogenesis but differ sharply in pathology.\n(a) Outline the four-step pathogenesis of IBD, naming THREE genetic susceptibility genes involved. (3 M)\n(b) Contrast Crohn disease and ulcerative colitis across SIX gross or microscopic pathological features. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Pathogenesis of IBD (3 M):\n- Step 1: Altered composition of gut microbiome/microbiota (0.5 M)\n- Step 2: Intestinal epithelial dysfunction / tight junction barrier defects → transepithelial influx of microorganisms/bacterial components (0.5 M)\n- Step 3: Activates dysregulated mucosal immune response (CD4+ T cells: TH1/IFN-γ, TH17/IL-17, TH2/IL-13, macrophage TNF, IL-8/neutrophils) in susceptible individuals (0.5 M)\n- Step 4: Further increases tight junction permeability → self-amplifying cycle of inflammation (0.5 M)\n- Genetic susceptibility genes: NOD2, ATG16L1, and IRGM (1.0 M; 0.5 M for any 2, 1.0 M for all 3)\nPart (b) — Comparison of CD vs UC (3 M; 0.5 M per valid contrasting pair, max 3 M):\n- Bowel region: CD anywhere mouth to anus (most common TI/ileocaecal valve/caecum) vs UC colon & rectum only (0.5 M)\n- Distribution: CD skip lesions vs UC continuous/diffuse (0.5 M)\n- Rectal involvement: CD sometimes vs UC almost always (0.5 M)\n- Bowel wall: CD thick (+ creeping fat, cobblestone mucosa) vs UC thin (serosa normal) (0.5 M)\n- Ulcers: CD deep, fissuring (knife-like) vs UC superficial, broad-based (0.5 M)\n- Depth of inflammation: CD transmural vs UC mucosa and submucosa only (0.5 M)\n- (Also accept: Granulomas [CD yes, non-caseating vs UC no]; Pseudopolyps [CD moderate vs UC marked]; Fibrosis/strictures & Fistulas/sinuses [CD yes vs UC rare]; Fat/vitamin malabsorption [CD yes vs UC no]; Recurrence after surgery [CD common vs UC rare])",
+    "rubric": [
+      {
+        "id": "git_pat_l1_seq_3_r1",
+        "label": "Complete answer covering key points of Crohn Disease vs Ulcerative Colitis & IBD Pathogenesis",
+        "marks": 6,
+        "keywords": [
+          "crohn",
+          "disease",
+          "ulcerative",
+          "colitis",
+          "pathogenesis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Complications of Inflammatory Bowel Disease",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Patients with chronic ulcerative colitis and Crohn disease are at risk of both shared systemic complications and disease-specific intestinal complications.\n(a) Name THREE types of anaemia that occur in IBD and explain the pathophysiological mechanism of EACH. (3 M)\n(b) Contrast ONE major UC-specific intestinal complication with TWO major CD-specific intestinal complications, explaining the mechanism of each. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Three types of anaemia in IBD (3 M; 1.0 M each):\n- Iron deficiency anaemia (IDA): Chronic blood loss resulting from mucosal ulceration (1.0 M)\n- Anaemia of chronic disease: Chronic inflammation increases hepcidin production, which inhibits iron release from macrophages and intestinal iron absorption (1.0 M; 0.5 M naming + 0.5 M hepcidin mechanism)\n- Macrocytic anaemia: Nutrient/Vitamin B12 malabsorption due to disease involving absorption sites (terminal ileum or stomach) or bowel resection (short bowel syndrome) (1.0 M)\nPart (b) — UC-specific vs CD-specific intestinal complications (3 M; 1.0 M each):\n- UC-specific — Toxic dilatation / toxic megacolon: Ulceration affecting muscle viability (wall thinning) and inflammatory mediators damaging muscle/neuromuscular function → colonic dilatation → risk of perforation (1.0 M)\n- CD-specific (any TWO, 1.0 M each = 2.0 M):\n- 1. Fibrosis / stricture / obstruction: Transmural inflammation → fibrosis of bowel wall → luminal narrowing/obstruction (1.0 M)\n- 2. Adhesions / fistulas / sinuses: Transmural inflammation involving serosa → adhesions between bowel loops; deep ulcerations → microperforations → fistula formation (1.0 M)\n- 3. Fat/vitamin malabsorption (steatorrhoea, fat-soluble vitamins, Vit B12): Extensive small bowel/terminal ileal disease (bile acid deficiency), extensive resection (short bowel syndrome), or bypassed bowel loops due to fistulas (1.0 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Patients with chronic ulcerative colitis and Crohn disease are at risk of both shared systemic complications and disease-specific intestinal complications.\n(a) Name THREE types of anaemia that occur in IBD and explain the pathophysiological mechanism of EACH. (3 M)\n(b) Contrast ONE major UC-specific intestinal complication with TWO major CD-specific intestinal complications, explaining the mechanism of each. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Three types of anaemia in IBD (3 M; 1.0 M each):\n- Iron deficiency anaemia (IDA): Chronic blood loss resulting from mucosal ulceration (1.0 M)\n- Anaemia of chronic disease: Chronic inflammation increases hepcidin production, which inhibits iron release from macrophages and intestinal iron absorption (1.0 M; 0.5 M naming + 0.5 M hepcidin mechanism)\n- Macrocytic anaemia: Nutrient/Vitamin B12 malabsorption due to disease involving absorption sites (terminal ileum or stomach) or bowel resection (short bowel syndrome) (1.0 M)\nPart (b) — UC-specific vs CD-specific intestinal complications (3 M; 1.0 M each):\n- UC-specific — Toxic dilatation / toxic megacolon: Ulceration affecting muscle viability (wall thinning) and inflammatory mediators damaging muscle/neuromuscular function → colonic dilatation → risk of perforation (1.0 M)\n- CD-specific (any TWO, 1.0 M each = 2.0 M):\n- 1. Fibrosis / stricture / obstruction: Transmural inflammation → fibrosis of bowel wall → luminal narrowing/obstruction (1.0 M)\n- 2. Adhesions / fistulas / sinuses: Transmural inflammation involving serosa → adhesions between bowel loops; deep ulcerations → microperforations → fistula formation (1.0 M)\n- 3. Fat/vitamin malabsorption (steatorrhoea, fat-soluble vitamins, Vit B12): Extensive small bowel/terminal ileal disease (bile acid deficiency), extensive resection (short bowel syndrome), or bypassed bowel loops due to fistulas (1.0 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l1_seq_4_r1",
+        "label": "Complete answer covering key points of Complications of Inflammatory Bowel Disease",
+        "marks": 6,
+        "keywords": [
+          "complications",
+          "inflammatory",
+          "bowel",
+          "disease"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l1_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-1-inflammatory-diseases-of-the-gastrointesti",
+    "lectureTitle": "LEC 1: Inflammatory Diseases of the Gastrointestinal Tract",
+    "title": "Diverticular Disease & Peritonitis",
+    "sourceTag": "UiTM GIT · PAT LEC 1",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Diverticular disease of the colon is a common acquired condition in older adults that may progress to secondary peritonitis.\n(a) Explain the pathogenesis and gross/microscopic wall structure of colonic diverticular disease, and list FOUR of its complications. (3 M)\n(b) Distinguish primary peritonitis from secondary peritonitis (including ONE classic cause of each), name TWO causes of sterile/chemical peritonitis, and state TWO clinical features/complications of peritonitis. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Diverticular disease (3 M):\n- Pathogenesis: Low-fibre diet → decreased stool bulk → exaggerated peristalsis → elevated intraluminal colonic pressure + colonic dysmotility/structural weakness (1.0 M)\n- Morphology/site: Acquired pseudodiverticular outpouchings of mucosa and submucosa (lacking muscularis propria) in the sigmoid colon, protruding between taenia coli where penetrating arteries (vasa recta) pierce circular muscle (1.0 M; 0.5 M mucosa & submucosa/pseudodiverticula + 0.5 M sigmoid colon between taenia coli/vasa recta)\n- Complications (any FOUR, 0.25 M each = 1.0 M): Diverticulitis ± abscess, perforation + peritonitis, haemorrhage (eroded vessels), fistula (e.g. bladder wall), stricture (fibrosis from recurrent inflammation)\nPart (b) — Peritonitis (3 M):\n- Primary (spontaneous bacterial) peritonitis: Absence of an obvious source of visceral contamination; classically occurs in cirrhosis and ascites (0.75 M; accept 0.5 M definition + 0.5 M cause capped at 1.5 M for primary + secondary)\n- Secondary peritonitis: Most common type; related to a pathologic process in a visceral organ (e.g. perforated viscus [peptic/typhoid/amoebic ulcer, UC], necrotizing pancreatitis, trauma, PID, ruptured appendix/diverticulitis) (0.75 M)\n- Sterile/chemical peritonitis (any TWO, 0.5 M total; 0.25 M each): Pancreatic juice (fat necrosis), bile, gastric juice (early perforated ulcer), blood (ruptured spleen/liver/tubal pregnancy)\n- Clinical features & complications (any TWO, 0.5 M each = 1.0 M): Generalized abdominal pain exacerbated by any movement, tender to palpation, fever/chills, anorexia/nausea/vomiting, shock, sepsis",
+    "totalMarks": 6,
+    "modelAnswer": "Diverticular disease of the colon is a common acquired condition in older adults that may progress to secondary peritonitis.\n(a) Explain the pathogenesis and gross/microscopic wall structure of colonic diverticular disease, and list FOUR of its complications. (3 M)\n(b) Distinguish primary peritonitis from secondary peritonitis (including ONE classic cause of each), name TWO causes of sterile/chemical peritonitis, and state TWO clinical features/complications of peritonitis. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Diverticular disease (3 M):\n- Pathogenesis: Low-fibre diet → decreased stool bulk → exaggerated peristalsis → elevated intraluminal colonic pressure + colonic dysmotility/structural weakness (1.0 M)\n- Morphology/site: Acquired pseudodiverticular outpouchings of mucosa and submucosa (lacking muscularis propria) in the sigmoid colon, protruding between taenia coli where penetrating arteries (vasa recta) pierce circular muscle (1.0 M; 0.5 M mucosa & submucosa/pseudodiverticula + 0.5 M sigmoid colon between taenia coli/vasa recta)\n- Complications (any FOUR, 0.25 M each = 1.0 M): Diverticulitis ± abscess, perforation + peritonitis, haemorrhage (eroded vessels), fistula (e.g. bladder wall), stricture (fibrosis from recurrent inflammation)\nPart (b) — Peritonitis (3 M):\n- Primary (spontaneous bacterial) peritonitis: Absence of an obvious source of visceral contamination; classically occurs in cirrhosis and ascites (0.75 M; accept 0.5 M definition + 0.5 M cause capped at 1.5 M for primary + secondary)\n- Secondary peritonitis: Most common type; related to a pathologic process in a visceral organ (e.g. perforated viscus [peptic/typhoid/amoebic ulcer, UC], necrotizing pancreatitis, trauma, PID, ruptured appendix/diverticulitis) (0.75 M)\n- Sterile/chemical peritonitis (any TWO, 0.5 M total; 0.25 M each): Pancreatic juice (fat necrosis), bile, gastric juice (early perforated ulcer), blood (ruptured spleen/liver/tubal pregnancy)\n- Clinical features & complications (any TWO, 0.5 M each = 1.0 M): Generalized abdominal pain exacerbated by any movement, tender to palpation, fever/chills, anorexia/nausea/vomiting, shock, sepsis",
+    "rubric": [
+      {
+        "id": "git_pat_l1_seq_5_r1",
+        "label": "Complete answer covering key points of Diverticular Disease & Peritonitis",
+        "marks": 6,
+        "keywords": [
+          "diverticular",
+          "disease",
+          "peritonitis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Acute Pancreatitis: Protective Mechanisms, Aetiology & Genetics (LEC 2)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding pancreatic autodigestion defences and the aetiology of acute pancreatitis:",
+    "statements": [
+      {
+        "id": "git_pat_l2_3_mtf_1_a",
+        "label": "A",
+        "text": "Acinar and ductal cells secrete serine protease inhibitor Kazal type I (SPINK1) to limit intrapancreatic trypsin activity.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_1_b",
+        "label": "B",
+        "text": "Biliary tract disease and alcoholism together account for approximately 80% of acute pancreatitis cases.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_1_c",
+        "label": "C",
+        "text": "In acute pancreatitis associated with biliary tract disease, the male-to-female ratio is 6:1.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_1_d",
+        "label": "D",
+        "text": "Hereditary pancreatitis carries a 40% lifetime risk of developing pancreatic cancer.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_1_e",
+        "label": "E",
+        "text": "PRSS1 mutations cause autosomal dominant hereditary pancreatitis through gain-of-function defects that prevent trypsin self-inactivation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Acute & Chronic Pancreatitis: Diagnosis, Complications & Pathogenesis (LEC 2)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the diagnosis, complications, and progression of acute and chronic pancreatitis:",
+    "statements": [
+      {
+        "id": "git_pat_l2_3_mtf_2_a",
+        "label": "A",
+        "text": "Serum amylase or lipase activity ≥3× the upper limit of normal supports the diagnosis of acute pancreatitis, with serum lipase remaining elevated longer than amylase.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_2_b",
+        "label": "B",
+        "text": "In acute pancreatitis, a serum ALT level >150 U/L has an 85% positive predictive value for gallstones as the underlying cause.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_2_c",
+        "label": "C",
+        "text": "A pancreatic pseudocyst is lined by a well-differentiated columnar epithelial layer and rarely resolves spontaneously.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_2_d",
+        "label": "D",
+        "text": "Chronic pancreatitis is driven by fibrogenic cytokines TGF-β and PDGF activating periacinar myofibroblasts (stellate cells) to deposit collagen.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_2_e",
+        "label": "E",
+        "text": "Faecal elastase levels are characteristically low in most patients with chronic pancreatitis and pancreatic exocrine insufficiency.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Pancreatic Adenocarcinoma & Neuroendocrine Tumours (LEC 2)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding exocrine and endocrine neoplasms of the pancreas:",
+    "statements": [
+      {
+        "id": "git_pat_l2_3_mtf_3_a",
+        "label": "A",
+        "text": "Ductal adenocarcinoma accounts for up to 90% of pancreatic cancers and has a 5-year survival rate of less than 5%.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_3_b",
+        "label": "B",
+        "text": "Approximately 60% of pancreatic carcinomas arise in the tail of the pancreas and present early with obstructive jaundice.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_3_c",
+        "label": "C",
+        "text": "In the PanIN progression model, telomere shortening and activating KRAS mutations occur early, whereas TP53, SMAD4, and BRCA2 inactivation occur late (PanIN-3).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_3_d",
+        "label": "D",
+        "text": "Intense dense stromal fibrosis (desmoplastic response) and perineural invasion are characteristic microscopic features of pancreatic ductal adenocarcinoma.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_3_e",
+        "label": "E",
+        "text": "Approximately 90% of insulinomas are benign, small (<2 cm) β-cell tumours whose cells display monotonous round nuclei with salt-and-pepper chromatin.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Acute & Chronic Gastritis and Helicobacter pylori (LEC 3)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding acute gastritis, chronic gastritis, and Helicobacter pylori infection:",
+    "statements": [
+      {
+        "id": "git_pat_l2_3_mtf_4_a",
+        "label": "A",
+        "text": "Neutrophils infiltrating the lamina propria are a characteristic microscopic feature of acute gastritis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_4_b",
+        "label": "B",
+        "text": "Cushing ulcers are acute stress-related peptic ulcers associated with severe burns and trauma.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_4_c",
+        "label": "C",
+        "text": "Helicobacter pylori is a seagull-shaped organism found within the glandular lumen or on top of the surface mucin layer.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_4_d",
+        "label": "D",
+        "text": "H. pylori urease neutralizes gastric acid by converting urea into ammonia and CO₂, while ammonia and vacA cytotoxin directly injure gastric mucosa.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_4_e",
+        "label": "E",
+        "text": "Complications of chronic gastritis include peptic ulcer disease, intestinal-type gastric carcinoma, MALT lymphoma, and pernicious anaemia.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Autoimmune Gastritis & Chronic Peptic Ulcer Disease (LEC 3)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding autoimmune gastritis and peptic ulcer disease (PUD):",
+    "statements": [
+      {
+        "id": "git_pat_l2_3_mtf_5_a",
+        "label": "A",
+        "text": "Autoimmune gastritis predominantly affects the gastric antrum and causes markedly increased gastric acid secretion.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_5_b",
+        "label": "B",
+        "text": "Patients with autoimmune gastritis have circulating antibodies against parietal cells (H⁺,K⁺-ATPase) and intrinsic factor, predisposing to pernicious anaemia and carcinoid tumours.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_5_c",
+        "label": "C",
+        "text": "Peptic ulcer disease is defined as a mucosal breach extending through the muscularis mucosae into the submucosa or beyond.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_5_d",
+        "label": "D",
+        "text": "Chronic peptic ulcers occur in the first part of the duodenum and stomach in an approximate ratio of 4:1 (duodenum:stomach).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l2_3_mtf_5_e",
+        "label": "E",
+        "text": "Major complications of chronic peptic ulcer disease include haemorrhage, perforation, and healing with scarring causing pyloric stenosis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Hereditary Pancreatitis Genetics",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 14-year-old boy has suffered recurrent episodes of severe acute pancreatitis since early childhood, with a family history affecting his father and paternal aunt. Genetic testing confirms autosomal dominant hereditary pancreatitis caused by a gain-of-function mutation that prevents self-inactivation of cationic trypsin, conferring a 40% lifetime risk of pancreatic cancer.",
+    "question": "Which of the following genes is The MOST likely mutated gene in this family?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "CFTR",
+        "rationale": "CFTR (7q31) causes autosomal recessive loss-of-function affecting pancreatic ductal bicarbonate secretion and causing protein plugging."
+      },
+      {
+        "letter": "B",
+        "text": "PRSS1",
+        "rationale": "PRSS1 (7q34, encoding cationic trypsinogen/serine protease 1) causes autosomal dominant gain-of-function hereditary pancreatitis by making trypsin resistant to self-inactivation or more prone to proteolytic activation."
+      },
+      {
+        "letter": "C",
+        "text": "SPINK1",
+        "rationale": "SPINK1 (5q32, trypsin inhibitor) causes autosomal recessive loss-of-function mutations."
+      },
+      {
+        "letter": "D",
+        "text": "SMAD4",
+        "rationale": "SMAD4 is a tumour-suppressor gene inactivated late (PanIN-3) in pancreatic ductal adenocarcinoma, not hereditary pancreatitis."
+      }
+    ],
+    "clinicalPearl": "Hereditary pancreatitis genes: PRSS1 = AD gain-of-function (trypsin resistant to self-inactivation); SPINK1 = AR loss-of-function (trypsin inhibitor); CFTR = AR loss-of-function (↓ ductal HCO₃⁻)."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Acute Pancreatitis Clinical Signs & Lab Predictors",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 52-year-old woman presents with severe epigastric pain radiating to the back, vomiting, tachycardia, hypotension, and bluish-purple ecchymosis over both flanks. Serum amylase and lipase are both >4× the upper limit of normal, and liver function testing shows an ALT of 210 U/L.",
+    "question": "Which of the following combinations is The MOST accurate interpretation of her flank ecchymosis and elevated ALT?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Trousseau sign; indicates pancreatic head carcinoma",
+        "rationale": "Trousseau sign is migratory thrombophlebitis seen in ~10% of pancreatic carcinoma patients."
+      },
+      {
+        "letter": "B",
+        "text": "Sentinel loop sign; indicates infected pancreatic necrosis",
+        "rationale": "Sentinel loop sign is a dilated proximal bowel loop adjacent to the pancreas seen on abdominal X-ray (AXR)."
+      },
+      {
+        "letter": "C",
+        "text": "Grey-Turner sign; ALT >150 U/L has an 85% positive predictive value for gallstones",
+        "rationale": "Flank ecchymosis is Grey-Turner sign (vs Cullen sign around the umbilicus), and in acute pancreatitis an ALT >150 U/L carries an 85% positive predictive value for gallstones as the underlying cause."
+      },
+      {
+        "letter": "D",
+        "text": "Cullen sign; indicates alcoholic pancreatitis",
+        "rationale": "Cullen sign is PERIUMBILICAL ecchymosis (not flank), and ALT >150 U/L predicts gallstones rather than alcohol."
+      }
+    ],
+    "clinicalPearl": "Grey-Turner = flank ecchymosis; Cullen = periumbilical ecchymosis; ALT >150 U/L has an 85% PPV for gallstone pancreatitis, and lipase stays elevated longer than amylase."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Acute Pancreatitis Systemic Complication: Hypocalcaemia",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 49-year-old man hospitalized for severe acute necrotizing pancreatitis (Ranson score 5 at 48 hours) develops perioral numbness, carpopedal spasm, and a serum calcium of 6.8 mg/dL. Contrast CT demonstrates extensive peripancreatic fat necrosis, and histology of fat necrosis typically reveals granular blue-staining deposits within fat cells.",
+    "question": "Which of the following mechanisms is The MOST direct cause of his hypocalcaemia?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Disseminated intravascular coagulation consumes circulating albumin-bound calcium",
+        "rationale": "DIC is a separate systemic complication of acute pancreatitis (alongside ARDS, shock, hyperglycaemia, and acute renal tubular necrosis) and does not explain chalky saponified fat deposits."
+      },
+      {
+        "letter": "B",
+        "text": "Destruction of pancreatic islets suppresses parathyroid hormone synthesis",
+        "rationale": "Destruction of islets of Langerhans causes HYPERGLYCAEMIA (disturbed insulin metabolism), not hypoparathyroidism."
+      },
+      {
+        "letter": "C",
+        "text": "Excess gastrin increases renal urinary excretion of ionized calcium",
+        "rationale": "Gastrin does not cause hypocalcaemia in acute pancreatitis."
+      },
+      {
+        "letter": "D",
+        "text": "Released pancreatic lipases generate free fatty acids that bind serum calcium to form chalky deposits",
+        "rationale": "Enzymatic fat necrosis from released pancreatic lipases liberates free fatty acids, which react with serum calcium (saponification) to form insoluble yellow-white chalky deposits (granular blue microscopically), depleting serum calcium."
+      }
+    ],
+    "clinicalPearl": "Hypocalcaemia in acute pancreatitis (<8 mg/dL in Ranson 48-hour criteria) results from lipase-driven fat necrosis releasing free fatty acids that precipitate serum calcium as chalky soaps."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Pancreatic Pseudocyst",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "Six weeks after recovering from an episode of acute necrotizing pancreatitis, a 44-year-old man develops early satiety and epigastric fullness. Contrast CT reveals a solitary 8 cm well-circumscribed fluid collection in the lesser omental sac rich in pancreatic enzymes, necrotic debris, and old blood, walled off by fibrous and granulation tissue.",
+    "question": "Which of the following histological characteristics is The MOST defining feature of this lesion?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Complete absence of an epithelial lining",
+        "rationale": "A pancreatic pseudocyst forms >4 weeks after acute pancreatitis (typically in the lesser sac) when hemorrhagic fat necrosis is walled off by vascular/fibrotic granulation tissue; it LACKS an epithelial lining (~50% resolve spontaneously, though larger cysts may obstruct, bleed, rupture, or become infected)."
+      },
+      {
+        "letter": "B",
+        "text": "Lining of tall mucin-producing columnar epithelium",
+        "rationale": "Mucin-producing epithelial lining characterizes mucinous cystic neoplasms (neoplastic cysts, representing only 5–15% of pancreatic cysts), not pseudocysts."
+      },
+      {
+        "letter": "C",
+        "text": "Dense desmoplastic stroma with perineural invasion",
+        "rationale": "Desmoplastic stroma and perineural invasion define pancreatic ductal adenocarcinoma."
+      },
+      {
+        "letter": "D",
+        "text": "Monotonous neuroendocrine cells with amyloid stroma",
+        "rationale": "Monotonous cells with amyloid stroma characterize insulinomas."
+      }
+    ],
+    "clinicalPearl": "Pancreatic pseudocyst (>4 weeks post-acute pancreatitis, usually in the lesser sac) = enzyme-rich necrotic fluid walled off by fibrous/granulation tissue with NO epithelial lining (~50% resolve spontaneously)."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Chronic Pancreatitis Pathogenesis & Investigation",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 47-year-old man with a 15-year history of heavy alcohol abuse presents with persistent epigastric and back pain, weight loss, steatorrhoea, and peripheral oedema from hypoalbuminaemia. Abdominal CT shows a shrunken, hard pancreas with dilated ducts and multiple parenchymal calcifications, and stool testing shows markedly reduced faecal elastase.",
+    "question": "Which pair of fibrogenic mediators is The MOST important in driving his irreversible pancreatic fibrosis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepcidin and IL-8",
+        "rationale": "Hepcidin mediates anaemia of chronic disease in IBD, and IL-8 recruits neutrophils."
+      },
+      {
+        "letter": "B",
+        "text": "TGF-β and PDGF",
+        "rationale": "In chronic pancreatitis (most commonly from long-term alcohol abuse, M:F 4:1, average onset ~40 years), TGF-β and PDGF predominate and activate periacinar myofibroblasts (pancreatic stellate cells), causing collagen secretion, ECM remodelling, acinar loss, and irreversible fibrosis."
+      },
+      {
+        "letter": "C",
+        "text": "Amylase and lipase",
+        "rationale": "Amylase and lipase are digestive enzymes rather than fibrogenic cytokines."
+      },
+      {
+        "letter": "D",
+        "text": "Gastrin and secretin",
+        "rationale": "Gastrin and secretin regulate gastric acid and pancreatic bicarbonate secretion, not myofibroblast collagen deposition."
+      }
+    ],
+    "clinicalPearl": "Chronic pancreatitis = irreversible exocrine (↓ faecal elastase, malabsorption) & late endocrine (DM) loss driven by TGF-β and PDGF activating pancreatic stellate cells/myofibroblasts."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Pancreatic Ductal Adenocarcinoma Molecular Progression",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 68-year-old smoker undergoes Whipple resection for a hard, stellate, poorly defined gray-white mass in the head of the pancreas. Microscopy shows poorly formed malignant glands lined by pleomorphic cuboidal-to-columnar cells embedded in dense fibrous stroma with prominent perineural invasion, alongside adjacent small ducts showing pancreatic intraepithelial neoplasia (PanIN-1 through PanIN-3).",
+    "question": "Which of the following genetic alterations is The MOST likely event occurring EARLIEST in the PanIN-1 stage?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Germline mutation of STK11 only at PanIN-3",
+        "rationale": "STK11 is the germline mutation in Peutz-Jeghers syndrome (130-fold ↑ risk of pancreatic cancer), not a PanIN-3 somatic progression marker."
+      },
+      {
+        "letter": "B",
+        "text": "Inactivation of SMAD4",
+        "rationale": "SMAD4 (DPC4) inactivation occurs late in high-grade PanIN-3 lesions."
+      },
+      {
+        "letter": "C",
+        "text": "Telomere shortening and activating KRAS mutation",
+        "rationale": "In the PanIN progression model, telomere shortening and activating KRAS oncogene mutations occur early (PanIN-1A/1B), CDKN2A (p16) inactivation occurs at intermediate grade (PanIN-2), and TP53/SMAD4/BRCA2 inactivation occurs late (PanIN-3)."
+      },
+      {
+        "letter": "D",
+        "text": "Inactivation of TP53",
+        "rationale": "TP53 (along with SMAD4 and BRCA2) inactivation occurs late in PanIN-3 lesions."
+      }
+    ],
+    "clinicalPearl": "PanIN progression sequence: Early = telomere shortening + KRAS → Intermediate = CDKN2A (p16) → Late (PanIN-3) = TP53, SMAD4, BRCA2 → invasive desmoplastic adenocarcinoma."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Pancreatic Carcinoma Clinical Features & Trousseau Sign",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 71-year-old man presents with progressive painless obstructive jaundice, severe weight loss, anorexia, and recurrent painful erythematous thrombosed superficial veins appearing at different sites on his arms and legs. Serum CEA and CA19-9 are markedly elevated, and CT confirms an unresectable mass in the head of the pancreas with liver metastases.",
+    "question": "Which of the following mechanisms is The MOST likely cause of his migratory thrombophlebitis (Trousseau sign)?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Biliary obstruction causing vitamin K deficiency",
+        "rationale": "Vitamin K deficiency from obstructive jaundice causes bleeding/coagulopathy, not hypercoagulable venous thrombosis."
+      },
+      {
+        "letter": "B",
+        "text": "Direct compression of the inferior vena cava by a pancreatic pseudocyst",
+        "rationale": "Pseudocysts are benign inflammatory fluid collections and do not cause migratory superficial thrombophlebitis."
+      },
+      {
+        "letter": "C",
+        "text": "Hyperinsulinism triggering endothelial vasospasm",
+        "rationale": "Hyperinsulinism (insulinoma) causes fasting hypoglycaemia, not Trousseau sign."
+      },
+      {
+        "letter": "D",
+        "text": "Platelet-activating factors and procoagulants released by the carcinoma or its necrotic products",
+        "rationale": "Migratory thrombophlebitis (Trousseau sign) occurs in ~10% of pancreatic carcinoma patients due to platelet-activating factors and procoagulants elaborated by the tumour or its necrotic products."
+      }
+    ],
+    "clinicalPearl": "Pancreatic head cancer (60%) presents earlier with obstructive jaundice; Trousseau sign (migratory thrombophlebitis, ~10%) stems from tumour procoagulants/platelet-activating factors, and CA19-9/CEA are elevated."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Insulinoma Clinical & Microscopic Features",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old woman experiences recurrent episodes of confusion, stupor, and transient loss of consciousness during morning fasting and brisk walking. During an episode, her blood glucose is 38 mg/dL, and her symptoms resolve rapidly after intravenous dextrose. Imaging identifies a solitary, encapsulated 1.4 cm red-brown nodule in the body of the pancreas.",
+    "question": "Which of the following microscopic findings is The MOST likely feature of this tumour?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Trabecular/nested monotonous cells with salt-and-pepper chromatin and amyloid stroma",
+        "rationale": "Insulinomas (β-cell PanNETs; most common PanNET, usually <2 cm, 90% benign, older females) cause fasting/exercise hypoglycaemia (<50 mg/dL) relieved by glucose, and microscopically show trabecular/nested/gyriform monotonous cells with round nuclei, salt-and-pepper chromatin, abundant cytoplasm, and occasional amyloid stromal deposition."
+      },
+      {
+        "letter": "B",
+        "text": "Fibrous granulation wall lacking any epithelial lining",
+        "rationale": "Fibrous granulation wall lacking epithelium describes a pancreatic pseudocyst."
+      },
+      {
+        "letter": "C",
+        "text": "Confluent mucosal ulceration with transmural neutrophilic infiltrate",
+        "rationale": "Confluent mucosal ulceration with transmural neutrophils describes acute appendicitis."
+      },
+      {
+        "letter": "D",
+        "text": "Poorly formed glands within dense desmoplastic stroma and perineural invasion",
+        "rationale": "Poorly formed glands with desmoplastic stroma and perineural invasion describe pancreatic ductal adenocarcinoma."
+      }
+    ],
+    "clinicalPearl": "Insulinoma = most common PanNET (<2 cm, 90% benign), fasting/exercise hypoglycaemia (<50 mg/dL) promptly relieved by glucose, salt-and-pepper chromatin + amyloid stroma."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 2 — Zollinger-Ellison Syndrome / Gastrinoma",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old man with a history of parathyroid hyperplasia (MEN1) presents with multiple severe duodenal and gastric ulcers that fail to heal despite standard medical therapy. Serum gastrin is markedly elevated, and endoscopic ultrasound identifies an aggressive neuroendocrine tumour arising in the wall of the duodenum.",
+    "question": "Which of the following statements is The MOST accurate regarding this neoplasm?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It is caused by autoimmune antibodies against parietal cell H⁺,K⁺-ATPase",
+        "rationale": "Parietal cell antibodies cause autoimmune gastritis with DECREASED acid (even though gastrin is secondarily elevated), not multiple acid-driven ulcers."
+      },
+      {
+        "letter": "B",
+        "text": "It is a functionally active, usually aggressive gastrinoma that arises more commonly in the duodenum than the pancreas",
+        "rationale": "Gastrinomas (causing Zollinger-Ellison syndrome) are functionally active, usually aggressive neuroendocrine tumours (sporadic or MEN1-associated) arising in the pancreas, peripancreatic tissue, or duodenum (more common), driving extreme gastric acid secretion and multiple refractory duodenal/gastric ulcers."
+      },
+      {
+        "letter": "C",
+        "text": "It is usually benign in 90% of cases and causes fasting hypoglycaemia",
+        "rationale": "90% benign with fasting hypoglycaemia describes insulinoma, not gastrinoma."
+      },
+      {
+        "letter": "D",
+        "text": "It arises from exocrine ductal cells and shows KRAS and SMAD4 mutations",
+        "rationale": "Ductal origin with KRAS/SMAD4 characterizes pancreatic ductal adenocarcinoma."
+      }
+    ],
+    "clinicalPearl": "Gastrinoma (Zollinger-Ellison syndrome) = aggressive PanNET (more common in duodenum, sporadic or MEN1) → hypergastrinaemia → extreme acid → multiple therapy-resistant ulcers."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 3 — Stress-Related Acute Peptic Ulceration",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 35-year-old motorcyclist admitted to the intensive care unit with severe traumatic intracranial haemorrhage develops acute upper gastrointestinal bleeding on hospital day 4. Endoscopy reveals multiple acute, focal peptic ulcers in the stomach and proximal duodenum.",
+    "question": "Which of the following mechanisms is The MOST specific driver of acute peptic ulceration in intracranial injury (Cushing ulcer)?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Direct thermal destruction of gastric surface mucous cells",
+        "rationale": "Severe burns and trauma cause Curling ulcers (driven by systemic hypotension/ischaemia and acidosis), not direct thermal injury to the stomach."
+      },
+      {
+        "letter": "B",
+        "text": "Bile reflux following partial gastrectomy",
+        "rationale": "Bile reflux post-gastrectomy disrupts the mucosal layer in acute/chronic gastritis, not intracranial Cushing ulcers."
+      },
+      {
+        "letter": "C",
+        "text": "Vagal hyperstimulation causing excessive gastric acid secretion",
+        "rationale": "Cushing ulcers are acute stress-related peptic ulcers associated with intracranial injury, classically driven by vagal hyperstimulation leading to excessive gastric acid secretion (whereas systemic hypotension reduces bicarbonate and systemic acidosis increases intracellular acidity in stress ulcers)."
+      },
+      {
+        "letter": "D",
+        "text": "Autoimmune destruction of gastric chief cells",
+        "rationale": "Autoimmune gastritis targets parietal cells and intrinsic factor in chronic gastritis, not acute intracranial ulcers."
+      }
+    ],
+    "clinicalPearl": "Stress-related acute peptic ulcers: Curling ulcer = severe burns/trauma; Cushing ulcer = intracranial injury (vagal hyperstimulation → ↑ acid secretion)."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 3 — Acute Gastritis Pathogenesis & NSAIDs",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 66-year-old man taking daily high-dose aspirin and NSAIDs for knee osteoarthritis develops sudden epigastric pain, nausea, and coffee-ground vomiting. Endoscopy shows oedematous, widened rugal folds, mucosal redness, and small petechial bleeds, and biopsy confirms neutrophils infiltrating the lamina propria.",
+    "question": "Which of the following mucosal defence impairments is The MOST direct mechanism by which NSAIDs cause acute gastritis?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autoimmune antibodies destroying gastric G cells in the antrum",
+        "rationale": "Autoimmune gastritis targets body parietal cells, not antral G cells."
+      },
+      {
+        "letter": "B",
+        "text": "Obstruction of the pancreatic duct causing intraluminal enzyme activation",
+        "rationale": "Pancreatic duct obstruction causes acute pancreatitis, not acute erosive gastritis."
+      },
+      {
+        "letter": "C",
+        "text": "Direct enzymatic proteolysis by bacterial mucinase",
+        "rationale": "Bacterial mucinase, protease, lipase, and urease are virulence factors of H. pylori in chronic gastritis."
+      },
+      {
+        "letter": "D",
+        "text": "Decreased prostaglandin elaboration and reduced bicarbonate secretion",
+        "rationale": "NSAIDs/aspirin impair gastric mucosal defensive forces by decreasing prostaglandin synthesis and reducing bicarbonate secretion into the surface mucus layer, tipping the balance toward gastric acid/peptic injury (erosive gastritis can cause massive haematemesis/melaena)."
+      }
+    ],
+    "clinicalPearl": "NSAIDs cause acute gastritis (widened oedematous rugae, redness, small bleeds, neutrophils in lamina propria) by suppressing prostaglandins and bicarbonate secretion."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 3 — Helicobacter pylori Virulence Factors",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 54-year-old man with chronic antral gastritis has gastric mucosal biopsy demonstrating seagull-shaped bacilli within the surface mucin layer, chronic inflammatory cells in the lamina propria, mucosal atrophy, and foci of intestinal metaplasia. His pathologist highlights that one key bacterial effector protein is injected directly into host epithelial cells via a pili-like Type IV secretion system, triggering IL-8 induction, actin remodelling, and inhibition of host apoptosis.",
+    "question": "Which of the following H. pylori virulence factors is The MOST accurate match for this mechanism?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cytotoxin-associated gene A effector (cagA)",
+        "rationale": "H. pylori injects effector proteins such as cagA into host gastric epithelial cells via its Type IV secretion system, inducing actin remodelling, IL-8 release, host cell growth, and apoptosis inhibition."
+      },
+      {
+        "letter": "B",
+        "text": "Vacuolating toxin (vacA)",
+        "rationale": "vacA is a secreted exotoxin (vacuolating toxin) causing gastric mucosal injury rather than the Type IV-injected effector driving actin remodelling and IL-8 induction."
+      },
+      {
+        "letter": "C",
+        "text": "Flagella",
+        "rationale": "Flagella mediate bacterial motility and chemotaxis to colonize beneath the mucus layer."
+      },
+      {
+        "letter": "D",
+        "text": "Urease",
+        "rationale": "Urease converts urea into ammonia (NH₃) and CO₂ to neutralize gastric acid (with ammonia contributing to mucosal injury)."
+      }
+    ],
+    "clinicalPearl": "H. pylori toolkit: flagella (motility), urease (neutralizes acid via NH₃), mucinase/protease/lipase (mucus damage), vacA (exotoxin), and cagA via Type IV secretion system (actin remodelling, IL-8, ↓ apoptosis)."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 3 — Autoimmune Gastritis vs H. pylori Gastritis",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 56-year-old woman with Hashimoto thyroiditis presents with fatigue, paraesthesias, and macrocytic megaloblastic anaemia. Endoscopy reveals marked mucosal atrophy restricted to the gastric body with sparing of the antrum. Laboratory testing demonstrates decreased gastric acid output, markedly elevated serum gastrin, and neuroendocrine hyperplasia on biopsy.",
+    "question": "Which of the following serological findings is The MOST likely confirmation of her diagnosis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elevated serum CA19-9 and CEA",
+        "rationale": "CA19-9 and CEA are tumour markers raised in pancreatic adenocarcinoma."
+      },
+      {
+        "letter": "B",
+        "text": "Antibodies to parietal cells (H⁺,K⁺-ATPase) and intrinsic factor",
+        "rationale": "Autoimmune gastritis (10% of chronic gastritis, associated with thyroiditis, diabetes, and Graves disease) targets the gastric BODY via antibodies to parietal cells (H⁺,K⁺-ATPase) and intrinsic factor, producing ↓ acid, markedly ↑ gastrin, neuroendocrine hyperplasia, pernicious anaemia, adenocarcinoma, and carcinoid tumours."
+      },
+      {
+        "letter": "C",
+        "text": "Anti-H. pylori IgG with antral lymphoid aggregates",
+        "rationale": "H. pylori gastritis predominantly affects the ANTRUM (neutrophils, subepithelial plasma cells, germinal centres) and is associated with PUD, adenocarcinoma, and MALT lymphoma."
+      },
+      {
+        "letter": "D",
+        "text": "Markedly elevated serum amylase and lipase",
+        "rationale": "Elevated amylase and lipase diagnose acute pancreatitis."
+      }
+    ],
+    "clinicalPearl": "Autoimmune gastritis = gastric BODY, lymphocytes/macrophages, parietal cell & intrinsic factor antibodies, ↓ acid, markedly ↑ gastrin, pernicious anaemia, and carcinoid tumour (vs H. pylori = ANTRUM)."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 3 — Chronic Peptic Ulcer Disease Sites & Associations",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 50-year-old man with primary hyperparathyroidism and persistent hypercalcaemia presents with recurrent nocturnal epigastric pain relieved by eating food and taking antacids. Upper endoscopy identifies a sharply demarcated 1.5 cm ulcer with punched-out edges and a clean, smooth base breaching through the muscularis mucosae into the submucosa.",
+    "question": "Which of the following anatomical locations is The MOST common site for this chronic peptic ulcer?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lower oesophagus",
+        "rationale": "Lower oesophagus, gastrojejunostomy margin, and Meckel diverticulum (ectopic gastric mucosa) are less common peptic ulcer sites."
+      },
+      {
+        "letter": "B",
+        "text": "Meckel diverticulum",
+        "rationale": "Meckel diverticulum is an uncommon site containing ectopic gastric tissue."
+      },
+      {
+        "letter": "C",
+        "text": "First part of the duodenum",
+        "rationale": "The first part of the duodenum is the most common site of chronic peptic ulcer disease (4:1 duodenum-to-stomach ratio); duodenal ulcers are specifically associated with alcoholic cirrhosis, COPD, chronic renal failure, and hyperparathyroidism (hypercalcaemia → ↑ gastrin)."
+      },
+      {
+        "letter": "D",
+        "text": "Gastric fundus",
+        "rationale": "Gastric ulcers occur less frequently than duodenal ulcers (duodenum:stomach ratio 4:1) and typically affect the antrum rather than the fundus."
+      }
+    ],
+    "clinicalPearl": "Chronic PUD (breach through muscularis mucosae into submucosa or beyond) occurs 4:1 in the 1st part of the duodenum vs stomach; hyperparathyroidism (↑ Ca²⁺ → ↑ gastrin) predisposes to duodenal ulcers."
+  },
+  {
+    "id": "git_pat_l2_3_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "LEC 3 — Peptic Ulcer Microscopy & Complications",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 61-year-old man with a decade-long history of recurrent pre-pyloric peptic ulcer disease develops persistent projectile non-bilious vomiting and weight loss. Endoscopy shows severe scarring and narrowing at the gastric outlet, and biopsy of an adjacent active chronic peptic ulcer displays four distinct histological zones from the luminal surface downward.",
+    "question": "Which of the following sequences is The MOST accurate order of the four microscopic zones of a chronic peptic ulcer from superficial to deep?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Desmoplastic stroma → amyloid deposition → squamous hyperplasia → necrotic debris",
+        "rationale": "Desmoplastic stroma (pancreatic adenocarcinoma), amyloid (insulinoma), and squamous hyperplasia (GERD) are unrelated pathologies."
+      },
+      {
+        "letter": "B",
+        "text": "Fibrous scar → granulation tissue → acute inflammation → necrotic debris",
+        "rationale": "This reverses the sequence from deep to superficial."
+      },
+      {
+        "letter": "C",
+        "text": "Intestinal metaplasia → non-caseating granuloma → crypt abscess → muscularis propria",
+        "rationale": "Non-caseating granulomas and crypt abscesses are microscopic features of IBD (Crohn disease and ulcerative colitis), not peptic ulcer base zones."
+      },
+      {
+        "letter": "D",
+        "text": "Necrotic debris → acute inflammation → granulation tissue → fibrous scar",
+        "rationale": "From the ulcer surface downward, a chronic peptic ulcer shows four classic layers: (1) thin layer of necrotic debris (N), (2) nonspecific acute inflammatory infiltrate (neutrophils), (3) active granulation tissue (G), and (4) dense fibrous/collagenous scar (S) with chronic inflammation—and healing by scarring can cause pyloric stenosis."
+      }
+    ],
+    "clinicalPearl": "Chronic peptic ulcer base (superficial → deep): Necrotic debris → Acute inflammation → Granulation tissue → Fibrous scar; key complications are pyloric stenosis (scarring), haemorrhage, and perforation. ---"
+  },
+  {
+    "id": "git_pat_l2_3_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Acute Pancreatitis: Defences, Pathogenesis & Systemic Complications (LEC 2)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Acute pancreatitis is a reversible acute inflammatory condition caused by autodigestion of the pancreas by its own enzymes.\n(a) State THREE protective mechanisms that normally prevent pancreatic self-digestion. (1.5 M)\n(b) Name the THREE main pathogenic pathways of acute pancreatitis and explain how alcohol triggers pancreatitis through all three pathways. (2.5 M)\n(c) List FOUR systemic complications of acute pancreatitis and explain the biochemical mechanism of hypocalcaemia. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Three protective mechanisms (1.5 M; 0.5 M each):\n- Most digestive enzymes are synthesized as inactive proenzymes (zymogens) (0.5 M)\n- Most proenzymes are activated by trypsin, which itself is activated by duodenal enteropeptidase in the small bowel (outside the pancreas) (0.5 M)\n- Acinar and ductal cells secrete trypsin inhibitors, specifically serine protease inhibitor Kazal type I (SPINK1), limiting intrapancreatic trypsin activity (0.5 M)\nPart (b) — Three pathways & alcohol mechanisms (2.5 M):\n- Three pathogenic pathways (1.0 M; 0.5 M for any two, 1.0 M for all three): (1) Pancreatic duct obstruction, (2) Primary acinar cell injury, (3) Defective intracellular transport (delivery of proenzymes to lysosomal compartment)\n- Alcohol mechanisms (1.5 M; 0.5 M each):\n- 1. Transiently increases contraction of the sphincter of Oddi AND stimulates secretion of protein-rich pancreatic fluid forming inspissated protein plugs that obstruct small pancreatic ducts (0.5 M)\n- 2. Direct toxic effect on acinar cells via oxidative stress (free radicals → membrane lipid oxidation) (0.5 M)\n- 3. Promotes fusion of lysosomes with zymogen granules and alters intracellular calcium via mitochondrial damage → intra-acinar trypsin activation (0.5 M)\nPart (c) — Systemic complications & hypocalcaemia (2 M):\n- Four systemic complications (any FOUR, 0.25 M each = 1.0 M): Shock, DIC, ARDS, hypocalcaemia, hyperglycaemia (islet destruction), acute renal tubular necrosis\n- Mechanism of hypocalcaemia (1.0 M): Enzymatic fat necrosis from released pancreatic lipases liberates free fatty acids (0.5 M), which bind/react with serum calcium (saponification) to form insoluble chalky deposits in fatty tissue (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Acute pancreatitis is a reversible acute inflammatory condition caused by autodigestion of the pancreas by its own enzymes.\n(a) State THREE protective mechanisms that normally prevent pancreatic self-digestion. (1.5 M)\n(b) Name the THREE main pathogenic pathways of acute pancreatitis and explain how alcohol triggers pancreatitis through all three pathways. (2.5 M)\n(c) List FOUR systemic complications of acute pancreatitis and explain the biochemical mechanism of hypocalcaemia. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Three protective mechanisms (1.5 M; 0.5 M each):\n- Most digestive enzymes are synthesized as inactive proenzymes (zymogens) (0.5 M)\n- Most proenzymes are activated by trypsin, which itself is activated by duodenal enteropeptidase in the small bowel (outside the pancreas) (0.5 M)\n- Acinar and ductal cells secrete trypsin inhibitors, specifically serine protease inhibitor Kazal type I (SPINK1), limiting intrapancreatic trypsin activity (0.5 M)\nPart (b) — Three pathways & alcohol mechanisms (2.5 M):\n- Three pathogenic pathways (1.0 M; 0.5 M for any two, 1.0 M for all three): (1) Pancreatic duct obstruction, (2) Primary acinar cell injury, (3) Defective intracellular transport (delivery of proenzymes to lysosomal compartment)\n- Alcohol mechanisms (1.5 M; 0.5 M each):\n- 1. Transiently increases contraction of the sphincter of Oddi AND stimulates secretion of protein-rich pancreatic fluid forming inspissated protein plugs that obstruct small pancreatic ducts (0.5 M)\n- 2. Direct toxic effect on acinar cells via oxidative stress (free radicals → membrane lipid oxidation) (0.5 M)\n- 3. Promotes fusion of lysosomes with zymogen granules and alters intracellular calcium via mitochondrial damage → intra-acinar trypsin activation (0.5 M)\nPart (c) — Systemic complications & hypocalcaemia (2 M):\n- Four systemic complications (any FOUR, 0.25 M each = 1.0 M): Shock, DIC, ARDS, hypocalcaemia, hyperglycaemia (islet destruction), acute renal tubular necrosis\n- Mechanism of hypocalcaemia (1.0 M): Enzymatic fat necrosis from released pancreatic lipases liberates free fatty acids (0.5 M), which bind/react with serum calcium (saponification) to form insoluble chalky deposits in fatty tissue (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l2_3_seq_1_r1",
+        "label": "Complete answer covering key points of Acute Pancreatitis: Defences, Pathogenesis & Systemic Complications (LEC 2)",
+        "marks": 6,
+        "keywords": [
+          "acute",
+          "pancreatitis",
+          "defences",
+          "pathogenesis",
+          "systemic",
+          "complications"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Chronic Pancreatitis & Pancreatic Pseudocyst (LEC 2)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 45-year-old man with long-term alcohol abuse presents with chronic epigastric/back pain, weight loss, diabetes mellitus, and a 10 cm lesser-sac fluid collection following repeated bouts of acute pancreatitis.\n(a) List FOUR causes of chronic pancreatitis and explain the cellular and cytokine mechanism driving irreversible pancreatic fibrosis. (3 M)\n(b) Describe the key macroscopic, microscopic, and laboratory/imaging findings of chronic pancreatitis (1.5 M) and define a pancreatic pseudocyst including TWO of its complications (1.5 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Causes & fibrogenic pathogenesis (3 M):\n- Four causes (0.25 M each = 1.0 M): Long-term alcohol abuse (most common), long-standing pancreatic duct obstruction (calculi/neoplasms), autoimmune injury (IgG4-secreting plasma cells), hereditary pancreatitis\n- Fibrogenic pathogenesis (2.0 M): Follows repeated episodes of acute pancreatitis causing perilobular fibrosis, duct distortion, and altered secretions (0.5 M); fibrogenic cytokines TGF-β and PDGF predominate (0.5 M) → activate and promote proliferation of periacinar myofibroblasts / pancreatic stellate cells (0.5 M) → collagen deposition, ECM remodelling, irreversible acinar (exocrine) and late endocrine loss (0.5 M)\nPart (b) — Pathology/investigations & pseudocyst (3 M):\n- Chronic pancreatitis features (1.5 M; 0.5 M each):\n- - Macroscopy: Hard gland with visibly dilated ducts containing calcified secretions (0.5 M)\n- - Microscopy: Chronic inflammatory infiltrate around lobules/ducts, acinar loss, ductal dilatation with intraluminal protein plugs/calcifications, atrophied or hyperplastic ductal epithelium (0.5 M)\n- - Investigations: Low faecal elastase (exocrine insufficiency), CT showing pancreatic atrophy/calcifications/pseudocysts, elevated blood glucose (endocrine failure) (0.5 M)\n- Pancreatic pseudocyst (1.5 M):\n- - Definition: Localized collection of pancreatic enzymes, blood, and necrotic tissue (usually in the lesser sac) walled off by fibrous/granulation tissue that LACKS an epithelial lining (1.0 M; 0.5 M fluid/lesser sac + 0.5 M lacks epithelial lining)\n- - Complications (any TWO, 0.25 M each = 0.5 M): Mass effect (biliary or gastric outlet obstruction), haemorrhage, rupture/perforation, secondary infection (note ~50% spontaneously resolve)",
+    "totalMarks": 6,
+    "modelAnswer": "A 45-year-old man with long-term alcohol abuse presents with chronic epigastric/back pain, weight loss, diabetes mellitus, and a 10 cm lesser-sac fluid collection following repeated bouts of acute pancreatitis.\n(a) List FOUR causes of chronic pancreatitis and explain the cellular and cytokine mechanism driving irreversible pancreatic fibrosis. (3 M)\n(b) Describe the key macroscopic, microscopic, and laboratory/imaging findings of chronic pancreatitis (1.5 M) and define a pancreatic pseudocyst including TWO of its complications (1.5 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Causes & fibrogenic pathogenesis (3 M):\n- Four causes (0.25 M each = 1.0 M): Long-term alcohol abuse (most common), long-standing pancreatic duct obstruction (calculi/neoplasms), autoimmune injury (IgG4-secreting plasma cells), hereditary pancreatitis\n- Fibrogenic pathogenesis (2.0 M): Follows repeated episodes of acute pancreatitis causing perilobular fibrosis, duct distortion, and altered secretions (0.5 M); fibrogenic cytokines TGF-β and PDGF predominate (0.5 M) → activate and promote proliferation of periacinar myofibroblasts / pancreatic stellate cells (0.5 M) → collagen deposition, ECM remodelling, irreversible acinar (exocrine) and late endocrine loss (0.5 M)\nPart (b) — Pathology/investigations & pseudocyst (3 M):\n- Chronic pancreatitis features (1.5 M; 0.5 M each):\n- - Macroscopy: Hard gland with visibly dilated ducts containing calcified secretions (0.5 M)\n- - Microscopy: Chronic inflammatory infiltrate around lobules/ducts, acinar loss, ductal dilatation with intraluminal protein plugs/calcifications, atrophied or hyperplastic ductal epithelium (0.5 M)\n- - Investigations: Low faecal elastase (exocrine insufficiency), CT showing pancreatic atrophy/calcifications/pseudocysts, elevated blood glucose (endocrine failure) (0.5 M)\n- Pancreatic pseudocyst (1.5 M):\n- - Definition: Localized collection of pancreatic enzymes, blood, and necrotic tissue (usually in the lesser sac) walled off by fibrous/granulation tissue that LACKS an epithelial lining (1.0 M; 0.5 M fluid/lesser sac + 0.5 M lacks epithelial lining)\n- - Complications (any TWO, 0.25 M each = 0.5 M): Mass effect (biliary or gastric outlet obstruction), haemorrhage, rupture/perforation, secondary infection (note ~50% spontaneously resolve)",
+    "rubric": [
+      {
+        "id": "git_pat_l2_3_seq_2_r1",
+        "label": "Complete answer covering key points of Chronic Pancreatitis & Pancreatic Pseudocyst (LEC 2)",
+        "marks": 6,
+        "keywords": [
+          "chronic",
+          "pancreatitis",
+          "pancreatic",
+          "pseudocyst"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Pancreatic Ductal Adenocarcinoma & Insulinoma (LEC 2)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Pancreatic neoplasms include aggressive exocrine ductal adenocarcinomas and functional pancreatic neuroendocrine tumours (PanNETs).\n(a) Trace the molecular genetic progression from normal pancreatic duct epithelium through PanIN lesions to invasive pancreatic ductal adenocarcinoma, and state TWO hallmark microscopic features of the invasive tumour. (3 M)\n(b) Contrast the clinical presentation of pancreatic head versus body/tail carcinomas (including Trousseau sign and tumour markers) (1.5 M), and describe the classic clinical and microscopic features of an insulinoma (1.5 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — PanIN progression & adenocarcinoma microscopy (3 M):\n- PanIN molecular sequence (2.0 M):\n- - Early (PanIN-1A/1B): Telomere shortening and activating KRAS oncogene mutations (0.75 M; accept 0.5 M KRAS + 0.25 M telomere shortening)\n- - Intermediate (PanIN-2): Inactivation of CDKN2A (encoding p16 cell-cycle regulator) (0.5 M)\n- - Late (PanIN-3): Inactivation of TP53, SMAD4 (DPC4), and BRCA2 tumour-suppressor genes → invasive carcinoma (0.75 M; 0.25 M each)\n- Microscopic hallmarks (any TWO, 0.5 M each = 1.0 M): Intense dense stromal fibrosis (\"desmoplastic response\"); poorly formed malignant glands/abortive tubules lined by pleomorphic cuboidal-to-columnar cells; prominent perineural and lymphovascular invasion\nPart (b) — Clinical presentation & insulinoma (3 M):\n- Head vs body/tail carcinoma (1.5 M):\n- - Head (60%): Obstructs distal common bile duct → presents earlier with obstructive jaundice (0.5 M)\n- - Body (15%) / Tail (5%): Do not impinge on biliary tract → remain asymptomatic and present late (0.5 M)\n- - Trousseau sign & markers: Migratory thrombophlebitis (~10% of patients, due to tumour procoagulants/platelet-activating factors); raised serum CA19-9 and CEA (0.5 M)\n- Insulinoma (1.5 M):\n- - Clinical: Most common PanNET (90% benign, <2 cm, older females; multiple in MEN1); episodes of hypoglycaemia (<50 mg/dL: confusion, stupor, loss of consciousness) precipitated by fasting/exercise and promptly relieved by oral/IV glucose (0.75 M)\n- - Microscopy: Trabecular/nested/gyriform/solid monotonous cells with round nuclei, salt-and-pepper chromatin, abundant cytoplasm, and occasional amyloid stromal deposition (0.75 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Pancreatic neoplasms include aggressive exocrine ductal adenocarcinomas and functional pancreatic neuroendocrine tumours (PanNETs).\n(a) Trace the molecular genetic progression from normal pancreatic duct epithelium through PanIN lesions to invasive pancreatic ductal adenocarcinoma, and state TWO hallmark microscopic features of the invasive tumour. (3 M)\n(b) Contrast the clinical presentation of pancreatic head versus body/tail carcinomas (including Trousseau sign and tumour markers) (1.5 M), and describe the classic clinical and microscopic features of an insulinoma (1.5 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — PanIN progression & adenocarcinoma microscopy (3 M):\n- PanIN molecular sequence (2.0 M):\n- - Early (PanIN-1A/1B): Telomere shortening and activating KRAS oncogene mutations (0.75 M; accept 0.5 M KRAS + 0.25 M telomere shortening)\n- - Intermediate (PanIN-2): Inactivation of CDKN2A (encoding p16 cell-cycle regulator) (0.5 M)\n- - Late (PanIN-3): Inactivation of TP53, SMAD4 (DPC4), and BRCA2 tumour-suppressor genes → invasive carcinoma (0.75 M; 0.25 M each)\n- Microscopic hallmarks (any TWO, 0.5 M each = 1.0 M): Intense dense stromal fibrosis (\"desmoplastic response\"); poorly formed malignant glands/abortive tubules lined by pleomorphic cuboidal-to-columnar cells; prominent perineural and lymphovascular invasion\nPart (b) — Clinical presentation & insulinoma (3 M):\n- Head vs body/tail carcinoma (1.5 M):\n- - Head (60%): Obstructs distal common bile duct → presents earlier with obstructive jaundice (0.5 M)\n- - Body (15%) / Tail (5%): Do not impinge on biliary tract → remain asymptomatic and present late (0.5 M)\n- - Trousseau sign & markers: Migratory thrombophlebitis (~10% of patients, due to tumour procoagulants/platelet-activating factors); raised serum CA19-9 and CEA (0.5 M)\n- Insulinoma (1.5 M):\n- - Clinical: Most common PanNET (90% benign, <2 cm, older females; multiple in MEN1); episodes of hypoglycaemia (<50 mg/dL: confusion, stupor, loss of consciousness) precipitated by fasting/exercise and promptly relieved by oral/IV glucose (0.75 M)\n- - Microscopy: Trabecular/nested/gyriform/solid monotonous cells with round nuclei, salt-and-pepper chromatin, abundant cytoplasm, and occasional amyloid stromal deposition (0.75 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l2_3_seq_3_r1",
+        "label": "Complete answer covering key points of Pancreatic Ductal Adenocarcinoma & Insulinoma (LEC 2)",
+        "marks": 6,
+        "keywords": [
+          "pancreatic",
+          "ductal",
+          "adenocarcinoma",
+          "insulinoma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Acute Gastritis, Stress Ulcers & Helicobacter pylori Chronic Gastritis (LEC 3)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Gastritis results from an imbalance between gastric mucosal aggressive forces and defensive forces.\n(a) List FOUR gastric mucosal defensive forces and distinguish Curling ulcers from Cushing ulcers (including their underlying causes and key mechanism). (3 M)\n(b) Explain FOUR virulence factors of Helicobacter pylori and list FOUR complications of chronic gastritis. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Defensive forces & acute stress ulcers (3 M):\n- Four mucosal defensive forces (any FOUR, 0.25 M each = 1.0 M): Surface mucus secretion, bicarbonate secretion into mucus, mucosal blood flow, apical surface membrane transport, epithelial regenerative capacity, elaboration of prostaglandins\n- Curling ulcer: Acute stress-related peptic ulcer associated with severe burns and trauma (driven by systemic hypotension/reduced bicarbonate and acidosis) (1.0 M; 0.5 M severe burns/trauma + 0.5 M ischaemia/hypotension/acidosis)\n- Cushing ulcer: Acute stress-related peptic ulcer associated with intracranial injury (0.5 M), driven by vagal hyperstimulation causing excessive gastric acid secretion (0.5 M)\nPart (b) — H. pylori virulence factors & chronic gastritis complications (3 M):\n- Four H. pylori virulence factors (any FOUR, 0.5 M each = 2.0 M):\n- - Flagella: Bacterial motility and chemotaxis to colonize beneath the mucus layer (0.5 M)\n- - Urease: Converts urea → NH₃ + CO₂ to neutralize gastric acid; ammonia causes mucosal injury (0.5 M)\n- - Exotoxin vacA (vacuolating toxin): Causes gastric mucosal injury/cell death (0.5 M)\n- - Effector cagA (injected via Type IV secretion system): Induces actin remodelling, IL-8 release, host cell growth, and apoptosis inhibition (0.5 M)\n- - (Also accept secretory enzymes [mucinase, protease, lipase] or LPS/outer proteins for adherence and inflammation)\n- Four complications of chronic gastritis (0.25 M each = 1.0 M): Peptic ulcer disease, gastric carcinoma (intestinal type via intestinal metaplasia), MALT lymphoma (via lymphoid aggregates), pernicious anaemia",
+    "totalMarks": 6,
+    "modelAnswer": "Gastritis results from an imbalance between gastric mucosal aggressive forces and defensive forces.\n(a) List FOUR gastric mucosal defensive forces and distinguish Curling ulcers from Cushing ulcers (including their underlying causes and key mechanism). (3 M)\n(b) Explain FOUR virulence factors of Helicobacter pylori and list FOUR complications of chronic gastritis. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Defensive forces & acute stress ulcers (3 M):\n- Four mucosal defensive forces (any FOUR, 0.25 M each = 1.0 M): Surface mucus secretion, bicarbonate secretion into mucus, mucosal blood flow, apical surface membrane transport, epithelial regenerative capacity, elaboration of prostaglandins\n- Curling ulcer: Acute stress-related peptic ulcer associated with severe burns and trauma (driven by systemic hypotension/reduced bicarbonate and acidosis) (1.0 M; 0.5 M severe burns/trauma + 0.5 M ischaemia/hypotension/acidosis)\n- Cushing ulcer: Acute stress-related peptic ulcer associated with intracranial injury (0.5 M), driven by vagal hyperstimulation causing excessive gastric acid secretion (0.5 M)\nPart (b) — H. pylori virulence factors & chronic gastritis complications (3 M):\n- Four H. pylori virulence factors (any FOUR, 0.5 M each = 2.0 M):\n- - Flagella: Bacterial motility and chemotaxis to colonize beneath the mucus layer (0.5 M)\n- - Urease: Converts urea → NH₃ + CO₂ to neutralize gastric acid; ammonia causes mucosal injury (0.5 M)\n- - Exotoxin vacA (vacuolating toxin): Causes gastric mucosal injury/cell death (0.5 M)\n- - Effector cagA (injected via Type IV secretion system): Induces actin remodelling, IL-8 release, host cell growth, and apoptosis inhibition (0.5 M)\n- - (Also accept secretory enzymes [mucinase, protease, lipase] or LPS/outer proteins for adherence and inflammation)\n- Four complications of chronic gastritis (0.25 M each = 1.0 M): Peptic ulcer disease, gastric carcinoma (intestinal type via intestinal metaplasia), MALT lymphoma (via lymphoid aggregates), pernicious anaemia",
+    "rubric": [
+      {
+        "id": "git_pat_l2_3_seq_4_r1",
+        "label": "Complete answer covering key points of Acute Gastritis, Stress Ulcers & Helicobacter pylori Chronic Gastritis (LEC 3)",
+        "marks": 6,
+        "keywords": [
+          "acute",
+          "gastritis",
+          "stress",
+          "ulcers",
+          "helicobacter",
+          "pylori"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l2_3_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-2-3-pancreatic-diseases-gastritis-peptic-ulc",
+    "lectureTitle": "LEC 2 & 3: Pancreatic Diseases, Gastritis & Peptic Ulcer Disease",
+    "title": "Autoimmune Gastritis & Chronic Peptic Ulcer Disease (LEC 3)",
+    "sourceTag": "UiTM GIT · PAT LEC 2 & 3",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "A 57-year-old man presents with chronic nocturnal epigastric pain relieved by food and antacids, and endoscopy reveals an H. pylori-positive peptic ulcer.\n(a) Contrast H. pylori-associated gastritis and autoimmune gastritis across FOUR clinicopathological features. (2 M)\n(b) Define peptic ulcer disease, state its two most common anatomical sites (with ratio), describe its macroscopic appearance and FOUR microscopic zones from surface to depth, and list THREE major complications. (4 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — H. pylori vs Autoimmune gastritis (2 M; 0.5 M per contrasting pair, max 2 M):\n- Location: H. pylori = Antrum vs Autoimmune = Body (0.5 M)\n- Inflammatory infiltrate: H. pylori = Neutrophils, subepithelial plasma cells, germinal centres vs Autoimmune = Lymphocytes, macrophages (0.5 M)\n- Acid & gastrin: H. pylori = Acid increased to slightly decreased (gastrin normal to ↑) vs Autoimmune = Acid decreased, gastrin markedly increased (0.5 M)\n- Serology / Sequelae: H. pylori = Anti-H. pylori antibodies (PUD, adenocarcinoma, MALT lymphoma) vs Autoimmune = Parietal cell (H⁺,K⁺-ATPase) & intrinsic factor antibodies (atrophy, pernicious anaemia, adenocarcinoma, carcinoid tumour, thyroiditis/Graves/DM) (0.5 M)\nPart (b) — Chronic Peptic Ulcer Disease (4 M):\n- Definition: Breach in the mucosa extending through the muscularis mucosae into the submucosa or beyond due to exposure to peptic juices (0.5 M)\n- Common sites & ratio: First part of the duodenum and stomach in a 4:1 ratio (duodenum:stomach) (0.5 M)\n- Macroscopy: Small (0.6–2 cm; 10% >4 cm), sharply punched-out edges, smooth and clean base, surrounding mucosal puckering (0.5 M)\n- Four microscopic zones (superficial → deep, 0.25 M each = 1.0 M): (1) Necrotic debris, (2) Nonspecific acute inflammation, (3) Granulation tissue, (4) Fibrous scar (with chronic inflammation)\n- Three major complications (0.5 M each = 1.5 M): (1) Healing and scarring causing pyloric stenosis, (2) Haemorrhage (vessel erosion), (3) Perforation",
+    "totalMarks": 6,
+    "modelAnswer": "A 57-year-old man presents with chronic nocturnal epigastric pain relieved by food and antacids, and endoscopy reveals an H. pylori-positive peptic ulcer.\n(a) Contrast H. pylori-associated gastritis and autoimmune gastritis across FOUR clinicopathological features. (2 M)\n(b) Define peptic ulcer disease, state its two most common anatomical sites (with ratio), describe its macroscopic appearance and FOUR microscopic zones from surface to depth, and list THREE major complications. (4 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — H. pylori vs Autoimmune gastritis (2 M; 0.5 M per contrasting pair, max 2 M):\n- Location: H. pylori = Antrum vs Autoimmune = Body (0.5 M)\n- Inflammatory infiltrate: H. pylori = Neutrophils, subepithelial plasma cells, germinal centres vs Autoimmune = Lymphocytes, macrophages (0.5 M)\n- Acid & gastrin: H. pylori = Acid increased to slightly decreased (gastrin normal to ↑) vs Autoimmune = Acid decreased, gastrin markedly increased (0.5 M)\n- Serology / Sequelae: H. pylori = Anti-H. pylori antibodies (PUD, adenocarcinoma, MALT lymphoma) vs Autoimmune = Parietal cell (H⁺,K⁺-ATPase) & intrinsic factor antibodies (atrophy, pernicious anaemia, adenocarcinoma, carcinoid tumour, thyroiditis/Graves/DM) (0.5 M)\nPart (b) — Chronic Peptic Ulcer Disease (4 M):\n- Definition: Breach in the mucosa extending through the muscularis mucosae into the submucosa or beyond due to exposure to peptic juices (0.5 M)\n- Common sites & ratio: First part of the duodenum and stomach in a 4:1 ratio (duodenum:stomach) (0.5 M)\n- Macroscopy: Small (0.6–2 cm; 10% >4 cm), sharply punched-out edges, smooth and clean base, surrounding mucosal puckering (0.5 M)\n- Four microscopic zones (superficial → deep, 0.25 M each = 1.0 M): (1) Necrotic debris, (2) Nonspecific acute inflammation, (3) Granulation tissue, (4) Fibrous scar (with chronic inflammation)\n- Three major complications (0.5 M each = 1.5 M): (1) Healing and scarring causing pyloric stenosis, (2) Haemorrhage (vessel erosion), (3) Perforation",
+    "rubric": [
+      {
+        "id": "git_pat_l2_3_seq_5_r1",
+        "label": "Complete answer covering key points of Autoimmune Gastritis & Chronic Peptic Ulcer Disease (LEC 3)",
+        "marks": 6,
+        "keywords": [
+          "autoimmune",
+          "gastritis",
+          "chronic",
+          "peptic",
+          "ulcer",
+          "disease"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Jaundice: Bilirubin Metabolism, Causes & Laboratory Patterns (LEC 7)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding bilirubin metabolism and the classification of jaundice:",
+    "statements": [
+      {
+        "id": "git_pat_l4_7_mtf_1_a",
+        "label": "A",
+        "text": "Normal serum bilirubin is <1 mg/dL, jaundice becomes clinically evident above 2–2.5 mg/dL, and scleral icterus appears above 3 mg/dL.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_1_b",
+        "label": "B",
+        "text": "Unconjugated bilirubin is water-soluble and freely excreted into the urine.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_1_c",
+        "label": "C",
+        "text": "Gilbert syndrome (reduced hepatic uptake) and Crigler-Najjar syndrome (impaired conjugation) cause pre-hepatic unconjugated hyperbilirubinaemia.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_1_d",
+        "label": "D",
+        "text": "Dubin-Johnson syndrome results from defective canalicular organic anion transport, whereas Rotor syndrome results from defective sinusoidal reuptake of conjugated bilirubin.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_1_e",
+        "label": "E",
+        "text": "In post-hepatic (obstructive) jaundice, serum ALP and GGT are markedly elevated while ALT and AST remain normal or only mildly elevated.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Gallstones & Acute/Chronic Cholecystitis (LEC 7)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding cholelithiasis, acute cholecystitis, and chronic cholecystitis:",
+    "statements": [
+      {
+        "id": "git_pat_l4_7_mtf_2_a",
+        "label": "A",
+        "text": "Over 95% of biliary tract diseases are attributable to gallstones, divided into radiolucent cholesterol stones and radiopaque pigment stones.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_2_b",
+        "label": "B",
+        "text": "Oestrogen promotes cholesterol gallstones by increasing hepatic lipoprotein receptors and stimulating HMG-CoA reductase, while progestins/pregnancy reduce gallbladder contractility.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_2_c",
+        "label": "C",
+        "text": "Acute acalculous cholecystitis accounts for ~90% of acute cholecystitis cases and is directly caused by gallstone impaction at the cystic duct.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_2_d",
+        "label": "D",
+        "text": "Referred right shoulder pain in acute cholecystitis occurs due to diaphragmatic irritation stimulating the phrenic nerve (C3–C5).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_2_e",
+        "label": "E",
+        "text": "Rokitansky-Aschoff sinuses (mucosal outpouchings through the gallbladder wall) are a characteristic microscopic feature of chronic cholecystitis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Malabsorption Syndromes & Coeliac Disease (LEC 4)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding diarrhoea categories, malabsorption phases, and coeliac disease:",
+    "statements": [
+      {
+        "id": "git_pat_l4_7_mtf_3_a",
+        "label": "A",
+        "text": "Malabsorptive diarrhoea is associated with steatorrhoea and is characteristically relieved by fasting, whereas secretory and exudative diarrhoea persist during fasting.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_3_b",
+        "label": "B",
+        "text": "In coeliac disease, tissue transglutaminase (tTG) modifies gliadin so it binds strongly to HLA-DQ2 or HLA-DQ8, activating CD4+ T cells and CD8+ intraepithelial lymphocytes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_3_c",
+        "label": "C",
+        "text": "Diagnostic biopsies for coeliac disease are taken from the distal ileum because it is exposed to the highest concentration of dietary gluten.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_3_d",
+        "label": "D",
+        "text": "Microscopic hallmarks of coeliac disease include villous atrophy, crypt hyperplasia, increased crypt mitotic activity, and increased intraepithelial lymphocytes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_3_e",
+        "label": "E",
+        "text": "Approximately 10% of patients with coeliac disease develop dermatitis herpetiformis, and long-term complications include enteropathy-associated T-cell lymphoma and small intestinal adenocarcinoma.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Tropical Sprue & Whipple Disease (LEC 4)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding tropical sprue and Whipple disease:",
+    "statements": [
+      {
+        "id": "git_pat_l4_7_mtf_4_a",
+        "label": "A",
+        "text": "Tropical sprue typically affects indigenous residents and travellers staying in endemic equatorial regions for more than 1 month, and is uncommon in stays under 2 weeks.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_4_b",
+        "label": "B",
+        "text": "Folate and vitamin B12 deficiencies are hallmark complications of tropical sprue, and treatment combines antibiotics (e.g. tetracycline or TMP-SMX) with folate and vitamin B12.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_4_c",
+        "label": "C",
+        "text": "Whipple disease is caused by the Gram-positive bacterium Tropheryma whippelii and impairs the lymphatic transport phase of nutrient absorption.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_4_d",
+        "label": "D",
+        "text": "Small bowel biopsy in Whipple disease characteristically reveals PAS-positive foamy macrophages within involved tissues.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_4_e",
+        "label": "E",
+        "text": "Relapse never occurs in Whipple disease once a 2-week course of intravenous ceftriaxone is completed.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Mechanical & Functional Intestinal Obstruction (LEC 4)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding disorders causing intestinal obstruction:",
+    "statements": [
+      {
+        "id": "git_pat_l4_7_mtf_5_a",
+        "label": "A",
+        "text": "Hernias, intestinal adhesions, intussusception, and volvulus together account for approximately 80% of mechanical intestinal obstructions, while tumours and infarction account for 20%.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_5_b",
+        "label": "B",
+        "text": "Intussusception is the most common cause of intestinal obstruction in children under 2 years old and can be both diagnosed and reduced using contrast enemas.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_5_c",
+        "label": "C",
+        "text": "A strangulated hernia is characterized by pain out of proportion to examination findings, fever or toxic appearance, and pain persisting after reduction.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_5_d",
+        "label": "D",
+        "text": "Most colonic volvuli occur in the caecum rather than the sigmoid colon because the caecum always has the longest mesentery.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l4_7_mtf_5_e",
+        "label": "E",
+        "text": "Hirschsprung disease (1 in 5,000 live births) always involves the rectum and is diagnosed microscopically by the absence of Meissner and Auerbach ganglion cells with hypertrophic submucosal nerves.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 7 — Courvoisier's Law & Obstructive Jaundice",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 67-year-old man presents with progressive painless jaundice, intense generalized pruritus, pale clay-coloured stools, and tea-coloured urine over 6 weeks. Abdominal examination reveals a smooth, non-tender, palpable gallbladder in the right upper quadrant. Liver function tests show markedly elevated ALP and GGT with only mildly elevated ALT and AST. According to Courvoisier's law, which of the following is The MOST likely underlying cause of his obstructive jaundice?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pancreaticobiliary malignancy (e.g. carcinoma of the head of the pancreas)",
+        "rationale": "Painless obstructive jaundice + palpable gallbladder + pale stools + tea-coloured urine (bilirubinuria) + pruritus + ↑↑ ALP/GGT points strongly to extraluminal/mural pancreaticobiliary malignancy (head of pancreas carcinoma or cholangiocarcinoma)."
+      },
+      {
+        "letter": "B",
+        "text": "Impacted gallstone in the cystic duct",
+        "rationale": "Courvoisier's law states that painless jaundice with a palpable gallbladder is UNLIKELY to be caused by gallstones (chronic stone inflammation usually renders the gallbladder fibrotic and non-distensible, and stone obstruction is typically painful)."
+      },
+      {
+        "letter": "C",
+        "text": "Gilbert syndrome",
+        "rationale": "Gilbert syndrome causes mild pre-hepatic unconjugated hyperbilirubinaemia with normal ALP/GGT and no bilirubinuria or palpable gallbladder."
+      },
+      {
+        "letter": "D",
+        "text": "Acute haemolytic anaemia",
+        "rationale": "Haemolytic anaemia causes pre-hepatic unconjugated jaundice (↑ reticulocytes, ↓ Hb, normal LFTs) without biliary obstruction."
+      }
+    ],
+    "clinicalPearl": "Courvoisier's law: painless obstructive jaundice + palpable gallbladder ≠ gallstone → suspect pancreaticobiliary malignancy (markedly ↑↑ ALP & GGT, pale stools, tea-coloured urine, pruritus)."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 7 — Inherited Conjugated Hyperbilirubinaemia",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old woman is evaluated for mild, fluctuating conjugated (direct) hyperbilirubinaemia without pruritus, biliary obstruction, or elevated liver transaminases. Molecular investigation excludes canalicular organic anion transport defects and confirms an inherited defect specifically impairing sinusoidal reuptake of conjugated bilirubin by hepatocytes.",
+    "question": "Which of the following inherited syndromes is The MOST accurate diagnosis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Crigler-Najjar syndrome",
+        "rationale": "Crigler-Najjar syndrome is a pre-hepatic cause due to impaired bilirubin conjugation (unconjugated hyperbilirubinaemia)."
+      },
+      {
+        "letter": "B",
+        "text": "Rotor syndrome",
+        "rationale": "Rotor syndrome causes hepatic conjugated hyperbilirubinaemia due to a defect of sinusoidal reuptake of conjugated bilirubin."
+      },
+      {
+        "letter": "C",
+        "text": "Dubin-Johnson syndrome",
+        "rationale": "Dubin-Johnson syndrome causes hepatic conjugated hyperbilirubinaemia due to a defect of canalicular organic anion transport."
+      },
+      {
+        "letter": "D",
+        "text": "Gilbert syndrome",
+        "rationale": "Gilbert syndrome is a pre-hepatic cause due to reduced hepatic uptake of unconjugated bilirubin."
+      }
+    ],
+    "clinicalPearl": "Inherited jaundice defects: Gilbert (↓ uptake, unconjugated), Crigler-Najjar (↓ conjugation, unconjugated), Dubin-Johnson (↓ canalicular organic anion transport, conjugated), Rotor (↓ sinusoidal reuptake, conjugated)."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 7 — Pigment Gallstone Pathogenesis",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 55-year-old farmer from a rural Asian community with recurrent biliary tract infections caused by Escherichia coli and the liver fluke Clonorchis sinensis presents with right upper quadrant pain. Plain abdominal X-ray demonstrates multiple radiopaque gallstones composed predominantly of insoluble calcium salts of unconjugated bilirubin.",
+    "question": "Which of the following microbial enzymes is The MOST direct pathogenic driver of these pigment stones?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tissue transglutaminase deamidating dietary gliadin",
+        "rationale": "Tissue transglutaminase mediates coeliac disease pathogenesis."
+      },
+      {
+        "letter": "B",
+        "text": "Mucosal phospholipases converting lecithin into lysolecithin",
+        "rationale": "Mucosal phospholipase conversion of lecithin → toxic lysolecithin drives acute calculous cholecystitis inflammation, not pigment stone nucleation."
+      },
+      {
+        "letter": "C",
+        "text": "Microbial β-glucuronidases hydrolysing bilirubin glucuronides into unconjugated bilirubin",
+        "rationale": "Pigment stones (radiopaque, Asians > Westerners, rural > urban; linked to chronic haemolysis, ileal disease/Crohn/resection, cystic fibrosis, and biliary infection with E. coli, Ascaris lumbricoides, or C. sinensis) form when microbial β-glucuronidases hydrolyse conjugated bilirubin glucuronides back into insoluble unconjugated bilirubin calcium salts."
+      },
+      {
+        "letter": "D",
+        "text": "Hepatic HMG-CoA reductase increasing biliary cholesterol saturation",
+        "rationale": "Oestrogen stimulation of HMG-CoA reductase drives radiolucent CHOLESTEROL gallstones."
+      }
+    ],
+    "clinicalPearl": "Radiopaque pigment stones (Asians/rural, chronic haemolysis, Crohn/ileal resection, E. coli/Ascaris/C. sinensis) result from elevated unconjugated bilirubin (via microbial β-glucuronidases)."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 7 — Acute Calculous Cholecystitis Pathogenesis",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 44-year-old obese multiparous woman develops severe right upper quadrant pain radiating to her right shoulder after a fatty meal, with fever and a positive Murphy's sign. Ultrasound confirms a gallstone impacted in the gallbladder neck with a thickened, oedematous gallbladder wall.",
+    "question": "Which of the following biochemical events initiates the acute mucosal chemical inflammation in acute calculous cholecystitis?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Microbial β-glucuronidases precipitating calcium oxalate crystals",
+        "rationale": "Microbial β-glucuronidases drive pigment stone formation, not acute calculous mucosal chemical injury."
+      },
+      {
+        "letter": "B",
+        "text": "Progestin-induced hyperplasia of Rokitansky-Aschoff sinuses",
+        "rationale": "Rokitansky-Aschoff sinuses are a microscopic feature of CHRONIC cholecystitis."
+      },
+      {
+        "letter": "C",
+        "text": "Direct bacterial invasion of the gallbladder serosa without prior mucosal injury",
+        "rationale": "Acute calculous cholecystitis begins as chemical irritation and ischaemia before secondary bacterial superinfection."
+      },
+      {
+        "letter": "D",
+        "text": "Mucosal phospholipases hydrolysing luminal lecithins into toxic lysolecithins that disrupt the protective mucus layer",
+        "rationale": "Cystic duct/neck obstruction causes mucosal phospholipases to hydrolyse luminal lecithins into toxic lysolecithins, disrupting the protective glycoprotein mucus layer and exposing mucosa to the detergent action of bile salts, alongside prostaglandin-mediated distension, increased intraluminal pressure, and ischaemia."
+      }
+    ],
+    "clinicalPearl": "Acute calculous cholecystitis (90%) = stone obstruction → mucosal phospholipase turns lecithin → toxic lysolecithin → mucus disruption → bile salt injury + prostaglandin distension/ischaemia."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 7 — Acute Acalculous Cholecystitis",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old man hospitalized in the intensive care unit with severe thermal burns, septic shock, and multisystem organ failure develops fever, right upper quadrant tenderness, and a tense, green-black gangrenous gallbladder requiring emergency cholecystectomy. No gallstones are found anywhere in the gallbladder or biliary tree.",
+    "question": "Which of the following pathophysiological mechanisms is The MOST likely primary cause of this condition?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gallbladder wall ischaemia because the cystic artery is an end artery",
+        "rationale": "Acute acalculous cholecystitis (~10% of acute cholecystitis; risk factors: sepsis with hypotension/multisystem organ failure, major trauma & burns, immunosuppression, diabetes mellitus, infections) is thought to result primarily from ischaemia because the cystic artery is an end artery, producing inflammation, oedema, stasis, and functional cystic duct obstruction."
+      },
+      {
+        "letter": "B",
+        "text": "Autoimmune antibodies targeting gallbladder smooth muscle",
+        "rationale": "Autoimmune smooth muscle antibodies are not the mechanism of acute acalculous cholecystitis."
+      },
+      {
+        "letter": "C",
+        "text": "Congenital absence of gallbladder autonomic ganglion cells",
+        "rationale": "Aganglionosis defines colonic Hirschsprung disease."
+      },
+      {
+        "letter": "D",
+        "text": "Cholesterol supersaturation from excessive oestrogen therapy",
+        "rationale": "Cholesterol supersaturation produces calculous gallstones, which are absent here."
+      }
+    ],
+    "clinicalPearl": "Acute acalculous cholecystitis (~10%, critically ill/sepsis/burns/trauma/DM) is driven by ischaemia because the cystic artery is an end artery, carrying high risk of gangrene and perforation."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 7 — Chronic Cholecystitis Microscopy",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 51-year-old woman with recurrent post-prandial right upper quadrant pain and fatty food intolerance undergoes elective cholecystectomy. Grossly, the gallbladder is contracted with a thickened, opaque grey-white fibrotic wall containing multiple faceted yellow stones. Microscopy reveals subserosal fibrosis, smooth muscle hypertrophy, lymphoplasmacytic infiltration, and deep outpouchings of gallbladder mucosa extending into the muscular wall.",
+    "question": "Which of the following structures is The MOST accurate name for these mucosal outpouchings?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Peyer patches",
+        "rationale": "Peyer patches are ileal lymphoid aggregates that can serve as lead points in childhood intussusception."
+      },
+      {
+        "letter": "B",
+        "text": "Rokitansky-Aschoff sinuses",
+        "rationale": "Rokitansky-Aschoff sinuses (mucosal outpouchings through the thickened, hypertrophied gallbladder wall) alongside mononuclear cell infiltration (lymphocytes, plasma cells, macrophages), lymphoid aggregates, and subserosal fibrosis are classic microscopic hallmarks of chronic cholecystitis."
+      },
+      {
+        "letter": "C",
+        "text": "Mallory-Denk bodies",
+        "rationale": "Mallory-Denk bodies are eosinophilic filament inclusions in alcoholic steatohepatitis."
+      },
+      {
+        "letter": "D",
+        "text": "Crypt abscesses",
+        "rationale": "Crypt abscesses are neutrophil-filled colonic crypts in ulcerative colitis."
+      }
+    ],
+    "clinicalPearl": "Chronic cholecystitis microscopy = mononuclear (lymphoplasmacytic) infiltrate + muscle hypertrophy + subserosal fibrosis + Rokitansky-Aschoff sinuses."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Coeliac Disease Diagnosis & Complication",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 36-year-old woman with type 1 diabetes mellitus and an intensely pruritic vesicular rash (dermatitis herpetiformis) presents with chronic diarrhoea, bloating, and iron-deficiency anaemia. Duodenal biopsy confirms villous atrophy, crypt hyperplasia, and marked intraepithelial lymphocytosis.",
+    "question": "Which of the following serological tests is The MOST sensitive initial screening test, and which malignancy carries The MOST notable increased long-term risk?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Anti-LKM-1 antibody; hepatocellular carcinoma",
+        "rationale": "Anti-LKM-1 diagnoses Type 2 autoimmune hepatitis."
+      },
+      {
+        "letter": "B",
+        "text": "Anti-mitochondrial antibody; cholangiocarcinoma",
+        "rationale": "AMA is linked to Type 1 AIH / primary biliary cholangitis, not coeliac disease."
+      },
+      {
+        "letter": "C",
+        "text": "IgA anti-tissue transglutaminase (anti-tTG); enteropathy-associated T-cell lymphoma",
+        "rationale": "In coeliac disease (HLA-DQ2/DQ8; ~10% dermatitis herpetiformis; associated with Type 1 DM, thyroiditis, Sjögren syndrome), IgA anti-tissue transglutaminase (and anti-deamidated gliadin) are the MOST SENSITIVE serological tests (anti-endomysial is most specific), and long-term complications include enteropathy-associated T-cell lymphoma and small intestinal adenocarcinoma."
+      },
+      {
+        "letter": "D",
+        "text": "Serum CA19-9; pancreatic ductal adenocarcinoma",
+        "rationale": "CA19-9 is a marker for pancreatic adenocarcinoma."
+      }
+    ],
+    "clinicalPearl": "Coeliac disease = HLA-DQ2/DQ8 + tTG deamidates gliadin → duodenal/jejunal villous atrophy, crypt hyperplasia, ↑ IELs; IgA anti-tTG most sensitive; risk of enteropathy-associated T-cell lymphoma."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Tropical Sprue",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 33-year-old aid worker returns after spending 5 months in rural southern India with chronic watery, foul-smelling diarrhoea, steatorrhoea, weight loss, atrophic glossitis, cheilitis, and megaloblastic anaemia due to severe folate and vitamin B12 deficiencies. Coeliac serologies and stool ova/parasites are negative, while small bowel biopsy shows blunted villi, chronic inflammation, and intraepithelial lymphocytes.",
+    "question": "Which of the following regimens is The BEST definitive treatment for this condition?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Weekly phlebotomy and iron chelation",
+        "rationale": "Phlebotomy treats hereditary haemochromatosis."
+      },
+      {
+        "letter": "B",
+        "text": "Emergency sigmoid colectomy with Hartmann's procedure",
+        "rationale": "Hartmann's procedure is used for ischaemic/perforated sigmoid volvulus."
+      },
+      {
+        "letter": "C",
+        "text": "Lifelong strict gluten-free diet alone",
+        "rationale": "A gluten-free diet treats coeliac disease, which has been excluded by negative serology."
+      },
+      {
+        "letter": "D",
+        "text": "Antibiotics (e.g. tetracycline or TMP-SMX) plus folate and vitamin B12 supplementation for 3–6 months",
+        "rationale": "Tropical sprue (residents/travellers >1 month in equatorial regions; hallmark folate & B12 deficiency; histology mimics coeliac) is treated with antibiotics (tetracycline, TMP-SMX, or quinolone) + folate (5 mg/day) + iron + vitamin B12 for 3–6 months (up to 12 months in endemic areas), with excellent prognosis in travellers (~20% relapse in endemic residents)."
+      }
+    ],
+    "clinicalPearl": "Tropical sprue (>1 month in tropics, negative coeliac serology, hallmark folate & B12 deficiency, glossitis) → treat with antibiotics (tetracycline/TMP-SMX) + folate + B12 for 3–6 months."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Whipple Disease",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 52-year-old man from a rural area presents with chronic steatorrhoea, weight loss, hypoalbuminaemia, migratory polyarthritis with sacroiliitis, peripheral lymphadenopathy, and supranuclear ophthalmoplegia. Duodenal biopsy reveals marked expansion of the lamina propria by foamy macrophages that stain intensely positive on Periodic Acid-Schiff (PAS) staining, and PCR confirms Tropheryma whippelii.",
+    "question": "Which of the following phases of nutrient absorption is The MOST specifically disrupted in Whipple disease?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lymphatic transport of absorbed lipids",
+        "rationale": "Whipple disease (caused by Gram-positive Tropheryma whippelii; PAS-positive foamy macrophages; systemic arthritis/heart/CNS involvement; steatorrhoea in 93%) specifically disrupts LYMPHATIC TRANSPORT of absorbed lipids (alongside mycobacterial infection)."
+      },
+      {
+        "letter": "B",
+        "text": "Gastric hydrochloric acid secretion",
+        "rationale": "Gastric acid secretion is not the malabsorption phase disrupted in Whipple disease."
+      },
+      {
+        "letter": "C",
+        "text": "Intraluminal digestion by pancreatic lipase",
+        "rationale": "Intraluminal digestion is impaired in chronic pancreatitis and cystic fibrosis."
+      },
+      {
+        "letter": "D",
+        "text": "Terminal brush-border disaccharidase hydrolysis",
+        "rationale": "Isolated terminal digestion is impaired in disaccharidase deficiency."
+      }
+    ],
+    "clinicalPearl": "Whipple disease (Gram-positive T. whippelii) = lymphatic transport defect + arthritis/cardiac/CNS signs + PAS-positive foamy macrophages → 2-week IV ceftriaxone/penicillin G + 12-month Bactrim maintenance."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Diarrhoea Categories & Malabsorption Complications",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 41-year-old woman with severe chronic malabsorption develops prolonged bleeding after minor cuts, bone pain with osteopenia, perioral tetany, and peripheral neuropathy, alongside bulky greasy stools that improve noticeably when she fasts.",
+    "question": "Which pair of diarrhoea classification and vitamin deficiency explaining her bleeding and tetany is The MOST accurate?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Secretory diarrhoea; vitamin B6 and niacin deficiency",
+        "rationale": "Secretory diarrhoea produces isotonic stools that PERSIST during fasting, and vitamin B6/folate/B12 deficiencies cause anaemia and mucositis rather than coagulopathy and tetany."
+      },
+      {
+        "letter": "B",
+        "text": "Malabsorptive diarrhoea (relieved by fasting); vitamin K (bleeding) and vitamin D/Ca²⁺/Mg²⁺ (osteopenia & tetany) deficiency",
+        "rationale": "Malabsorptive diarrhoea is associated with steatorrhoea and is RELIEVED by fasting; malabsorption complications include bleeding (vitamin K), osteopenia & tetany (Ca, Mg, vitamin D), anaemia/mucositis (B6, folate, B12), and neuropathy (vitamin A or B12)."
+      },
+      {
+        "letter": "C",
+        "text": "Exudative diarrhoea; vitamin C and thiamine deficiency",
+        "rationale": "Exudative diarrhoea produces purulent, bloody stools that persist during fasting."
+      },
+      {
+        "letter": "D",
+        "text": "Osmotic diarrhoea (persisting during fasting); folate deficiency alone",
+        "rationale": "Osmotic diarrhoea resolves (does not persist) during fasting."
+      }
+    ],
+    "clinicalPearl": "Malabsorptive diarrhoea (steatorrhoea) is relieved by fasting (vs secretory/exudative which persist); key deficiencies: Vit K (bleeding), Vit D/Ca/Mg (osteopenia/tetany), Vit A/B12 (neuropathy), B6/folate/B12 (anaemia/mucositis)."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Intussusception in Infants",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A previously healthy 11-month-old boy presents 10 days after a viral gastroenteritis episode with sudden episodic abdominal pain, vomiting, and progressive intestinal obstruction. Ultrasound demonstrates a segment of distal ileum telescoping into the adjacent colon along with its mesentery.",
+    "question": "Which of the following underlying triggers and first-line interventions is The MOST appropriate for this infant?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Congenital absence of submucosal ganglion cells; rectal suction biopsy alone",
+        "rationale": "Aganglionosis describes Hirschsprung disease, not telescoping intussusception."
+      },
+      {
+        "letter": "B",
+        "text": "Twist of the sigmoid colon around a long mesentery; Hartmann's procedure",
+        "rationale": "Sigmoid volvulus affects frail elderly patients and is not a telescoping obstruction of infants."
+      },
+      {
+        "letter": "C",
+        "text": "Reactive hyperplasia of Peyer patches acting as the leading edge; contrast enema for both diagnosis and reduction",
+        "rationale": "Intussusception is the most common cause of intestinal obstruction in children <2 years old; viral infections or rotavirus vaccines induce reactive hyperplasia of Peyer patches serving as the leading edge, and contrast enemas can both diagnose and effectively reduce it in infants (whereas older children/adults with an intraluminal mass/tumour require surgery)."
+      },
+      {
+        "letter": "D",
+        "text": "Malignant colonic adenocarcinoma acting as the lead point; immediate subtotal colectomy",
+        "rationale": "Intraluminal tumours serve as lead points in older children and adults, not otherwise healthy infants <2 years."
+      }
+    ],
+    "clinicalPearl": "Intussusception = commonest obstruction in children <2 yrs (reactive Peyer patch hyperplasia post-viral/rotavirus vaccine); contrast enema both diagnoses and reduces it."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Strangulated Inguinal Hernia",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with a long-standing right inguinal hernia presents acutely with a tense, irreducible groin swelling, nausea, and vomiting. On examination, he has high fever, a toxic appearance, and severe pain markedly out of proportion to local findings that persists even after attempted manual reduction.",
+    "question": "Which of the following pathological stages has The MOST clearly supervened?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chronic uncomplicated incisional hernia",
+        "rationale": "Incisional hernias occur through prior surgical scars and do not explain toxic acute strangulation of a groin hernia."
+      },
+      {
+        "letter": "B",
+        "text": "Asymptomatic reducible hernia",
+        "rationale": "Asymptomatic hernias present with intermittent swelling/dull ache without true tenderness or systemic toxicity."
+      },
+      {
+        "letter": "C",
+        "text": "Simple ilioinguinal nerve neuralgia without bowel entrapment",
+        "rationale": "Ilioinguinal neuralgia causes sudden stabbing pain along the nerve distribution without fever, toxicity, or irreducibility."
+      },
+      {
+        "letter": "D",
+        "text": "Strangulated hernia with vascular compromise and impending bowel infarction",
+        "rationale": "Inguinal hernias (most common overall, narrow orifice + large sac) progress when neck compression impairs venous drainage → stasis/oedema → incarceration (irreducible) → strangulation → infarction, signaled clinically by pain out of proportion, fever/toxic appearance, and pain persisting after reduction."
+      }
+    ],
+    "clinicalPearl": "Red flags for a strangulated hernia (requiring urgent surgery) = pain out of proportion to exam, fever/toxic appearance, and pain persisting after attempted reduction."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Sigmoid Volvulus",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 79-year-old nursing home resident with Parkinson's disease taking antipsychotic medications develops sudden, rapidly progressive massive abdominal distension over 6 hours, absolute constipation, and vomiting. His abdomen is markedly distended and tympanic to percussion without peritonism.",
+    "question": "Which of the following anatomical sites and initial management steps is The BEST match for his surgical emergency?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sigmoid colon volvulus; aggressive fluid resuscitation and endoscopic decompression via sigmoidoscope with flatus tube insertion",
+        "rationale": "Sigmoid colon is the MOST common site of volvulus (long mesentery; risk factors: advanced age, male gender, neurological disorders like Parkinson's/dementia, psychiatric antipsychotic use, reduced mobility); without peritonism/ischaemia, initial management is aggressive fluid resuscitation + sigmoidoscope decompression and flatus tube insertion (emergency laparotomy/Hartmann's procedure if ischaemia, perforation, or failed decompression)."
+      },
+      {
+        "letter": "B",
+        "text": "Transverse colon volvulus; oral laxatives and observation",
+        "rationale": "Volvulus is a closed-loop surgical emergency; oral laxatives are contraindicated, and the transverse colon is rare."
+      },
+      {
+        "letter": "C",
+        "text": "Caecal volvulus; lifelong gluten-free diet",
+        "rationale": "Caecum is the 2nd most common volvulus site, and gluten-free diet treats coeliac disease."
+      },
+      {
+        "letter": "D",
+        "text": "Jejunal intussusception; barium contrast enema only",
+        "rationale": "Contrast enema reduces childhood intussusception, not adult sigmoid volvulus."
+      }
+    ],
+    "clinicalPearl": "Sigmoid volvulus (elderly/Parkinson's/antipsychotics; long mesentery → closed-loop obstruction) → initial fluid resuscitation + sigmoidoscope/flatus tube; if peritonism/ischaemia → Hartmann's procedure."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Adhesions & Small Bowel Obstruction",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 49-year-old woman who underwent emergency laparotomy for perforated appendicitis 3 years ago presents with severe colicky abdominal pain, bilious vomiting, abdominal distension, and complete inability to pass gas or stool. Imaging confirms mechanical small bowel obstruction without an external groin mass or colonic volvulus.",
+    "question": "Which of the following is The MOST likely mechanical cause of her obstruction?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sigmoid colon adenocarcinoma",
+        "rationale": "Sigmoid colon adenocarcinoma causes large bowel obstruction, not small bowel obstruction in a patient with prior appendicitis surgery."
+      },
+      {
+        "letter": "B",
+        "text": "Post-operative peritoneal adhesions",
+        "rationale": "Adhesions (internal scar tissue bands) formed most commonly after prior abdominal surgery (also after peritonitis, appendicitis, trauma, or radiation) are a classic cause of small bowel obstruction (managed with bowel rest or surgical adhesiolysis)."
+      },
+      {
+        "letter": "C",
+        "text": "Gallstone-induced Mirizzi compression of the hepatic duct",
+        "rationale": "Gallstone ileus (not hepatic duct compression) causes mechanical bowel obstruction via a biliary-enteric fistula."
+      },
+      {
+        "letter": "D",
+        "text": "Congenital Hirschsprung aganglionosis",
+        "rationale": "Hirschsprung disease is a congenital neonatal colonic disorder always involving the rectum."
+      }
+    ],
+    "clinicalPearl": "Internal scar bands (adhesions) after prior abdominal surgery or peritonitis are a leading cause of small bowel obstruction; treat with bowel rest or surgical adhesiolysis."
+  },
+  {
+    "id": "git_pat_l4_7_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "LEC 4 — Hirschsprung Disease",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 4-day-old male neonate fails to pass meconium since birth and develops progressive abdominal distension and bilious vomiting. Barium enema demonstrates a constricted distal rectum with marked proximal dilatation of the sigmoid colon, and familial genetic testing identifies a loss-of-function mutation in the RET receptor tyrosine kinase gene.",
+    "question": "Which of the following histological findings on rectal biopsy is The MOST definitive confirmation of this diagnosis?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Transmural neutrophilic infiltrate with confluent mucosal ulceration",
+        "rationale": "Transmural neutrophilic infiltrate defines acute appendicitis."
+      },
+      {
+        "letter": "B",
+        "text": "PAS-positive foamy macrophages expanding the lamina propria",
+        "rationale": "PAS-positive foamy macrophages diagnose Whipple disease."
+      },
+      {
+        "letter": "C",
+        "text": "Absence of Meissner submucosal and Auerbach myenteric ganglion cells with hypertrophic submucosal nerves",
+        "rationale": "Hirschsprung disease (congenital aganglionic megacolon, 1 in 5,000 live births, M>F but more severe in F; RET loss-of-function in most familial cases) results from disrupted neural crest cell migration from caecum to rectum, ALWAYS affecting the rectum and diagnosed microscopically by absent Meissner & Auerbach ganglion cells plus hypertrophic submucosal nerves."
+      },
+      {
+        "letter": "D",
+        "text": "Villous atrophy with crypt hyperplasia and intraepithelial lymphocytosis",
+        "rationale": "Villous atrophy, crypt hyperplasia, and IELs characterize coeliac disease."
+      }
+    ],
+    "clinicalPearl": "Hirschsprung disease (RET mutation, 1:5,000, always involves rectum) = failed meconium passage + constricted rectum/dilated proximal colon → rectal biopsy shows absent Meissner/Auerbach ganglion cells + hypertrophic submucosal nerves."
+  },
+  {
+    "id": "git_pat_l4_7_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Jaundice: Bilirubin Metabolism, Classification & Laboratory Patterns (LEC 7)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Jaundice (icterus) results from hyperbilirubinaemia and is classified into pre-hepatic, hepatic, and post-hepatic causes.\n(a) State the serum bilirubin thresholds for normal levels, clinically evident jaundice, and scleral icterus, and contrast the water solubility and urinary excretion of unconjugated versus conjugated bilirubin. (2 M)\n(b) List TWO causes EACH of pre-hepatic, hepatic, and post-hepatic jaundice (including at least one inherited syndrome in pre-hepatic and hepatic). (2 M)\n(c) Summarize the expected LFT pattern (ALT, AST, ALP & GGT) across pre-hepatic, hepatic, and post-hepatic jaundice, and state Courvoisier's law. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Thresholds & bilirubin solubility (2 M):\n- Thresholds (1.0 M): Normal <1 mg/dL; clinically evident >2–2.5 mg/dL; scleral icterus >3 mg/dL (0.5 M for any two, 1.0 M for all three)\n- Solubility & excretion (1.0 M): Unconjugated bilirubin is insoluble at physiologic pH, binds albumin for transport, and CANNOT be excreted in urine (0.5 M); conjugated bilirubin is water-soluble and excreted into bile (and urine in obstruction/bilirubinuria) (0.5 M)\nPart (b) — Causes of jaundice (2 M):\n- Pre-hepatic (any TWO, 0.5 M total; must include an inherited syndrome if requested): Haemolytic anaemia, internal haemorrhage resorption, ineffective erythropoiesis, Gilbert syndrome (↓ uptake), Crigler-Najjar syndrome (↓ conjugation), physiologic newborn/breast milk jaundice, hyperthyroidism\n- Hepatic (any TWO, 0.75 M total): Dubin-Johnson syndrome (canalicular organic anion transport defect), Rotor syndrome (sinusoidal reuptake defect), viral/drug-induced hepatitis, cirrhosis, Wilson disease, cholestatic liver disease\n- Post-hepatic / obstructive (any TWO, 0.75 M total): Intraluminal (choledocholithiasis, Ascariasis/liver fluke), Mural (cholangiocarcinoma, sclerosing cholangitis, strictures), Extraluminal (carcinoma of head of pancreas, acute/chronic pancreatitis)\nPart (c) — LFT patterns & Courvoisier's law (2 M):\n- LFT patterns (1.5 M; 0.5 M each):\n- Pre-hepatic: ALT normal, AST normal, ALP & GGT normal (0.5 M)\n- Hepatic: ALT ↑, AST ↑, ALP & GGT ↑ (0.5 M)\n- Post-hepatic: ALT normal/mild ↑, AST normal/mild ↑, ALP & GGT ↑↑ (markedly elevated) (0.5 M)\n- Courvoisier's law (0.5 M): Painless obstructive jaundice + palpable gallbladder ≠ gallstone (suggests pancreaticobiliary malignancy)",
+    "totalMarks": 6,
+    "modelAnswer": "Jaundice (icterus) results from hyperbilirubinaemia and is classified into pre-hepatic, hepatic, and post-hepatic causes.\n(a) State the serum bilirubin thresholds for normal levels, clinically evident jaundice, and scleral icterus, and contrast the water solubility and urinary excretion of unconjugated versus conjugated bilirubin. (2 M)\n(b) List TWO causes EACH of pre-hepatic, hepatic, and post-hepatic jaundice (including at least one inherited syndrome in pre-hepatic and hepatic). (2 M)\n(c) Summarize the expected LFT pattern (ALT, AST, ALP & GGT) across pre-hepatic, hepatic, and post-hepatic jaundice, and state Courvoisier's law. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Thresholds & bilirubin solubility (2 M):\n- Thresholds (1.0 M): Normal <1 mg/dL; clinically evident >2–2.5 mg/dL; scleral icterus >3 mg/dL (0.5 M for any two, 1.0 M for all three)\n- Solubility & excretion (1.0 M): Unconjugated bilirubin is insoluble at physiologic pH, binds albumin for transport, and CANNOT be excreted in urine (0.5 M); conjugated bilirubin is water-soluble and excreted into bile (and urine in obstruction/bilirubinuria) (0.5 M)\nPart (b) — Causes of jaundice (2 M):\n- Pre-hepatic (any TWO, 0.5 M total; must include an inherited syndrome if requested): Haemolytic anaemia, internal haemorrhage resorption, ineffective erythropoiesis, Gilbert syndrome (↓ uptake), Crigler-Najjar syndrome (↓ conjugation), physiologic newborn/breast milk jaundice, hyperthyroidism\n- Hepatic (any TWO, 0.75 M total): Dubin-Johnson syndrome (canalicular organic anion transport defect), Rotor syndrome (sinusoidal reuptake defect), viral/drug-induced hepatitis, cirrhosis, Wilson disease, cholestatic liver disease\n- Post-hepatic / obstructive (any TWO, 0.75 M total): Intraluminal (choledocholithiasis, Ascariasis/liver fluke), Mural (cholangiocarcinoma, sclerosing cholangitis, strictures), Extraluminal (carcinoma of head of pancreas, acute/chronic pancreatitis)\nPart (c) — LFT patterns & Courvoisier's law (2 M):\n- LFT patterns (1.5 M; 0.5 M each):\n- Pre-hepatic: ALT normal, AST normal, ALP & GGT normal (0.5 M)\n- Hepatic: ALT ↑, AST ↑, ALP & GGT ↑ (0.5 M)\n- Post-hepatic: ALT normal/mild ↑, AST normal/mild ↑, ALP & GGT ↑↑ (markedly elevated) (0.5 M)\n- Courvoisier's law (0.5 M): Painless obstructive jaundice + palpable gallbladder ≠ gallstone (suggests pancreaticobiliary malignancy)",
+    "rubric": [
+      {
+        "id": "git_pat_l4_7_seq_1_r1",
+        "label": "Complete answer covering key points of Jaundice: Bilirubin Metabolism, Classification & Laboratory Patterns (LEC 7)",
+        "marks": 6,
+        "keywords": [
+          "jaundice",
+          "bilirubin",
+          "metabolism",
+          "classification",
+          "laboratory",
+          "patterns"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Gallstones & Acute/Chronic Cholecystitis (LEC 7)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Gallstones account for over 95% of biliary tract diseases and frequently lead to acute or chronic cholecystitis.\n(a) Contrast cholesterol gallstones and pigment gallstones across composition, radiopacity, risk factors, and pathogenesis. (3 M)\n(b) Explain the biochemical pathogenesis and two classic clinical signs (with anatomical basis) of acute calculous cholecystitis (2 M), and state TWO microscopic hallmarks of chronic cholecystitis (1 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Cholesterol vs Pigment gallstones (3 M):\n- Cholesterol stones (1.5 M): Composed of crystalline cholesterol monohydrate, radiolucent, multiple yellow faceted stones arising exclusively in GB (0.5 M); risk factors = 5 Fs (Fatty, Forty, Female, Fertile, Fair), oestrogen (↑ hepatic lipoprotein receptors & HMG-CoA reductase), progestins/pregnancy (↓ GB contraction/stasis), obesity, rapid weight loss (0.5 M); pathogenesis = cholesterol supersaturation → nucleation of crystals + GB hypomotility/stasis + mucus hypersecretion trapping crystals (0.5 M)\n- Pigment stones (1.5 M): Composed of insoluble calcium salts of unconjugated bilirubin & inorganic calcium salts, radiopaque (0.5 M); risk factors = Asians > Westerners, rural > urban, chronic haemolytic anaemias, Crohn/ileal resection/cystic fibrosis, biliary infection (E. coli, Ascaris lumbricoides, C. sinensis) (0.5 M); pathogenesis = increased unconjugated bilirubin in bile (e.g. microbial β-glucuronidases hydrolysing bilirubin glucuronides) (0.5 M)\nPart (b) — Acute & chronic cholecystitis (3 M):\n- Acute calculous cholecystitis pathogenesis (1.0 M): Stone obstructs GB neck/cystic duct → mucosal phospholipases hydrolyse luminal lecithins to toxic lysolecithins → disrupt protective glycoprotein mucus layer → bile salt detergent injury (0.5 M) + prostaglandin release → GB distension, ↑ intraluminal pressure → reduced blood flow → ischaemia & inflammation (0.5 M)\n- Two clinical signs with anatomical basis (1.0 M; 0.5 M each):\n- Positive Murphy's sign: Pain on RUQ palpation during inspiration as diaphragm pushes inflamed GB downward irritating parietal peritoneum (0.5 M)\n- Referred right shoulder pain: Irritation of diaphragm stimulating the phrenic nerve (C3–C5) (0.5 M)\n- Chronic cholecystitis microscopy (any TWO, 0.5 M each = 1.0 M): Rokitansky-Aschoff sinuses (mucosal outpouchings through GB wall); mononuclear cell infiltrate (lymphocytes, plasma cells, macrophages); smooth muscle hypertrophy; subserosal fibrosis; lymphoid aggregates ± germinal centres",
+    "totalMarks": 6,
+    "modelAnswer": "Gallstones account for over 95% of biliary tract diseases and frequently lead to acute or chronic cholecystitis.\n(a) Contrast cholesterol gallstones and pigment gallstones across composition, radiopacity, risk factors, and pathogenesis. (3 M)\n(b) Explain the biochemical pathogenesis and two classic clinical signs (with anatomical basis) of acute calculous cholecystitis (2 M), and state TWO microscopic hallmarks of chronic cholecystitis (1 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Cholesterol vs Pigment gallstones (3 M):\n- Cholesterol stones (1.5 M): Composed of crystalline cholesterol monohydrate, radiolucent, multiple yellow faceted stones arising exclusively in GB (0.5 M); risk factors = 5 Fs (Fatty, Forty, Female, Fertile, Fair), oestrogen (↑ hepatic lipoprotein receptors & HMG-CoA reductase), progestins/pregnancy (↓ GB contraction/stasis), obesity, rapid weight loss (0.5 M); pathogenesis = cholesterol supersaturation → nucleation of crystals + GB hypomotility/stasis + mucus hypersecretion trapping crystals (0.5 M)\n- Pigment stones (1.5 M): Composed of insoluble calcium salts of unconjugated bilirubin & inorganic calcium salts, radiopaque (0.5 M); risk factors = Asians > Westerners, rural > urban, chronic haemolytic anaemias, Crohn/ileal resection/cystic fibrosis, biliary infection (E. coli, Ascaris lumbricoides, C. sinensis) (0.5 M); pathogenesis = increased unconjugated bilirubin in bile (e.g. microbial β-glucuronidases hydrolysing bilirubin glucuronides) (0.5 M)\nPart (b) — Acute & chronic cholecystitis (3 M):\n- Acute calculous cholecystitis pathogenesis (1.0 M): Stone obstructs GB neck/cystic duct → mucosal phospholipases hydrolyse luminal lecithins to toxic lysolecithins → disrupt protective glycoprotein mucus layer → bile salt detergent injury (0.5 M) + prostaglandin release → GB distension, ↑ intraluminal pressure → reduced blood flow → ischaemia & inflammation (0.5 M)\n- Two clinical signs with anatomical basis (1.0 M; 0.5 M each):\n- Positive Murphy's sign: Pain on RUQ palpation during inspiration as diaphragm pushes inflamed GB downward irritating parietal peritoneum (0.5 M)\n- Referred right shoulder pain: Irritation of diaphragm stimulating the phrenic nerve (C3–C5) (0.5 M)\n- Chronic cholecystitis microscopy (any TWO, 0.5 M each = 1.0 M): Rokitansky-Aschoff sinuses (mucosal outpouchings through GB wall); mononuclear cell infiltrate (lymphocytes, plasma cells, macrophages); smooth muscle hypertrophy; subserosal fibrosis; lymphoid aggregates ± germinal centres",
+    "rubric": [
+      {
+        "id": "git_pat_l4_7_seq_2_r1",
+        "label": "Complete answer covering key points of Gallstones & Acute/Chronic Cholecystitis (LEC 7)",
+        "marks": 6,
+        "keywords": [
+          "gallstones",
+          "acute",
+          "chronic",
+          "cholecystitis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Coeliac Disease vs Tropical Sprue (LEC 4)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Coeliac disease and tropical sprue produce similar small intestinal mucosal morphology yet differ critically in aetiology, serology, and management.\n(a) Outline the immunological pathogenesis of coeliac disease (naming the key peptide, modifying enzyme, HLA alleles, and T-cell subsets), its biopsy site and microscopic hallmarks, its most sensitive serological test, and TWO long-term complications. (4 M)\n(b) State TWO distinguishing epidemiological/clinical features of tropical sprue and outline its definitive treatment. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Coeliac disease (4 M):\n- Pathogenesis (1.5 M): Gluten (wheat, rye, barley) digested to gliadin → modified/deamidated by tissue transglutaminase (tTG) (0.5 M) → binds strongly to HLA-DQ2 or HLA-DQ8 (0.5 M) → activates CD4+ T cells (inflammatory cytokines) and CD8+ intraepithelial lymphocytes damaging epithelium (0.5 M)\n- Biopsy site & microscopy (1.0 M): Biopsy from duodenum or proximal jejunum (highest gluten exposure) (0.25 M); microscopy shows villous atrophy, crypt hyperplasia (↑ mitotic activity), and ↑ intraepithelial lymphocytes (plus lamina propria plasma/mast cells/eosinophils) (0.75 M; 0.25 M each)\n- Serology (0.5 M): Most sensitive = IgA anti-tissue transglutaminase (anti-tTG) and anti-deamidated gliadin (anti-endomysial is most specific)\n- Complications (any TWO, 0.5 M each = 1.0 M): Enteropathy-associated T-cell lymphoma, small intestinal adenocarcinoma, dermatitis herpetiformis (~10%), refractory disease/severe malnutrition\nPart (b) — Tropical sprue (2 M):\n- Epidemiological/clinical features (any TWO, 0.5 M each = 1.0 M): Occurs in residents/travellers residing >1 month in equatorial/tropical regions with poor sanitation (uncommon <2 weeks); hallmark folate and vitamin B12 deficiencies (glossitis, cheilitis, stomatitis); coeliac serology is negative despite similar blunted villi on biopsy\n- Treatment (1.0 M): Antibiotics (tetracycline, TMP-SMX, or quinolone) (0.5 M) + folate (5 mg/day), iron, and vitamin B12 supplementation for 3–6 months (up to 12 months in endemic areas) (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Coeliac disease and tropical sprue produce similar small intestinal mucosal morphology yet differ critically in aetiology, serology, and management.\n(a) Outline the immunological pathogenesis of coeliac disease (naming the key peptide, modifying enzyme, HLA alleles, and T-cell subsets), its biopsy site and microscopic hallmarks, its most sensitive serological test, and TWO long-term complications. (4 M)\n(b) State TWO distinguishing epidemiological/clinical features of tropical sprue and outline its definitive treatment. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Coeliac disease (4 M):\n- Pathogenesis (1.5 M): Gluten (wheat, rye, barley) digested to gliadin → modified/deamidated by tissue transglutaminase (tTG) (0.5 M) → binds strongly to HLA-DQ2 or HLA-DQ8 (0.5 M) → activates CD4+ T cells (inflammatory cytokines) and CD8+ intraepithelial lymphocytes damaging epithelium (0.5 M)\n- Biopsy site & microscopy (1.0 M): Biopsy from duodenum or proximal jejunum (highest gluten exposure) (0.25 M); microscopy shows villous atrophy, crypt hyperplasia (↑ mitotic activity), and ↑ intraepithelial lymphocytes (plus lamina propria plasma/mast cells/eosinophils) (0.75 M; 0.25 M each)\n- Serology (0.5 M): Most sensitive = IgA anti-tissue transglutaminase (anti-tTG) and anti-deamidated gliadin (anti-endomysial is most specific)\n- Complications (any TWO, 0.5 M each = 1.0 M): Enteropathy-associated T-cell lymphoma, small intestinal adenocarcinoma, dermatitis herpetiformis (~10%), refractory disease/severe malnutrition\nPart (b) — Tropical sprue (2 M):\n- Epidemiological/clinical features (any TWO, 0.5 M each = 1.0 M): Occurs in residents/travellers residing >1 month in equatorial/tropical regions with poor sanitation (uncommon <2 weeks); hallmark folate and vitamin B12 deficiencies (glossitis, cheilitis, stomatitis); coeliac serology is negative despite similar blunted villi on biopsy\n- Treatment (1.0 M): Antibiotics (tetracycline, TMP-SMX, or quinolone) (0.5 M) + folate (5 mg/day), iron, and vitamin B12 supplementation for 3–6 months (up to 12 months in endemic areas) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l4_7_seq_3_r1",
+        "label": "Complete answer covering key points of Coeliac Disease vs Tropical Sprue (LEC 4)",
+        "marks": 6,
+        "keywords": [
+          "coeliac",
+          "disease",
+          "tropical",
+          "sprue"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Phases of Nutrient Absorption & Whipple Disease (LEC 4)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Malabsorption arises from disturbances in one or more of the four phases of nutrient absorption.\n(a) Name the FOUR phases of nutrient absorption and give ONE disease example affecting EACH phase. (2 M)\n(b) Regarding Whipple disease, state the causative organism (including Gram stain), THREE extra-gastrointestinal organ systems affected (with one manifestation each), the diagnostic biopsy/molecular criteria, and the standard induction and maintenance antibiotic regimen. (4 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Four phases of nutrient absorption (2 M; 0.5 M each for phase + valid example):\n- Intraluminal digestion: e.g. chronic pancreatitis, cystic fibrosis, primary bile acid malabsorption (0.5 M)\n- Terminal digestion: e.g. disaccharidase deficiency, coeliac disease, tropical sprue (0.5 M)\n- Transepithelial transport: e.g. abetalipoproteinemia, coeliac disease, carcinoid syndrome, IBD (0.5 M)\n- Lymphatic transport: e.g. Whipple disease, mycobacterial infection (0.5 M)\nPart (b) — Whipple disease (4 M):\n- Organism (0.5 M): Gram-positive bacterium Tropheryma whippelii\n- Three extra-GIT manifestations (any THREE, 0.5 M each = 1.5 M):\n- Joints: Acute migratory arthritis / sacroiliitis (20–30%) (0.5 M)\n- Heart (≥1/3): Pericarditis, endocarditis (50–75%), apical systolic murmur, CHF (0.5 M)\n- CNS (90% post-mortem, 10–40% clinical): Supranuclear ophthalmoplegia, ataxia, confusion, seizures, cognitive impairment, hypersomnia, extrapyramidal signs (0.5 M)\n- (Also accept peripheral lymphadenopathy [~50%] or malar/orbital hyperpigmentation)\n- Diagnostic criteria (1.0 M): PAS-positive foamy macrophages in small bowel biopsy (0.5 M) AND/OR PCR detection of T. whippelii (16S rRNA) or immunohistochemical staining (0.5 M)\n- Treatment (1.0 M): Induction = IV ceftriaxone 2 g or penicillin G for 2 weeks (meropenem if penicillin-allergic) (0.5 M); Maintenance = Bactrim BD for 12 months (long course needed; CNS symptoms often herald relapse) (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Malabsorption arises from disturbances in one or more of the four phases of nutrient absorption.\n(a) Name the FOUR phases of nutrient absorption and give ONE disease example affecting EACH phase. (2 M)\n(b) Regarding Whipple disease, state the causative organism (including Gram stain), THREE extra-gastrointestinal organ systems affected (with one manifestation each), the diagnostic biopsy/molecular criteria, and the standard induction and maintenance antibiotic regimen. (4 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Four phases of nutrient absorption (2 M; 0.5 M each for phase + valid example):\n- Intraluminal digestion: e.g. chronic pancreatitis, cystic fibrosis, primary bile acid malabsorption (0.5 M)\n- Terminal digestion: e.g. disaccharidase deficiency, coeliac disease, tropical sprue (0.5 M)\n- Transepithelial transport: e.g. abetalipoproteinemia, coeliac disease, carcinoid syndrome, IBD (0.5 M)\n- Lymphatic transport: e.g. Whipple disease, mycobacterial infection (0.5 M)\nPart (b) — Whipple disease (4 M):\n- Organism (0.5 M): Gram-positive bacterium Tropheryma whippelii\n- Three extra-GIT manifestations (any THREE, 0.5 M each = 1.5 M):\n- Joints: Acute migratory arthritis / sacroiliitis (20–30%) (0.5 M)\n- Heart (≥1/3): Pericarditis, endocarditis (50–75%), apical systolic murmur, CHF (0.5 M)\n- CNS (90% post-mortem, 10–40% clinical): Supranuclear ophthalmoplegia, ataxia, confusion, seizures, cognitive impairment, hypersomnia, extrapyramidal signs (0.5 M)\n- (Also accept peripheral lymphadenopathy [~50%] or malar/orbital hyperpigmentation)\n- Diagnostic criteria (1.0 M): PAS-positive foamy macrophages in small bowel biopsy (0.5 M) AND/OR PCR detection of T. whippelii (16S rRNA) or immunohistochemical staining (0.5 M)\n- Treatment (1.0 M): Induction = IV ceftriaxone 2 g or penicillin G for 2 weeks (meropenem if penicillin-allergic) (0.5 M); Maintenance = Bactrim BD for 12 months (long course needed; CNS symptoms often herald relapse) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l4_7_seq_4_r1",
+        "label": "Complete answer covering key points of Phases of Nutrient Absorption & Whipple Disease (LEC 4)",
+        "marks": 6,
+        "keywords": [
+          "phases",
+          "nutrient",
+          "absorption",
+          "whipple",
+          "disease"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l4_7_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-4-7-gallbladder-biliary-diseases-malabsorpti",
+    "lectureTitle": "LEC 4 & 7: Gallbladder & Biliary Diseases, Malabsorption & Intestinal Obstruction",
+    "title": "Mechanical & Functional Intestinal Obstruction (LEC 4)",
+    "sourceTag": "UiTM GIT · PAT LEC 4 & 7",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Briefly describe the pathogenesis, classic clinical presentation, and primary management of EACH of the following three causes of intestinal obstruction:\n(a) Childhood intussusception (2 M)\n(b) Sigmoid volvulus (2 M)\n(c) Hirschsprung disease (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Childhood intussusception (2 M):\n- Pathogenesis: Telescoping of a peristalsis-constricted bowel segment into the immediately distal segment, pulling mesentery along (mesenteric vessel compression → infarction) (0.5 M); most common obstruction in children <2 yrs, triggered by reactive Peyer patch hyperplasia after viral infection or rotavirus vaccine (0.5 M)\n- Management: Contrast enema diagnoses and effectively reduces intussusception in infants/young children (0.5 M); surgical intervention is needed in older children/adults where an intraluminal mass/tumour acts as the lead point (0.5 M)\nPart (b) — Sigmoid volvulus (2 M):\n- Pathogenesis & risk factors: Twisting of the sigmoid colon around its long mesentery creating a closed-loop obstruction with vascular compromise (necrosis/perforation) (0.5 M); risk factors: advanced age, male, Parkinson's/dementia, psychiatric antipsychotic use, reduced mobility (0.5 M)\n- Presentation & management: Rapid massive tympanic abdominal distension, absolute constipation, vomiting (peritonism indicates ischaemia) (0.5 M); aggressive fluid resuscitation + initial sigmoidoscope decompression & flatus tube; emergency laparotomy/sigmoid colectomy (Hartmann's procedure) if ischaemia, perforation, or failed decompression (0.5 M)\nPart (c) — Hirschsprung disease (2 M):\n- Pathogenesis & genetics: Congenital aganglionic megacolon (1:5,000 live births) due to disrupted craniocaudal neural crest cell migration (familial RET loss-of-function mutations) → distal segment (always involving rectum) lacks Meissner submucosal & Auerbach myenteric plexuses (0.5 M)\n- Presentation & diagnosis: Neonate failing to pass meconium followed by obstructive constipation (risk of enterocolitis/perforation) (0.5 M); barium enema shows constricted rectum + dilated proximal colon, confirmed on rectal biopsy by absent ganglion cells + hypertrophic submucosal nerves (0.5 M)\n- Management: Surgical resection of the aganglionic segment with anastomosis of normal colon to rectum (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Briefly describe the pathogenesis, classic clinical presentation, and primary management of EACH of the following three causes of intestinal obstruction:\n(a) Childhood intussusception (2 M)\n(b) Sigmoid volvulus (2 M)\n(c) Hirschsprung disease (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Childhood intussusception (2 M):\n- Pathogenesis: Telescoping of a peristalsis-constricted bowel segment into the immediately distal segment, pulling mesentery along (mesenteric vessel compression → infarction) (0.5 M); most common obstruction in children <2 yrs, triggered by reactive Peyer patch hyperplasia after viral infection or rotavirus vaccine (0.5 M)\n- Management: Contrast enema diagnoses and effectively reduces intussusception in infants/young children (0.5 M); surgical intervention is needed in older children/adults where an intraluminal mass/tumour acts as the lead point (0.5 M)\nPart (b) — Sigmoid volvulus (2 M):\n- Pathogenesis & risk factors: Twisting of the sigmoid colon around its long mesentery creating a closed-loop obstruction with vascular compromise (necrosis/perforation) (0.5 M); risk factors: advanced age, male, Parkinson's/dementia, psychiatric antipsychotic use, reduced mobility (0.5 M)\n- Presentation & management: Rapid massive tympanic abdominal distension, absolute constipation, vomiting (peritonism indicates ischaemia) (0.5 M); aggressive fluid resuscitation + initial sigmoidoscope decompression & flatus tube; emergency laparotomy/sigmoid colectomy (Hartmann's procedure) if ischaemia, perforation, or failed decompression (0.5 M)\nPart (c) — Hirschsprung disease (2 M):\n- Pathogenesis & genetics: Congenital aganglionic megacolon (1:5,000 live births) due to disrupted craniocaudal neural crest cell migration (familial RET loss-of-function mutations) → distal segment (always involving rectum) lacks Meissner submucosal & Auerbach myenteric plexuses (0.5 M)\n- Presentation & diagnosis: Neonate failing to pass meconium followed by obstructive constipation (risk of enterocolitis/perforation) (0.5 M); barium enema shows constricted rectum + dilated proximal colon, confirmed on rectal biopsy by absent ganglion cells + hypertrophic submucosal nerves (0.5 M)\n- Management: Surgical resection of the aganglionic segment with anastomosis of normal colon to rectum (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l4_7_seq_5_r1",
+        "label": "Complete answer covering key points of Mechanical & Functional Intestinal Obstruction (LEC 4)",
+        "marks": 6,
+        "keywords": [
+          "mechanical",
+          "functional",
+          "intestinal",
+          "obstruction"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Oral Premalignant Lesions & Oral Squamous Cell Carcinoma (LEC 5)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding premalignant lesions and squamous cell carcinoma (SCC) of the oral cavity and oropharynx:",
+    "statements": [
+      {
+        "id": "git_pat_l5_6_10_mtf_1_a",
+        "label": "A",
+        "text": "WHO defines leukoplakia as a white patch or plaque that cannot be scraped off and cannot be characterized clinically or pathologically as any other disease.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_1_b",
+        "label": "B",
+        "text": "Erythroplakia appears as a red, velvety, possibly eroded lesion that carries a much higher risk of malignant transformation than leukoplakia.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_1_c",
+        "label": "C",
+        "text": "Squamous cell carcinoma accounts for approximately 95% of head and neck cancers, commonly involving the floor of the mouth, tongue, soft palate, and tongue base.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_1_d",
+        "label": "D",
+        "text": "High-risk HPV E6 oncoprotein inactivates the Rb tumour-suppressor gene, whereas E7 degrades p53.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_1_e",
+        "label": "E",
+        "text": "HPV-associated oropharyngeal squamous cell carcinoma generally has a better prognosis than smoking- and alcohol-driven SCC.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Oesophageal & Gastric Carcinoma (LEC 5)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding neoplasms of the oesophagus and stomach:",
+    "statements": [
+      {
+        "id": "git_pat_l5_6_10_mtf_2_a",
+        "label": "A",
+        "text": "Barrett oesophagus is defined by intestinal metaplasia with goblet cells within the oesophageal squamous mucosa and predisposes to adenocarcinoma in the lower third of the oesophagus.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_2_b",
+        "label": "B",
+        "text": "Risk factors for oesophageal squamous cell carcinoma include tobacco, alcohol, nitrosamines, hot caustic foods, Plummer-Vinson syndrome, and achalasia.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_2_c",
+        "label": "C",
+        "text": "Gastric adenocarcinoma accounts for 90–95% of stomach cancers.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_2_d",
+        "label": "D",
+        "text": "In Lauren classification, intestinal-type gastric adenocarcinoma is associated with loss of E-cadherin (CDH1) and produces linitis plastica (\"leather bottle\" stomach).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_2_e",
+        "label": "E",
+        "text": "EBV-associated gastric carcinomas account for approximately 10% of cases, tend to be proximal with diffuse morphology, and show marked lymphocytic infiltrates.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Non-Neoplastic & Neoplastic Colonic Polyps (LEC 6)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the pathology and clinical significance of colonic polyps:",
+    "statements": [
+      {
+        "id": "git_pat_l5_6_10_mtf_3_a",
+        "label": "A",
+        "text": "Hyperplastic polyps are the most common colonic polyps, typically <5 mm in the left colon, with serrated surface architecture and no malignant potential.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_3_b",
+        "label": "B",
+        "text": "Juvenile polyps are the most common hamartomatous polyps in children (<5 years) and microscopically show dilated cystic glands filled with mucin and inflammatory debris.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_3_c",
+        "label": "C",
+        "text": "Peutz-Jeghers syndrome is an autosomal dominant LKB1/STK11 disorder featuring mucocutaneous hyperpigmentation and tree-like arborization of smooth muscle in GI polyps.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_3_d",
+        "label": "D",
+        "text": "Large colonic adenomas (>4 cm) with high-grade dysplasia carry approximately a 40% risk of malignant transformation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_3_e",
+        "label": "E",
+        "text": "In untreated Familial Adenomatous Polyposis (FAP), approximately 25% of patients eventually progress to colorectal adenocarcinoma.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Colorectal Adenocarcinoma Pathogenesis & Morphology (LEC 6)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the epidemiology, molecular pathways, and clinical presentation of colorectal adenocarcinoma:",
+    "statements": [
+      {
+        "id": "git_pat_l5_6_10_mtf_4_a",
+        "label": "A",
+        "text": "Approximately 55% of colorectal adenocarcinomas occur in the rectosigmoid region and 25% in the caecum and ascending colon.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_4_b",
+        "label": "B",
+        "text": "Aspirin and NSAIDs reduce colorectal cancer risk by inhibiting COX-2, decreasing prostaglandin E2, and reducing epithelial cell proliferation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_4_c",
+        "label": "C",
+        "text": "The Adenoma-Carcinoma Sequence (APC/β-catenin pathway) accounts for approximately 80% of sporadic colorectal cancers, whereas the Microsatellite Instability (MSI) pathway accounts for 20%.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_4_d",
+        "label": "D",
+        "text": "Loss of APC function allows β-catenin to accumulate and translocate to the nucleus, activating MYC and cyclin D1 transcription.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_4_e",
+        "label": "E",
+        "text": "Proximal (right-sided) colon carcinomas typically grow as annular \"napkin-ring\" constricting lesions that present early with bowel obstruction.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Hepatobiliary Neoplasms (LEC 10)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding benign and malignant hepatobiliary tumours:",
+    "statements": [
+      {
+        "id": "git_pat_l5_6_10_mtf_5_a",
+        "label": "A",
+        "text": "Cavernous haemangioma is the most common benign liver tumour, occurring more often in women aged 30–50 years and associated with pregnancy and hormone replacement therapy.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_5_b",
+        "label": "B",
+        "text": "Focal nodular hyperplasia (FNH) is a well-demarcated but poorly encapsulated lesion characterized by a stellate central scar and regenerative hepatocyte nodules.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_5_c",
+        "label": "C",
+        "text": "Hepatocellular adenoma in young women using oral contraceptive pills may regress upon stopping OCPs, can rupture beneath the capsule during pregnancy, and can harbour or progress to HCC.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_5_d",
+        "label": "D",
+        "text": "The fibrolamellar variant of hepatocellular carcinoma occurs in older cirrhotic men with chronic HBV infection and carries a dismal prognosis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l5_6_10_mtf_5_e",
+        "label": "E",
+        "text": "Metastatic liver tumours are more common than primary liver tumours and typically present as multiple nodules that may replace up to 80% of the liver.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 5 — Oral Premalignant Lesions",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 61-year-old man with a 35-pack-year smoking history presents with an asymptomatic, sharply demarcated, red, velvety, slightly eroded mucosal patch on the floor of his mouth that cannot be scraped off. Biopsy demonstrates marked epithelial dysplasia throughout the full thickness of the epithelium.",
+    "question": "Which of the following terms is The MOST accurate clinical diagnosis for this high-risk premalignant oral lesion?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Candidiasis",
+        "rationale": "Oral candidiasis produces white plaques that can be scraped off and is an infective inflammatory differential of leukoplakia."
+      },
+      {
+        "letter": "B",
+        "text": "White sponge naevus",
+        "rationale": "White sponge naevus is a benign inherited developmental white lesion, not a red dysplastic patch."
+      },
+      {
+        "letter": "C",
+        "text": "Simple leukoplakia",
+        "rationale": "Leukoplakia is a WHITE patch/plaque (up to 25% premalignant), whereas red velvety lesions are erythroplakia (mixed red-and-white lesions are leukoerythroplakia)."
+      },
+      {
+        "letter": "D",
+        "text": "Erythroplakia",
+        "rationale": "Erythroplakia presents as a red, velvety, possibly eroded mucosal patch with markedly atypical histology and a much higher risk of malignant transformation than leukoplakia."
+      }
+    ],
+    "clinicalPearl": "Erythroplakia (red, velvety, eroded oral patch) shows markedly atypical histology and carries a much higher malignant transformation risk than white leukoplakia."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 5 — HPV-Associated Oropharyngeal SCC",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 48-year-old non-smoking man presents with a painless cervical lymph node enlargement and a small ulcerated mass arising within the palatine tonsillar crypt. Biopsy confirms HPV-associated squamous cell carcinoma with integrated high-risk HPV DNA and strong upregulation of viral E6 and E7 oncoproteins.",
+    "question": "Which of the following molecular actions is The MOST accurate role of the high-risk HPV E6 oncoprotein?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Degradation of the p53 tumour-suppressor protein and activation of telomerase",
+        "rationale": "High-risk HPV E6 oncoprotein induces degradation of p53, degrades cellular PDZ domains, and activates telomerase (while E7 inactivates Rb and downregulates MHC Class I); HPV-associated oropharyngeal SCC has a better prognosis."
+      },
+      {
+        "letter": "B",
+        "text": "Downregulation of MHC Class I molecules to impair T-cell clearance",
+        "rationale": "Downregulation of MHC Class I (and interaction with AP-1, p21, p27) is mediated by HPV E7."
+      },
+      {
+        "letter": "C",
+        "text": "Inhibition of cyclooxygenase-2 (COX-2) and prostaglandin E2 synthesis",
+        "rationale": "COX-2 inhibition is the protective mechanism of aspirin/NSAIDs in colorectal neoplasia."
+      },
+      {
+        "letter": "D",
+        "text": "Direct phosphorylation and activation of the Rb tumour-suppressor protein",
+        "rationale": "Rb is inactivated by HPV E7 (not activated by E6)."
+      }
+    ],
+    "clinicalPearl": "High-risk HPV in tonsillar crypt SCC: E6 degrades p53 & activates telomerase; E7 inactivates Rb & downregulates MHC Class I (overall better prognosis)."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 5 — Oesophageal Squamous Cell Carcinoma",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 65-year-old man who drinks scalding hot tea daily, smokes cigarettes, and has a long history of achalasia presents with progressive dysphagia to solids and marked weight loss. Barium swallow and endoscopy reveal a fungating, protruding mass obstructing the middle thoracic oesophagus.",
+    "question": "Which of the following histological diagnoses is The MOST likely tumour type?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gastric signet-ring cell carcinoma",
+        "rationale": "Signet-ring cell carcinoma is a diffuse gastric adenocarcinoma."
+      },
+      {
+        "letter": "B",
+        "text": "Oesophageal squamous cell carcinoma",
+        "rationale": "Oesophageal SCC (most common worldwide, men >50 yrs, upper/middle thoracic) is strongly linked to tobacco, alcohol, nitrosamines, polycyclic hydrocarbons, hot caustic foods, Plummer-Vinson syndrome, and achalasia; 60% are macroscopically protruded."
+      },
+      {
+        "letter": "C",
+        "text": "Barrett-associated oesophageal adenocarcinoma",
+        "rationale": "Oesophageal adenocarcinoma arises predominantly in the LOWER third of the oesophagus from Barrett intestinal metaplasia (chronic GERD)."
+      },
+      {
+        "letter": "D",
+        "text": "Gastrointestinal stromal tumour (GIST)",
+        "rationale": "GIST is a mesenchymal nonepithelial tumour, not a mucosal carcinoma associated with achalasia and thermal injury."
+      }
+    ],
+    "clinicalPearl": "Middle/upper thoracic oesophageal tumour + tobacco/alcohol/hot liquids/achalasia/Plummer-Vinson = Squamous cell carcinoma (60% protruded); Lower-third + GERD/Barrett = Adenocarcinoma."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 5 — Diffuse Gastric Adenocarcinoma & Linitis Plastica",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 38-year-old woman with blood group A and a family history of stomach cancer presents with early satiety, weight loss, and an umbilical metastatic nodule (Sister Mary Joseph nodule). Grossly, the entire gastric wall is diffusely thickened, rigid, and non-distensible (\"leather bottle\" appearance), and microscopy reveals poorly differentiated signet-ring cells infiltrating transmurally with minimal gland formation. Loss of which of the following genes is The MOST characteristic molecular alteration in this Lauren subtype?",
+    "question": "Select the SINGLE best answer.",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "APC (5q21)",
+        "rationale": "APC mutations and microsatellite instability are associated with the INTESTINAL type of gastric adenocarcinoma (and colorectal adenoma-carcinoma sequence)."
+      },
+      {
+        "letter": "B",
+        "text": "LKB1/STK11",
+        "rationale": "LKB1/STK11 causes Peutz-Jeghers syndrome."
+      },
+      {
+        "letter": "C",
+        "text": "CDH1 (E-cadherin)",
+        "rationale": "Diffuse-type gastric adenocarcinoma (Lauren classification: familial, blood type A, F>M, younger age, poorly differentiated signet-ring cells, transmural/lymphatic spread, linitis plastica) is driven by loss/decreased expression of E-cadherin (CDH1 gene)."
+      },
+      {
+        "letter": "D",
+        "text": "KRAS (12p12)",
+        "rationale": "KRAS is an early driver in pancreatic PanIN and colorectal adenoma progression, not the hallmark of familial diffuse gastric cancer."
+      }
+    ],
+    "clinicalPearl": "Lauren Diffuse gastric cancer = younger females, blood type A, CDH1 (E-cadherin) loss, signet-ring cells, linitis plastica (\"leather bottle\"), and frequent intraperitoneal metastasis."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 6 — Peutz-Jeghers Syndrome",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "An 11-year-old boy is brought to clinic for intermittent abdominal pain and dark brown pigmented macules on his lips, buccal mucosa, and digits. Endoscopy reveals multiple large, pedunculated, lobulated hamartomatous polyps predominantly in the small intestine and colon.",
+    "question": "Which of the following microscopic appearances is The MOST characteristic hallmark of these polyps?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cystically dilated glands filled with mucin and inflammatory debris",
+        "rationale": "Cystically dilated mucin-filled glands with inflammatory debris characterize juvenile polyps."
+      },
+      {
+        "letter": "B",
+        "text": "Sheets of dysplastic columnar cells invading through the muscularis mucosae",
+        "rationale": "Invasive dysplastic glands crossing muscularis mucosae define invasive adenocarcinoma."
+      },
+      {
+        "letter": "C",
+        "text": "Serrated surface tufting of mature goblet and absorptive cells",
+        "rationale": "Serrated surface tufting of mature goblet/absorptive cells characterizes hyperplastic polyps."
+      },
+      {
+        "letter": "D",
+        "text": "Tree-like arborizing network of smooth muscle surrounded by normal intestinal glands",
+        "rationale": "Peutz-Jeghers syndrome (autosomal dominant LKB1/STK11 mutation, median age 11 yrs, mucocutaneous hyperpigmentation, 40% malignancy risk) shows a diagnostic tree-like arborizing network of smooth muscle and connective tissue supporting normal intestinal epithelium."
+      }
+    ],
+    "clinicalPearl": "Peutz-Jeghers syndrome (LKB1/STK11) = mucocutaneous hyperpigmentation + arborizing smooth muscle polyps (small bowel > colon > stomach) + 40% cancer risk."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 6 — Villous Adenoma & FAP",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 66-year-old woman undergoes colonoscopy for chronic watery mucus diarrhoea, weakness, and laboratory findings of hypoproteinaemia and hypokalaemia. Endoscopy identifies a 5 cm sessile, velvety, raspberry-like polyp in the rectosigmoid colon with high-grade epithelial dysplasia on biopsy.",
+    "question": "Which of the following polyp subtypes is The MOST likely diagnosis explaining her electrolyte and protein loss?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Villous adenoma",
+        "rationale": "Large villous adenomas (characterized by velvet/raspberry-like surface and epithelial dysplasia) classically cause occult bleeding, anaemia, hypoproteinaemia, and hypokalaemia, and adenomas >4 cm with high-grade dysplasia carry a 40% risk of malignant transformation."
+      },
+      {
+        "letter": "B",
+        "text": "Sporadic juvenile polyp",
+        "rationale": "Juvenile polyps occur primarily in children <5 years presenting with rectal bleeding or prolapse."
+      },
+      {
+        "letter": "C",
+        "text": "Inflammatory pseudopolyp",
+        "rationale": "Inflammatory pseudopolyps arise from mucosal regeneration in IBD or SRUS and do not cause secretory hypoproteinaemia/hypokalaemia."
+      },
+      {
+        "letter": "D",
+        "text": "Hyperplastic polyp",
+        "rationale": "Hyperplastic polyps are small (<5 mm), asymptomatic, non-dysplastic lesions."
+      }
+    ],
+    "clinicalPearl": "Villous adenomas classically cause secretory hypoproteinaemia and hypokalaemia; adenomas >4 cm with high-grade dysplasia carry a 40% risk of malignancy."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 6 — Colorectal Carcinoma Molecular Pathways",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old man is diagnosed with sporadic colorectal adenocarcinoma arising from a pre-existing tubular adenoma via the classic Adenoma-Carcinoma Sequence (accounting for 80% of sporadic cases). Molecular analysis shows biallelic inactivation of the APC tumour-suppressor gene at chromosome 5q21 as the earliest event.",
+    "question": "Which of the following downstream intracellular consequences is The MOST direct effect of APC loss?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Defective mismatch repair causing microsatellite instability in TGFBRII and BAX",
+        "rationale": "Mismatch-repair defects (MLH1, MSH2, MSH6, PMS1, PMS2) mutating TGFBRII and BAX define the Microsatellite Instability (MSI) pathway (20% of sporadic cases)."
+      },
+      {
+        "letter": "B",
+        "text": "Accumulation and nuclear translocation of β-catenin activating MYC and cyclin D1 transcription",
+        "rationale": "Loss of both APC alleles prevents β-catenin degradation → β-catenin accumulates and translocates to the nucleus → complexes with TCF → activates MYC and cyclin D1 transcription → epithelial proliferation (followed by KRAS, 18q21 SMAD2/4, 17p13 TP53, and telomerase)."
+      },
+      {
+        "letter": "C",
+        "text": "Loss of E-cadherin producing discohesive signet-ring cell infiltration",
+        "rationale": "E-cadherin (CDH1) loss characterizes diffuse gastric carcinoma."
+      },
+      {
+        "letter": "D",
+        "text": "Activation of telomerase solely by high-risk HPV E6 oncoprotein",
+        "rationale": "HPV E6 drives oropharyngeal SCC, not sporadic colorectal adenocarcinoma."
+      }
+    ],
+    "clinicalPearl": "APC/β-catenin pathway (80% sporadic CRC): biallelic APC loss → ↑ nuclear β-catenin + TCF → MYC & cyclin D1 → KRAS → SMAD2/4 & TP53 → telomerase."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 6 — Proximal vs Distal Colorectal Carcinoma",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 70-year-old man presents with progressive fatigue, pallor, and exertional dyspnoea without any change in bowel habit, abdominal cramping, or overt bright red rectal bleeding. Blood tests reveal severe iron deficiency anaemia, and colonoscopy identifies a large, polypoid, exophytic ulcerated mass growing along the wall of the caecum without luminal obstruction.",
+    "question": "Which of the following statements is The MOST accurate explanation for why this tumour rarely causes bowel obstruction?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Proximal colon tumours lack stromal desmoplasia and remain confined to the mucosa",
+        "rationale": "Microscopy of proximal and distal colon adenocarcinoma is similar (dysplastic tall columnar glands invading stroma with a desmoplastic response)."
+      },
+      {
+        "letter": "B",
+        "text": "Proximal colon tumours grow as circumferential napkin-ring strictures that dilate the bowel",
+        "rationale": "Circumferential \"napkin-ring\" constrictions occur in the DISTAL (left) colon and cause luminal narrowing and obstruction."
+      },
+      {
+        "letter": "C",
+        "text": "Proximal (right) colon cancers form exophytic masses within the large-calibre caecum",
+        "rationale": "Proximal (right) colon carcinomas grow as polypoid, exophytic masses along the wall of the large-calibre caecum, so they rarely obstruct and instead present insidiously with fatigue/weakness from chronic occult bleeding (iron deficiency anaemia)."
+      },
+      {
+        "letter": "D",
+        "text": "Proximal colon tumours are exclusively non-neoplastic hyperplastic polyps",
+        "rationale": "Caecal carcinomas are malignant adenocarcinomas, not hyperplastic polyps."
+      }
+    ],
+    "clinicalPearl": "Right (proximal) colon cancer = exophytic mass in large-calibre caecum → occult bleeding & IDA; Left (distal) colon cancer = annular napkin-ring stricture → obstruction, rectal bleeding, altered bowel habit."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 6 — Protective Mechanism of Aspirin/NSAIDs in CRC",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with a history of multiple sporadic colonic adenomas asks his gastroenterologist why regular low-dose aspirin or NSAIDs have been shown to reduce the risk of colorectal cancer and promote polyp regression.",
+    "question": "Which of the following biochemical pathways is The MOST direct mechanism underlying this chemopreventive effect?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased hepatic synthesis of secondary bile acids to neutralize colonic carcinogens",
+        "rationale": "High dietary fat increases hepatic cholesterol and bile acid synthesis, which convert into carcinogens and INCREASE colorectal cancer risk."
+      },
+      {
+        "letter": "B",
+        "text": "Stimulation of MLH1 promoter hypermethylation to halt microsatellite expansion",
+        "rationale": "MLH1 promoter hypermethylation impairs DNA mismatch repair and promotes MSI-driven carcinogenesis, not protection."
+      },
+      {
+        "letter": "C",
+        "text": "Direct degradation of nuclear β-catenin via activation of APC",
+        "rationale": "Aspirin/NSAIDs act via COX-2/PGE2 inhibition rather than directly degrading β-catenin via APC."
+      },
+      {
+        "letter": "D",
+        "text": "Inhibition of COX-2, decreasing prostaglandin E2 production and reducing epithelial proliferation",
+        "rationale": "Aspirin and NSAIDs inhibit cyclooxygenase-2 (COX-2), decreasing prostaglandin E2 (PGE2) synthesis → reduced epithelial cell proliferation → regression of colonic polyps and reduced CRC risk."
+      }
+    ],
+    "clinicalPearl": "Aspirin/NSAIDs protect against colorectal cancer by inhibiting COX-2 → ↓ PGE2 → ↓ epithelial proliferation → polyp regression."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 10 — Focal Nodular Hyperplasia",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 34-year-old woman with no history of chronic liver disease undergoes abdominal CT for an unrelated complaint and is found to have a solitary, lighter-yellow, well-demarcated but poorly encapsulated 5 cm hepatic nodule. Gross sectioning reveals a prominent stellate central fibrous scar radiating fibrous bands into lobulated parenchyma, and microscopy confirms hyperplastic regenerative hepatocyte nodules with no degenerative changes.",
+    "question": "Which of the following is The MOST likely diagnosis?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Focal nodular hyperplasia (FNH)",
+        "rationale": "Focal nodular hyperplasia (young-to-middle-aged females; caused by local alterations in hepatic blood supply such as AVM or portal vein radicle obliteration with compensatory arterial supply) is well-demarcated, poorly encapsulated, lighter/yellow, with a classic stellate central scar and regenerative hepatocyte nodules without degenerative changes."
+      },
+      {
+        "letter": "B",
+        "text": "Cavernous haemangioma",
+        "rationale": "Haemangioma consists of blood-filled vascular channels near the liver capsule (most common benign tumour), not regenerative hepatocyte nodules with a stellate central scar."
+      },
+      {
+        "letter": "C",
+        "text": "Hepatocellular carcinoma",
+        "rationale": "HCC is a malignant hepatocyte neoplasm lacking a benign stellate central scar with normal regenerative nodules."
+      },
+      {
+        "letter": "D",
+        "text": "Klatskin cholangiocarcinoma",
+        "rationale": "Klatskin tumour is a hilar cholangiocarcinoma located at the bifurcation of the biliary tree."
+      }
+    ],
+    "clinicalPearl": "Focal nodular hyperplasia (FNH) = young/middle-aged female + local vascular alteration + well-demarcated, poorly encapsulated mass with a STELLATE CENTRAL SCAR."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 10 — Hepatocellular Adenoma",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 29-year-old woman who has used oral contraceptive pills (OCPs) for 8 years presents in her third trimester of pregnancy with sudden severe right upper quadrant pain and haemoperitoneum. Emergency surgery reveals a ruptured, pale yellow-tan, encapsulated subcapsular liver mass measuring 12 cm, composed microscopically of sheets and cords of hepatocytes without normal lobular architecture.",
+    "question": "Which of the following is The MOST likely diagnosis?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepatoblastoma",
+        "rationale": "Hepatoblastoma is the most common liver tumour of CHILDHOOD (epithelial or mixed epithelial+mesenchymal)."
+      },
+      {
+        "letter": "B",
+        "text": "Hepatocellular adenoma",
+        "rationale": "Hepatocellular adenomas occur in young women using OCPs (and may regress when OCPs are stopped), appear as pale/yellow/tan subcapsular encapsulated masses (up to 30 cm) made of hepatocyte sheets/cords lacking normal architecture, carry a risk of subcapsular rupture during pregnancy, and can harbour or progress to HCC."
+      },
+      {
+        "letter": "C",
+        "text": "Metastatic colorectal carcinoma",
+        "rationale": "Metastatic tumours typically present as multiple hepatic nodules in older adults with a known primary malignancy."
+      },
+      {
+        "letter": "D",
+        "text": "Focal nodular hyperplasia",
+        "rationale": "FNH has a stellate central scar, is poorly encapsulated, and is not classically linked to OCP regression or pregnancy rupture."
+      }
+    ],
+    "clinicalPearl": "Hepatocellular adenoma = young woman on OCPs (regresses off OCP) + pale yellow-tan subcapsular mass + sheets/cords without normal architecture + risk of rupture in pregnancy & HCC precursor."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 10 — HCC Aflatoxin B1 Mutagenesis & AFP",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 36-year-old man from Southeast Asia with a non-cirrhotic liver and heavy dietary exposure to mould-contaminated grains develops a large unifocal hepatocellular carcinoma. Molecular sequencing of the tumour confirms a specific DNA point mutation caused by aflatoxin B1 exposure.",
+    "question": "Which of the following specific mutations is The MOST characteristic molecular signature of aflatoxin B1-induced HCC?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "MLH1 promoter hypermethylation",
+        "rationale": "MLH1 hypermethylation drives microsatellite instability in sporadic colorectal cancer."
+      },
+      {
+        "letter": "B",
+        "text": "Biallelic APC deletion at 5q21",
+        "rationale": "APC at 5q21 initiates the colorectal adenoma-carcinoma sequence."
+      },
+      {
+        "letter": "C",
+        "text": "TP53 R249S mutation",
+        "rationale": "In non-cirrhotic liver pathogenesis, aflatoxin B1 induces the specific TP53 R249S point mutation (whereas HBV acts via insertional mutagenesis and HBx oncoprotein; note serum AFP is raised in ~50% of advanced HCC but is nonspecific/insensitive for early HCC)."
+      },
+      {
+        "letter": "D",
+        "text": "CDH1 E-cadherin loss",
+        "rationale": "CDH1 loss drives diffuse gastric adenocarcinoma."
+      }
+    ],
+    "clinicalPearl": "Non-cirrhotic HCC molecular signatures: Aflatoxin B1 → specific TP53 R249S mutation; HBV → insertional mutagenesis & HBx oncoprotein (76% of global HCC occurs in Asia)."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 10 — Fibrolamellar Variant of HCC",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 24-year-old healthy woman with no history of viral hepatitis, alcohol use, or liver cirrhosis presents with a palpable right upper quadrant mass. Resection reveals a single large scirrhous hepatic tumour composed of polygonal hepatocytes arranged in trabeculae separated by thick lamellae of dense collagen bundles.",
+    "question": "Which of the following statements is The MOST accurate regarding this specific HCC variant?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It is strongly linked to chronic HBV cirrhosis and carries a dismal prognosis",
+        "rationale": "Classic HCC (trabecular, clear cell, glandular variants) is linked to HBV/HCV/cirrhosis and carries a poor prognosis (majority die within 2 years)."
+      },
+      {
+        "letter": "B",
+        "text": "It represents a childhood hepatoblastoma with mixed mesenchymal elements",
+        "rationale": "Hepatoblastoma occurs in childhood (epithelial or mixed epithelial+mesenchymal variants) and is fatal if unresected."
+      },
+      {
+        "letter": "C",
+        "text": "It is a benign focal nodular hyperplasia that cannot metastasize",
+        "rationale": "Fibrolamellar HCC is a malignant variant of hepatocellular carcinoma, distinct from benign FNH."
+      },
+      {
+        "letter": "D",
+        "text": "It is the fibrolamellar variant of HCC, occurs equally in young males and females without cirrhosis, and has a good prognosis",
+        "rationale": "Fibrolamellar HCC occurs in YOUNG adults (M = F), has NO association with HBV or cirrhosis, shows distinctive lamellae of dense collagen bundles (scirrhous fibrous bands) separating tumour trabeculae, and carries a GOOD prognosis."
+      }
+    ],
+    "clinicalPearl": "Fibrolamellar HCC = young adult (M = F) + NO cirrhosis + NO HBV + dense collagen lamellae + GOOD prognosis."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 10 — Metastatic Liver Tumours",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 64-year-old man with a history of resected sigmoid colon adenocarcinoma develops marked hepatomegaly, weight loss, and mild jaundice. Abdominal CT demonstrates numerous variably sized nodules distributed throughout both hepatic lobes, replacing nearly 75% of the liver parenchyma.",
+    "question": "Which of the following statements is The MOST accurate regarding hepatic metastases?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Metastatic tumours are more common than primary liver tumours, are typically multiple, and may replace up to 80% of the liver",
+        "rationale": "Metastatic liver tumours outnumber primary hepatic malignancies, characteristically present as multiple nodules, and can cause massive hepatomegaly replacing up to 80% of the liver parenchyma."
+      },
+      {
+        "letter": "B",
+        "text": "Only colorectal carcinomas are capable of metastasizing to the liver",
+        "rationale": "Virtually ALL solid tumours (colon, lung, breast, pancreas, stomach, ovary, etc.), leukaemias, and lymphomas can metastasize to the liver (with GI tumours spreading via the portal venous system)."
+      },
+      {
+        "letter": "C",
+        "text": "Metastatic liver nodules always arise on a background of macronodular cirrhosis",
+        "rationale": "Liver metastases commonly arise in non-cirrhotic livers."
+      },
+      {
+        "letter": "D",
+        "text": "Primary liver tumours are far more common than metastatic liver tumours",
+        "rationale": "Metastatic tumours are MORE common than primary liver tumours."
+      }
+    ],
+    "clinicalPearl": "Multiple hepatic nodules in an older adult = metastatic tumour until proven otherwise (more common than primary liver cancer; can replace up to 80% of the liver)."
+  },
+  {
+    "id": "git_pat_l5_6_10_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "LEC 10 — Cholangiocarcinoma & Klatskin Tumour",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with a 12-year history of primary sclerosing cholangitis (PSC) presents with progressive painless obstructive jaundice, pruritus, and marked intrahepatic biliary duct dilatation on cholangiography. Imaging reveals a fibrotic, stricturing periductal infiltrating tumour positioned directly at the bifurcation of the right and left hepatic ducts.",
+    "question": "Which of the following tumour types and anatomical proportions is The MOST accurate description of this lesion?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Trabecular hepatocellular carcinoma, accounting for 90% of biliary tree cancers",
+        "rationale": "HCC arises from hepatocytes rather than biliary duct epithelium."
+      },
+      {
+        "letter": "B",
+        "text": "Klatskin (hilar) cholangiocarcinoma, accounting for 60–70% of all cholangiocarcinomas",
+        "rationale": "Cholangiocarcinoma (risk factors: PSC, fibropolycystic disease [Caroli disease, choledochal cyst], liver flukes, contrast exposure → chronic inflammation & cholestasis) arises most commonly (60–70%) at the hilar bifurcation of the biliary tree (Klatskin tumour), with 20–30% extrahepatic and 5–10% intrahepatic."
+      },
+      {
+        "letter": "C",
+        "text": "Intrahepatic cholangiocarcinoma, accounting for 60–70% of all cholangiocarcinomas",
+        "rationale": "Intrahepatic bile duct cholangiocarcinomas account for only 5–10% of cases."
+      },
+      {
+        "letter": "D",
+        "text": "Distal extrahepatic cholangiocarcinoma, accounting for 5–10% of all cholangiocarcinomas",
+        "rationale": "Extrahepatic bile duct cholangiocarcinomas account for 20–30% of cases."
+      }
+    ],
+    "clinicalPearl": "Cholangiocarcinoma distribution: 60–70% Hilar bifurcation (Klatskin tumour), 20–30% extrahepatic, 5–10% intrahepatic; driven by chronic biliary inflammation & cholestasis (PSC, Caroli/choledochal cyst, liver flukes). ---"
+  },
+  {
+    "id": "git_pat_l5_6_10_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Oral Premalignant Lesions & HPV-Associated Oral SCC (LEC 5)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Oral squamous cell carcinoma accounts for 95% of head and neck cancers and frequently arises from recognizable premalignant mucosal lesions or high-risk HPV infection. (a) Define leukoplakia (WHO definition) and contrast its gross appearance and malignant risk with erythroplakia. (2 M) (b) List FOUR common anatomical sites of oral/oropharyngeal squamous cell carcinoma. (1 M) (c) Explain how high-risk HPV oncoproteins E6 and E7 drive genomic instability and carcinogenesis in HPV-associated oropharyngeal SCC, and note its prognosis compared to carcinogen-driven SCC. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Leukoplakia vs Erythroplakia (2 M):\n- Leukoplakia WHO definition: A white patch or plaque that cannot be scraped off and cannot be characterized clinically or pathologically as any other disease (0.5 M); up to 25% are premalignant (considered precancerous until proved otherwise histologically) (0.5 M)\n- Erythroplakia: Red, velvety, possibly eroded patch (0.5 M); markedly atypical histologically with a MUCH HIGHER risk of malignant transformation than leukoplakia (0.5 M)\nPart (b) — Four common sites of oral/oropharyngeal SCC (1 M; 0.25 M each):\n- Floor of the mouth (0.25 M), tongue / ventral surface of tongue (0.25 M), soft palate (0.25 M), tongue base (0.25 M) (also accept tonsillar crypt for HPV-associated SCC)\nPart (c) — HPV E6 & E7 pathogenesis & prognosis (3 M):\n- High-risk HPV E6 oncoprotein (1.25 M; accept 0.5 M each up to 1.25 M): Induces degradation of p53 tumour-suppressor gene (0.5 M), mediates degradation of cellular PDZ domain (0.25 M), induces activation of telomerase (0.5 M)\n- High-risk HPV E7 oncoprotein (1.25 M): Inactivates Rb tumour-suppressor gene (0.5 M), dysregulates cell cycle via AP-1 and CDK inhibitors p21/p27 / chromosome duplication errors (0.25 M), downregulates MHC Class I molecules contributing to HPV persistence (0.5 M)\n- Prognosis: HPV-associated SCC (tonsillar crypt) has a BETTER prognosis than tobacco/alcohol-driven SCC (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Oral squamous cell carcinoma accounts for 95% of head and neck cancers and frequently arises from recognizable premalignant mucosal lesions or high-risk HPV infection. (a) Define leukoplakia (WHO definition) and contrast its gross appearance and malignant risk with erythroplakia. (2 M) (b) List FOUR common anatomical sites of oral/oropharyngeal squamous cell carcinoma. (1 M) (c) Explain how high-risk HPV oncoproteins E6 and E7 drive genomic instability and carcinogenesis in HPV-associated oropharyngeal SCC, and note its prognosis compared to carcinogen-driven SCC. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Leukoplakia vs Erythroplakia (2 M):\n- Leukoplakia WHO definition: A white patch or plaque that cannot be scraped off and cannot be characterized clinically or pathologically as any other disease (0.5 M); up to 25% are premalignant (considered precancerous until proved otherwise histologically) (0.5 M)\n- Erythroplakia: Red, velvety, possibly eroded patch (0.5 M); markedly atypical histologically with a MUCH HIGHER risk of malignant transformation than leukoplakia (0.5 M)\nPart (b) — Four common sites of oral/oropharyngeal SCC (1 M; 0.25 M each):\n- Floor of the mouth (0.25 M), tongue / ventral surface of tongue (0.25 M), soft palate (0.25 M), tongue base (0.25 M) (also accept tonsillar crypt for HPV-associated SCC)\nPart (c) — HPV E6 & E7 pathogenesis & prognosis (3 M):\n- High-risk HPV E6 oncoprotein (1.25 M; accept 0.5 M each up to 1.25 M): Induces degradation of p53 tumour-suppressor gene (0.5 M), mediates degradation of cellular PDZ domain (0.25 M), induces activation of telomerase (0.5 M)\n- High-risk HPV E7 oncoprotein (1.25 M): Inactivates Rb tumour-suppressor gene (0.5 M), dysregulates cell cycle via AP-1 and CDK inhibitors p21/p27 / chromosome duplication errors (0.25 M), downregulates MHC Class I molecules contributing to HPV persistence (0.5 M)\n- Prognosis: HPV-associated SCC (tonsillar crypt) has a BETTER prognosis than tobacco/alcohol-driven SCC (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l5_6_10_seq_1_r1",
+        "label": "Complete answer covering key points of Oral Premalignant Lesions & HPV-Associated Oral SCC (LEC 5)",
+        "marks": 6,
+        "keywords": [
+          "oral",
+          "premalignant",
+          "lesions",
+          "hpv-associated"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Oesophageal & Gastric Carcinomas (LEC 5)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Upper gastrointestinal malignancies exhibit distinct anatomical, aetiological, and histological patterns. (a) Contrast oesophageal adenocarcinoma and oesophageal squamous cell carcinoma across anatomical site, precursor lesion/pathogenesis, and FOUR risk factors. (3 M) (b) Contrast Intestinal-type and Diffuse-type gastric adenocarcinoma (Lauren classification) across SIX clinicopathological or molecular features. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Oesophageal adenocarcinoma vs SCC (3 M):\n- Oesophageal adenocarcinoma (1.5 M): Predominantly LOWER third of oesophagus (0.5 M); arises from Barrett oesophagus (intestinal metaplasia with goblet cells → low-grade dysplasia → high-grade dysplasia → adenocarcinoma) (0.5 M); risk factors: chronic GERD, central obesity, smoking, hiatal hernia, low fruit/veg diet (0.5 M)\n- Oesophageal SCC (1.5 M): Upper/middle thoracic oesophagus, men >50 yrs (0.5 M); arises via chronic oesophagitis → squamous dysplasia → CIS → invasive SCC (0.5 M); risk factors (any TWO for 0.5 M): tobacco, alcohol, nitrosamines/PAHs, hot caustic foods, Plummer-Vinson syndrome, achalasia, HPV\nPart (b) — Lauren Intestinal vs Diffuse gastric adenocarcinoma (3 M; 0.5 M per contrasting pair, max 3 M):\n- Aetiology/risk: Intestinal = environmental (H. pylori, gastric atrophy, intestinal metaplasia) vs Diffuse = familial, blood type A (0.5 M)\n- Demographics: Intestinal = M > F, increasing incidence with age vs Diffuse = F > M, younger age group (0.5 M)\n- Histology: Intestinal = gland formation (exophytic/bulky) vs Diffuse = poorly differentiated, signet-ring cells, linitis plastica (\"leather bottle\") (0.5 M)\n- Spread: Intestinal = haematogenous spread vs Diffuse = transmural, lymphatic spread, frequent intraperitoneal metastasis (0.5 M)\n- Molecular markers: Intestinal = APC gene mutation, microsatellite instability vs Diffuse = decreased E-cadherin (CDH1 gene), inactivation of p53/p16 (0.5 M)\n- Gross appearance: Intestinal = exophytic/bulky lesion vs Diffuse = ulcerating/infiltrative linitis plastica (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Upper gastrointestinal malignancies exhibit distinct anatomical, aetiological, and histological patterns. (a) Contrast oesophageal adenocarcinoma and oesophageal squamous cell carcinoma across anatomical site, precursor lesion/pathogenesis, and FOUR risk factors. (3 M) (b) Contrast Intestinal-type and Diffuse-type gastric adenocarcinoma (Lauren classification) across SIX clinicopathological or molecular features. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Oesophageal adenocarcinoma vs SCC (3 M):\n- Oesophageal adenocarcinoma (1.5 M): Predominantly LOWER third of oesophagus (0.5 M); arises from Barrett oesophagus (intestinal metaplasia with goblet cells → low-grade dysplasia → high-grade dysplasia → adenocarcinoma) (0.5 M); risk factors: chronic GERD, central obesity, smoking, hiatal hernia, low fruit/veg diet (0.5 M)\n- Oesophageal SCC (1.5 M): Upper/middle thoracic oesophagus, men >50 yrs (0.5 M); arises via chronic oesophagitis → squamous dysplasia → CIS → invasive SCC (0.5 M); risk factors (any TWO for 0.5 M): tobacco, alcohol, nitrosamines/PAHs, hot caustic foods, Plummer-Vinson syndrome, achalasia, HPV\nPart (b) — Lauren Intestinal vs Diffuse gastric adenocarcinoma (3 M; 0.5 M per contrasting pair, max 3 M):\n- Aetiology/risk: Intestinal = environmental (H. pylori, gastric atrophy, intestinal metaplasia) vs Diffuse = familial, blood type A (0.5 M)\n- Demographics: Intestinal = M > F, increasing incidence with age vs Diffuse = F > M, younger age group (0.5 M)\n- Histology: Intestinal = gland formation (exophytic/bulky) vs Diffuse = poorly differentiated, signet-ring cells, linitis plastica (\"leather bottle\") (0.5 M)\n- Spread: Intestinal = haematogenous spread vs Diffuse = transmural, lymphatic spread, frequent intraperitoneal metastasis (0.5 M)\n- Molecular markers: Intestinal = APC gene mutation, microsatellite instability vs Diffuse = decreased E-cadherin (CDH1 gene), inactivation of p53/p16 (0.5 M)\n- Gross appearance: Intestinal = exophytic/bulky lesion vs Diffuse = ulcerating/infiltrative linitis plastica (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l5_6_10_seq_2_r1",
+        "label": "Complete answer covering key points of Oesophageal & Gastric Carcinomas (LEC 5)",
+        "marks": 6,
+        "keywords": [
+          "oesophageal",
+          "gastric",
+          "carcinomas"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Non-Neoplastic & Neoplastic Colonic Polyps (LEC 6)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Colonic polyps are broadly divided into non-neoplastic (inflammatory, hyperplastic, hamartomatous) and neoplastic (adenomas, adenocarcinomas) lesions. (a) Compare the key macroscopic/microscopic morphology and malignant potential of (i) Hyperplastic polyps, (ii) Juvenile polyps, and (iii) Peutz-Jeghers syndrome polyps. (4 M) (b) State the defining histological hallmark of colonic adenomas, the two high-risk features associated with a 40% risk of malignant transformation, and the mutated gene and untreated cancer risk in Familial Adenomatous Polyposis (FAP). (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Non-neoplastic colonic polyps (4 M):\n- (i) Hyperplastic polyps (1.0 M): Most common type, left colon (sigmoid/rectum), <5 mm pale nodules on mucosal crest; microscopy shows mature goblet/absorptive cells with epithelial tufting → serrated surface architecture (0.5 M); NO malignant potential (distinguish from sessile serrated adenoma which has dysplasia) (0.5 M)\n- (ii) Juvenile polyps (1.5 M): Most common hamartomatous polyp, children <5 yrs, rectum (bleeding/prolapse), pedunculated smooth reddish cystic cut surface (0.5 M); microscopy shows cystically dilated glands filled with mucin and inflammatory debris (0.5 M); sporadic solitary polyps have no malignant risk, whereas syndromic juvenile polyposis (SMAD4/BMPR1A) carries increased GI/pancreatic cancer risk (0.5 M)\n- (iii) Peutz-Jeghers syndrome (1.5 M): Autosomal dominant (LKB1/STK11), median age 11 yrs, mucocutaneous hyperpigmentation, large pedunculated lobulated polyps (small bowel > colon > stomach) (0.5 M); microscopy shows tree-like arborizing network of smooth muscle & connective tissue with normal intestinal glands (0.5 M); ~40% increased risk of GI and extra-GI malignancies (colon, pancreas, breast, lung, ovarian, uterine, testicular sex cord tumours) (0.5 M)\nPart (b) — Colonic adenomas & FAP (2 M):\n- Defining hallmark of adenomas: Presence of epithelial dysplasia (classified as tubular, tubulovillous, or villous) (0.5 M)\n- High-risk features (40% malignant transformation risk): Size >4 cm in diameter AND high-grade dysplasia (0.5 M)\n- FAP: Autosomal dominant mutation of the APC gene (5q21) producing 100 to thousands of colorectal adenomas (0.5 M); 100% of untreated patients progress to colorectal adenocarcinoma (requiring prophylactic colectomy; associated with congenital RPE hypertrophy) (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Colonic polyps are broadly divided into non-neoplastic (inflammatory, hyperplastic, hamartomatous) and neoplastic (adenomas, adenocarcinomas) lesions. (a) Compare the key macroscopic/microscopic morphology and malignant potential of (i) Hyperplastic polyps, (ii) Juvenile polyps, and (iii) Peutz-Jeghers syndrome polyps. (4 M) (b) State the defining histological hallmark of colonic adenomas, the two high-risk features associated with a 40% risk of malignant transformation, and the mutated gene and untreated cancer risk in Familial Adenomatous Polyposis (FAP). (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Non-neoplastic colonic polyps (4 M):\n- (i) Hyperplastic polyps (1.0 M): Most common type, left colon (sigmoid/rectum), <5 mm pale nodules on mucosal crest; microscopy shows mature goblet/absorptive cells with epithelial tufting → serrated surface architecture (0.5 M); NO malignant potential (distinguish from sessile serrated adenoma which has dysplasia) (0.5 M)\n- (ii) Juvenile polyps (1.5 M): Most common hamartomatous polyp, children <5 yrs, rectum (bleeding/prolapse), pedunculated smooth reddish cystic cut surface (0.5 M); microscopy shows cystically dilated glands filled with mucin and inflammatory debris (0.5 M); sporadic solitary polyps have no malignant risk, whereas syndromic juvenile polyposis (SMAD4/BMPR1A) carries increased GI/pancreatic cancer risk (0.5 M)\n- (iii) Peutz-Jeghers syndrome (1.5 M): Autosomal dominant (LKB1/STK11), median age 11 yrs, mucocutaneous hyperpigmentation, large pedunculated lobulated polyps (small bowel > colon > stomach) (0.5 M); microscopy shows tree-like arborizing network of smooth muscle & connective tissue with normal intestinal glands (0.5 M); ~40% increased risk of GI and extra-GI malignancies (colon, pancreas, breast, lung, ovarian, uterine, testicular sex cord tumours) (0.5 M)\nPart (b) — Colonic adenomas & FAP (2 M):\n- Defining hallmark of adenomas: Presence of epithelial dysplasia (classified as tubular, tubulovillous, or villous) (0.5 M)\n- High-risk features (40% malignant transformation risk): Size >4 cm in diameter AND high-grade dysplasia (0.5 M)\n- FAP: Autosomal dominant mutation of the APC gene (5q21) producing 100 to thousands of colorectal adenomas (0.5 M); 100% of untreated patients progress to colorectal adenocarcinoma (requiring prophylactic colectomy; associated with congenital RPE hypertrophy) (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l5_6_10_seq_3_r1",
+        "label": "Complete answer covering key points of Non-Neoplastic & Neoplastic Colonic Polyps (LEC 6)",
+        "marks": 6,
+        "keywords": [
+          "non-neoplastic",
+          "neoplastic",
+          "colonic",
+          "polyps"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Colorectal Adenocarcinoma: Pathways, Prevention & Presentation (LEC 6)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Colorectal adenocarcinoma is the most common malignancy of the gastrointestinal tract and arises via two major molecular genetic pathways. (a) Contrast the Adenoma-Carcinoma Sequence (APC/β-catenin pathway) and the Microsatellite Instability (MSI) pathway in sporadic colorectal cancer, including their relative frequencies and key genes altered. (3 M) (b) Explain the protective mechanism of aspirin/NSAIDs against colorectal cancer (1 M) and contrast the gross morphology and clinical presentation of proximal (right) versus distal (left) colon carcinomas (2 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Two molecular pathways (3 M):\n- Adenoma-Carcinoma Sequence / APC-β-catenin pathway (1.5 M): Accounts for ~80% of sporadic CRC (0.25 M); early biallelic inactivation of APC (5q21) → β-catenin accumulation & nuclear translocation with TCF → MYC & cyclin D1 activation (0.75 M); sequential KRAS (12p12), LOH at 18q21 (SMAD2/SMAD4), TP53 (17p13), COX-2 overexpression, and telomerase activation (0.5 M)\n- Microsatellite Instability (MSI) pathway (1.5 M): Accounts for ~20% of sporadic CRC (0.25 M); germline or somatic defects in DNA mismatch-repair genes (MLH1, MSH2, MSH6, PMS1, PMS2) or CpG island hypermethylation silencing MLH1 (0.75 M) → mutator phenotype causing mutations in TGFBRII (uncontrolled growth), BAX (impaired apoptosis), and BRAF (0.5 M)\nPart (b) — Aspirin protection & proximal vs distal colon cancer (3 M):\n- Aspirin/NSAID protection (1.0 M): Inhibits COX-2 (0.5 M) → decreases prostaglandin E2 (PGE2) → reduces epithelial cell proliferation and promotes polyp regression (0.5 M)\n- Proximal (right) colon carcinoma (1.0 M): Polypoid, exophytic masses along the large-calibre caecum that rarely obstruct (0.5 M); presents insidiously with fatigue and weakness due to iron deficiency anaemia (occult bleeding) (0.5 M)\n- Distal (left) colon carcinoma (1.0 M): Annular \"napkin-ring\" constricting lesions causing ulceration, luminal narrowing, and obstruction (0.5 M); presents with rectal bleeding, changes in bowel habits, cramping, and LLQ discomfort (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Colorectal adenocarcinoma is the most common malignancy of the gastrointestinal tract and arises via two major molecular genetic pathways. (a) Contrast the Adenoma-Carcinoma Sequence (APC/β-catenin pathway) and the Microsatellite Instability (MSI) pathway in sporadic colorectal cancer, including their relative frequencies and key genes altered. (3 M) (b) Explain the protective mechanism of aspirin/NSAIDs against colorectal cancer (1 M) and contrast the gross morphology and clinical presentation of proximal (right) versus distal (left) colon carcinomas (2 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Two molecular pathways (3 M):\n- Adenoma-Carcinoma Sequence / APC-β-catenin pathway (1.5 M): Accounts for ~80% of sporadic CRC (0.25 M); early biallelic inactivation of APC (5q21) → β-catenin accumulation & nuclear translocation with TCF → MYC & cyclin D1 activation (0.75 M); sequential KRAS (12p12), LOH at 18q21 (SMAD2/SMAD4), TP53 (17p13), COX-2 overexpression, and telomerase activation (0.5 M)\n- Microsatellite Instability (MSI) pathway (1.5 M): Accounts for ~20% of sporadic CRC (0.25 M); germline or somatic defects in DNA mismatch-repair genes (MLH1, MSH2, MSH6, PMS1, PMS2) or CpG island hypermethylation silencing MLH1 (0.75 M) → mutator phenotype causing mutations in TGFBRII (uncontrolled growth), BAX (impaired apoptosis), and BRAF (0.5 M)\nPart (b) — Aspirin protection & proximal vs distal colon cancer (3 M):\n- Aspirin/NSAID protection (1.0 M): Inhibits COX-2 (0.5 M) → decreases prostaglandin E2 (PGE2) → reduces epithelial cell proliferation and promotes polyp regression (0.5 M)\n- Proximal (right) colon carcinoma (1.0 M): Polypoid, exophytic masses along the large-calibre caecum that rarely obstruct (0.5 M); presents insidiously with fatigue and weakness due to iron deficiency anaemia (occult bleeding) (0.5 M)\n- Distal (left) colon carcinoma (1.0 M): Annular \"napkin-ring\" constricting lesions causing ulceration, luminal narrowing, and obstruction (0.5 M); presents with rectal bleeding, changes in bowel habits, cramping, and LLQ discomfort (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l5_6_10_seq_4_r1",
+        "label": "Complete answer covering key points of Colorectal Adenocarcinoma: Pathways, Prevention & Presentation (LEC 6)",
+        "marks": 6,
+        "keywords": [
+          "colorectal",
+          "adenocarcinoma",
+          "pathways",
+          "prevention",
+          "presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l5_6_10_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-5-6-10-gi-hepatobiliary-neoplasms",
+    "lectureTitle": "LEC 5, 6 & 10: GI & Hepatobiliary Neoplasms",
+    "title": "Hepatobiliary Neoplasms: Benign Tumours, HCC & Cholangiocarcinoma (LEC 10)",
+    "sourceTag": "UiTM GIT · PAT LEC 5, 6 & 10",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Hepatobiliary neoplasms encompass benign regenerative/neoplastic lesions, primary hepatocellular and biliary malignancies, and metastatic liver disease. (a) Contrast Focal Nodular Hyperplasia (FNH) and Hepatocellular Adenoma across aetiology, gross/microscopic features, and clinical risks. (2 M) (b) Describe TWO molecular/aetiological pathways of Hepatocellular Carcinoma (including Aflatoxin B1), contrast the fibrolamellar variant from classic HCC, and comment on the clinical utility of serum AFP. (2 M) (c) List FOUR risk factors for Cholangiocarcinoma and state the anatomical distribution of intrahepatic, hilar (Klatskin), and extrahepatic cholangiocarcinomas. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — FNH vs Hepatocellular Adenoma (2 M):\n- FNH (1.0 M): Young-to-middle-aged females due to local hepatic vascular alterations (AVM or portal vein radicle obliteration → compensatory arterial flow); well-demarcated, poorly encapsulated, lighter/yellow with a STELLATE CENTRAL SCAR and regenerative nodules without degenerative changes (1.0 M; 0.5 M vascular cause + 0.5 M stellate central scar)\n- Hepatocellular adenoma (1.0 M): Young women on OCPs (may regress on stopping OCP); pale/yellow/tan encapsulated subcapsular mass (up to 30 cm) made of hepatocyte sheets/cords lacking normal architecture; risks: subcapsular rupture (especially in pregnancy) and HCC precursor (1.0 M; 0.5 M OCP/subcapsular sheets + 0.5 M pregnancy rupture/HCC risk)\nPart (b) — HCC pathogenesis, fibrolamellar variant & AFP (2 M):\n- Pathogenesis (0.75 M): Cirrhotic pathway (HBV/HCV/alcohol/NASH/iron overload → dysplastic nodules → HCC) vs non-cirrhotic pathway (HBV insertional mutagenesis/HBx oncoprotein; Aflatoxin B1 → specific TP53 R249S mutation)\n- Fibrolamellar variant (0.75 M): Young adults (M = F), NO cirrhosis, NO HBV association, dense collagen lamellae/fibrous bands separating trabeculae, GOOD prognosis (vs classic HCC poor prognosis, majority die within 2 years)\n- Serum AFP (0.5 M): Elevated in ~50% of advanced HCC, but nonspecific and insensitive for premalignant/early HCC\nPart (c) — Cholangiocarcinoma risk factors & distribution (2 M):\n- Four risk factors (0.25 M each = 1.0 M): Primary sclerosing cholangitis (PSC), fibropolycystic disease (Caroli disease, choledochal cyst), liver flukes, exposure to contrast (all causing chronic biliary inflammation & cholestasis)\n- Anatomical distribution (1.0 M): 60–70% at biliary bifurcation (Klatskin / hilar tumour) (0.5 M), 20–30% extrahepatic bile ducts (0.25 M), 5–10% intrahepatic bile ducts (0.25 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Hepatobiliary neoplasms encompass benign regenerative/neoplastic lesions, primary hepatocellular and biliary malignancies, and metastatic liver disease. (a) Contrast Focal Nodular Hyperplasia (FNH) and Hepatocellular Adenoma across aetiology, gross/microscopic features, and clinical risks. (2 M) (b) Describe TWO molecular/aetiological pathways of Hepatocellular Carcinoma (including Aflatoxin B1), contrast the fibrolamellar variant from classic HCC, and comment on the clinical utility of serum AFP. (2 M) (c) List FOUR risk factors for Cholangiocarcinoma and state the anatomical distribution of intrahepatic, hilar (Klatskin), and extrahepatic cholangiocarcinomas. (2 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — FNH vs Hepatocellular Adenoma (2 M):\n- FNH (1.0 M): Young-to-middle-aged females due to local hepatic vascular alterations (AVM or portal vein radicle obliteration → compensatory arterial flow); well-demarcated, poorly encapsulated, lighter/yellow with a STELLATE CENTRAL SCAR and regenerative nodules without degenerative changes (1.0 M; 0.5 M vascular cause + 0.5 M stellate central scar)\n- Hepatocellular adenoma (1.0 M): Young women on OCPs (may regress on stopping OCP); pale/yellow/tan encapsulated subcapsular mass (up to 30 cm) made of hepatocyte sheets/cords lacking normal architecture; risks: subcapsular rupture (especially in pregnancy) and HCC precursor (1.0 M; 0.5 M OCP/subcapsular sheets + 0.5 M pregnancy rupture/HCC risk)\nPart (b) — HCC pathogenesis, fibrolamellar variant & AFP (2 M):\n- Pathogenesis (0.75 M): Cirrhotic pathway (HBV/HCV/alcohol/NASH/iron overload → dysplastic nodules → HCC) vs non-cirrhotic pathway (HBV insertional mutagenesis/HBx oncoprotein; Aflatoxin B1 → specific TP53 R249S mutation)\n- Fibrolamellar variant (0.75 M): Young adults (M = F), NO cirrhosis, NO HBV association, dense collagen lamellae/fibrous bands separating trabeculae, GOOD prognosis (vs classic HCC poor prognosis, majority die within 2 years)\n- Serum AFP (0.5 M): Elevated in ~50% of advanced HCC, but nonspecific and insensitive for premalignant/early HCC\nPart (c) — Cholangiocarcinoma risk factors & distribution (2 M):\n- Four risk factors (0.25 M each = 1.0 M): Primary sclerosing cholangitis (PSC), fibropolycystic disease (Caroli disease, choledochal cyst), liver flukes, exposure to contrast (all causing chronic biliary inflammation & cholestasis)\n- Anatomical distribution (1.0 M): 60–70% at biliary bifurcation (Klatskin / hilar tumour) (0.5 M), 20–30% extrahepatic bile ducts (0.25 M), 5–10% intrahepatic bile ducts (0.25 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l5_6_10_seq_5_r1",
+        "label": "Complete answer covering key points of Hepatobiliary Neoplasms: Benign Tumours, HCC & Cholangiocarcinoma (LEC 10)",
+        "marks": 6,
+        "keywords": [
+          "hepatobiliary",
+          "neoplasms",
+          "benign",
+          "tumours",
+          "cholangiocarcinoma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_mtf_1",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Alcoholic Liver Disease (ALD) & NAFLD/MASLD (LEC 8)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the pathogenesis and morphology of ALD and non-alcoholic fatty liver disease (NAFLD):",
+    "statements": [
+      {
+        "id": "git_pat_l8_9_mtf_1_a",
+        "label": "A",
+        "text": "Chronic alcohol consumption above 50–60 g/day is the threshold for developing ALD, and cirrhosis typically develops after >10–15 years.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_1_b",
+        "label": "B",
+        "text": "Ethanol metabolism via alcohol dehydrogenase and acetaldehyde dehydrogenase generates excess NADH, shunting substrates toward lipid biosynthesis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_1_c",
+        "label": "C",
+        "text": "Mallory-Denk bodies are eosinophilic cytoplasmic inclusions composed of tangled skeins of intermediate filaments seen in ballooned degenerating hepatocytes.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_1_d",
+        "label": "D",
+        "text": "Morphological changes of NAFLD (MASLD) are histologically distinct from ALD and never progress to cirrhosis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_1_e",
+        "label": "E",
+        "text": "In \"burned-out\" alcoholic cirrhosis, hepatic steatosis is no longer visible and fibrous septa encircle ~3 mm regenerative nodules.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_mtf_2",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Inherited Metabolic Liver Diseases: Haemochromatosis & Wilson Disease (LEC 8)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding hereditary haemochromatosis and Wilson disease:",
+    "statements": [
+      {
+        "id": "git_pat_l8_9_mtf_2_a",
+        "label": "A",
+        "text": "Hereditary haemochromatosis is an autosomal recessive disorder most commonly caused by the C282Y mutation in the HFE gene on chromosome 6.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_2_b",
+        "label": "B",
+        "text": "HFE mutation increases hepatic hepcidin synthesis, thereby blocking intestinal iron absorption.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_2_c",
+        "label": "C",
+        "text": "On liver biopsy, Prussian blue stain highlights cytoplasmic haemosiderin granules within periportal hepatocytes in haemochromatosis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_2_d",
+        "label": "D",
+        "text": "Wilson disease is an autosomal recessive mutation in the ATP7B gene on chromosome 13 that impairs biliary copper excretion and copper incorporation into ceruloplasmin.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_2_e",
+        "label": "E",
+        "text": "Serum copper level is the single most specific laboratory test for diagnosing Wilson disease.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_mtf_3",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Autoimmune Hepatitis (AIH) & Drug-Induced Liver Injury (DILI) (LEC 8)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding autoimmune hepatitis and drug- or toxin-induced liver injury:",
+    "statements": [
+      {
+        "id": "git_pat_l8_9_mtf_3_a",
+        "label": "A",
+        "text": "Autoimmune hepatitis shows a strong female predominance (78%), and immunosuppressive therapy achieves remission in approximately 80% of patients.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_3_b",
+        "label": "B",
+        "text": "Type 2 autoimmune hepatitis typically affects children and teenagers and is characterized by anti-liver kidney microsome-1 (anti-LKM-1) and anti-liver cytosol-1 antibodies.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_3_c",
+        "label": "C",
+        "text": "Acetaminophen hepatotoxicity is an unpredictable (idiosyncratic) reaction caused directly by unmetabolized acetaminophen.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_3_d",
+        "label": "D",
+        "text": "In severe acetaminophen overdose, confluent hepatocellular necrosis occurs in the perivenular region with relatively little inflammation.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_3_e",
+        "label": "E",
+        "text": "Reye syndrome primarily affects children under 4 years old given aspirin during viral illnesses and causes mitochondrial injury with diffuse microvesicular steatosis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_mtf_4",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Cirrhosis: Definition, Malaysian Epidemiology & Pathogenesis (LEC 9)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding the pathology, epidemiology, and fibrogenic mechanisms of cirrhosis:",
+    "statements": [
+      {
+        "id": "git_pat_l8_9_mtf_4_a",
+        "label": "A",
+        "text": "Cirrhosis is defined by parenchymal regenerative nodules, bridging fibrous septa, and disruption of the entire liver architecture.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_4_b",
+        "label": "B",
+        "text": "In Malaysia, chronic hepatitis B is the single most common cause of liver cirrhosis (46.1%), followed by chronic hepatitis C (18.5%).",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_4_c",
+        "label": "C",
+        "text": "During liver fibrogenesis, activated Kupffer cells release cytokines including TGF-β and PDGF that transform quiescent hepatic stellate cells into myofibroblasts.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_4_d",
+        "label": "D",
+        "text": "Normal Space of Disse contains delicate Type IV collagen that is replaced by abnormal dense fibrous collagen during cirrhosis.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_4_e",
+        "label": "E",
+        "text": "Mild hepatic fibrosis is always irreversible even if the underlying aetiological agent is removed early.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_mtf_5",
+    "format": "MTF",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Acute & Chronic Liver Failure and Complications (LEC 9)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "stem": "Regarding hepatic failure and its clinical pathophysiology:",
+    "statements": [
+      {
+        "id": "git_pat_l8_9_mtf_5_a",
+        "label": "A",
+        "text": "Liver failure occurs when 80–90% of hepatic functional capacity is damaged and carries a mortality rate of 75–95%.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_5_b",
+        "label": "B",
+        "text": "Acute liver failure develops within 6 months of diagnosis and is characterized morphologically by massive hepatic necrosis and a small, shrunken, congested liver.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_5_c",
+        "label": "C",
+        "text": "Fetor hepaticus (sweet, musty breath odour) is caused by mercaptans produced by gut bacteria bypassing the liver via portosystemic shunts.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_5_d",
+        "label": "D",
+        "text": "Hepatopulmonary syndrome causes dyspnoea and hypoxaemia that worsen when upright due to pulmonary vasodilation reducing gas-exchange transit time.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      },
+      {
+        "id": "git_pat_l8_9_mtf_5_e",
+        "label": "E",
+        "text": "Hepatorenal syndrome is driven by splanchnic arterial vasoconstriction causing excessive renal perfusion and glomerular hyperfiltration.",
+        "isTrue": true,
+        "rationale": "Refer to lecture notes."
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_1",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Alcoholic Steatohepatitis Microscopy",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 46-year-old man with a 12-year history of drinking >70 g/day of alcohol presents after a heavy binge with acute malaise, anorexia, tender hepatomegaly, fever, neutrophilia, hyperbilirubinaemia, and AST/ALT elevations remaining below 500 U/mL. Liver biopsy demonstrates macrovesicular steatosis, swollen ballooned hepatocytes, clusters of neutrophils, and prominent eosinophilic cytoplasmic inclusions inside degenerating hepatocytes.",
+    "question": "Which of the following structures represents The MOST accurate identity of these eosinophilic cytoplasmic inclusions?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Coarse haemosiderin granules",
+        "rationale": "Haemosiderin granules are coarse brown iron deposits stained by Prussian blue in haemochromatosis."
+      },
+      {
+        "letter": "B",
+        "text": "Copper-laden lysosomal granules stained by Rhodanine",
+        "rationale": "Rhodanine stains red-brown cytoplasmic copper granules in Wilson disease."
+      },
+      {
+        "letter": "C",
+        "text": "Mallory-Denk bodies (tangled skeins of intermediate filaments)",
+        "rationale": "Mallory-Denk bodies are tangled skeins of intermediate filaments appearing as eosinophilic cytoplasmic inclusions in ballooned hepatocytes, surrounded by neutrophils in alcoholic steatohepatitis (driven by ethanol, acetaldehyde-protein adducts, and ROS)."
+      },
+      {
+        "letter": "D",
+        "text": "Amyloid extracellular deposits",
+        "rationale": "Amyloid is an extracellular stromal deposit (e.g. insulinoma), not an intracytoplasmic filament skein in steatohepatitis."
+      }
+    ],
+    "clinicalPearl": "Alcoholic steatohepatitis triad on microscopy = hepatocyte ballooning + Mallory-Denk bodies (eosinophilic tangled intermediate filaments) + surrounding neutrophil infiltration (ALT/AST typically <500 U/mL)."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_2",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Alcoholic Cirrhosis Morphology",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 58-year-old man with 20 years of chronic alcohol abuse dies from massive variceal gastrointestinal haemorrhage. At autopsy, the liver is shrunken, brown with a greenish bile-stained tint, and diffusely nodular with ~3 mm regenerative nodules separated by tan fibrous bands. Microscopy shows central-portal fibrous septa encircling small nodules with no remaining cytoplasmic fat droplets.",
+    "question": "Which of the following patterns is The MOST characteristic early microscopic distribution of fibrosis in alcoholic liver disease?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Diffuse microvesicular steatosis without collagen deposition",
+        "rationale": "Diffuse microvesicular steatosis occurs in Reye syndrome, valproate, or tetracycline toxicity."
+      },
+      {
+        "letter": "B",
+        "text": "Subcapsular cavernous vascular channels without parenchymal nodules",
+        "rationale": "Cavernous vascular channels characterize benign hepatic haemangioma."
+      },
+      {
+        "letter": "C",
+        "text": "Isolated portal-tract onion-skin fibrosis sparing the central vein",
+        "rationale": "Concentric periductal \"onion-skin\" fibrosis characterizes primary sclerosing cholangitis, not alcoholic cirrhosis."
+      },
+      {
+        "letter": "D",
+        "text": "Centrilobular pericellular fibrosis spreading in a \"chicken-wire fence\" pattern",
+        "rationale": "In alcoholic cirrhosis, fibrosis begins in the centrilobular region and spreads outward encircling individual or small clusters of hepatocytes in a \"chicken-wire fence\" pattern before condensing into central-portal septa (~3 mm nodules; fat disappears in the burned-out stage)."
+      }
+    ],
+    "clinicalPearl": "Alcoholic cirrhosis starts as centrilobular \"chicken-wire fence\" pericellular fibrosis → central-portal septa → shrunken brown micronodular (~3 mm) \"burned-out\" liver (fat disappears)."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_3",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — NAFLD / MASLD Pathogenesis",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 49-year-old non-drinking man with abdominal obesity (waist circumference 108 cm), hypertension (140/90 mmHg), triglycerides 2.4 mmol/L, and fasting glucose 6.4 mmol/L is found to have hepatomegaly and mildly elevated ALT and AST on routine screening. Liver biopsy reveals steatosis with ballooning degeneration and mild lobular inflammation (NASH).",
+    "question": "Which of the following mechanisms is The MOST fundamental pathogenic driver of his hepatic lipid accumulation?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Obesity-induced insulin resistance increasing adipocyte lipolysis, FFA delivery, and de novo hepatic lipogenesis",
+        "rationale": "NAFLD (MAFLD/MASLD) is strongly linked to Metabolic Syndrome (≥3 NCEP ATP III criteria) and is driven by obesity-induced insulin resistance → ↑ adipocyte lipolysis → ↑ FFA mobilization into hepatocytes + de novo lipogenesis → steatosis + local proinflammatory cytokines causing hepatocyte injury (NASH)."
+      },
+      {
+        "letter": "B",
+        "text": "Mitochondrial ATP7B defect impairing biliary copper excretion",
+        "rationale": "ATP7B mutation causes Wilson disease."
+      },
+      {
+        "letter": "C",
+        "text": "Excess NADH generated by hepatic alcohol dehydrogenase shunting substrates to fat",
+        "rationale": "Excess NADH from alcohol dehydrogenase drives alcoholic steatosis, whereas this patient does not drink alcohol."
+      },
+      {
+        "letter": "D",
+        "text": "Autosomal recessive HFE mutation suppressing hepatic hepcidin secretion",
+        "rationale": "HFE mutation causes hereditary haemochromatosis."
+      }
+    ],
+    "clinicalPearl": "NAFLD/MASLD = Metabolic Syndrome (≥3 NCEP ATP III criteria) → insulin resistance → ↑ adipocyte lipolysis (↑ FFA) + hepatic de novo lipogenesis → NAFL → NASH → cirrhosis/HCC."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_4",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Hereditary Haemochromatosis",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 54-year-old man presents with fatigue, arthralgias, loss of libido, newly diagnosed diabetes mellitus, and generalized metallic slate-grey (\"bronze\") skin hyperpigmentation. Laboratory studies show serum ferritin 1,450 ng/mL and transferrin saturation 78%, and liver biopsy reveals a chocolate-brown cirrhotic liver with periportal Prussian blue-positive haemosiderin granules.",
+    "question": "Which of the following genetic defects and initial treatments is The MOST accurate match for this condition?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "ATP7B mutation on chromosome 13; D-penicillamine chelation",
+        "rationale": "ATP7B mutation and D-penicillamine chelation apply to Wilson disease (copper overload)."
+      },
+      {
+        "letter": "B",
+        "text": "HFE C282Y mutation on chromosome 6; regular phlebotomy (venesection)",
+        "rationale": "Hereditary haemochromatosis (autosomal recessive HFE C282Y on chr 6 → ↓ hepcidin → ↑ intestinal iron uptake; ferritin >300 ng/mL in men, transferrin saturation >45–50%; cirrhosis + diabetes 80% + bronze skin 80% + cardiac disease/arthritis/hypogonadism) is treated with regular weekly/biweekly phlebotomy (restoring normal life expectancy if started early) plus first-degree relative screening."
+      },
+      {
+        "letter": "C",
+        "text": "PNPLA3 polymorphism; alcohol abstinence",
+        "rationale": "PNPLA3 is a genetic risk factor for NAFLD."
+      },
+      {
+        "letter": "D",
+        "text": "HLA-DRB1 allele; corticosteroid immunosuppression",
+        "rationale": "HLA-DRB1 and immunosuppression apply to autoimmune hepatitis."
+      }
+    ],
+    "clinicalPearl": "Hereditary haemochromatosis = HFE C282Y (chr 6) → ↓ hepcidin → ↑ iron (>20–50 g) → chocolate-brown Prussian blue-positive liver + bronze diabetes → treat with phlebotomy."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_5",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Wilson Disease Diagnosis",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 19-year-old university student develops worsening tremor, dysarthria, personality changes, haemolytic anaemia, and mild jaundice. Slit-lamp examination reveals asymptomatic dark golden-brown rings encircling both corneas at Descemet's membrane, and serum ceruloplasmin is markedly reduced.",
+    "question": "Which of the following laboratory investigations is The MOST specific non-invasive test to confirm this diagnosis?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Serum transferrin saturation",
+        "rationale": "Elevated transferrin saturation (>45–50%) diagnoses haemochromatosis, not Wilson disease."
+      },
+      {
+        "letter": "B",
+        "text": "Anti-smooth muscle actin (SMA) antibody",
+        "rationale": "Anti-SMA is a marker for Type 1 autoimmune hepatitis."
+      },
+      {
+        "letter": "C",
+        "text": "24-hour urinary copper excretion",
+        "rationale": "In Wilson disease (autosomal recessive ATP7B mutation on chr 13; onset 6–40 yrs; Kayser-Fleischer rings in Descemet's membrane causing no visual loss; ↓ ceruloplasmin), 24-HOUR URINARY COPPER (increased) is the MOST SPECIFIC laboratory test (liver biopsy hepatic copper >250 μg/g dry weight is diagnostic with ~80% sensitivity; Rhodanine stain shows red-brown copper granules)."
+      },
+      {
+        "letter": "D",
+        "text": "Random serum copper concentration",
+        "rationale": "Serum copper levels have NO diagnostic value in Wilson disease because they may be low, normal, or elevated depending on disease stage."
+      }
+    ],
+    "clinicalPearl": "Wilson disease (ATP7B, chr 13): ↓ ceruloplasmin, Kayser-Fleischer rings (asymptomatic), 24-hr urinary copper = MOST SPECIFIC test (serum copper NOT diagnostic); treat with D-penicillamine/trientine/zinc."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_6",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Autoimmune Hepatitis Classification",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 13-year-old girl with a history of autoimmune thyroiditis presents with rapidly progressive jaundice, markedly elevated transaminases, and early hepatic encephalopathy developing within 6 weeks of onset. Viral hepatitis serologies and drug/toxin exposures are negative, and liver biopsy shows severe interface chronic hepatitis.",
+    "question": "Which of the following autoantibody profiles is The MOST characteristic of Type 2 autoimmune hepatitis in this age group?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Anti-parietal cell and anti-intrinsic factor antibodies",
+        "rationale": "Anti-parietal cell and anti-intrinsic factor antibodies characterize autoimmune gastritis."
+      },
+      {
+        "letter": "B",
+        "text": "Antinuclear (ANA) and anti-soluble liver antigen (anti-SLA/LP) antibodies only",
+        "rationale": "ANA, SMA, AMA, and anti-SLA/LP characterize Type 1 AIH (middle-aged and older women)."
+      },
+      {
+        "letter": "C",
+        "text": "Antimitochondrial (AMA) antibodies only",
+        "rationale": "AMA is listed under Type 1 AIH (and primary biliary cholangitis), not Type 2 AIH."
+      },
+      {
+        "letter": "D",
+        "text": "Anti-liver kidney microsome-1 (anti-LKM-1) and anti-liver cytosol-1 antibodies",
+        "rationale": "Type 2 AIH typically occurs in children and teenagers and is characterized by anti-liver kidney microsome-1 (anti-LKM-1) and anti-liver cytosol-1 antibodies; prompt immunosuppressive therapy induces remission in ~80% of patients."
+      }
+    ],
+    "clinicalPearl": "Autoimmune hepatitis (78% female, 80% remission with immunosuppression): Type 1 (older women) = ANA, SMA, AMA, anti-SLA/LP; Type 2 (children/teens) = anti-LKM-1 & anti-LC-1."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_7",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Acetaminophen Predictable DILI",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 26-year-old man is brought to the emergency department 18 hours after ingesting an intentional overdose of acetaminophen (paracetamol) alongside alcohol. He develops fulminant hepatic failure, and liver histology shows confluent hepatocellular necrosis centered in the perivenular (Zone 3) region with remarkably little inflammation.",
+    "question": "Which of the following toxic intermediates generated by hepatic CYP2E1 is The MOST direct cause of his hepatocyte necrosis?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "N-acetyl-p-benzoquinone imine (NAPQI)",
+        "rationale": "Acetaminophen causes predictable (intrinsic, dose-dependent) hepatotoxicity—the most common cause of acute liver failure requiring transplantation in the US—via CYP2E1 conversion into toxic NAPQI, which overwhelms glutathione stores (restored by N-acetylcysteine / NAC) and causes perivenular confluent necrosis with minimal inflammation."
+      },
+      {
+        "letter": "B",
+        "text": "Acetaldehyde-protein adduct",
+        "rationale": "Acetaldehyde-protein adducts mediate alcoholic steatohepatitis, not acute acetaminophen overdose necrosis."
+      },
+      {
+        "letter": "C",
+        "text": "Glucuronide conjugate",
+        "rationale": "Glucuronide and sulfate conjugation are the normal NON-TOXIC detoxification pathways for acetaminophen."
+      },
+      {
+        "letter": "D",
+        "text": "Mercapturic acid conjugate",
+        "rationale": "Cysteine and mercapturic acid conjugates are non-toxic products formed after glutathione detoxifies NAPQI."
+      }
+    ],
+    "clinicalPearl": "Acetaminophen (predictable DILI) → CYP2E1 → toxic NAPQI → depletes glutathione → Zone 3 perivenular confluent necrosis with little inflammation → treat with NAC."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_8",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Reye Syndrome",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 3-year-old boy who was given aspirin by his parents for a febrile viral upper respiratory tract infection develops pernicious vomiting, progressive lethargy, irritability, and hepatomegaly. At initial presentation, his serum bilirubin, ammonia, ALT, and AST are normal, but he rapidly deteriorates into encephalopathy and coma.",
+    "question": "Which of the following histological findings is The MOST characteristic liver abnormality in this condition?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fibrin-ring granulomas throughout the portal tracts",
+        "rationale": "Fibrin-ring granulomas are a classic idiosyncratic DILI pattern associated with allopurinol."
+      },
+      {
+        "letter": "B",
+        "text": "Mitochondrial injury with diffuse microvesicular steatosis",
+        "rationale": "Reye syndrome (children <4 yrs given aspirin during viral febrile illness; also mimicked by valproate, tetracycline, and HAART) features mitochondrial injury producing diffuse microvesicular steatosis (small-droplet fat) and acute fulminant hepatitis, with ~25% progressing to encephalopathy/coma."
+      },
+      {
+        "letter": "C",
+        "text": "Periportal haemosiderin granules positive on Prussian blue stain",
+        "rationale": "Periportal Prussian blue-positive haemosiderin characterizes hereditary haemochromatosis."
+      },
+      {
+        "letter": "D",
+        "text": "Centrilobular chicken-wire fibrosis with Mallory-Denk bodies",
+        "rationale": "Chicken-wire fibrosis and Mallory-Denk bodies occur in chronic alcoholic liver disease."
+      }
+    ],
+    "clinicalPearl": "Reye syndrome (child <4 yrs + viral illness + aspirin) = pernicious vomiting, lethargy, hepatomegaly, and mitochondrial injury causing diffuse microvesicular steatosis (25% → coma)."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_9",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 8 — Idiosyncratic DILI Patterns",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 42-year-old bodybuilder taking illicit anabolic steroids for several years presents with right upper quadrant pain and hepatomegaly. Liver biopsy shows numerous blood-filled cavities within the hepatic parenchyma that are NOT lined by endothelial cells.",
+    "question": "Which of the following drug-induced hepatic vascular lesions is The MOST accurate diagnosis?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fibrin-ring granulomatous hepatitis",
+        "rationale": "Fibrin-ring granulomas are classically associated with allopurinol (whereas non-caseating epithelioid granulomas are linked to sulfonamides, amiodarone, and isoniazid)."
+      },
+      {
+        "letter": "B",
+        "text": "Budd-Chiari syndrome",
+        "rationale": "Budd-Chiari syndrome (hepatic vein thrombosis) is associated with oral contraceptives in the DILI table, not non-endothelialized blood-filled parenchymal cavities."
+      },
+      {
+        "letter": "C",
+        "text": "Peliosis hepatis",
+        "rationale": "Peliosis hepatis is characterized by blood-filled cavities NOT lined by endothelial cells and is classically associated with anabolic steroids and tamoxifen."
+      },
+      {
+        "letter": "D",
+        "text": "Sinusoidal obstruction syndrome (veno-occlusive disease)",
+        "rationale": "Sinusoidal obstruction syndrome (obliteration of central veins) is caused by high-dose chemotherapy and bush teas."
+      }
+    ],
+    "clinicalPearl": "High-yield DILI morphology pairs: Peliosis hepatis = anabolic steroids/tamoxifen; Sinusoidal obstruction = high-dose chemo/bush teas; Budd-Chiari = OCPs; Fibrin-ring granulomas = allopurinol."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_10",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 9 — Cirrhosis Pathogenesis & Hepatic Stellate Cells",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 55-year-old man with chronic hepatitis B undergoes liver biopsy showing bridging fibrous septa enclosing regenerative hepatocyte nodules and complete distortion of lobular architecture. His pathologist explains that activated Kupffer cells release cytokines that transform quiescent perisinusoidal cells in the Space of Disse into collagen-secreting myofibroblasts, replacing delicate Type IV collagen with dense fibrous tissue.",
+    "question": "Which pair of cells and primary fibrogenic cytokine is The MOST accurate driver of this process?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hepatocytes transforming under gastrin stimulation",
+        "rationale": "Hepatocytes undergo injury/apoptosis and nodular regeneration, rather than transforming into collagen-secreting myofibroblasts."
+      },
+      {
+        "letter": "B",
+        "text": "Endothelial cells transforming under erythropoietin stimulation",
+        "rationale": "Sinusoidal endothelial cells lose fenestrations/permeability, while stellate cells deposit the fibrous ECM."
+      },
+      {
+        "letter": "C",
+        "text": "Biliary epithelial cells transforming under secretin stimulation",
+        "rationale": "Secretin regulates ductal bicarbonate secretion and does not drive hepatic stellate cell fibrogenesis."
+      },
+      {
+        "letter": "D",
+        "text": "Hepatic stellate cells transforming into myofibroblasts under TGF-β (and PDGF) stimulation",
+        "rationale": "In cirrhosis pathogenesis, activated Kupffer cells release TGF-β (fibrogenesis), PDGF (proliferation/chemotaxis), ET-1 (contraction), TNF, and MCP-1, transforming quiescent hepatic stellate cells in the Space of Disse into myofibroblasts that lay down abnormal collagen."
+      }
+    ],
+    "clinicalPearl": "Cirrhosis fibrogenesis = Activated Kupffer cells → TGF-β (fibrogenesis), PDGF (proliferation), ET-1 (contraction) → quiescent hepatic stellate cells (Space of Disse) → myofibroblasts → abnormal collagen."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_11",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 9 — Cirrhosis Epidemiology in Malaysia",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A Malaysian medical student is preparing a seminar on the local epidemiology of liver cirrhosis based on the Malaysian cohort study (Qua & Goh, 2011; N = 460, 68.9% male, mean age 58.8 years).",
+    "question": "Which of the following aetiologies accounts for The MOST common cause of liver cirrhosis in Malaysia?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chronic hepatitis B (46.1%)",
+        "rationale": "In Malaysia (Qua & Goh, 2011), chronic hepatitis B is by far the leading cause of cirrhosis (46.1%), followed by chronic hepatitis C (18.5%), cryptogenic (15.4%), alcohol (12.6%), and autoimmune hepatitis (2.0%)."
+      },
+      {
+        "letter": "B",
+        "text": "Autoimmune hepatitis (2.0%)",
+        "rationale": "Autoimmune hepatitis accounts for only 2.0% of Malaysian cirrhosis cases."
+      },
+      {
+        "letter": "C",
+        "text": "Cryptogenic cirrhosis (15.4%)",
+        "rationale": "Cryptogenic cirrhosis ranks third (15.4%), behind chronic HBV and HCV."
+      },
+      {
+        "letter": "D",
+        "text": "Alcoholic liver disease (12.6%)",
+        "rationale": "Alcohol accounts for 12.6% of Malaysian cirrhosis cases, well behind chronic HBV and HCV."
+      }
+    ],
+    "clinicalPearl": "Malaysian cirrhosis aetiology ranking (Qua & Goh, 2011): Chronic HBV (46.1%) > Chronic HCV (18.5%) > Cryptogenic (15.4%) > Alcohol (12.6%) > Autoimmune (2.0%)."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_12",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 9 — Acute Liver Failure",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 31-year-old woman taking anti-tuberculosis medications (isoniazid and rifampicin) develops severe nausea, vomiting, deep jaundice, coagulopathy, and hepatic encephalopathy within 6 weeks of starting therapy, with no prior history of liver disease. Post-mortem examination reveals a small, shrunken, congested liver with massive confluent hepatic necrosis affecting >85% of the parenchyma.",
+    "question": "Which of the following classifications and mortality estimates is The MOST accurate description of her condition?",
+    "correctLetter": "B",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Subclinical hepatic steatosis; mortality <5%",
+        "rationale": "Steatosis is benign/asymptomatic and does not produce massive necrosis or encephalopathy."
+      },
+      {
+        "letter": "B",
+        "text": "Acute liver failure (<6 months); occurs when 80–90% of liver is damaged with 75–95% mortality",
+        "rationale": "Acute liver failure occurs within 6 months of diagnosis (caused by drugs such as acetaminophen, halothane, rifampicin/isoniazid, or acute HAV/HBV/HEV), manifests with massive hepatic necrosis (small, shrunken, congested liver), and arises when 80–90% of liver function is lost (overall liver failure mortality 75–95%)."
+      },
+      {
+        "letter": "C",
+        "text": "Chronic liver failure; mortality <10%",
+        "rationale": "Chronic liver failure develops over years from cirrhosis; acute liver failure occurs within 6 months without underlying cirrhosis."
+      },
+      {
+        "letter": "D",
+        "text": "Acute-on-chronic liver failure; always reversible without transplantation",
+        "rationale": "Acute-on-chronic liver failure requires pre-existing chronic liver failure/cirrhosis."
+      }
+    ],
+    "clinicalPearl": "Liver failure occurs once 80–90% of liver parenchyma is destroyed (mortality 75–95%); Acute liver failure (<6 mo) = small, shrunken, congested liver with massive necrosis (drugs or acute HAV/HBV/HEV)."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_13",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 9 — Fetor Hepaticus & Hepatic Encephalopathy",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 60-year-old man with decompensated cirrhosis is brought to hospital with day-night sleep reversal, flapping tremor (asterixis), delirium, and a distinctive sweet, musty odour on his breath (fetor hepaticus).",
+    "question": "Which pair of biochemical substances is The MOST accurate cause of his fetor hepaticus and hepatic encephalopathy, respectively?",
+    "correctLetter": "C",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bilirubin and thrombopoietin",
+        "rationale": "Bilirubin (>30 μmol/L) causes jaundice/scleral icterus, and ↓ thrombopoietin causes thrombocytopenia."
+      },
+      {
+        "letter": "B",
+        "text": "Hepcidin and ceruloplasmin",
+        "rationale": "Hepcidin regulates iron (haemochromatosis) and ceruloplasmin binds copper (Wilson disease)."
+      },
+      {
+        "letter": "C",
+        "text": "Gut bacterial mercaptans and elevated blood ammonia",
+        "rationale": "Fetor hepaticus (sweet, musty breath odour) is caused by mercaptans produced by gut bacteria entering the systemic circulation via portosystemic shunts, while hepatic encephalopathy (day-night reversal, asterixis, delirium, coma, brain oedema) is driven by accumulated ammonia crossing the blood-brain barrier."
+      },
+      {
+        "letter": "D",
+        "text": "NAPQI and free fatty acids",
+        "rationale": "NAPQI causes acetaminophen necrosis and free fatty acids cause saponification/hypocalcaemia in acute pancreatitis."
+      }
+    ],
+    "clinicalPearl": "Portosystemic shunting in liver failure → gut bacterial mercaptans = fetor hepaticus (sweet, musty odour); elevated ammonia crossing BBB = hepatic encephalopathy (asterixis, brain oedema)."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_14",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 9 — Hepatopulmonary Syndrome",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 57-year-old man with advanced alcoholic cirrhosis develops progressive dyspnoea and arterial hypoxaemia that noticeably worsen when he sits or stands upright and improve when lying flat. Echocardiography and pulmonary angiography reveal intrapulmonary vascular dilatation without intrinsic lung fibrosis.",
+    "question": "Which of the following mechanisms is The MOST accurate pathophysiology of his hepatopulmonary syndrome?",
+    "correctLetter": "D",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreased serum albumin flooding the alveolar spaces with chylomicrons",
+        "rationale": "Low albumin lowers capillary oncotic pressure, driving ascites and peripheral oedema rather than intrapulmonary vasodilation."
+      },
+      {
+        "letter": "B",
+        "text": "Systemic arterial vasoconstriction compressing the bronchial tree",
+        "rationale": "Systemic/splanchnic vasodilation (not vasoconstriction) characterizes advanced cirrhosis."
+      },
+      {
+        "letter": "C",
+        "text": "Portal venous blood directly clotting inside the pulmonary arteries",
+        "rationale": "Hepatopulmonary syndrome results from intrapulmonary vasodilation, not pulmonary thromboembolism."
+      },
+      {
+        "letter": "D",
+        "text": "Endothelial vasodilators (e.g. NO) causing pulmonary vasodilation and reduced transit time for gas exchange",
+        "rationale": "In cirrhosis, vascular stretch triggers release of endothelial vasodilators (such as nitric oxide, NO) into the systemic circulation → pulmonary vasodilation → red blood cells traverse pulmonary capillaries too quickly (↓ time for gas exchange) → dyspnoea and hypoxaemia worsened when upright."
+      }
+    ],
+    "clinicalPearl": "Hepatopulmonary syndrome = endothelial vasodilators (NO) → pulmonary vasodilation → ↓ gas-exchange transit time → dyspnoea & hypoxaemia worsened when upright."
+  },
+  {
+    "id": "git_pat_l8_9_sbaq_15",
+    "format": "SBAQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "LEC 9 — Hepatorenal Syndrome",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "vignette": "A 62-year-old man with advanced decompensated cirrhosis, tense ascites, and portal hypertension develops rapidly worsening oliguria and rising serum creatinine despite normal baseline renal histology.",
+    "question": "Which of the following haemodynamic cascades is The MOST accurate pathophysiology of hepatorenal syndrome?",
+    "correctLetter": "A",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Splanchnic arterial vasodilation → effective arterial hypovolaemia → RAAS/SNS/AVP activation → renal vasoconstriction → ↓ GFR",
+        "rationale": "In advanced cirrhosis with portal hypertension, vasodilator mediators (NO, CO, endocannabinoids) cause splanchnic arterial vasodilation → ↓ vascular resistance & effective arterial hypovolaemia → compensatory activation of RAAS, SNS, and AVP → intense renal vasoconstriction → markedly decreased GFR (hepatorenal syndrome)."
+      },
+      {
+        "letter": "B",
+        "text": "Obstructive biliary stone compressing both renal veins → acute tubular necrosis",
+        "rationale": "Gallstones do not compress the renal veins."
+      },
+      {
+        "letter": "C",
+        "text": "Splanchnic arterial vasoconstriction → hypervolaemia → suppressed RAAS → glomerular hyperfiltration",
+        "rationale": "Splanchnic vasodilation (not vasoconstriction) and RAAS activation (not suppression) drive hepatorenal syndrome."
+      },
+      {
+        "letter": "D",
+        "text": "Direct deposition of copper granules inside the renal glomeruli → nephrotic syndrome",
+        "rationale": "Copper toxicity causes renal tubular acidosis in Wilson disease, not hepatorenal syndrome in general cirrhosis."
+      }
+    ],
+    "clinicalPearl": "Hepatorenal syndrome = portal hypertension → splanchnic arterial vasodilation (NO/CO) → effective arterial hypovolaemia → RAAS/SNS/AVP → renal vasoconstriction → ↓ GFR. ---"
+  },
+  {
+    "id": "git_pat_l8_9_seq_1",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Alcoholic Liver Disease: Pathogenesis & Morphology (LEC 8)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Chronic alcohol consumption (>50–60 g/day) leads to a progressive spectrum of liver injury from steatosis to steatohepatitis and cirrhosis.\n(a) Explain the biochemical pathogenesis of alcoholic hepatic steatosis (1.5 M) and alcoholic steatohepatitis (1.5 M).\n(b) Describe the characteristic microscopic features of alcoholic steatohepatitis (1.5 M) and alcoholic cirrhosis (1.5 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Biochemical pathogenesis of ALD (3 M):\n- Steatosis (1.5 M):\n- Ethanol metabolized by alcohol dehydrogenase & acetaldehyde dehydrogenase generates excess NADH (0.5 M) → shunts substrates away from catabolism toward lipid biosynthesis (0.5 M)\n- Ethanol directly impairs assembly and secretion of lipoproteins → intracellular lipid accumulation (0.5 M)\n- Steatohepatitis (1.5 M; 0.5 M each):\n- Ethanol directly disrupts cytoskeleton organization (Mallory-Denk bodies), mitochondrial function, and membrane fluidity (0.5 M)\n- Acetaldehyde induces lipid peroxidation and acetaldehyde-protein adduct formation disrupting cytoskeleton/membranes (0.5 M)\n- Microsomal ethanol oxidizing system (MEOS) & infiltrating neutrophils generate reactive oxygen species (ROS) damaging membranes and proteins (0.5 M)\nPart (b) — Microscopic features (3 M):\n- Steatohepatitis (1.5 M; 0.5 M each, max 1.5 M):\n- Steatosis (macrovesicular or microvesicular clear vacuoles) + hepatocyte ballooning (swelling & necrosis) (0.5 M)\n- Mallory-Denk bodies (tangled skeins of intermediate filaments; eosinophilic cytoplasmic inclusions in degenerating hepatocytes) (0.5 M)\n- Neutrophil infiltration clustering around degenerating/Mallory-Denk-containing hepatocytes (0.5 M)\n- Cirrhosis (1.5 M; 0.5 M each):\n- Centrilobular pericellular fibrosis spreading outward in a \"chicken-wire fence\" pattern (0.5 M)\n- Extension to portal tracts condensing into central-portal fibrous septa entrapping ~3 mm regenerative nodules (0.5 M)\n- Disappearance of fat droplets in the \"burned-out\" cirrhotic stage (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Chronic alcohol consumption (>50–60 g/day) leads to a progressive spectrum of liver injury from steatosis to steatohepatitis and cirrhosis.\n(a) Explain the biochemical pathogenesis of alcoholic hepatic steatosis (1.5 M) and alcoholic steatohepatitis (1.5 M).\n(b) Describe the characteristic microscopic features of alcoholic steatohepatitis (1.5 M) and alcoholic cirrhosis (1.5 M).\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Biochemical pathogenesis of ALD (3 M):\n- Steatosis (1.5 M):\n- Ethanol metabolized by alcohol dehydrogenase & acetaldehyde dehydrogenase generates excess NADH (0.5 M) → shunts substrates away from catabolism toward lipid biosynthesis (0.5 M)\n- Ethanol directly impairs assembly and secretion of lipoproteins → intracellular lipid accumulation (0.5 M)\n- Steatohepatitis (1.5 M; 0.5 M each):\n- Ethanol directly disrupts cytoskeleton organization (Mallory-Denk bodies), mitochondrial function, and membrane fluidity (0.5 M)\n- Acetaldehyde induces lipid peroxidation and acetaldehyde-protein adduct formation disrupting cytoskeleton/membranes (0.5 M)\n- Microsomal ethanol oxidizing system (MEOS) & infiltrating neutrophils generate reactive oxygen species (ROS) damaging membranes and proteins (0.5 M)\nPart (b) — Microscopic features (3 M):\n- Steatohepatitis (1.5 M; 0.5 M each, max 1.5 M):\n- Steatosis (macrovesicular or microvesicular clear vacuoles) + hepatocyte ballooning (swelling & necrosis) (0.5 M)\n- Mallory-Denk bodies (tangled skeins of intermediate filaments; eosinophilic cytoplasmic inclusions in degenerating hepatocytes) (0.5 M)\n- Neutrophil infiltration clustering around degenerating/Mallory-Denk-containing hepatocytes (0.5 M)\n- Cirrhosis (1.5 M; 0.5 M each):\n- Centrilobular pericellular fibrosis spreading outward in a \"chicken-wire fence\" pattern (0.5 M)\n- Extension to portal tracts condensing into central-portal fibrous septa entrapping ~3 mm regenerative nodules (0.5 M)\n- Disappearance of fat droplets in the \"burned-out\" cirrhotic stage (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l8_9_seq_1_r1",
+        "label": "Complete answer covering key points of Alcoholic Liver Disease: Pathogenesis & Morphology (LEC 8)",
+        "marks": 6,
+        "keywords": [
+          "alcoholic",
+          "liver",
+          "disease",
+          "pathogenesis",
+          "morphology"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_seq_2",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Hereditary Haemochromatosis vs Wilson Disease (LEC 8)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Hereditary haemochromatosis and Wilson disease are autosomal recessive metal-overload disorders causing cirrhosis and multi-organ toxicity.\nCompare Hereditary Haemochromatosis and Wilson Disease across the following SIX parameters:\n(a) Mutated gene & chromosome (1 M)\n(b) Molecular pathogenesis of metal accumulation (1 M)\n(c) Liver biopsy special stain & microscopic finding (1 M)\n(d) Classic extrahepatic clinical manifestations (1 M)\n(e) Key diagnostic laboratory investigations (1 M)\n(f) Primary medical treatment (1 M)\nGranular Mark-by-Mark Rubric (6 Marks; 0.5 M per disease per row):\n- (a) Gene & chromosome (1 M): Haemochromatosis = HFE gene (C282Y) on chromosome 6 (0.5 M); Wilson = ATP7B gene on chromosome 13 (0.5 M)\n- (b) Molecular pathogenesis (1 M): Haemochromatosis = inactivated HFE → ↓ hepcidin → inappropriately ↑ intestinal iron uptake (>20–50 g) causing ROS lipid peroxidation & stellate cell fibrosis (0.5 M); Wilson = loss of canalicular ATP7B copper-ATPase → impaired copper excretion into bile & failure to incorporate copper into ceruloplasmin → toxic copper accumulation & free copper release (0.5 M)\n- (c) Special stain & histology (1 M): Haemochromatosis = Prussian blue stain highlighting cytoplasmic haemosiderin granules in periportal hepatocytes (chocolate-brown liver) (0.5 M); Wilson = Rhodanine stain showing red-to-brown cytoplasmic copper granules in swollen hepatocytes (0.5 M)\n- (d) Extrahepatic manifestations (1 M): Haemochromatosis = bronze skin hyperpigmentation (80%), diabetes mellitus (\"bronze diabetes\", 80%), cardiomyopathy/arrhythmias, arthritis, hypogonadism (0.5 M); Wilson = Kayser-Fleischer ring (Descemet's membrane, no visual loss), CNS/psychiatric signs (tremor, ataxia, parkinsonism, psychosis), haemolytic anaemia, renal tubular acidosis, cardiomyopathy/arthritis (0.5 M)\n- (e) Diagnostic labs (1 M): Haemochromatosis = ↑ serum iron, ↑ ferritin (>300 ng/mL men, >200 ng/mL women), ↑ transferrin saturation (>45–50%), HFE gene testing (0.5 M); Wilson = ↓ serum ceruloplasmin, ↑ 24-hr urinary copper (most specific test), hepatic copper >250 μg/g dry weight (note serum copper is NOT diagnostic) (0.5 M)\n- (f) Primary treatment (1 M): Haemochromatosis = regular weekly/biweekly phlebotomy (venesection) + family screening (0.5 M); Wilson = copper chelation (D-penicillamine or trientine), zinc therapy, low-copper diet, or liver transplantation in advanced disease + family screening (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Hereditary haemochromatosis and Wilson disease are autosomal recessive metal-overload disorders causing cirrhosis and multi-organ toxicity.\nCompare Hereditary Haemochromatosis and Wilson Disease across the following SIX parameters:\n(a) Mutated gene & chromosome (1 M)\n(b) Molecular pathogenesis of metal accumulation (1 M)\n(c) Liver biopsy special stain & microscopic finding (1 M)\n(d) Classic extrahepatic clinical manifestations (1 M)\n(e) Key diagnostic laboratory investigations (1 M)\n(f) Primary medical treatment (1 M)\nGranular Mark-by-Mark Rubric (6 Marks; 0.5 M per disease per row):\n- (a) Gene & chromosome (1 M): Haemochromatosis = HFE gene (C282Y) on chromosome 6 (0.5 M); Wilson = ATP7B gene on chromosome 13 (0.5 M)\n- (b) Molecular pathogenesis (1 M): Haemochromatosis = inactivated HFE → ↓ hepcidin → inappropriately ↑ intestinal iron uptake (>20–50 g) causing ROS lipid peroxidation & stellate cell fibrosis (0.5 M); Wilson = loss of canalicular ATP7B copper-ATPase → impaired copper excretion into bile & failure to incorporate copper into ceruloplasmin → toxic copper accumulation & free copper release (0.5 M)\n- (c) Special stain & histology (1 M): Haemochromatosis = Prussian blue stain highlighting cytoplasmic haemosiderin granules in periportal hepatocytes (chocolate-brown liver) (0.5 M); Wilson = Rhodanine stain showing red-to-brown cytoplasmic copper granules in swollen hepatocytes (0.5 M)\n- (d) Extrahepatic manifestations (1 M): Haemochromatosis = bronze skin hyperpigmentation (80%), diabetes mellitus (\"bronze diabetes\", 80%), cardiomyopathy/arrhythmias, arthritis, hypogonadism (0.5 M); Wilson = Kayser-Fleischer ring (Descemet's membrane, no visual loss), CNS/psychiatric signs (tremor, ataxia, parkinsonism, psychosis), haemolytic anaemia, renal tubular acidosis, cardiomyopathy/arthritis (0.5 M)\n- (e) Diagnostic labs (1 M): Haemochromatosis = ↑ serum iron, ↑ ferritin (>300 ng/mL men, >200 ng/mL women), ↑ transferrin saturation (>45–50%), HFE gene testing (0.5 M); Wilson = ↓ serum ceruloplasmin, ↑ 24-hr urinary copper (most specific test), hepatic copper >250 μg/g dry weight (note serum copper is NOT diagnostic) (0.5 M)\n- (f) Primary treatment (1 M): Haemochromatosis = regular weekly/biweekly phlebotomy (venesection) + family screening (0.5 M); Wilson = copper chelation (D-penicillamine or trientine), zinc therapy, low-copper diet, or liver transplantation in advanced disease + family screening (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l8_9_seq_2_r1",
+        "label": "Complete answer covering key points of Hereditary Haemochromatosis vs Wilson Disease (LEC 8)",
+        "marks": 6,
+        "keywords": [
+          "hereditary",
+          "haemochromatosis",
+          "wilson",
+          "disease"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_seq_3",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Autoimmune Hepatitis & Drug-Induced Liver Injury (LEC 8)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Autoimmune and drug-induced mechanisms are important non-infective causes of acute and chronic liver disease.\n(a) Contrast Type 1 and Type 2 Autoimmune Hepatitis by typical patient age group and autoantibody profile, and state the remission rate with immunosuppressive therapy. (2 M)\n(b) Contrast predictable (intrinsic) versus unpredictable (idiosyncratic) DILI, explaining the biochemical mechanism, histology, and antidote of acetaminophen toxicity, and briefly describing Reye syndrome. (4 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Autoimmune Hepatitis (2 M):\n- Type 1 AIH: Middle-aged and older women; ANA, anti-smooth muscle actin (SMA), AMA, anti-SLA/LP antibodies (0.75 M)\n- Type 2 AIH: Children and teenagers; anti-liver kidney microsome-1 (anti-LKM-1) and anti-liver cytosol-1 antibodies (0.75 M)\n- Prognosis/treatment: Immunosuppressive therapy achieves remission in ~80% of patients (untreated severe AIH has ~40% 6-month mortality) (0.5 M)\nPart (b) — Drug-Induced Liver Injury & Reye Syndrome (4 M):\n- Predictable vs Unpredictable DILI (1.0 M): Predictable (intrinsic) affects most individuals in a dose-dependent manner (e.g. acetaminophen) (0.5 M); Unpredictable (idiosyncratic) affects rare persons via host CYP450/HLA variation combining cytotoxicity & immune injury (e.g. halothane, isoniazid, chlorpromazine, sulfonamides, α-methyldopa, allopurinol) (0.5 M)\n- Acetaminophen toxicity (2.0 M): CYP2E1 converts acetaminophen into toxic NAPQI (0.5 M), which depletes glutathione (0.5 M) → confluent perivenular (Zone 3) hepatocellular necrosis with little inflammation (0.5 M); treated with N-acetylcysteine (NAC) to restore glutathione/form non-toxic cysteine & mercapturic acid conjugates (0.5 M)\n- Reye syndrome (1.0 M): Rare disease in children <4 years given aspirin during viral illnesses (0.5 M); causes mitochondrial injury → diffuse microvesicular steatosis, pernicious vomiting, lethargy, hepatomegaly, and encephalopathy/coma in ~25% (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Autoimmune and drug-induced mechanisms are important non-infective causes of acute and chronic liver disease.\n(a) Contrast Type 1 and Type 2 Autoimmune Hepatitis by typical patient age group and autoantibody profile, and state the remission rate with immunosuppressive therapy. (2 M)\n(b) Contrast predictable (intrinsic) versus unpredictable (idiosyncratic) DILI, explaining the biochemical mechanism, histology, and antidote of acetaminophen toxicity, and briefly describing Reye syndrome. (4 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Autoimmune Hepatitis (2 M):\n- Type 1 AIH: Middle-aged and older women; ANA, anti-smooth muscle actin (SMA), AMA, anti-SLA/LP antibodies (0.75 M)\n- Type 2 AIH: Children and teenagers; anti-liver kidney microsome-1 (anti-LKM-1) and anti-liver cytosol-1 antibodies (0.75 M)\n- Prognosis/treatment: Immunosuppressive therapy achieves remission in ~80% of patients (untreated severe AIH has ~40% 6-month mortality) (0.5 M)\nPart (b) — Drug-Induced Liver Injury & Reye Syndrome (4 M):\n- Predictable vs Unpredictable DILI (1.0 M): Predictable (intrinsic) affects most individuals in a dose-dependent manner (e.g. acetaminophen) (0.5 M); Unpredictable (idiosyncratic) affects rare persons via host CYP450/HLA variation combining cytotoxicity & immune injury (e.g. halothane, isoniazid, chlorpromazine, sulfonamides, α-methyldopa, allopurinol) (0.5 M)\n- Acetaminophen toxicity (2.0 M): CYP2E1 converts acetaminophen into toxic NAPQI (0.5 M), which depletes glutathione (0.5 M) → confluent perivenular (Zone 3) hepatocellular necrosis with little inflammation (0.5 M); treated with N-acetylcysteine (NAC) to restore glutathione/form non-toxic cysteine & mercapturic acid conjugates (0.5 M)\n- Reye syndrome (1.0 M): Rare disease in children <4 years given aspirin during viral illnesses (0.5 M); causes mitochondrial injury → diffuse microvesicular steatosis, pernicious vomiting, lethargy, hepatomegaly, and encephalopathy/coma in ~25% (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l8_9_seq_3_r1",
+        "label": "Complete answer covering key points of Autoimmune Hepatitis & Drug-Induced Liver Injury (LEC 8)",
+        "marks": 6,
+        "keywords": [
+          "autoimmune",
+          "hepatitis",
+          "drug-induced",
+          "liver",
+          "injury"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_seq_4",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Cirrhosis: Definition, Malaysian Epidemiology & Fibrogenesis (LEC 9)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Cirrhosis represents the shared end-stage outcome of chronic liver injury.\n(a) State the THREE defining morphological criteria of cirrhosis and name the TOP THREE causes of cirrhosis in Malaysia with approximate percentages. (3 M)\n(b) Trace the step-by-step cellular and cytokine pathogenesis of liver fibrosis and explain how abnormal collagen deposition in the Space of Disse leads to portal hypertension and hepatocyte dysfunction. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Definition & Malaysian epidemiology (3 M):\n- Three morphological criteria (0.5 M each = 1.5 M): (1) Parenchymal regenerative nodules (micronodular <3 mm or macronodular), (2) Bridging fibrous septa (portal-portal and portal-central), (3) Disruption of the entire liver architecture\n- Top three causes in Malaysia (Qua & Goh, 2011) (0.5 M each = 1.5 M): (1) Chronic Hepatitis B (46.1%), (2) Chronic Hepatitis C (18.5%), (3) Cryptogenic (15.4%) (also accept Alcohol 12.6% as 4th if percentages/ranking are noted)\nPart (b) — Cellular pathogenesis & haemodynamic effects (3 M):\n- Cellular/cytokine cascade (2.0 M): Etiologic injury activates Kupffer cells (0.5 M) → release cytokines: TGF-β (fibrogenesis), PDGF (proliferation/chemotaxis), ET-1 (contraction), TNF, MCP-1 (0.5 M) → quiescent hepatic stellate cells in Space of Disse transform into myofibroblasts (0.5 M) → lay down abnormal fibrous collagen replacing delicate Type IV collagen (0.5 M)\n- Pathophysiological consequences (1.0 M): Abnormal collagen increases vascular resistance and decreases sinusoidal permeability → increased portal pressure (portal hypertension) (0.5 M) AND severely compromises blood delivery to hepatocytes & obstructs biliary channels → hepatocyte ischaemia, death, and impaired synthetic/secretory function (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Cirrhosis represents the shared end-stage outcome of chronic liver injury.\n(a) State the THREE defining morphological criteria of cirrhosis and name the TOP THREE causes of cirrhosis in Malaysia with approximate percentages. (3 M)\n(b) Trace the step-by-step cellular and cytokine pathogenesis of liver fibrosis and explain how abnormal collagen deposition in the Space of Disse leads to portal hypertension and hepatocyte dysfunction. (3 M)\nGranular Mark-by-Mark Rubric (6 Marks):\nPart (a) — Definition & Malaysian epidemiology (3 M):\n- Three morphological criteria (0.5 M each = 1.5 M): (1) Parenchymal regenerative nodules (micronodular <3 mm or macronodular), (2) Bridging fibrous septa (portal-portal and portal-central), (3) Disruption of the entire liver architecture\n- Top three causes in Malaysia (Qua & Goh, 2011) (0.5 M each = 1.5 M): (1) Chronic Hepatitis B (46.1%), (2) Chronic Hepatitis C (18.5%), (3) Cryptogenic (15.4%) (also accept Alcohol 12.6% as 4th if percentages/ranking are noted)\nPart (b) — Cellular pathogenesis & haemodynamic effects (3 M):\n- Cellular/cytokine cascade (2.0 M): Etiologic injury activates Kupffer cells (0.5 M) → release cytokines: TGF-β (fibrogenesis), PDGF (proliferation/chemotaxis), ET-1 (contraction), TNF, MCP-1 (0.5 M) → quiescent hepatic stellate cells in Space of Disse transform into myofibroblasts (0.5 M) → lay down abnormal fibrous collagen replacing delicate Type IV collagen (0.5 M)\n- Pathophysiological consequences (1.0 M): Abnormal collagen increases vascular resistance and decreases sinusoidal permeability → increased portal pressure (portal hypertension) (0.5 M) AND severely compromises blood delivery to hepatocytes & obstructs biliary channels → hepatocyte ischaemia, death, and impaired synthetic/secretory function (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l8_9_seq_4_r1",
+        "label": "Complete answer covering key points of Cirrhosis: Definition, Malaysian Epidemiology & Fibrogenesis (LEC 9)",
+        "marks": 6,
+        "keywords": [
+          "cirrhosis",
+          "definition",
+          "malaysian",
+          "epidemiology",
+          "fibrogenesis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "git_pat_l8_9_seq_5",
+    "format": "SEQ",
+    "kind": "SEQ",
+    "module": "GIT",
+    "discipline": "PAT",
+    "semester": 3,
+    "lectureId": "lec-git-lec-8-9-non-infective-liver-diseases-cirrhosis-h",
+    "lectureTitle": "LEC 8 & 9: Non-Infective Liver Diseases, Cirrhosis & Hepatic Failure",
+    "title": "Pathophysiology of Chronic Liver Failure Complications (LEC 9)",
+    "sourceTag": "UiTM GIT · PAT LEC 8 & 9",
+    "verification": "Verified",
+    "highYield": true,
+    "isSeed": true,
+    "due": true,
+    "weak": false,
+    "prompt": "Briefly explain the underlying pathophysiological mechanism for EACH of the following SIX clinical manifestations/complications of chronic liver failure and portal hypertension:\n(a) Ascites (1 M)\n(b) Coagulopathy and thrombocytopenia (1 M)\n(c) Fetor hepaticus (1 M)\n(d) Hepatic encephalopathy (1 M)\n(e) Hepatopulmonary syndrome (1 M)\n(f) Hepatorenal syndrome (1 M)\nGranular Mark-by-Mark Rubric (6 Marks; 1.0 M each):\n- (a) Ascites (1 M): Portal hypertension increases hydrostatic pressure in splanchnic vessels + ↓ hepatic albumin synthesis lowers capillary oncotic pressure (0.5 M) + renal Na⁺ and water retention (sensed ↓ effective blood volume) → net fluid flux into peritoneal cavity (0.5 M)\n- (b) Coagulopathy & thrombocytopenia (1 M): ↓ hepatic synthesis of clotting factors (II, V, VII, IX, X, XI, XII, fibrinogen) → elevated INR/PT & coagulopathy (0.5 M); ↓ hepatic thrombopoietin synthesis AND hypersplenism (splenomegaly sequestering platelets) → thrombocytopenia (0.5 M)\n- (c) Fetor hepaticus (1 M): Mercaptans produced by gut bacteria bypass hepatic metabolism via portosystemic shunts into systemic circulation (0.5 M) → excreted in breath as a sweet, musty odour (0.5 M)\n- (d) Hepatic encephalopathy (1 M): Impaired hepatic urea cycle/toxin clearance + portosystemic shunting leads to elevated blood ammonia crossing the blood-brain barrier (0.5 M) → impairs neurological function and promotes brain oedema (asterixis, day-night reversal, delirium, coma) (0.5 M)\n- (e) Hepatopulmonary syndrome (1 M): Vascular stretch releases endothelial vasodilators (e.g. NO) into systemic circulation causing pulmonary vasodilation (0.5 M) → red blood cells have decreased transit time for gas exchange → dyspnoea/hypoxaemia worsened when upright (0.5 M)\n- (f) Hepatorenal syndrome (1 M): Portal hypertension → splanchnic arterial vasodilation (NO, CO, endocannabinoids) → effective arterial hypovolaemia (0.5 M) → activation of RAAS, SNS, and AVP → intense renal vasoconstriction → decreased GFR (0.5 M)",
+    "totalMarks": 6,
+    "modelAnswer": "Briefly explain the underlying pathophysiological mechanism for EACH of the following SIX clinical manifestations/complications of chronic liver failure and portal hypertension:\n(a) Ascites (1 M)\n(b) Coagulopathy and thrombocytopenia (1 M)\n(c) Fetor hepaticus (1 M)\n(d) Hepatic encephalopathy (1 M)\n(e) Hepatopulmonary syndrome (1 M)\n(f) Hepatorenal syndrome (1 M)\nGranular Mark-by-Mark Rubric (6 Marks; 1.0 M each):\n- (a) Ascites (1 M): Portal hypertension increases hydrostatic pressure in splanchnic vessels + ↓ hepatic albumin synthesis lowers capillary oncotic pressure (0.5 M) + renal Na⁺ and water retention (sensed ↓ effective blood volume) → net fluid flux into peritoneal cavity (0.5 M)\n- (b) Coagulopathy & thrombocytopenia (1 M): ↓ hepatic synthesis of clotting factors (II, V, VII, IX, X, XI, XII, fibrinogen) → elevated INR/PT & coagulopathy (0.5 M); ↓ hepatic thrombopoietin synthesis AND hypersplenism (splenomegaly sequestering platelets) → thrombocytopenia (0.5 M)\n- (c) Fetor hepaticus (1 M): Mercaptans produced by gut bacteria bypass hepatic metabolism via portosystemic shunts into systemic circulation (0.5 M) → excreted in breath as a sweet, musty odour (0.5 M)\n- (d) Hepatic encephalopathy (1 M): Impaired hepatic urea cycle/toxin clearance + portosystemic shunting leads to elevated blood ammonia crossing the blood-brain barrier (0.5 M) → impairs neurological function and promotes brain oedema (asterixis, day-night reversal, delirium, coma) (0.5 M)\n- (e) Hepatopulmonary syndrome (1 M): Vascular stretch releases endothelial vasodilators (e.g. NO) into systemic circulation causing pulmonary vasodilation (0.5 M) → red blood cells have decreased transit time for gas exchange → dyspnoea/hypoxaemia worsened when upright (0.5 M)\n- (f) Hepatorenal syndrome (1 M): Portal hypertension → splanchnic arterial vasodilation (NO, CO, endocannabinoids) → effective arterial hypovolaemia (0.5 M) → activation of RAAS, SNS, and AVP → intense renal vasoconstriction → decreased GFR (0.5 M)",
+    "rubric": [
+      {
+        "id": "git_pat_l8_9_seq_5_r1",
+        "label": "Complete answer covering key points of Pathophysiology of Chronic Liver Failure Complications (LEC 9)",
+        "marks": 6,
+        "keywords": [
+          "pathophysiology",
+          "chronic",
+          "liver",
+          "failure",
+          "complications"
         ]
       }
     ]
