@@ -41,6 +41,7 @@ import {
   exportLibraryBackupJson,
   parseLibraryBackupJson,
 } from '../utils/libraryBackup';
+import { copyTextToClipboard } from '../utils/pwaShare';
 import { findPossibleDuplicateCardIds } from '../utils/studyLogic';
 import InlineCardEditor from './InlineCardEditor';
 
@@ -338,9 +339,7 @@ export default function LibraryTab({
     const shareUrl = buildCohortPackShareUrl(pack);
     const finalPack: CohortPack = { ...pack, shareUrl };
     onPublishCohortPack?.(finalPack);
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(shareUrl).catch(() => {});
-    }
+    void copyTextToClipboard(shareUrl);
     setLibraryBanner(
       `Published "${selectedLecture.title}" to Batch Deck Hub and copied share link!`
     );
@@ -348,9 +347,7 @@ export default function LibraryTab({
 
   const handleCopyShareLink = (pack: CohortPack) => {
     const url = buildCohortPackShareUrl(pack);
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).catch(() => {});
-    }
+    void copyTextToClipboard(url);
     setCopiedPackId(pack.id);
     window.setTimeout(() => setCopiedPackId(null), 2000);
   };

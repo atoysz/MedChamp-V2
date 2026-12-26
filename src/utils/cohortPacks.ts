@@ -73,12 +73,16 @@ export function decodeCustomPackParam(param: string): CohortPack | null {
 
 export function buildCohortPackShareUrl(
   pack: CohortPack,
-  origin = typeof window !== 'undefined' ? window.location.origin : 'https://medchamp.edu',
-  pathname = typeof window !== 'undefined' ? window.location.pathname : '/'
+  origin = typeof window !== 'undefined'
+    ? window.location.origin
+    : 'https://medchamp-897367739006.asia-southeast1.run.app',
+  pathname = '/'
 ): string {
+  const cleanOrigin = origin.replace(/\/+$/, '');
+  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
   const isCustom = pack.id.startsWith('custom-') || pack.shareUrl.includes('custom:');
   const param = isCustom ? encodeCustomPackParam(pack) : pack.id;
-  return `${origin}${pathname}?pack=${encodeURIComponent(param)}`;
+  return `${cleanOrigin}${cleanPath}?pack=${encodeURIComponent(param)}`;
 }
 
 export function resolvePackFromSearch(

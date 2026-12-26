@@ -15,9 +15,11 @@ import {
   parseLibraryBackupJson,
 } from './libraryBackup';
 import {
+  buildCohortPackShareUrl,
   encodeCustomPackParam,
   resolvePackFromSearch,
 } from './cohortPacks';
+import { getMedChampShareUrl } from './pwaShare';
 import { validateCardFormat } from './studyLogic';
 
 test('generateFromLectureNotes produces strictly valid V2 StudyCards for all 5 formats', () => {
@@ -191,4 +193,23 @@ test('cohortPacks resolves built-in and custom ?pack= URL parameters', () => {
   assert.ok(decoded);
   assert.equal(decoded.title, SEED_COHORT_PACKS[0].title);
   assert.equal(decoded.sampleCards.length, SEED_COHORT_PACKS[0].sampleCards.length);
+
+  // Verify ?pack= share URLs and MedChamp share URL use origin cleanly
+  const cloudRunOrigin = 'https://medchamp-897367739006.asia-southeast1.run.app/';
+  assert.equal(
+    getMedChampShareUrl(cloudRunOrigin),
+    'https://medchamp-897367739006.asia-southeast1.run.app'
+  );
+  const builtInUrl = buildCohortPackShareUrl(SEED_COHORT_PACKS[0], cloudRunOrigin);
+  assert.equal(
+    builtInUrl,
+    'https://medchamp-897367739006.asia-southeast1.run.app/?pack=pack-cns-2027'
+  );
+  const customPack = { ...SEED_COHORT_PACKS[0], id: 'custom-cns-share' };
+  const customUrl = buildCohortPackShareUrl(customPack, cloudRunOrigin);
+  assert.ok(
+    customUrl.startsWith(
+      'https://medchamp-897367739006.asia-southeast1.run.app/?pack=custom%3A'
+    )
+  );
 });

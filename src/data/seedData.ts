@@ -256,7 +256,7 @@ export const SEED_COHORT_PACKS: CohortPack[] = [
     module: 'CNS',
     cardCount: 2,
     verifiedBy: 'Dr. H. Rahman (Neuroanatomy)',
-    shareUrl: 'https://medchamp.edu/pack/cns-2027-hy',
+    shareUrl: '?pack=pack-cns-2027',
     description:
       'Curated cranial nerve reflexes, brainstem rule-of-4s, and trap-word MTF stems vetted after Sem 3 mock OSPE.',
     sampleCards: [
@@ -348,7 +348,7 @@ export const SEED_COHORT_PACKS: CohortPack[] = [
     module: 'CVS',
     cardCount: 2,
     verifiedBy: 'Prof. S. Tan (Cardiology)',
-    shareUrl: 'https://medchamp.edu/pack/cvs-ecg-2027',
+    shareUrl: '?pack=pack-cvs-ecg',
     description:
       'Fast-recall coronary ECG leads, murmurs manoeuvre clash deck, and Vaughan Williams antiarrhythmic traps.',
     sampleCards: [
@@ -426,7 +426,7 @@ export const SEED_COHORT_PACKS: CohortPack[] = [
     module: 'MSK',
     cardCount: 1,
     verifiedBy: 'Dr. A. Menon (Anatomy)',
-    shareUrl: 'https://medchamp.edu/pack/msk-nerves-pyq',
+    shareUrl: '?pack=pack-msk-respi',
     description:
       'High-yield upper limb palsy patterns and oxygen-haemoglobin dissociation shift drills.',
     sampleCards: [
@@ -459,7 +459,7 @@ export const SEED_COHORT_PACKS: CohortPack[] = [
     module: 'URS',
     cardCount: 1,
     verifiedBy: 'Dr. L. Lim (Pathology)',
-    shareUrl: 'https://medchamp.edu/pack/urs-glom-hy',
+    shareUrl: '?pack=pack-urs-renal',
     description:
       'Rapid recall of nephritic/nephrotic EM patterns, anion gap acidosis, and renal tubular acidosis types.',
     sampleCards: [

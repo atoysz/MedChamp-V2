@@ -8,15 +8,18 @@ import type { User } from 'firebase/auth';
 import {
   BarChart3,
   BookOpen,
+  Check,
   Cloud,
   CloudOff,
   Compass,
+  Download,
   Home,
   LogIn,
   LogOut,
   Moon,
   PlusCircle,
   RotateCcw,
+  Share2,
   Sun,
 } from 'lucide-react';
 import {
@@ -96,7 +99,14 @@ import {
   computeWeakLectures,
   filterStudyCards,
 } from './utils/studyLogic';
+import {
+  isIosDevice,
+  isStandalonePwa,
+  shareMedChampApp,
+  type BeforeInstallPromptEvent,
+} from './utils/pwaShare';
 import OnboardingModal from './components/OnboardingModal';
+import InstallAppModal from './components/InstallAppModal';
 import HomeTab from './components/HomeTab';
 import PracticeTab from './components/PracticeTab';
 import LibraryTab from './components/LibraryTab';
@@ -335,6 +345,15 @@ export default function App() {
   const [showOnboarding, setShowOnboarding] = useState<boolean>(
     !initial.settings.hasCompletedOnboarding
   );
+  const [deferredInstallPrompt, setDeferredInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
+  const [isInstalledPwa, setIsInstalledPwa] = useState<boolean>(() =>
+    isStandalonePwa()
+  );
+  const [showInstallModal, setShowInstallModal] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState<'copied' | 'shared' | null>(
+    null
+  );
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
 
   const [practiceFilters, setPracticeFilters] = useState<FilterConfig>({
@@ -385,6 +404,26 @@ export default function App() {
     },
     [ensureModuleLoaded]
   );
+
+  // Capture PWA beforeinstallprompt (Chrome/Android/Desktop) & installation state
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => {
+      setIsInstalledPwa(true);
+      setDeferredInstallPrompt(null);
+      setShowInstallModal(false);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
 
   // Lazy-load only the active module on mount (or all if scopeAllModules is active)
   useEffect(() => {
@@ -1141,6 +1180,33 @@ export default function App() {
     setAuthBusy(false);
   };
 
+  const handleInstallApp = async () => {
+    if (deferredInstallPrompt) {
+      try {
+        await deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          setIsInstalledPwa(true);
+        }
+        setDeferredInstallPrompt(null);
+        return;
+      } catch {
+        setDeferredInstallPrompt(null);
+      }
+    }
+    setShowInstallModal(true);
+  };
+
+  const handleShareMedChamp = async () => {
+    const result = await shareMedChampApp();
+    if (result === 'copied' || result === 'shared') {
+      setShareFeedback(result);
+      window.setTimeout(() => {
+        setShareFeedback((prev) => (prev === result ? null : prev));
+      }, 2500);
+    }
+  };
+
   const handleDismissIncomingPack = () => {
     setIncomingSharedPack(null);
     if (typeof window !== 'undefined' && window.location.search.includes('pack=')) {
@@ -1168,7 +1234,7 @@ export default function App() {
       {/* Desktop / Tablet Left Sidebar Rail */}
       <aside
         aria-label="Primary navigation"
-        className="hidden md:flex md:flex-col md:w-60 lg:w-64 shrink-0 mc-nav-surface border-r sticky top-0 h-screen justify-between p-4"
+        className="hidden md:flex md:flex-col md:w-60 lg:w-64 shrink-0 mc-nav-surface border-r sticky top-0 h-screen overflow-y-auto justify-between p-4"
       >
         <div className="space-y-6">
           {/* Brand Wordmark */}
@@ -1276,14 +1342,54 @@ export default function App() {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowOnboarding(true)}
-            className="w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] flex items-center gap-2.5 transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4 shrink-0" />
-            <span>Replay Onboarding</span>
-          </button>
+          {/* Utility Actions: Install App + Share MedChamp + Replay Onboarding */}
+          <div className="space-y-1">
+            <button
+              type="button"
+              disabled={isInstalledPwa}
+              onClick={() => void handleInstallApp()}
+              className="w-full min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] flex items-center gap-2.5 transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-default"
+            >
+              {isInstalledPwa ? (
+                <Check className="w-4 h-4 shrink-0 text-[#266042] dark:text-[#8BE2B6]" />
+              ) : (
+                <Download className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
+              )}
+              <span>{isInstalledPwa ? 'App Installed' : 'Install App'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleShareMedChamp()}
+              className={`w-full min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-colors cursor-pointer ${
+                shareFeedback
+                  ? 'mc-pill-sage'
+                  : 'text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46]'
+              }`}
+            >
+              {shareFeedback ? (
+                <Check className="w-4 h-4 shrink-0" />
+              ) : (
+                <Share2 className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
+              )}
+              <span>
+                {shareFeedback === 'copied'
+                  ? 'Link copied!'
+                  : shareFeedback === 'shared'
+                    ? 'Shared!'
+                    : 'Share MedChamp'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowOnboarding(true)}
+              className="w-full min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] flex items-center gap-2.5 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4 shrink-0" />
+              <span>Replay Onboarding</span>
+            </button>
+          </div>
 
           <button
             type="button"
@@ -1596,6 +1702,14 @@ export default function App() {
               ? () => setShowOnboarding(false)
               : undefined
           }
+        />
+      )}
+
+      {/* PWA Install / iOS 2-Step Add to Home Screen Modal */}
+      {showInstallModal && (
+        <InstallAppModal
+          isIos={isIosDevice()}
+          onClose={() => setShowInstallModal(false)}
         />
       )}
 
