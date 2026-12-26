@@ -19,7 +19,12 @@ import type {
   StudyCard,
   StudyFormat,
 } from '../../types/medchamp';
-import { runGeminiVisionOcr, runStrictAiGenerate } from '../../utils/aiClient';
+import {
+  getSessionGeminiKey,
+  runGeminiVisionOcr,
+  runStrictAiGenerate,
+  setSessionGeminiKey,
+} from '../../utils/aiClient';
 import { generateFromLectureNotes } from '../../utils/lectureGenerator';
 import {
   buildFullLectureText,
@@ -73,7 +78,13 @@ export default function PdfStudioPanel({
   const [ocrOpen, setOcrOpen] = useState(false);
   const [ocrProgress, setOcrProgress] = useState<string | null>(null);
   const [ocrBusy, setOcrBusy] = useState(false);
-  const [sessionApiKey, setSessionApiKey] = useState('');
+  const [sessionApiKey, setSessionApiKeyState] = useState(() =>
+    getSessionGeminiKey()
+  );
+  const updateSessionKey = (val: string) => {
+    setSessionApiKeyState(val);
+    setSessionGeminiKey(val);
+  };
   const [showTextPreview, setShowTextPreview] = useState(false);
 
   const [generatingAi, setGeneratingAi] = useState(false);
@@ -632,7 +643,7 @@ export default function PdfStudioPanel({
                 <input
                   type="password"
                   value={sessionApiKey}
-                  onChange={(e) => setSessionApiKey(e.target.value)}
+                  onChange={(e) => updateSessionKey(e.target.value)}
                   placeholder="Paste key for AI generation / Vision OCR, or use Instant Offline below"
                   className="flex-1 h-8 px-3 rounded-xl text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
                 />

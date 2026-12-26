@@ -1,3 +1,7 @@
+import type { TabId } from '../types/medchamp';
+
+export const CANONICAL_MEDCHAMP_URL = 'https://medchamp-study.com';
+
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
   readonly userChoice: Promise<{
@@ -7,26 +11,76 @@ export interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
+export type InstallPlatform = 'ios-safari' | 'ios-other' | 'android' | 'desktop';
+
 export function isStandalonePwa(): boolean {
   if (typeof window === 'undefined') return false;
   const matchStandalone =
     typeof window.matchMedia === 'function' &&
-    window.matchMedia('(display-mode: standalone)').matches;
+    (window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches);
   const iosStandalone = Boolean(
     (window.navigator as Navigator & { standalone?: boolean }).standalone
   );
   return matchStandalone || iosStandalone;
 }
 
-export function isIosDevice(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  const ua = navigator.userAgent || '';
-  const platform = navigator.platform || '';
-  const isTouchMac =
-    platform === 'MacIntel' &&
-    typeof navigator.maxTouchPoints === 'number' &&
-    navigator.maxTouchPoints > 1;
+export function isIosDevice(
+  ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '',
+  platform = typeof navigator !== 'undefined' ? navigator.platform || '' : '',
+  maxTouchPoints = typeof navigator !== 'undefined' ? navigator.maxTouchPoints || 0 : 0
+): boolean {
+  const isTouchMac = platform === 'MacIntel' && maxTouchPoints > 1;
   return /iPad|iPhone|iPod/i.test(ua) || isTouchMac;
+}
+
+export function isAndroidDevice(
+  ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : ''
+): boolean {
+  return /Android/i.test(ua);
+}
+
+export function isInAppWebView(
+  ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : ''
+): boolean {
+  return /WhatsApp|Telegram|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger/i.test(
+    ua
+  );
+}
+
+export function detectInstallPlatform(
+  ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '',
+  platform = typeof navigator !== 'undefined' ? navigator.platform || '' : '',
+  maxTouchPoints = typeof navigator !== 'undefined' ? navigator.maxTouchPoints || 0 : 0
+): InstallPlatform {
+  if (isIosDevice(ua, platform, maxTouchPoints)) {
+    const isNonSafariIos =
+      /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua) || isInAppWebView(ua);
+    return isNonSafariIos ? 'ios-other' : 'ios-safari';
+  }
+  if (isAndroidDevice(ua)) {
+    return 'android';
+  }
+  return 'desktop';
+}
+
+export function resolveInitialShortcutRoute(search: string): {
+  tab: TabId | null;
+  studio: 'pdf' | 'pyq' | 'manual' | null;
+} {
+  if (!search) return { tab: null, studio: null };
+  const params = new URLSearchParams(search);
+  const rawTab = (params.get('tab') || '').trim().toLowerCase();
+  const validTabs: TabId[] = ['home', 'practice', 'library', 'create', 'analytics'];
+  const tab = validTabs.includes(rawTab as TabId) ? (rawTab as TabId) : null;
+
+  const rawStudio = (params.get('studio') || '').trim().toLowerCase();
+  const validStudios = ['pdf', 'pyq', 'manual'] as const;
+  const studio = validStudios.includes(rawStudio as (typeof validStudios)[number])
+    ? (rawStudio as 'pdf' | 'pyq' | 'manual')
+    : null;
+
+  return { tab, studio };
 }
 
 export async function copyTextToClipboard(text: string): Promise<boolean> {
@@ -58,7 +112,9 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 export function getMedChampShareUrl(
-  origin = typeof window !== 'undefined' ? window.location.origin : ''
+  origin = typeof window !== 'undefined' && window.location.origin
+    ? window.location.origin
+    : CANONICAL_MEDCHAMP_URL
 ): string {
   return origin.replace(/\/+$/, '');
 }

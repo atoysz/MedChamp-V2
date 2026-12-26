@@ -29,6 +29,7 @@ import {
 } from './data/seedData';
 import {
   SEED_MODULE_COUNTS,
+  TOTAL_SEED_COUNT,
   loadAllSeeds,
   loadModuleSeeds,
 } from './data/seeds';
@@ -100,8 +101,10 @@ import {
   filterStudyCards,
 } from './utils/studyLogic';
 import {
-  isIosDevice,
+  detectInstallPlatform,
+  isInAppWebView,
   isStandalonePwa,
+  resolveInitialShortcutRoute,
   shareMedChampApp,
   type BeforeInstallPromptEvent,
 } from './utils/pwaShare';
@@ -336,12 +339,39 @@ export default function App() {
     initial.savedMnemonics
   );
 
-  const [activeTab, setActiveTab] = useState<TabId>(() =>
-    incomingSharedPack ? 'library' : 'home'
+  const initialShortcut = useMemo(
+    () =>
+      typeof window !== 'undefined'
+        ? resolveInitialShortcutRoute(window.location.search)
+        : { tab: null, studio: null },
+    []
   );
+
+  const [activeTab, setActiveTab] = useState<TabId>(() => {
+    if (incomingSharedPack) return 'library';
+    return initialShortcut.tab ?? 'home';
+  });
   const [createInitialStudio, setCreateInitialStudio] = useState<
     'pdf' | 'pyq' | 'manual' | null
-  >(null);
+  >(() => (initialShortcut.tab === 'create' ? initialShortcut.studio : null));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!initialShortcut.tab && !initialShortcut.studio) return;
+    const url = new URL(window.location.href);
+    let mutated = false;
+    if (url.searchParams.has('tab')) {
+      url.searchParams.delete('tab');
+      mutated = true;
+    }
+    if (url.searchParams.has('studio')) {
+      url.searchParams.delete('studio');
+      mutated = true;
+    }
+    if (mutated) {
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, [initialShortcut]);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(
     !initial.settings.hasCompletedOnboarding
   );
@@ -417,11 +447,22 @@ export default function App() {
       setDeferredInstallPrompt(null);
       setShowInstallModal(false);
     };
+    const standaloneMedia =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(display-mode: standalone)')
+        : null;
+    const onDisplayModeChange = () => {
+      if (isStandalonePwa()) {
+        setIsInstalledPwa(true);
+      }
+    };
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
     window.addEventListener('appinstalled', onAppInstalled);
+    standaloneMedia?.addEventListener?.('change', onDisplayModeChange);
     return () => {
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onAppInstalled);
+      standaloneMedia?.removeEventListener?.('change', onDisplayModeChange);
     };
   }, []);
 
@@ -567,13 +608,18 @@ export default function App() {
     [cards]
   );
 
-  // Sync dark OLED class on <html>
+  // Sync dark OLED class on <html> and browser/PWA status-bar theme-color
   useEffect(() => {
     const root = document.documentElement;
-    if (settings.theme === 'dark') {
+    const isDark = settings.theme === 'dark';
+    if (isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#0E1B30' : '#4F86E8');
     }
   }, [settings.theme]);
 
@@ -630,6 +676,17 @@ export default function App() {
       (c) => c.due && (homeScopeModule === 'ALL' || c.module === homeScopeModule)
     );
   }, [cards, homeScopeModule]);
+
+  const isHomeSeedLoading = settings.scopeAllModules
+    ? Object.keys(loadedSeedModules).length < 10
+    : !loadedSeedModules[settings.activeModule];
+
+  const homeDueCount =
+    dueCardsInScope.length === 0 && isHomeSeedLoading && attempts.length === 0
+      ? settings.scopeAllModules
+        ? TOTAL_SEED_COUNT
+        : SEED_MODULE_COUNTS[settings.activeModule]
+      : dueCardsInScope.length;
 
   const weakLectures = useMemo(
     () => computeWeakLectures(lectures, cards, attempts, homeScopeModule, 2),
@@ -1240,7 +1297,7 @@ export default function App() {
           {/* Brand Wordmark */}
           <div className="flex items-center gap-2.5 px-2 pt-1">
             <img
-              src="/assets/aistudio/image_2d86f620.png"
+              src="/icon-192.png"
               alt="MedChamp logo"
               referrerPolicy="no-referrer"
               className="w-9 h-9 rounded-xl object-cover shadow-xs border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
@@ -1414,91 +1471,106 @@ export default function App() {
         </div>
       </aside>
 
-      {/* Mobile Clean Top Bar (h-[52px], sticky) */}
-      <header className="md:hidden sticky top-0 z-30 h-[52px] mc-nav-surface border-b px-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <img
-            src="/assets/aistudio/image_2d86f620.png"
-            alt="MedChamp logo"
-            referrerPolicy="no-referrer"
-            className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
-          />
-          <div className="min-w-0 leading-tight">
-            <div className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
-              MedChamp
+      {/* Mobile Clean Top Bar (sticky + standalone safe-area top) */}
+      <header className="md:hidden sticky top-0 z-30 mc-safe-top mc-nav-surface border-b">
+        <div className="h-[52px] px-3 sm:px-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <img
+              src="/apple-touch-icon.png"
+              alt="MedChamp logo"
+              referrerPolicy="no-referrer"
+              className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
+            />
+            <div className="min-w-0 leading-tight">
+              <div className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
+                MedChamp
+              </div>
+              <p className="hidden min-[440px]:block text-[10px] font-medium text-[#5C799B] dark:text-[#96B2D6] truncate">
+                Drill Smarter. Score Higher
+              </p>
             </div>
-            <p className="hidden min-[430px]:block text-[10px] font-medium text-[#5C799B] dark:text-[#96B2D6] truncate">
-              Drill Smarter. Score Higher
-            </p>
           </div>
-        </div>
 
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setActiveTab('home')}
-            className="min-h-[34px] px-2.5 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
-          >
-            {settings.scopeAllModules ? 'All' : settings.activeModule}
-          </button>
-
-          {authUser ? (
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
-              disabled={authBusy}
-              onClick={() => void handleSignOut()}
-              aria-label={`Signed in as ${authUser.displayName || authUser.email || 'user'} — tap to sign out`}
-              title={
-                isDeckAdmin
-                  ? `${authUser.email || 'Deck Admin'} (Admin) — tap to sign out`
-                  : `${authUser.displayName || authUser.email || 'Cloud Synced'} — tap to sign out`
-              }
-              className={`min-h-[34px] px-2.5 rounded-xl inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 ${
-                isDeckAdmin ? 'mc-pill-peach' : 'mc-pill-sage'
-              }`}
+              onClick={() => setActiveTab('home')}
+              className="min-h-[34px] px-2.5 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
             >
-              <Cloud className="w-3.5 h-3.5 shrink-0" />
-              <span>{isDeckAdmin ? 'Admin' : 'Synced'}</span>
+              {settings.scopeAllModules ? 'All' : settings.activeModule}
             </button>
-          ) : (
-            <button
-              type="button"
-              disabled={authBusy}
-              onClick={() => void handleSignIn()}
-              aria-label="Sign in with Google"
-              title="Sign in with Google"
-              className="min-h-[34px] px-2.5 rounded-xl mc-pill-sky inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 disabled:opacity-60"
-            >
-              <LogIn className="w-3.5 h-3.5 shrink-0" />
-              <span>{authBusy ? '…' : 'Sign in'}</span>
-            </button>
-          )}
 
-          <button
-            type="button"
-            onClick={() => setShowOnboarding(true)}
-            aria-label="Replay Onboarding"
-            className="min-h-[34px] min-w-[34px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              settings.theme === 'dark'
-                ? 'Switch to Light theme'
-                : 'Switch to Midnight Dark theme'
-            }
-            className="min-h-[34px] min-w-[34px] rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#4F86E8] dark:text-[#F8C982] cursor-pointer"
-          >
-            {settings.theme === 'dark' ? (
-              <Sun className="w-4 h-4" />
+            {authUser ? (
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void handleSignOut()}
+                aria-label={`Signed in as ${authUser.displayName || authUser.email || 'user'} — tap to sign out`}
+                title={
+                  isDeckAdmin
+                    ? `${authUser.email || 'Deck Admin'} (Admin) — tap to sign out`
+                    : `${authUser.displayName || authUser.email || 'Cloud Synced'} — tap to sign out`
+                }
+                className={`min-h-[34px] px-2 sm:px-2.5 rounded-xl inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 ${
+                  isDeckAdmin ? 'mc-pill-peach' : 'mc-pill-sage'
+                }`}
+              >
+                <Cloud className="w-3.5 h-3.5 shrink-0" />
+                <span>{isDeckAdmin ? 'Admin' : 'Synced'}</span>
+              </button>
             ) : (
-              <Moon className="w-4 h-4" />
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void handleSignIn()}
+                aria-label="Sign in with Google"
+                title="Sign in with Google"
+                className="min-h-[34px] px-2 sm:px-2.5 rounded-xl mc-pill-sky inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 disabled:opacity-60"
+              >
+                <LogIn className="w-3.5 h-3.5 shrink-0" />
+                <span>{authBusy ? '…' : 'Sign in'}</span>
+              </button>
             )}
-          </button>
+
+            {!isInstalledPwa && (
+              <button
+                type="button"
+                onClick={() => void handleInstallApp()}
+                aria-label="Add MedChamp to Home Screen"
+                title="Add MedChamp to Home Screen"
+                className="hidden min-[390px]:inline-flex min-h-[34px] min-w-[34px] px-2 rounded-xl bg-[#EEF6FF] hover:bg-[#DCEBFF] dark:bg-[#132847] dark:hover:bg-[#1E3557] border border-[#BED9F7] dark:border-[#2D558A] text-[#1D4ED8] dark:text-[#8CC2FF] items-center justify-center gap-1 text-[11px] font-semibold cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden min-[430px]:inline">Install</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowOnboarding(true)}
+              aria-label="Replay Onboarding"
+              className="min-h-[34px] min-w-[34px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                settings.theme === 'dark'
+                  ? 'Switch to Light theme'
+                  : 'Switch to Midnight Dark theme'
+              }
+              className="min-h-[34px] min-w-[34px] rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#4F86E8] dark:text-[#F8C982] cursor-pointer"
+            >
+              {settings.theme === 'dark' ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1527,7 +1599,7 @@ export default function App() {
               scopeAllModules={settings.scopeAllModules}
               examName={settings.examName}
               daysUntilExam={daysUntilExam}
-              dueCount={dueCardsInScope.length}
+              dueCount={homeDueCount}
               totalAttempts={attempts.length}
               streakDays={streakCount}
               cardsReviewedToday={todayEntry?.cardsReviewed ?? 0}
@@ -1647,8 +1719,49 @@ export default function App() {
           )}
         </main>
 
-        {/* Subtle Educational Disclaimer Footer */}
-        <footer className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pb-24 md:pb-8 pt-2">
+        {/* Mobile Home-Screen Install & Share Quick Actions + Educational Disclaimer Footer */}
+        <footer className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pb-28 md:pb-8 pt-2">
+          <div className="md:hidden mb-4 flex items-center justify-center gap-2 flex-wrap">
+            <button
+              type="button"
+              disabled={isInstalledPwa}
+              onClick={() => void handleInstallApp()}
+              className="min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-default"
+            >
+              {isInstalledPwa ? (
+                <Check className="w-3.5 h-3.5 shrink-0 text-[#266042] dark:text-[#8BE2B6]" />
+              ) : (
+                <Download className="w-3.5 h-3.5 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
+              )}
+              <span>
+                {isInstalledPwa ? 'Installed on Home Screen' : 'Add to Home Screen'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleShareMedChamp()}
+              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                shareFeedback
+                  ? 'mc-pill-sage'
+                  : 'bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]'
+              }`}
+            >
+              {shareFeedback ? (
+                <Check className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
+              )}
+              <span>
+                {shareFeedback === 'copied'
+                  ? 'Link copied!'
+                  : shareFeedback === 'shared'
+                    ? 'Shared!'
+                    : 'Share MedChamp'}
+              </span>
+            </button>
+          </div>
+
           <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-[#4C688C] dark:text-[#96B2D6] text-center sm:text-left">
             <p>
               MedChamp is an educational exam-revision tool for medical students—not for clinical diagnosis or medical advice.
@@ -1658,36 +1771,38 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Mobile Fixed 5-Tab Bottom Navigation Bar (h-16) */}
+      {/* Mobile Fixed 5-Tab Bottom Navigation Bar (h-16 + standalone safe-area bottom) */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-16 mc-nav-surface border-t grid grid-cols-5 items-center px-1"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 mc-safe-bottom mc-nav-surface border-t"
       >
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-current={active ? 'page' : undefined}
-              onClick={() => {
-                setActiveTab(item.id);
-                if (item.id !== 'create') setCreateInitialStudio(null);
-              }}
-              className={`h-full flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                active
-                  ? 'text-[#1D4ED8] dark:text-[#82B8FF]'
-                  : 'text-[#4C688C] dark:text-[#96B2D6]'
-              }`}
-            >
-              <Icon className={`w-5 h-5 ${active ? 'stroke-[2.3]' : ''}`} />
-              <span className="text-[10px] font-semibold tracking-tight whitespace-nowrap">
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
+        <div className="h-16 grid grid-cols-5 items-center px-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (item.id !== 'create') setCreateInitialStudio(null);
+                }}
+                className={`h-full flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                  active
+                    ? 'text-[#1D4ED8] dark:text-[#82B8FF]'
+                    : 'text-[#4C688C] dark:text-[#96B2D6]'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${active ? 'stroke-[2.3]' : ''}`} />
+                <span className="text-[10px] font-semibold tracking-tight whitespace-nowrap">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {/* First-Launch / Replay 30-Second Guided Onboarding Modal */}
@@ -1705,10 +1820,13 @@ export default function App() {
         />
       )}
 
-      {/* PWA Install / iOS 2-Step Add to Home Screen Modal */}
+      {/* PWA Install / Mobile Home-Screen Instructions Modal */}
       {showInstallModal && (
         <InstallAppModal
-          isIos={isIosDevice()}
+          platform={detectInstallPlatform()}
+          inAppWebView={isInAppWebView()}
+          canNativeInstall={Boolean(deferredInstallPrompt)}
+          onTriggerNativeInstall={() => void handleInstallApp()}
           onClose={() => setShowInstallModal(false)}
         />
       )}

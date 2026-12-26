@@ -13,6 +13,7 @@ import {
   Eye,
   Flag,
   HelpCircle,
+  KeyRound,
   Lightbulb,
   Pencil,
   RotateCcw,
@@ -26,7 +27,12 @@ import type {
   ErrorTag,
   StudyCard,
 } from '../types/medchamp';
-import { runAiOspeGrade, runAiSeqGrade } from '../utils/aiClient';
+import {
+  getSessionGeminiKey,
+  runAiOspeGrade,
+  runAiSeqGrade,
+  setSessionGeminiKey,
+} from '../utils/aiClient';
 import {
   calculateMtfScore,
   evaluateClashClues,
@@ -89,6 +95,15 @@ export default function StudyRunner({
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [sessionApiKey, setSessionApiKeyState] = useState(() =>
+    getSessionGeminiKey()
+  );
+  const [showKeyInput, setShowKeyInput] = useState(false);
+
+  const handleUpdateSessionKey = (val: string) => {
+    setSessionApiKeyState(val);
+    setSessionGeminiKey(val);
+  };
 
   // Prevent background page scrolling (eliminates double scrollbar on mobile/desktop)
   useEffect(() => {
@@ -289,6 +304,7 @@ export default function StudyRunner({
         stem: currentCard.prompt,
         answerText: seqText,
         rubric: currentCard.rubric,
+        sessionApiKey,
       });
       const nextOverrides: Record<string, boolean> = { ...seqOverrides };
       const nextFeedback: Record<number, string> = {};
@@ -304,11 +320,14 @@ export default function StudyRunner({
       setSeqAiMissingStep(res.missingStep || null);
       setRevealed(true);
     } catch (err) {
-      setSeqAiError(
+      const msg =
         err instanceof Error
           ? err.message
-          : 'AI Rubric Check unavailable — local keyword grading remains active.'
-      );
+          : 'AI Rubric Check unavailable — local keyword grading remains active.';
+      setSeqAiError(msg);
+      if (msg.toLowerCase().includes('gemini api key')) {
+        setShowKeyInput(true);
+      }
     } finally {
       setSeqAiBusy(false);
     }
@@ -325,6 +344,7 @@ export default function StudyRunner({
         stationPrompt: currentCard.stationPrompt,
         subQuestions: currentCard.subQuestions,
         answers: ospeAnswers,
+        sessionApiKey,
       });
       const nextOverrides: Record<string, boolean> = { ...ospeOverrides };
       const nextFeedback: Record<number, string> = {};
@@ -340,11 +360,14 @@ export default function StudyRunner({
       setOspeAiMissingStep(res.missingStep || null);
       setRevealed(true);
     } catch (err) {
-      setOspeAiError(
+      const msg =
         err instanceof Error
           ? err.message
-          : 'AI OSPE Check unavailable — local keyword grading remains active.'
-      );
+          : 'AI OSPE Check unavailable — local keyword grading remains active.';
+      setOspeAiError(msg);
+      if (msg.toLowerCase().includes('gemini api key')) {
+        setShowKeyInput(true);
+      }
     } finally {
       setOspeAiBusy(false);
     }
@@ -576,13 +599,13 @@ export default function StudyRunner({
       aria-label="Study Runner"
     >
       {/* Top Runner Header */}
-      <header className="shrink-0 mc-nav-surface backdrop-blur-xs border-b px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className="shrink-0 mc-nav-surface backdrop-blur-xs border-b px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={onClose}
             aria-label="Exit Study Runner"
-            className="min-h-[40px] min-w-[40px] -ml-1 rounded-xl flex items-center justify-center text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] transition-colors cursor-pointer"
+            className="min-h-[36px] min-w-[36px] sm:min-h-[40px] sm:min-w-[40px] -ml-1 rounded-xl flex items-center justify-center text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -604,24 +627,24 @@ export default function StudyRunner({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {timerActive && (
             <button
               type="button"
               onClick={() => setAudioEnabled((a) => !a)}
               aria-label={audioEnabled ? 'Mute station bell' : 'Enable station bell'}
-              className={`px-3 py-1.5 rounded-xl font-mono text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 border cursor-pointer ${
+              className={`px-2 sm:px-3 py-1.5 rounded-xl font-mono text-[11px] sm:text-xs font-semibold tabular-nums inline-flex items-center gap-1 sm:gap-1.5 border cursor-pointer ${
                 secondsLeft <= 30
                   ? 'mc-pill-blush'
                   : 'bg-[#F5FAFF] text-[#13294B] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
               }`}
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>{formatClock(secondsLeft)}</span>
               {audioEnabled ? (
-                <Bell className="w-3.5 h-3.5 opacity-85" />
+                <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-85" />
               ) : (
-                <BellOff className="w-3.5 h-3.5 opacity-60" />
+                <BellOff className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-60" />
               )}
             </button>
           )}
@@ -632,7 +655,7 @@ export default function StudyRunner({
               onClick={() => setEditingOpen(true)}
               aria-label="Edit card inline (E)"
               title="Edit card (E)"
-              className="min-h-[38px] px-2.5 rounded-xl flex items-center justify-center gap-1.5 border bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF] text-xs font-semibold transition-colors cursor-pointer"
+              className="min-h-[34px] min-w-[34px] sm:min-h-[38px] px-2 sm:px-2.5 rounded-xl flex items-center justify-center gap-1.5 border bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF] text-xs font-semibold transition-colors cursor-pointer"
             >
               <Pencil className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Edit</span>
@@ -645,7 +668,7 @@ export default function StudyRunner({
               onClick={() => onToggleFlag(currentCard.id)}
               aria-label={isFlagged ? 'Remove flag' : 'Flag card for review'}
               aria-pressed={isFlagged}
-              className={`min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center border transition-colors cursor-pointer ${
+              className={`min-h-[34px] min-w-[34px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl flex items-center justify-center border transition-colors cursor-pointer ${
                 isFlagged
                   ? 'mc-pill-blush'
                   : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
@@ -675,7 +698,7 @@ export default function StudyRunner({
       </div>
 
       {/* Main Scrollable Content */}
-      <main className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-6">
+      <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-6">
         <div className={`mx-auto ${currentCard?.format === 'OSPE' ? 'max-w-4xl' : 'max-w-3xl'}`}>
           {completed ? (
             /* Session Summary */
@@ -1082,15 +1105,27 @@ export default function StudyRunner({
                         </span>
                         <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold tabular-nums">
                           {seqText.trim().length > 0 && (
-                            <button
-                              type="button"
-                              disabled={seqAiBusy}
-                              onClick={() => void handleAiSeqCheck()}
-                              className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                            >
-                              <Sparkles className="w-3 h-3" />
-                              {seqAiBusy ? 'Checking...' : 'AI Rubric Check'}
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => setShowKeyInput((v) => !v)}
+                                title="Set optional session Gemini API key"
+                                aria-label="Set optional session Gemini API key"
+                                className="px-2 py-1 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
+                              >
+                                <KeyRound className="w-3 h-3 text-[#4F86E8]" />
+                                <span>{sessionApiKey ? 'Key Set' : 'Key'}</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={seqAiBusy}
+                                onClick={() => void handleAiSeqCheck()}
+                                className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                              >
+                                <Sparkles className="w-3 h-3" />
+                                {seqAiBusy ? 'Checking...' : 'AI Rubric Check'}
+                              </button>
+                            </>
                           )}
                           <span className="text-[#266042] dark:text-[#8BE2B6]">
                             {seqEval.earnedMarks}/{seqEval.totalMarks} marks earned
@@ -1103,6 +1138,19 @@ export default function StudyRunner({
                         </div>
                       </div>
 
+                      {showKeyInput && (
+                        <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
+                          <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+                          <input
+                            type="password"
+                            aria-label="Session Gemini API key"
+                            value={sessionApiKey}
+                            onChange={(e) => handleUpdateSessionKey(e.target.value)}
+                            placeholder="Optional session Gemini API key (tab memory only)"
+                            className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                          />
+                        </div>
+                      )}
                       {seqAiError && (
                         <p className="text-xs text-[#9C365C] dark:text-[#F9ADC7]">
                           {seqAiError}
@@ -1303,15 +1351,27 @@ export default function StudyRunner({
                         </span>
                         <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold tabular-nums">
                           {Object.values(ospeAnswers).some((v) => v.trim().length > 0) && (
-                            <button
-                              type="button"
-                              disabled={ospeAiBusy}
-                              onClick={() => void handleAiOspeCheck()}
-                              className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                            >
-                              <Sparkles className="w-3 h-3" />
-                              {ospeAiBusy ? 'Checking...' : 'AI Station Check'}
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => setShowKeyInput((v) => !v)}
+                                title="Set optional session Gemini API key"
+                                aria-label="Set optional session Gemini API key"
+                                className="px-2 py-1 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
+                              >
+                                <KeyRound className="w-3 h-3 text-[#4F86E8]" />
+                                <span>{sessionApiKey ? 'Key Set' : 'Key'}</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={ospeAiBusy}
+                                onClick={() => void handleAiOspeCheck()}
+                                className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                              >
+                                <Sparkles className="w-3 h-3" />
+                                {ospeAiBusy ? 'Checking...' : 'AI Station Check'}
+                              </button>
+                            </>
                           )}
                           <span className="text-[#266042] dark:text-[#8BE2B6]">
                             {ospeEval.earnedMarks}/{ospeEval.totalMarks} marks earned
@@ -1324,6 +1384,19 @@ export default function StudyRunner({
                         </div>
                       </div>
 
+                      {showKeyInput && (
+                        <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
+                          <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+                          <input
+                            type="password"
+                            aria-label="Session Gemini API key"
+                            value={sessionApiKey}
+                            onChange={(e) => handleUpdateSessionKey(e.target.value)}
+                            placeholder="Optional session Gemini API key (tab memory only)"
+                            className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                          />
+                        </div>
+                      )}
                       {ospeAiError && (
                         <p className="text-xs text-[#9C365C] dark:text-[#F9ADC7]">
                           {ospeAiError}
@@ -1911,7 +1984,7 @@ export default function StudyRunner({
             </div>
           )}
         </div>
-      </main>
+      </div>
 
       {/* Inline Card Editor Modal */}
       {editingOpen && currentCard && onUpdateCard && (

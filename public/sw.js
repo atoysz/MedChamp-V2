@@ -1,10 +1,13 @@
-const CACHE_NAME = 'medchamp-v2-2';
+const CACHE_NAME = 'medchamp-v2-4';
 const CORE_ASSETS = [
   '/',
   '/manifest.webmanifest',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-maskable-192.png',
+  '/icon-maskable-512.png',
   '/apple-touch-icon.png',
+  '/favicon-32x32.png',
   '/favicon.ico',
 ];
 
@@ -33,11 +36,34 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((resp) => {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (resp && resp.ok && resp.type === 'basic') {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return resp;
         })
-        .catch(() => caches.match('/') || new Response('Offline', { status: 503 }))
+        .catch(() =>
+          caches.match('/').then((cached) => cached || new Response('Offline', { status: 503 }))
+        )
+    );
+    return;
+  }
+
+  if (url.pathname === '/manifest.webmanifest') {
+    event.respondWith(
+      fetch(request)
+        .then((resp) => {
+          if (resp && resp.ok && resp.type === 'basic') {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return resp;
+        })
+        .catch(() =>
+          caches
+            .match(request)
+            .then((cached) => cached || new Response('{}', { status: 503 }))
+        )
     );
     return;
   }

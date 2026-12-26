@@ -3,14 +3,24 @@
   "name": "MedChamp — Active-Recall MBBS Exam Revision",
   "short_name": "MedChamp",
   "description": "Active-recall MBBS exam revision platform with MTF (+1/-0.5), Case Blitz SBAQ/BAQ, 3-Min OSPE, Compare & Clash, SEQ/PBQ rubric drills, Flashcards, and Pre-Exam Cheat Sheets.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#F9FAFD",
   "theme_color": "#4F86E8",
   "orientation": "any",
+  "prefer_related_applications": false,
   "categories": ["education", "medical"],
   "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
@@ -24,10 +34,66 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "MedChamp — Active-Recall MBBS Exam Revision"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Practice Drills",
+      "short_name": "Practice",
+      "description": "Launch MTF, SBAQ, SEQ, OSPE, or Exam Simulator drills",
+      "url": "/?tab=practice",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Library & Cheat Sheets",
+      "short_name": "Library",
+      "description": "Browse lectures, Pre-Exam Cheat Sheets, and Batch Deck Hub",
+      "url": "/?tab=library",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Upload Lecture PDF",
+      "short_name": "Create",
+      "description": "Generate MBBS exam recall cards from lecture slides",
+      "url": "/?tab=create&studio=pdf",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

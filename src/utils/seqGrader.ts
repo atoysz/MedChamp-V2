@@ -265,6 +265,13 @@ export interface LocalSeqPointGrade {
   missingKeywords: string[];
 }
 
+function canonicalConceptKey(keyword: string): string {
+  const normKw = normalizeMedicalText(keyword);
+  if (!normKw) return '';
+  const candidates = expandKeywordCandidates(normKw);
+  return candidates.slice().sort().join('|');
+}
+
 export function gradeSeqLocally(
   answerText: string,
   rubricPoints: { label: string; marks: number; keywords: string[] }[]
@@ -277,8 +284,21 @@ export function gradeSeqLocally(
     const kws = pt.keywords.map((k) => k.trim()).filter(Boolean);
     const matched = hasAnswer ? kws.filter((k) => matchesKeywordFlexibly(answerText, k)) : [];
     const matchedSet = new Set(matched);
-    const threshold = kws.length <= 1 ? 1 : Math.ceil(kws.length * 0.5);
-    const hit = matched.length >= threshold && hasAnswer;
+
+    // Prevent duplicate synonyms inside the same rubric point (e.g. "bbb" + "blood-brain")
+    // from double-counting as multiple distinct concepts toward the 50% hit threshold.
+    const totalConceptGroups = new Set(kws.map(canonicalConceptKey).filter(Boolean)).size;
+    const matchedConceptGroups = new Set(
+      matched.map(canonicalConceptKey).filter(Boolean)
+    ).size;
+    const rawThreshold = kws.length <= 1 ? 1 : Math.ceil(kws.length * 0.5);
+    const conceptThreshold =
+      totalConceptGroups <= 1 ? 1 : Math.ceil(totalConceptGroups * 0.5);
+
+    const hit =
+      hasAnswer &&
+      matched.length >= rawThreshold &&
+      matchedConceptGroups >= conceptThreshold;
     if (hit) score = Math.round((score + pt.marks) * 100) / 100;
     const missing = kws.filter((k) => !matchedSet.has(k));
     return {

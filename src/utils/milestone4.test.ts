@@ -289,6 +289,19 @@ test('server.js enforces Firebase auth, gemini-2.5-flash-lite default, aiExplana
   const baseUrl = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 0}`;
 
   try {
+    // 0. Health check confirms modular firebase-admin v14 initialized cleanly
+    const healthResp = await fetch(`${baseUrl}/api/health`);
+    assert.equal(healthResp.status, 200);
+    const healthJson = (await healthResp.json()) as {
+      status?: string;
+      adminReady?: boolean;
+      projectId?: string;
+      model?: string;
+    };
+    assert.equal(healthJson.status, 'ok');
+    assert.equal(healthJson.adminReady, true);
+    assert.equal(healthJson.projectId, 'planar-river-jv85f');
+
     // 1. Missing token -> 401 on all 3 AI routes
     for (const route of ['/api/ai/generate', '/api/ai/grade', '/api/ai/ocr']) {
       const unauth = await fetch(`${baseUrl}${route}`, {

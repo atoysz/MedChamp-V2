@@ -2,7 +2,11 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, KeyRound, Sparkles } from 'lucide-react';
 import { DISCIPLINES, MODULES } from '../../data/seedData';
 import type { DisciplineId, ModuleId, StudyCard } from '../../types/medchamp';
-import { runStrictAiGenerate } from '../../utils/aiClient';
+import {
+  getSessionGeminiKey,
+  runStrictAiGenerate,
+  setSessionGeminiKey,
+} from '../../utils/aiClient';
 import {
   SAMPLE_PAST_YEAR_SNIPPET,
   parsePastYearBankFull,
@@ -25,7 +29,13 @@ export default function PastYearPanel({
   const [pyqText, setPyqText] = useState('');
   const [referenceSlides, setReferenceSlides] = useState('');
   const [showRefSlides, setShowRefSlides] = useState(false);
-  const [sessionApiKey, setSessionApiKey] = useState('');
+  const [sessionApiKey, setSessionApiKeyState] = useState(() =>
+    getSessionGeminiKey()
+  );
+  const updateSessionKey = (val: string) => {
+    setSessionApiKeyState(val);
+    setSessionGeminiKey(val);
+  };
   const [aiBusy, setAiBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -185,7 +195,19 @@ export default function PastYearPanel({
             />
           </div>
 
-          <div>
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 rounded-xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
+              <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+              <input
+                type="password"
+                aria-label="Optional session Gemini API key"
+                value={sessionApiKey}
+                onChange={(e) => updateSessionKey(e.target.value)}
+                placeholder="Optional session Gemini API key for AI Draft Keys (tab memory only)"
+                className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+              />
+            </div>
+
             <button
               type="button"
               onClick={() => setShowRefSlides((v) => !v)}
@@ -196,7 +218,7 @@ export default function PastYearPanel({
                 : '+ Optional: Ground AI Solver in Lecture Notes'}
             </button>
             {showRefSlides && (
-              <div className="mt-2 space-y-2">
+              <div className="mt-1">
                 <textarea
                   rows={3}
                   value={referenceSlides}
@@ -204,16 +226,6 @@ export default function PastYearPanel({
                   placeholder="Paste key lecture text to ground AI Solver rationales..."
                   className="w-full p-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
                 />
-                <div className="flex items-center gap-2">
-                  <KeyRound className="w-3.5 h-3.5 text-[#4F86E8]" />
-                  <input
-                    type="password"
-                    value={sessionApiKey}
-                    onChange={(e) => setSessionApiKey(e.target.value)}
-                    placeholder="Optional session Gemini API key for AI Solver"
-                    className="flex-1 h-8 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
-                  />
-                </div>
               </div>
             )}
           </div>

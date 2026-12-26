@@ -1,13 +1,27 @@
 import { useEffect } from 'react';
-import { PlusSquare, Share, Smartphone, X } from 'lucide-react';
+import {
+  Download,
+  ExternalLink,
+  MoreVertical,
+  PlusSquare,
+  Share,
+  X,
+} from 'lucide-react';
+import type { InstallPlatform } from '../utils/pwaShare';
 
 interface InstallAppModalProps {
-  isIos: boolean;
+  platform: InstallPlatform;
+  inAppWebView?: boolean;
+  canNativeInstall?: boolean;
+  onTriggerNativeInstall?: () => void;
   onClose: () => void;
 }
 
 export default function InstallAppModal({
-  isIos,
+  platform,
+  inAppWebView = false,
+  canNativeInstall = false,
+  onTriggerNativeInstall,
   onClose,
 }: InstallAppModalProps) {
   useEffect(() => {
@@ -17,6 +31,16 @@ export default function InstallAppModal({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
+
+  const isIos = platform === 'ios-safari' || platform === 'ios-other';
+  const subtitle =
+    platform === 'ios-safari'
+      ? '2 quick steps on iPhone & iPad Safari'
+      : platform === 'ios-other'
+        ? '2 quick steps on iPhone & iPad'
+        : platform === 'android'
+          ? 'Install on your Android Home Screen for full-screen offline study'
+          : 'Install as a full-screen offline study app';
 
   return (
     <div
@@ -32,9 +56,11 @@ export default function InstallAppModal({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-2xl mc-pill-sky inline-flex items-center justify-center shrink-0">
-              <Smartphone className="w-5 h-5" />
-            </span>
+            <img
+              src="/apple-touch-icon.png"
+              alt="MedChamp app icon"
+              className="w-11 h-11 rounded-2xl object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0 shadow-xs"
+            />
             <div>
               <h2
                 id="install-modal-title"
@@ -43,9 +69,7 @@ export default function InstallAppModal({
                 Add MedChamp to Home Screen
               </h2>
               <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
-                {isIos
-                  ? '2 quick steps on iPhone & iPad Safari'
-                  : 'Install as a full-screen offline study app'}
+                {subtitle}
               </p>
             </div>
           </div>
@@ -58,6 +82,31 @@ export default function InstallAppModal({
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        {inAppWebView && (
+          <div className="rounded-2xl mc-pill-peach p-3.5 flex items-start gap-2.5 text-xs leading-relaxed">
+            <ExternalLink className="w-4 h-4 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">Opened inside a chat or social app?</p>
+              <p className="mt-0.5">
+                Tap the browser icon or <strong>⋯</strong> menu first and choose{' '}
+                <strong>{isIos ? 'Open in Safari' : 'Open in Chrome'}</strong> so
+                your phone allows Home Screen installation.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {canNativeInstall && onTriggerNativeInstall && (
+          <button
+            type="button"
+            onClick={onTriggerNativeInstall}
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+          >
+            <Download className="w-4 h-4 shrink-0" />
+            <span>Install MedChamp Now</span>
+          </button>
+        )}
 
         {isIos ? (
           <ol className="space-y-3 text-sm text-[#13294B] dark:text-[#EDF4FF]">
@@ -72,10 +121,14 @@ export default function InstallAppModal({
                     <Share className="w-3.5 h-3.5" />
                     Share
                   </span>
-                  <span>button in Safari</span>
+                  <span>
+                    button in {platform === 'ios-other' ? 'your browser' : 'Safari'}
+                  </span>
                 </p>
                 <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
-                  Look at the bottom toolbar on iPhone or the top-right address bar on iPad.
+                  {platform === 'ios-other'
+                    ? 'In Chrome on iOS, tap Share at the right side of the top address bar (or open medchamp-study.com in Safari).'
+                    : 'Look at the bottom toolbar on iPhone or the top-right address bar on iPad.'}
                 </p>
               </div>
             </li>
@@ -93,7 +146,46 @@ export default function InstallAppModal({
                   </span>
                 </p>
                 <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
-                  Then tap <strong>Add</strong> in the top-right corner to launch MedChamp like a native app.
+                  Then tap <strong>Add</strong> in the top-right corner to launch MedChamp full-screen like a native app.
+                </p>
+              </div>
+            </li>
+          </ol>
+        ) : platform === 'android' ? (
+          <ol className="space-y-3 text-sm text-[#13294B] dark:text-[#EDF4FF]">
+            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+              <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
+                1
+              </span>
+              <div className="space-y-1">
+                <p className="font-semibold flex items-center gap-1.5 flex-wrap">
+                  <span>Tap the</span>
+                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg mc-pill-sky text-xs font-bold">
+                    <MoreVertical className="w-3.5 h-3.5" />
+                    Menu
+                  </span>
+                  <span>in Chrome or Samsung Internet</span>
+                </p>
+                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                  Look at the top-right corner of your Android browser toolbar.
+                </p>
+              </div>
+            </li>
+
+            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+              <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
+                2
+              </span>
+              <div className="space-y-1">
+                <p className="font-semibold flex items-center gap-1.5 flex-wrap">
+                  <span>Tap</span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg mc-pill-sage text-xs font-bold">
+                    <Download className="w-3.5 h-3.5" />
+                    Install app / Add to Home screen
+                  </span>
+                </p>
+                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                  Confirm <strong>Install</strong> to pin MedChamp to your Home Screen with offline drill &amp; Pre-Exam Cheat Sheet access.
                 </p>
               </div>
             </li>
@@ -133,7 +225,7 @@ export default function InstallAppModal({
         <button
           type="button"
           onClick={onClose}
-          className="w-full min-h-[42px] rounded-2xl mc-btn-primary text-sm font-semibold cursor-pointer"
+          className="w-full min-h-[42px] rounded-2xl bg-[#EEF6FF] hover:bg-[#DCEBFF] dark:bg-[#1E3557] dark:hover:bg-[#27436D] border border-[#BED9F7] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] text-sm font-semibold transition-colors cursor-pointer"
         >
           Got it
         </button>

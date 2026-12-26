@@ -56,12 +56,12 @@ test('V1 Taxonomy parity: 4 semesters, 10 modules, 7 disciplines', () => {
   assert.deepEqual(SEMESTERS[3].modules, ['REPRO', 'ENDOCRINE', 'ICD']);
 });
 
-test('All 74 V1 curated seed items load across 10 per-module lazy loaders', async () => {
-  assert.equal(TOTAL_SEED_COUNT, 74);
+test('All 75 curated seed items (74 V1 + CNS Willis OSPE) load across 10 per-module lazy loaders', async () => {
+  assert.equal(TOTAL_SEED_COUNT, 75);
   assert.deepEqual(SEED_MODULE_COUNTS, {
     CVS: 22,
     URS: 14,
-    CNS: 11,
+    CNS: 12,
     MSK: 11,
     RESPI: 10,
     ICD: 2,
@@ -72,13 +72,13 @@ test('All 74 V1 curated seed items load across 10 per-module lazy loaders', asyn
   });
 
   const cnsOnly = await loadModuleSeeds('CNS');
-  assert.equal(cnsOnly.length, 11);
+  assert.equal(cnsOnly.length, 12);
 
   const allSeeds = await loadAllSeeds();
-  assert.equal(allSeeds.length, 74);
+  assert.equal(allSeeds.length, 75);
 
   const uniqueIds = new Set(allSeeds.map((c) => c.id));
-  assert.equal(uniqueIds.size, 74);
+  assert.equal(uniqueIds.size, 75);
 
   for (const card of allSeeds) {
     const errors = validateCardFormat(card);
@@ -194,6 +194,16 @@ test('V1 gradeSeqLocally supports UK/US spelling, medical synonyms, and stemming
   assert.equal(res.total, 4);
   assert.equal(res.results[0].hit, true);
   assert.equal(res.results[1].hit, false);
+
+  // Duplicate synonym keywords inside one rubric point ("bbb" + "blood-brain") must NOT double-count
+  const bbbOnly = gradeSeqLocally('Glucose crosses the BBB easily.', [
+    {
+      label: 'FFA bound to albumin cannot cross BBB',
+      marks: 1,
+      keywords: ['bbb', 'blood-brain', 'albumin', 'fatty acid'],
+    },
+  ]);
+  assert.equal(bbbOnly.results[0].hit, false);
 });
 
 test('SEQ rubric evaluation grades strictly mark-by-mark and supports manual overrides', async () => {
@@ -217,15 +227,16 @@ test('SEQ rubric evaluation grades strictly mark-by-mark and supports manual ove
   assert.equal(overridden.missedIds.length, 0);
 });
 
-test('All 6 V1 OSPE stations load with expected SVGs, lab flags, and mark-by-mark grading', async () => {
+test('All 7 curated OSPE stations (6 V1 + CNS Circle of Willis) load with expected SVGs, lab flags, and mark-by-mark grading', async () => {
   const allSeeds = await loadAllSeeds();
   const ospeCards = allSeeds.filter((c): c is OspeCard => c.format === 'OSPE');
-  assert.equal(ospeCards.length, 6);
+  assert.equal(ospeCards.length, 7);
   assert.deepEqual(
     ospeCards.map((c) => c.diagramType).sort(),
     [
       'bladder_trigone',
       'bmm_dka_panel',
+      'cns-willis',
       'ctpa_pe',
       'elastic_artery',
       'kidney_ureter',

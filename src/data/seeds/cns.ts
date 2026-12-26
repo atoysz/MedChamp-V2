@@ -518,9 +518,9 @@ export const CNS_SEEDS: StudyCard[] = [
         "label": "FFAs bound to albumin cannot cross BBB efficiently (low β-oxidation capacity)",
         "keywords": [
           "bbb",
-          "blood-brain",
           "albumin",
-          "fatty acid"
+          "fatty acid",
+          "oxidation"
         ],
         "marks": 1
       },
@@ -581,6 +581,107 @@ export const CNS_SEEDS: StudyCard[] = [
     "backExplanation": "Inflamed tissue is acidic (low pH). More of the weak-base drug becomes protonated (ionised / charged) and cannot cross the lipid nerve membrane to block the intracellular gate of Na+ channels.",
     "hint": "Think Henderson–Hasselbalch & ionisation.",
     "pearl": "Higher lipid solubility = greater potency; lower pKa = faster onset."
+  },
+  {
+    "id": "seed_ospe_cns_willis",
+    "format": "OSPE",
+    "module": "CNS",
+    "discipline": "ANA",
+    "semester": 3,
+    "lectureId": "lec-cns-lec-4-cerebral-circulation-circle-of-willis",
+    "lectureTitle": "LEC 4: Cerebral Circulation & Circle of Willis",
+    "sourceTag": "CNS OSPE Bank",
+    "highYieldCount": 4,
+    "isSeed": true,
+    "title": "OSPE Neuroanatomy — Circle of Willis & Berry Aneurysm",
+    "verification": "Verified",
+    "highYield": true,
+    "due": true,
+    "weak": false,
+    "diagramType": "cns-willis",
+    "mediaKind": "gross_diagram",
+    "stationCaption": "Ventral Brain Base Schematic: Circle of Willis Arterial Anastomosis",
+    "totalMarks": 10,
+    "stationPrompt": "Examine the ventral cerebral arterial schematic (Pins A–E) and answer Q1–Q3.",
+    "timeLimitSec": 180,
+    "pins": [
+      {
+        "id": "A",
+        "x": 50,
+        "y": 22,
+        "structure": "Anterior communicating artery (AComA)",
+        "clinicalNote": "Most common site of saccular (berry) aneurysm (~30–35%); compression affects optic chiasm."
+      },
+      {
+        "id": "B",
+        "x": 42,
+        "y": 42,
+        "structure": "Internal carotid artery (ICA)",
+        "clinicalNote": "Terminates by bifurcating into ACA and MCA."
+      },
+      {
+        "id": "C",
+        "x": 70,
+        "y": 42,
+        "structure": "Middle cerebral artery (MCA)",
+        "clinicalNote": "Supplies lateral cerebral cortex (motor/sensory face & upper limb, Broca/Wernicke in dominant hemisphere)."
+      },
+      {
+        "id": "D",
+        "x": 35,
+        "y": 67,
+        "structure": "Posterior cerebral artery (PCA)",
+        "clinicalNote": "Supplies occipital lobe visual cortex; occlusion causes contralateral homonymous hemianopia with macular sparing."
+      },
+      {
+        "id": "E",
+        "x": 50,
+        "y": 76,
+        "structure": "Basilar artery",
+        "clinicalNote": "Formed by union of paired vertebral arteries at the pontomedullary junction."
+      }
+    ],
+    "labRows": [],
+    "subQuestions": [
+      {
+        "id": "seed_ospe_cns_willis-q1",
+        "label": "Q1",
+        "prompt": "Identify the pinned cerebral arteries A, C, D, and E.",
+        "expectedAnswer": "A: Anterior communicating artery (AComA) | C: Middle cerebral artery (MCA) | D: Posterior cerebral artery (PCA) | E: Basilar artery.",
+        "keywords": [
+          "anterior communicating",
+          "middle cerebral",
+          "posterior cerebral",
+          "basilar"
+        ],
+        "marks": 4
+      },
+      {
+        "id": "seed_ospe_cns_willis-q2",
+        "label": "Q2",
+        "prompt": "Name the most common vascular pathology at Pin A and its immediate life-threatening complication upon rupture.",
+        "expectedAnswer": "Saccular (berry) aneurysm at the anterior communicating artery junction; rupture causes acute subarachnoid haemorrhage (SAH).",
+        "keywords": [
+          "berry",
+          "aneurysm",
+          "subarachnoid"
+        ],
+        "marks": 3
+      },
+      {
+        "id": "seed_ospe_cns_willis-q3",
+        "label": "Q3",
+        "prompt": "State 3 classic clinical or CSF features of this rupture (and the cranial nerve compressed by a posterior communicating artery aneurysm).",
+        "expectedAnswer": "Sudden 'thunderclap' headache, meningism/photophobia, CSF xanthochromia; PComA aneurysm compresses CN III (oculomotor palsy with blown pupil).",
+        "keywords": [
+          "thunderclap",
+          "xanthochromia",
+          "oculomotor"
+        ],
+        "marks": 3
+      }
+    ],
+    "stationAnswer": "Q1: A = Anterior communicating artery, C = Middle cerebral artery, D = Posterior cerebral artery, E = Basilar artery | Q2: Saccular (berry) aneurysm → Subarachnoid haemorrhage (SAH) | Q3: Thunderclap headache, meningism, CSF xanthochromia; PComA aneurysm compresses CN III (dilated pupil + ptosis)."
   }
 ];
 

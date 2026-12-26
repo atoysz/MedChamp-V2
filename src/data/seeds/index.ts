@@ -3,7 +3,7 @@ import type { ModuleId, StudyCard } from '../../types/medchamp';
 export const SEED_MODULE_COUNTS: Record<ModuleId, number> = {
   CVS: 22,
   URS: 14,
-  CNS: 11,
+  CNS: 12,
   MSK: 11,
   RESPI: 10,
   ICD: 2,

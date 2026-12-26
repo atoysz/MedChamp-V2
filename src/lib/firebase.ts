@@ -105,6 +105,7 @@ export function resolveFirebaseRuntimeConfig(
 
 let firebaseConfig: FirebaseAppletConfig | null = loadBuildTimeFirebaseConfig();
 export let isFirebaseConfigured = false;
+export let isServerAiConfigured = false;
 
 let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
@@ -182,7 +183,9 @@ export function ensureFirebaseInitialized(): Promise<boolean> {
           if (resp.ok) {
             const data = (await resp.json()) as {
               firebase?: FirebaseAppletConfig | null;
+              aiConfigured?: boolean;
             };
+            isServerAiConfigured = Boolean(data?.aiConfigured);
             if (data?.firebase?.apiKey && data?.firebase?.projectId) {
               runtimeConfig = data.firebase;
             }

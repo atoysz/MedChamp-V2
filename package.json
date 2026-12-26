@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server.js",
-    "test": "tsx --test src/utils/studyLogic.test.ts src/utils/milestone3.test.ts src/utils/fsrs.test.ts src/utils/milestone4.test.ts src/utils/uitmExamFormat.test.ts",
+    "test": "tsx --test src/utils/studyLogic.test.ts src/utils/milestone3.test.ts src/utils/fsrs.test.ts src/utils/milestone4.test.ts src/utils/uitmExamFormat.test.ts src/utils/pwaShare.test.ts",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },

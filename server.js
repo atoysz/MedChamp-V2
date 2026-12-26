@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import admin from 'firebase-admin';
+import { getApps, initializeApp as initializeAdminApp } from 'firebase-admin/app';
+import { getAuth as getAdminAuth } from 'firebase-admin/auth';
+import { getFirestore as getAdminFirestore } from 'firebase-admin/firestore';
 import {
   UITM_EXAM_STYLE_RULES,
   UITM_FEW_SHOT_EXAMPLES,
@@ -124,13 +126,22 @@ const projectId =
 
 let adminReady = false;
 try {
-  if (!admin.apps.length) {
-    admin.initializeApp(projectId ? { projectId } : undefined);
+  if (getApps().length === 0) {
+    initializeAdminApp(projectId ? { projectId } : undefined);
   }
   adminReady = true;
 } catch {
   adminReady = false;
 }
+
+let firestoreAdminEnabled =
+  adminReady &&
+  process.env.MEDCHAMP_NO_LISTEN !== '1' &&
+  Boolean(
+    process.env.K_SERVICE ||
+      process.env.GOOGLE_APPLICATION_CREDENTIALS ||
+      process.env.FIRESTORE_EMULATOR_HOST
+  );
 
 function createMemoryCacheStore() {
   const map = new Map();
@@ -159,10 +170,9 @@ function createDefaultCacheStore(memoryCache) {
     async get(key) {
       const memHit = await memoryCache.get(key);
       if (memHit) return memHit;
-      if (!adminReady) return null;
+      if (!firestoreAdminEnabled) return null;
       try {
-        const snap = await admin
-          .firestore()
+        const snap = await getAdminFirestore()
           .collection('aiExplanationCache')
           .doc(key)
           .get();
@@ -175,17 +185,17 @@ function createDefaultCacheStore(memoryCache) {
         if (parsed) await memoryCache.set(key, parsed);
         return parsed;
       } catch {
+        firestoreAdminEnabled = false;
         return null;
       }
     },
     async set(key, value, meta = {}) {
       await memoryCache.set(key, value);
-      if (!adminReady) return;
+      if (!firestoreAdminEnabled) return;
       try {
         const responseJson = JSON.stringify(value);
         if (responseJson.length > 200_000) return;
-        await admin
-          .firestore()
+        await getAdminFirestore()
           .collection('aiExplanationCache')
           .doc(key)
           .set({
@@ -196,7 +206,7 @@ function createDefaultCacheStore(memoryCache) {
             expiresAt: Date.now() + CACHE_TTL_MS,
           });
       } catch {
-        // Non-fatal: in-memory cache still holds entry
+        firestoreAdminEnabled = false;
       }
     },
   };
@@ -222,14 +232,15 @@ function createMemoryRateLimiter() {
 function createDefaultRateLimiter(memoryLimiter) {
   return {
     async consume(uid, limit) {
-      if (!adminReady) {
+      if (!firestoreAdminEnabled) {
         return memoryLimiter.consume(uid, limit);
       }
       const dateKey = getUtcDateKey();
       const docId = `${uid}_${dateKey}`;
-      const ref = admin.firestore().collection('aiUsageLimits').doc(docId);
+      const dbAdmin = getAdminFirestore();
+      const ref = dbAdmin.collection('aiUsageLimits').doc(docId);
       try {
-        return await admin.firestore().runTransaction(async (tx) => {
+        return await dbAdmin.runTransaction(async (tx) => {
           const snap = await tx.get(ref);
           const current = snap.exists ? Number(snap.data()?.count || 0) : 0;
           if (current >= limit) {
@@ -250,6 +261,7 @@ function createDefaultRateLimiter(memoryLimiter) {
           return { allowed: true, remaining: Math.max(0, limit - next), limit };
         });
       } catch {
+        firestoreAdminEnabled = false;
         return memoryLimiter.consume(uid, limit);
       }
     },
@@ -337,7 +349,7 @@ export function createMedChampApp(deps = {}) {
       return null;
     }
     try {
-      return await admin.auth().verifyIdToken(token);
+      return await getAdminAuth().verifyIdToken(token);
     } catch {
       res
         .status(401)
@@ -760,6 +772,11 @@ The slide images follow in order, each preceded by its pageNumber.`,
       setHeaders(res, filePath) {
         if (filePath.endsWith('sw.js')) {
           res.setHeader('Cache-Control', 'no-cache');
+        } else if (filePath.endsWith('manifest.webmanifest')) {
+          res.setHeader('Content-Type', 'application/manifest+json');
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+        } else if (filePath.endsWith('og-image.png')) {
+          res.setHeader('Cache-Control', 'public, max-age=86400');
         }
       },
     })
