@@ -364,18 +364,13 @@ export function computeWeakLectures(
     .map((lecture) => {
       const lecCards = cards.filter((c) => c.lectureId === lecture.id);
       const lecAttempts = attempts.filter((a) => a.lectureId === lecture.id);
-      let masteryPercent: number;
-      if (lecAttempts.length > 0) {
-        const avg =
-          lecAttempts.reduce((sum, a) => sum + a.scoreRatio, 0) / lecAttempts.length;
-        masteryPercent = Math.round(avg * 100);
-      } else {
-        const weakCount = lecCards.filter((c) => c.weak).length;
-        masteryPercent = lecCards.length > 0 ? Math.max(42, 80 - weakCount * 15) : 70;
-      }
+      if (lecCards.length === 0 || lecAttempts.length === 0) return null;
+      const avg =
+        lecAttempts.reduce((sum, a) => sum + a.scoreRatio, 0) / lecAttempts.length;
+      const masteryPercent = Math.round(avg * 100);
       return { lecture, masteryPercent, cardCount: lecCards.length };
     })
-    .filter((entry) => entry.cardCount > 0)
+    .filter((entry): entry is WeakLectureSummary => entry !== null)
     .sort((a, b) => a.masteryPercent - b.masteryPercent);
 
   return scored.slice(0, limit);
@@ -416,9 +411,6 @@ export function computeMasteryGrid(
         const avg =
           cellAttempts.reduce((sum, a) => sum + a.scoreRatio, 0) / cellAttempts.length;
         masteryPercent = Math.round(avg * 100);
-      } else if (cellCards.length > 0) {
-        const weakFraction = cellCards.filter((c) => c.weak).length / cellCards.length;
-        masteryPercent = Math.round(78 - weakFraction * 26);
       }
       cells[`${mod.id}:${disc}`] = {
         module: mod.id,

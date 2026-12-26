@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medchamp-v2-1';
+const CACHE_NAME = 'medchamp-v2-2';
 const CORE_ASSETS = [
   '/',
   '/manifest.webmanifest',

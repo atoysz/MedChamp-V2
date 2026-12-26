@@ -53,8 +53,8 @@ interface LibraryTabProps {
   deletedSeedCount?: number;
   incomingSharedPack?: CohortPack | null;
   isDeckAdmin?: boolean;
-  onSaveSharedCard?: (card: StudyCard) => void;
-  onDeleteSharedCard?: (cardId: string) => void;
+  onSaveSharedCard?: (card: StudyCard) => void | Promise<void>;
+  onDeleteSharedCard?: (cardId: string) => void | Promise<void>;
   onDismissIncomingPack?: () => void;
   onPreviewSharedPack?: (pack: CohortPack) => void;
   onPublishCohortPack?: (pack: CohortPack) => void;
@@ -281,9 +281,16 @@ export default function LibraryTab({
       {/* Header + Sub-Tab Switch */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
-            Library
-          </h1>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
+              Library
+            </h1>
+            {isDeckAdmin && (
+              <span className="px-2.5 py-0.5 rounded-full mc-pill-peach text-xs font-bold">
+                Deck Admin Unlocked
+              </span>
+            )}
+          </div>
           <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
             Browse lecture decks, bulk manage cards, read Pre-Exam Cheat Sheets, or clone Cohort Packs.
           </p>
@@ -783,6 +790,40 @@ export default function LibraryTab({
                               <Check className="w-3 h-3" />
                               Verify
                             </button>
+                            {isDeckAdmin && onSaveSharedCard && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  const selectedCards = lectureCards.filter((c) =>
+                                    selectedIds.includes(c.id)
+                                  );
+                                  let okCount = 0;
+                                  let lastErr = '';
+                                  for (const c of selectedCards) {
+                                    try {
+                                      await onSaveSharedCard(c);
+                                      okCount += 1;
+                                    } catch (err) {
+                                      lastErr =
+                                        err instanceof Error
+                                          ? err.message
+                                          : 'Failed to publish shared item.';
+                                    }
+                                  }
+                                  setLibraryBanner(
+                                    lastErr
+                                      ? `Published ${okCount}/${selectedCards.length} card(s) to Shared Bank (${lastErr}).`
+                                      : `Published ${okCount} card(s) to Shared Bank.`
+                                  );
+                                  setSelectedIds([]);
+                                }}
+                                className="px-2.5 py-1 rounded-lg mc-pill-peach font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                title="Deck Admin: publish selected cards to sharedItems"
+                              >
+                                <Share2 className="w-3 h-3" />
+                                Share Bank
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => {
@@ -977,9 +1018,19 @@ export default function LibraryTab({
                               {isDeckAdmin && onSaveSharedCard && (
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    onSaveSharedCard(card);
-                                    setLibraryBanner(`Published "${card.title}" to sharedItems.`);
+                                  onClick={async () => {
+                                    try {
+                                      await onSaveSharedCard(card);
+                                      setLibraryBanner(
+                                        `Published "${card.title}" to sharedItems.`
+                                      );
+                                    } catch (err) {
+                                      setLibraryBanner(
+                                        err instanceof Error
+                                          ? err.message
+                                          : 'Failed to publish card to sharedItems.'
+                                      );
+                                    }
                                   }}
                                   className="min-h-[36px] px-2.5 rounded-xl mc-pill-peach text-[11px] font-semibold cursor-pointer"
                                   title="Deck Admin: publish to sharedItems"
@@ -990,9 +1041,19 @@ export default function LibraryTab({
                               {isDeckAdmin && card.isShared && onDeleteSharedCard && (
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    onDeleteSharedCard(card.id);
-                                    setLibraryBanner(`Removed "${card.title}" from sharedItems.`);
+                                  onClick={async () => {
+                                    try {
+                                      await onDeleteSharedCard(card.id);
+                                      setLibraryBanner(
+                                        `Removed "${card.title}" from sharedItems.`
+                                      );
+                                    } catch (err) {
+                                      setLibraryBanner(
+                                        err instanceof Error
+                                          ? err.message
+                                          : 'Failed to remove card from sharedItems.'
+                                      );
+                                    }
                                   }}
                                   aria-label={`Remove shared ${card.title}`}
                                   className="min-h-[36px] min-w-[36px] rounded-xl mc-pill-blush flex items-center justify-center cursor-pointer"

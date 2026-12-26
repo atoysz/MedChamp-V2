@@ -3,10 +3,16 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { loadModuleSeeds } from '../data/seeds';
 import {
+  DEFAULT_FIREBASE_CONFIG,
+  resolveFirebaseRuntimeConfig,
+} from '../lib/firebase';
+import {
+  DECK_ADMIN_EMAIL,
   docToCardAnnotation,
   docToCohortPack,
   docToDailyActivity,
   docToReviewState,
+  isDeckAdminUser,
   reviewStateToFirestoreDoc,
   studyCardToV1DocData,
   v1DocToStudyCard,
@@ -24,6 +30,55 @@ import { validateCardFormat } from './studyLogic';
 
 // Ensure importing server.js never binds a port
 process.env.MEDCHAMP_NO_LISTEN = '1';
+
+test('Firebase runtime config falls back to planar-river-jv85f default and allows /api/config override; Deck Admin unlocks for adamummi12@gmail.com', () => {
+  assert.equal(DEFAULT_FIREBASE_CONFIG.projectId, 'planar-river-jv85f');
+  assert.equal(DEFAULT_FIREBASE_CONFIG.authDomain, 'planar-river-jv85f.firebaseapp.com');
+  assert.equal(DEFAULT_FIREBASE_CONFIG.storageBucket, 'planar-river-jv85f.firebasestorage.app');
+  assert.equal(DEFAULT_FIREBASE_CONFIG.messagingSenderId, '897367739006');
+  assert.equal(
+    DEFAULT_FIREBASE_CONFIG.appId,
+    '1:897367739006:web:8ada330cf2e47e3a77a62f'
+  );
+  assert.equal(DEFAULT_FIREBASE_CONFIG.measurementId, 'G-ENE07HQSE8');
+  assert.ok(DEFAULT_FIREBASE_CONFIG.apiKey);
+
+  // Fallback when /api/config returns null or incomplete config
+  assert.deepEqual(resolveFirebaseRuntimeConfig(null), DEFAULT_FIREBASE_CONFIG);
+  assert.deepEqual(resolveFirebaseRuntimeConfig({}), DEFAULT_FIREBASE_CONFIG);
+
+  // Runtime override from /api/config takes precedence
+  const override = resolveFirebaseRuntimeConfig({
+    apiKey: 'AIzaRuntimeOverrideKey',
+    projectId: 'custom-override-proj',
+    appId: '1:999:web:abc',
+  });
+  assert.equal(override.apiKey, 'AIzaRuntimeOverrideKey');
+  assert.equal(override.projectId, 'custom-override-proj');
+  assert.equal(override.authDomain, 'custom-override-proj.firebaseapp.com');
+  assert.equal(override.storageBucket, 'custom-override-proj.firebasestorage.app');
+  assert.equal(override.appId, '1:999:web:abc');
+
+  // Deck Admin checks
+  assert.equal(DECK_ADMIN_EMAIL, 'adamummi12@gmail.com');
+  assert.equal(
+    isDeckAdminUser({ email: 'adamummi12@gmail.com', emailVerified: true }),
+    true
+  );
+  assert.equal(
+    isDeckAdminUser({ email: 'ADAMUMMI12@GMAIL.COM', emailVerified: true }),
+    true
+  );
+  assert.equal(
+    isDeckAdminUser({ email: 'adamummi12@gmail.com', emailVerified: false }),
+    false
+  );
+  assert.equal(
+    isDeckAdminUser({ email: 'student@uitm.edu.my', emailVerified: true }),
+    false
+  );
+  assert.equal(isDeckAdminUser(null), false);
+});
 
 test('Bidirectional V1 <-> V2 firestoreStore serialization preserves all 6 MBBS formats', async () => {
   const cvs = await loadModuleSeeds('CVS');

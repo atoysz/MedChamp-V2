@@ -46,15 +46,23 @@ import {
   MAX_STUDY_ITEM_PAYLOAD_CHARS,
   offloadInlineOspeImageIfNeeded,
 } from '../utils/ospeImageStorage';
-import { auth, db, handleFirestoreError, OperationType } from './firebase';
+import {
+  auth,
+  db,
+  handleFirestoreError,
+  logFirestoreError,
+  OperationType,
+} from './firebase';
 
 export const DECK_ADMIN_EMAIL = 'adamummi12@gmail.com';
 
-export function isDeckAdminUser(user: User | null | undefined): boolean {
+export function isDeckAdminUser(
+  user: Pick<User, 'email' | 'emailVerified'> | null | undefined
+): boolean {
   return Boolean(
     user &&
       user.emailVerified &&
-      user.email?.toLowerCase() === DECK_ADMIN_EMAIL.toLowerCase()
+      user.email?.trim().toLowerCase() === DECK_ADMIN_EMAIL.toLowerCase()
   );
 }
 
@@ -634,6 +642,21 @@ export function reviewStateToFirestoreDoc(
     ? state.errorTags.slice(0, 4)
     : [];
 
+  const attempts = Math.max(
+    1,
+    Math.min(10000, Math.round(Number(state.attempts) || 1))
+  );
+  const correctCount = Math.max(
+    0,
+    Math.min(attempts, Math.round(Number(state.correctCount) || 0))
+  );
+  const lastReviewedAt = Math.round(Number(state.lastReviewedAt) || Date.now());
+  const rawNextReviewAt = Math.round(Number(state.nextReviewAt) || lastReviewedAt);
+  const nextReviewAt = Math.max(
+    lastReviewedAt,
+    Math.min(lastReviewedAt + 31_536_000_000, rawNextReviewAt)
+  );
+
   return {
     ownerId: uid,
     itemId: safeItemId,
@@ -649,17 +672,14 @@ export function reviewStateToFirestoreDoc(
       -10,
       Math.min(10, Number((Number(state.mtfNetScore) || 0).toFixed(2)))
     ),
-    attempts: Math.max(1, Math.min(10000, Math.round(Number(state.attempts) || 1))),
-    correctCount: Math.max(
-      0,
-      Math.min(10000, Math.round(Number(state.correctCount) || 0))
-    ),
+    attempts,
+    correctCount,
     intervalDays: Math.max(
       0.25,
       Math.min(365, Number((Number(state.intervalDays) || 0.25).toFixed(2)))
     ),
-    nextReviewAt: Math.round(Number(state.nextReviewAt) || Date.now()),
-    lastReviewedAt: Math.round(Number(state.lastReviewedAt) || Date.now()),
+    nextReviewAt,
+    lastReviewedAt,
     missedSubItemsJson: JSON.stringify(safeMissed).slice(0, 3900),
     // V2 FSRS fields
     stability: Math.max(0, Math.min(3650, Number(state.stability) || 0.25)),
@@ -731,7 +751,9 @@ export function subscribeStudyItems(
         .map((x) => x.card);
       onData(items);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'studyItems')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'studyItems');
+    }
   );
 }
 
@@ -751,7 +773,9 @@ export function subscribeReviewStates(
       }
       onData(map);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'reviewStates')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'reviewStates');
+    }
   );
 }
 
@@ -773,7 +797,9 @@ export function subscribeCohortPacks(
         .map((x) => x.pack);
       onData(packs);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'cohortPacks')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'cohortPacks');
+    }
   );
 }
 
@@ -794,7 +820,9 @@ export function subscribePublicCohortPacks(
         .map((x) => x.pack);
       onData(packs);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'cohortPacks')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'cohortPacks');
+    }
   );
 }
 
@@ -1084,7 +1112,9 @@ export function subscribeCardAnnotations(
       }
       onData(map);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'cardAnnotations')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'cardAnnotations');
+    }
   );
 }
 
@@ -1152,7 +1182,9 @@ export function subscribeDailyActivity(
       }
       onData(map);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'dailyActivity')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'dailyActivity');
+    }
   );
 }
 
@@ -1260,7 +1292,9 @@ export function subscribeSharedItems(
         .map((x) => x.card);
       onData(items);
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, 'sharedItems')
+    (err) => {
+      logFirestoreError(err, OperationType.LIST, 'sharedItems');
+    }
   );
 }
 

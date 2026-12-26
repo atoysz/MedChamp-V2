@@ -119,7 +119,7 @@ const projectId =
       process.env.FIREBASE_PROJECT_ID ||
       process.env.VITE_FIREBASE_PROJECT_ID ||
       fileFirebaseConfig?.projectId ||
-      ''
+      'planar-river-jv85f'
   ).trim();
 
 let adminReady = false;

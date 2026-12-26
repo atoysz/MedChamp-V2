@@ -169,7 +169,7 @@ export default function AnalyticsTab({
             <Brain className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
           </div>
           <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
-            {fsrsSummary.avgRetrievabilityPercent}%
+            {fsrsSummary.trackedCount > 0 ? `${fsrsSummary.avgRetrievabilityPercent}%` : '—'}
           </div>
           <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
             Target retention 90%
@@ -318,7 +318,9 @@ export default function AnalyticsTab({
                           aria-label={`${mod.id} ${disc}: ${
                             cell?.masteryPercent !== null
                               ? `${cell.masteryPercent}% mastery, ${cell.cardCount} cards`
-                              : 'empty'
+                              : cell && cell.cardCount > 0
+                                ? `not studied yet, ${cell.cardCount} cards`
+                                : 'empty'
                           }`}
                           onClick={() => setSelectedCell(cell)}
                           className={`w-full min-h-[42px] rounded-xl border font-mono text-xs font-semibold tabular-nums transition-all cursor-pointer disabled:cursor-default ${cellStyle(
@@ -345,7 +347,11 @@ export default function AnalyticsTab({
           <div className="rounded-2xl bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF]">
-                {selectedCell.module} · {selectedCell.discipline} ({selectedCell.masteryPercent}% mastery)
+                {selectedCell.module} · {selectedCell.discipline} (
+                {selectedCell.masteryPercent !== null
+                  ? `${selectedCell.masteryPercent}% mastery`
+                  : 'Not studied yet'}
+                )
               </p>
               <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2] tabular-nums">
                 {selectedCell.cardCount} active-recall {selectedCell.cardCount === 1 ? 'card' : 'cards'}

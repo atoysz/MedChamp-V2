@@ -20,10 +20,8 @@ import {
   Sun,
 } from 'lucide-react';
 import {
-  SEED_ATTEMPTS,
   SEED_COHORT_PACKS,
   SEED_LECTURES,
-  SEED_STREAK,
   buildLecturesForCards,
 } from './data/seedData';
 import {
@@ -33,6 +31,7 @@ import {
 } from './data/seeds';
 import { MODULE_MAP, makeLectureId } from './data/taxonomy';
 import {
+  completeRedirectSignIn,
   isFirebaseConfigured,
   signInWithGoogle,
   signOutUser,
@@ -56,7 +55,10 @@ import {
   subscribeSharedItems,
   subscribeStudyItems,
   syncReviewStateDoc,
+  updateSharedItem as updateSharedItemRemote,
+  updateSharedItemMeta as updateSharedItemMetaRemote,
   updateStudyItem as updateStudyItemRemote,
+  updateStudyItemMeta as updateStudyItemMetaRemote,
 } from './lib/firestoreStore';
 import type {
   ActiveSession,
@@ -103,8 +105,20 @@ import AnalyticsTab from './components/AnalyticsTab';
 import StudyRunner from './components/StudyRunner';
 import ExamSimulatorRunner from './components/ExamSimulatorRunner';
 
-const STORAGE_KEY = 'medchamp_v2_state_v3';
+const STORAGE_KEY = 'medchamp_v2_state_v4';
+const PREV_STORAGE_KEY = 'medchamp_v2_state_v3';
 const LEGACY_STORAGE_KEY = 'medchamp_v2_state_v2';
+const LEGACY_SEED_ATTEMPT_IDS = new Set([
+  'att-1',
+  'att-2',
+  'att-3',
+  'att-4',
+  'att-5',
+  'att-6',
+  'att-7',
+  'att-8',
+  'att-9',
+]);
 
 interface PersistedState {
   settings: AppSettings;
@@ -128,7 +142,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   activeModule: 'CNS',
   scopeAllModules: false,
   examName: 'CNS End-of-Block',
-  examDate: '2027-01-11',
+  examDate: '',
 };
 
 function loadInitialState(): PersistedState {
@@ -152,10 +166,43 @@ function loadInitialState(): PersistedState {
         editedCards: parsed.editedCards ?? {},
         deletedCardIds: parsed.deletedCardIds ?? [],
         cardStatusOverrides: parsed.cardStatusOverrides ?? {},
-        attempts: parsed.attempts ?? SEED_ATTEMPTS,
+        attempts: parsed.attempts ?? [],
         reviewStates: parsed.reviewStates ?? {},
         dailyActivity: parsed.dailyActivity ?? {},
-        streak: parsed.streak ?? SEED_STREAK,
+        streak: parsed.streak ?? [],
+        clonedPackIds: parsed.clonedPackIds ?? [],
+        customCohortPacks: parsed.customCohortPacks ?? [],
+        flaggedCardIds: parsed.flaggedCardIds ?? [],
+        savedMnemonics: parsed.savedMnemonics ?? {},
+      };
+    }
+
+    // Migrate from v3 while stripping legacy fake seed attempts & streak
+    const prevRaw = window.localStorage.getItem(PREV_STORAGE_KEY);
+    if (prevRaw) {
+      const parsed = JSON.parse(prevRaw) as Partial<PersistedState>;
+      const realAttempts = (parsed.attempts ?? []).filter(
+        (a) => !LEGACY_SEED_ATTEMPT_IDS.has(a.id)
+      );
+      return {
+        settings: {
+          ...DEFAULT_SETTINGS,
+          ...(parsed.settings ?? {}),
+          hasCompletedOnboarding: autostart
+            ? true
+            : Boolean(parsed.settings?.hasCompletedOnboarding),
+        },
+        customCards: parsed.customCards ?? [],
+        editedCards: parsed.editedCards ?? {},
+        deletedCardIds: parsed.deletedCardIds ?? [],
+        cardStatusOverrides: parsed.cardStatusOverrides ?? {},
+        attempts: realAttempts,
+        reviewStates:
+          realAttempts.length > 0
+            ? hydrateReviewStatesFromAttempts(realAttempts, [])
+            : {},
+        dailyActivity: parsed.dailyActivity ?? {},
+        streak: [],
         clonedPackIds: parsed.clonedPackIds ?? [],
         customCohortPacks: parsed.customCohortPacks ?? [],
         flaggedCardIds: parsed.flaggedCardIds ?? [],
@@ -184,10 +231,10 @@ function loadInitialState(): PersistedState {
         editedCards: {},
         deletedCardIds: [],
         cardStatusOverrides: {},
-        attempts: SEED_ATTEMPTS,
+        attempts: [],
         reviewStates: {},
         dailyActivity: {},
-        streak: legacy.streak ?? SEED_STREAK,
+        streak: [],
         clonedPackIds: [],
         customCohortPacks: [],
         flaggedCardIds: legacy.flaggedCardIds ?? [],
@@ -207,10 +254,10 @@ function loadInitialState(): PersistedState {
     editedCards: {},
     deletedCardIds: [],
     cardStatusOverrides: {},
-    attempts: SEED_ATTEMPTS,
+    attempts: [],
     reviewStates: {},
     dailyActivity: {},
-    streak: SEED_STREAK,
+    streak: [],
     clonedPackIds: [],
     customCohortPacks: [],
     flaggedCardIds: [],
@@ -348,15 +395,24 @@ export default function App() {
     }
   }, [settings.activeModule, settings.scopeAllModules, ensureModuleLoaded, ensureAllModulesLoaded]);
 
-  // Firebase Auth & 6-Collection Cloud Sync (graceful Offline Guest fallback)
+  // Firebase Auth & 6-Collection Cloud Sync (with mobile redirect completion)
   useEffect(() => {
     const unsub = subscribeAuthState((user) => {
       setAuthUser(user);
-      if (!user) {
+      if (user) {
+        setAuthMessage(null);
+        setAuthBusy(false);
+      } else {
         setRemoteStudyItems([]);
         setRemoteSharedItems([]);
         setRemotePublicPacks([]);
       }
+    });
+    void completeRedirectSignIn().then((res) => {
+      if (res.errorMessage) {
+        setAuthMessage(res.errorMessage);
+      }
+      setAuthBusy(false);
     });
     return () => unsub();
   }, []);
@@ -898,6 +954,11 @@ export default function App() {
     );
     if (authUser && updated.id.startsWith('custom_')) {
       void updateStudyItemRemote(updated).catch(() => {});
+    } else if (
+      isDeckAdmin &&
+      (updated.isShared || updated.id.startsWith('shared_'))
+    ) {
+      void updateSharedItemRemote(updated).catch(() => {});
     }
   };
 
@@ -912,9 +973,18 @@ export default function App() {
   };
 
   const handleAddCards = (newCards: StudyCard[]) => {
-    setCustomCards((prev) => [...newCards, ...prev]);
+    const now = Date.now();
+    const normalizedCards = newCards.map((c, idx) =>
+      c.id && c.id.startsWith('custom_')
+        ? c
+        : {
+            ...c,
+            id: `custom_${now}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          }
+    );
+    setCustomCards((prev) => [...normalizedCards, ...prev]);
     if (authUser) {
-      for (const c of newCards) {
+      for (const c of normalizedCards) {
         void saveStudyItemRemote(c).catch(() => {});
       }
     }
@@ -948,6 +1018,24 @@ export default function App() {
       }
       return next;
     });
+    if (authUser) {
+      const sharedIdSet = new Set(remoteSharedItems.map((s) => s.id));
+      for (const id of cardIds) {
+        if (id.startsWith('custom_')) {
+          void updateStudyItemMetaRemote(id, {
+            module: target.module,
+            discipline: target.discipline,
+            lecture: target.lectureTitle,
+          }).catch(() => {});
+        } else if (isDeckAdmin && sharedIdSet.has(id)) {
+          void updateSharedItemMetaRemote(id, {
+            module: target.module,
+            discipline: target.discipline,
+            lecture: target.lectureTitle,
+          }).catch(() => {});
+        }
+      }
+    }
   };
 
   const handleBulkDeleteCards = (cardIds: string[]) => {
@@ -980,6 +1068,20 @@ export default function App() {
       }
       return next;
     });
+    if (authUser) {
+      const sharedIdSet = new Set(remoteSharedItems.map((s) => s.id));
+      for (const id of cardIds) {
+        if (id.startsWith('custom_')) {
+          void updateStudyItemMetaRemote(id, {
+            verificationStatus: status,
+          }).catch(() => {});
+        } else if (isDeckAdmin && sharedIdSet.has(id)) {
+          void updateSharedItemMetaRemote(id, {
+            verificationStatus: status,
+          }).catch(() => {});
+        }
+      }
+    }
   };
 
   const handleRestoreDeletedSeeds = () => {
@@ -1015,6 +1117,10 @@ export default function App() {
     setAuthBusy(true);
     setAuthMessage(null);
     const res = await signInWithGoogle();
+    if (res.redirecting) {
+      setAuthMessage('Redirecting to Google Sign-In…');
+      return;
+    }
     if (res.errorMessage) setAuthMessage(res.errorMessage);
     setAuthBusy(false);
   };
@@ -1102,20 +1208,24 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Bottom Rail Controls: Cloud Sync / Offline Guest + Replay Onboarding + Light/Midnight Dark Toggle */}
+        {/* Bottom Rail Controls: Cloud Sync + Replay Onboarding + Light/Midnight Dark Toggle */}
         <div className="space-y-2 pt-4 border-t border-[#D2E4F8] dark:border-[#26416B]">
           <div className="rounded-xl bg-[#F5FAFF] dark:bg-[#172A46]/80 border border-[#C7DDF6] dark:border-[#32548A] p-2.5 space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1.5 text-[#13294B] dark:text-[#EDF4FF] truncate">
                 {authUser ? (
                   <Cloud className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6] shrink-0" />
+                ) : isFirebaseConfigured ? (
+                  <Cloud className="w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] shrink-0" />
                 ) : (
                   <CloudOff className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
                 )}
                 <span className="truncate">
                   {authUser
                     ? authUser.displayName || authUser.email || 'Cloud Synced'
-                    : 'Offline Guest'}
+                    : isFirebaseConfigured
+                      ? 'Cloud Sync'
+                      : 'Offline Guest'}
                 </span>
               </span>
               {isDeckAdmin && (
@@ -1124,6 +1234,11 @@ export default function App() {
                 </span>
               )}
             </div>
+            {authUser?.email && (
+              <p className="text-[10px] text-[#5C799B] dark:text-[#96B2D6] truncate">
+                {authUser.email}
+              </p>
+            )}
             {authMessage && (
               <p className="text-[10px] text-[#4C688C] dark:text-[#96B2D6] leading-snug">
                 {authMessage}
@@ -1134,20 +1249,20 @@ export default function App() {
                 type="button"
                 disabled={authBusy}
                 onClick={() => void handleSignOut()}
-                className="w-full min-h-[30px] px-2.5 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full min-h-[30px] px-2.5 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 <LogOut className="w-3 h-3" />
-                Sign out
+                {authBusy ? 'Signing out…' : 'Sign out'}
               </button>
             ) : (
               <button
                 type="button"
                 disabled={authBusy}
                 onClick={() => void handleSignIn()}
-                className="w-full min-h-[30px] px-2.5 rounded-lg mc-pill-sky text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full min-h-[32px] px-2.5 rounded-lg mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 <LogIn className="w-3 h-3" />
-                {isFirebaseConfigured ? 'Sign in with Google' : 'Local Sync Active'}
+                {authBusy ? 'Signing in…' : 'Sign in with Google'}
               </button>
             )}
           </div>
@@ -1203,34 +1318,52 @@ export default function App() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab('home')}
-            className="min-h-[34px] px-3 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
+            className="min-h-[34px] px-2.5 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
           >
-            {settings.scopeAllModules ? 'All Blocks' : settings.activeModule}
+            {settings.scopeAllModules ? 'All' : settings.activeModule}
           </button>
 
-          <button
-            type="button"
-            onClick={() => (authUser ? void handleSignOut() : void handleSignIn())}
-            aria-label={authUser ? 'Cloud synced — tap to sign out' : 'Offline guest — tap to sign in'}
-            title={authUser ? 'Cloud Synced' : 'Offline Guest'}
-            className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
-          >
-            {authUser ? (
-              <Cloud className="w-4 h-4 text-[#266042] dark:text-[#8BE2B6]" />
-            ) : (
-              <CloudOff className="w-4 h-4 text-[#4F86E8]" />
-            )}
-          </button>
+          {authUser ? (
+            <button
+              type="button"
+              disabled={authBusy}
+              onClick={() => void handleSignOut()}
+              aria-label={`Signed in as ${authUser.displayName || authUser.email || 'user'} — tap to sign out`}
+              title={
+                isDeckAdmin
+                  ? `${authUser.email || 'Deck Admin'} (Admin) — tap to sign out`
+                  : `${authUser.displayName || authUser.email || 'Cloud Synced'} — tap to sign out`
+              }
+              className={`min-h-[34px] px-2.5 rounded-xl inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 ${
+                isDeckAdmin ? 'mc-pill-peach' : 'mc-pill-sage'
+              }`}
+            >
+              <Cloud className="w-3.5 h-3.5 shrink-0" />
+              <span>{isDeckAdmin ? 'Admin' : 'Synced'}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={authBusy}
+              onClick={() => void handleSignIn()}
+              aria-label="Sign in with Google"
+              title="Sign in with Google"
+              className="min-h-[34px] px-2.5 rounded-xl mc-pill-sky inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap cursor-pointer shrink-0 disabled:opacity-60"
+            >
+              <LogIn className="w-3.5 h-3.5 shrink-0" />
+              <span>{authBusy ? '…' : 'Sign in'}</span>
+            </button>
+          )}
 
           <button
             type="button"
             onClick={() => setShowOnboarding(true)}
             aria-label="Replay Onboarding"
-            className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
+            className="min-h-[34px] min-w-[34px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -1243,7 +1376,7 @@ export default function App() {
                 ? 'Switch to Light theme'
                 : 'Switch to Midnight Dark theme'
             }
-            className="min-h-[36px] min-w-[36px] rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#4F86E8] dark:text-[#F8C982] cursor-pointer"
+            className="min-h-[34px] min-w-[34px] rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#4F86E8] dark:text-[#F8C982] cursor-pointer"
           >
             {settings.theme === 'dark' ? (
               <Sun className="w-4 h-4" />
@@ -1253,6 +1386,22 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {authMessage && (
+        <div
+          role="status"
+          className="md:hidden px-4 py-2 bg-[#EAF3FE] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-between gap-2 text-xs text-[#13294B] dark:text-[#EDF4FF]"
+        >
+          <span className="leading-snug">{authMessage}</span>
+          <button
+            type="button"
+            onClick={() => setAuthMessage(null)}
+            className="text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] shrink-0 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Main Content Canvas + Footer */}
       <div className="flex-1 flex flex-col min-w-0">
@@ -1306,13 +1455,17 @@ export default function App() {
               deletedSeedCount={deletedCardIds.length}
               incomingSharedPack={incomingSharedPack}
               isDeckAdmin={isDeckAdmin}
-              onSaveSharedCard={(card) => {
-                void saveSharedItem(card, card.id.startsWith('seed_') ? card.id : undefined).catch(
-                  () => {}
-                );
+              onSaveSharedCard={async (card) => {
+                const explicitId =
+                  card.id.startsWith('seed_') ||
+                  card.isShared ||
+                  card.id.startsWith('shared_')
+                    ? card.id
+                    : undefined;
+                await saveSharedItem(card, explicitId);
               }}
-              onDeleteSharedCard={(cardId) => {
-                void deleteSharedItem(cardId).catch(() => {});
+              onDeleteSharedCard={async (cardId) => {
+                await deleteSharedItem(cardId);
               }}
               onDismissIncomingPack={handleDismissIncomingPack}
               onPreviewSharedPack={(pack) => setIncomingSharedPack(pack)}
