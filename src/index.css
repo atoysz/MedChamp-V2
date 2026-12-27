@@ -9,6 +9,7 @@
 
 /* MedChamp V2 Semantic Design Tokens (synced with DESIGN.md) */
 :root {
+  color-scheme: light;
   --mc-ink-primary: #13294B;
   --mc-ink-secondary: #3C587A;
   --mc-ink-muted: #4C688C;
@@ -27,6 +28,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --mc-ink-primary: #EDF4FF;
   --mc-ink-secondary: #C2D6F2;
   --mc-ink-muted: #96B2D6;
@@ -85,6 +87,31 @@
 
   .dark body {
     letter-spacing: 0.005em;
+  }
+
+  /* Subtle themed scrollbars (preserves Midnight Dark cohesion on Windows/Chromium/Firefox) */
+  .dark * {
+    scrollbar-color: #2B4774 #0D192D;
+    scrollbar-width: thin;
+  }
+
+  .dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #0D192D;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #26416B;
+    border-radius: 9999px;
+    border: 2px solid #0D192D;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #365A91;
   }
 }
 

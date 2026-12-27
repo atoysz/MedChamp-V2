@@ -61,10 +61,15 @@ export default function HomeTab({
             <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-2xl sm:rounded-full mc-pill-lavender text-xs font-semibold tabular-nums">
               <CalendarClock className="w-3.5 h-3.5 shrink-0" />
               <span>
-                {examName || `${activeModule} End-of-Block`}
-                {daysUntilExam !== null
-                  ? ` in ${daysUntilExam} ${daysUntilExam === 1 ? 'day' : 'days'}`
-                  : ' · Active Block'}
+                {scopeAllModules
+                  ? daysUntilExam !== null
+                    ? `All Modules · ${examName || 'Exam'} in ${daysUntilExam} ${daysUntilExam === 1 ? 'day' : 'days'}`
+                    : 'All Modules · Cross-Block Revision'
+                  : `${examName || `${activeModule} End-of-Block`}${
+                      daysUntilExam !== null
+                        ? ` in ${daysUntilExam} ${daysUntilExam === 1 ? 'day' : 'days'}`
+                        : ' · Active Block'
+                    }`}
                 {pacePerDay !== null
                   ? ` · pace: ${pacePerDay} ${pacePerDay === 1 ? 'card' : 'cards'}/day`
                   : ''}

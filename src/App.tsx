@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { User } from 'firebase/auth';
 import {
@@ -18,6 +18,7 @@ import {
   LogIn,
   LogOut,
   Moon,
+  Pill,
   PlusCircle,
   RotateCcw,
   Settings,
@@ -34,7 +35,7 @@ import {
   loadAllSeeds,
   loadModuleSeeds,
 } from './data/seeds';
-import { MODULE_MAP, makeLectureId } from './data/taxonomy';
+import { MODULES, MODULE_MAP, makeLectureId } from './data/taxonomy';
 import {
   completeRedirectSignIn,
   isFirebaseConfigured,
@@ -113,6 +114,7 @@ import {
   computeDaysUntilExam,
   computeWeakLectures,
   filterStudyCards,
+  resolveFirstPopulatedModule,
 } from './utils/studyLogic';
 import {
   detectInstallPlatform,
@@ -126,12 +128,29 @@ import OnboardingModal from './components/OnboardingModal';
 import InstallAppModal from './components/InstallAppModal';
 import HomeTab from './components/HomeTab';
 
-const PracticeTab = lazy(() => import('./components/PracticeTab'));
-const LibraryTab = lazy(() => import('./components/LibraryTab'));
-const CreateTab = lazy(() => import('./components/CreateTab'));
-const AnalyticsTab = lazy(() => import('./components/AnalyticsTab'));
-const StudyRunner = lazy(() => import('./components/StudyRunner'));
-const ExamSimulatorRunner = lazy(() => import('./components/ExamSimulatorRunner'));
+const loadPracticeTab = () => import('./components/PracticeTab');
+const loadLibraryTab = () => import('./components/LibraryTab');
+const loadCreateTab = () => import('./components/CreateTab');
+const loadAnalyticsTab = () => import('./components/AnalyticsTab');
+const loadRxVaultTab = () => import('./features/rxvault/RxShell');
+const loadStudyRunner = () => import('./components/StudyRunner');
+const loadExamSimulatorRunner = () => import('./components/ExamSimulatorRunner');
+
+const PracticeTab = lazy(loadPracticeTab);
+const LibraryTab = lazy(loadLibraryTab);
+const CreateTab = lazy(loadCreateTab);
+const AnalyticsTab = lazy(loadAnalyticsTab);
+const RxVaultTab = lazy(loadRxVaultTab);
+const StudyRunner = lazy(loadStudyRunner);
+const ExamSimulatorRunner = lazy(loadExamSimulatorRunner);
+
+function preloadTabChunk(tab: TabId): void {
+  if (tab === 'practice') void loadPracticeTab();
+  else if (tab === 'library') void loadLibraryTab();
+  else if (tab === 'create') void loadCreateTab();
+  else if (tab === 'analytics') void loadAnalyticsTab();
+  else if (tab === 'rxvault') void loadRxVaultTab();
+}
 
 const STORAGE_KEY = 'medchamp_v2_state_v4';
 const PREV_STORAGE_KEY = 'medchamp_v2_state_v3';
@@ -164,12 +183,18 @@ interface PersistedState {
   savedMnemonics: Record<string, string>;
 }
 
+const FIRST_POPULATED_SEED_MODULE: ModuleId = resolveFirstPopulatedModule(
+  'MSK',
+  SEED_MODULE_COUNTS,
+  MODULES.map((m) => m.id)
+);
+
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   hasCompletedOnboarding: false,
-  activeModule: 'CNS',
-  scopeAllModules: false,
-  examName: 'CNS End-of-Block',
+  activeModule: FIRST_POPULATED_SEED_MODULE,
+  scopeAllModules: true,
+  examName: `${FIRST_POPULATED_SEED_MODULE} End-of-Block`,
   examDate: '',
 };
 
@@ -190,6 +215,7 @@ const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
   { id: 'library', label: 'Library', icon: BookOpen },
   { id: 'create', label: 'Create', icon: PlusCircle },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { id: 'rxvault', label: 'RxVault', icon: Pill },
 ];
 
 export default function App() {
@@ -306,7 +332,10 @@ export default function App() {
   const initialShortcut = useMemo(
     () =>
       typeof window !== 'undefined'
-        ? resolveInitialShortcutRoute(window.location.search)
+        ? resolveInitialShortcutRoute(
+            window.location.search,
+            window.location.pathname
+          )
         : { tab: null, studio: null },
     []
   );
@@ -332,10 +361,40 @@ export default function App() {
       url.searchParams.delete('studio');
       mutated = true;
     }
+    if (
+      initialShortcut.tab === 'rxvault' &&
+      url.pathname.replace(/\/+$/, '').toLowerCase() !== '/rxvault'
+    ) {
+      url.pathname = '/rxvault';
+      mutated = true;
+    }
     if (mutated) {
-      window.history.replaceState({}, '', url.toString());
+      window.history.replaceState({ tab: initialShortcut.tab }, '', url.toString());
     }
   }, [initialShortcut]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = (event: PopStateEvent) => {
+      const normalizedPath = window.location.pathname
+        .replace(/\/+$/, '')
+        .toLowerCase();
+      const stateTab = (event.state as { tab?: TabId } | null)?.tab;
+      const nextTab: TabId =
+        normalizedPath === '/rxvault'
+          ? 'rxvault'
+          : stateTab && NAV_ITEMS.some((item) => item.id === stateTab)
+            ? stateTab
+            : 'home';
+      preloadTabChunk(nextTab);
+      startTransition(() => {
+        setActiveTab(nextTab);
+        if (nextTab !== 'create') setCreateInitialStudio(null);
+      });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(
     !initialSettings.hasCompletedOnboarding
   );
@@ -350,6 +409,64 @@ export default function App() {
     null
   );
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
+
+  const navigateToTab = useCallback((nextTab: TabId) => {
+    preloadTabChunk(nextTab);
+    if (typeof window !== 'undefined') {
+      const normalizedPath = window.location.pathname
+        .replace(/\/+$/, '')
+        .toLowerCase();
+      if (nextTab === 'rxvault' && normalizedPath !== '/rxvault') {
+        window.history.pushState({ tab: 'rxvault' }, '', '/rxvault');
+      } else if (nextTab !== 'rxvault' && normalizedPath === '/rxvault') {
+        window.history.pushState({ tab: nextTab }, '', '/');
+      }
+    }
+    startTransition(() => {
+      setActiveTab(nextTab);
+      if (nextTab !== 'create') setCreateInitialStudio(null);
+    });
+  }, []);
+
+  const openSession = useCallback((nextSession: ActiveSession) => {
+    if (
+      nextSession.mode === 'ospe-sim' ||
+      nextSession.mode === 'mock-paper'
+    ) {
+      void loadExamSimulatorRunner();
+    } else {
+      void loadStudyRunner();
+    }
+    startTransition(() => {
+      setActiveSession(nextSession);
+    });
+  }, []);
+
+  // Warm lazy tab & runner chunks in the background right after mount so
+  // switching tabs or launching study sessions feels instant with zero overlays
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const warm = () => {
+      void Promise.all([
+        loadPracticeTab(),
+        loadLibraryTab(),
+        loadCreateTab(),
+        loadAnalyticsTab(),
+        loadStudyRunner(),
+        loadExamSimulatorRunner(),
+      ]);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const idleId = w.requestIdleCallback(warm, { timeout: 600 });
+      return () => w.cancelIdleCallback?.(idleId);
+    }
+    const timer = window.setTimeout(warm, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const [practiceFilters, setPracticeFilters] = useState<FilterConfig>({
     semester: 'ALL',
@@ -661,6 +778,26 @@ export default function App() {
     [cards]
   );
 
+  // Per-module card counts combining loaded cards + known built-in seed counts
+  const effectiveModuleCounts = useMemo<Record<ModuleId, number>>(() => {
+    const loadedByMod: Partial<Record<ModuleId, number>> = {};
+    for (const c of cards) {
+      loadedByMod[c.module] = (loadedByMod[c.module] ?? 0) + 1;
+    }
+    const result = {} as Record<ModuleId, number>;
+    for (const mod of MODULES) {
+      const loaded = loadedByMod[mod.id] ?? 0;
+      const seedCount = loadedSeedModules[mod.id] ? 0 : SEED_MODULE_COUNTS[mod.id];
+      result[mod.id] = Math.max(loaded, seedCount);
+    }
+    return result;
+  }, [cards, loadedSeedModules]);
+
+  const totalAvailableCardCount = useMemo(
+    () => Object.values(effectiveModuleCounts).reduce((sum, n) => sum + n, 0),
+    [effectiveModuleCounts]
+  );
+
   // Sync dark OLED class on <html> and browser/PWA status-bar theme-color
   useEffect(() => {
     const root = document.documentElement;
@@ -791,38 +928,78 @@ export default function App() {
     examDate: string;
     startWarmup: boolean;
   }) => {
+    const selectedHasKnownCards = (effectiveModuleCounts[config.module] ?? 0) > 0;
     setSettings((prev) => ({
       ...prev,
       hasCompletedOnboarding: true,
       activeModule: config.module,
-      scopeAllModules: false,
+      scopeAllModules: !selectedHasKnownCards,
       examName: config.examName,
       examDate: config.examDate,
     }));
-    setPracticeFilters((prev) => ({ ...prev, module: config.module, lectureId: 'ALL' }));
+    setPracticeFilters((prev) => ({
+      ...prev,
+      module: selectedHasKnownCards ? config.module : 'ALL',
+      lectureId: 'ALL',
+    }));
     setShowOnboarding(false);
 
     const modSeeds = await ensureModuleLoaded(config.module);
+    const modCards = applyOverrides([
+      ...customCards.filter((c) => c.module === config.module),
+      ...modSeeds,
+    ]);
+
+    if (modCards.length > 0 && !selectedHasKnownCards) {
+      setSettings((prev) => ({ ...prev, scopeAllModules: false }));
+      setPracticeFilters((prev) => ({
+        ...prev,
+        module: config.module,
+        lectureId: 'ALL',
+      }));
+    } else if (modCards.length === 0) {
+      setSettings((prev) => ({ ...prev, scopeAllModules: true }));
+      setPracticeFilters((prev) => ({
+        ...prev,
+        module: 'ALL',
+        lectureId: 'ALL',
+      }));
+      void ensureAllModulesLoaded();
+    }
+
     if (config.startWarmup) {
-      const modCards = applyOverrides([
-        ...customCards.filter((c) => c.module === config.module),
-        ...modSeeds,
-      ]);
-      const warmupCards =
-        modCards.length >= 3
-          ? modCards.slice(0, 3)
-          : modCards.length > 0
-            ? modCards
-            : cards.slice(0, 3);
+      let warmupCards = modCards.slice(0, 3);
+      let warmupTitle = `${config.module} 3-Card Warm-Up`;
+
+      if (warmupCards.length === 0) {
+        const fallbackSeeds = await ensureModuleLoaded(FIRST_POPULATED_SEED_MODULE);
+        const fallbackPool = applyOverrides([
+          ...customCards,
+          ...fallbackSeeds,
+        ]);
+        warmupCards = fallbackPool.slice(0, 3);
+        if (warmupCards.length === 0) {
+          const allFallback = applyOverrides([
+            ...customCards,
+            ...(await ensureAllModulesLoaded()),
+          ]);
+          warmupCards = allFallback.slice(0, 3);
+        }
+        const fallbackMod = warmupCards[0]?.module;
+        warmupTitle = fallbackMod
+          ? `3-Card Warm-Up · ${fallbackMod} Built-In`
+          : 'Curated 3-Card Warm-Up';
+      }
+
       if (warmupCards.length > 0) {
-        setActiveSession({
-          title: `${config.module} 3-Card Warm-Up`,
+        openSession({
+          title: warmupTitle,
           mode: 'warmup',
           cards: warmupCards,
           mtfNegativeMarking: false,
         });
       } else {
-        setActiveTab('create');
+        navigateToTab('create');
       }
     }
   };
@@ -834,10 +1011,10 @@ export default function App() {
       const pool = all.filter((c) => c.due);
       const chosen = pool.length > 0 ? pool : all.slice(0, 5);
       if (chosen.length === 0) {
-        setActiveTab('create');
+        navigateToTab('create');
         return;
       }
-      setActiveSession({
+      openSession({
         title: pool.length > 0 ? 'All Modules Due Queue' : '5-Min Quick Sprint',
         mode: 'drill',
         cards: chosen,
@@ -861,10 +1038,10 @@ export default function App() {
     );
     const chosen = duePool.length > 0 ? duePool : modPool.slice(0, 5);
     if (chosen.length === 0) {
-      setActiveTab('create');
+      navigateToTab('create');
       return;
     }
-    setActiveSession({
+    openSession({
       title:
         duePool.length > 0
           ? `${settings.activeModule} Due Queue`
@@ -878,7 +1055,7 @@ export default function App() {
   const handleDrillWeakLecture = (lecture: Lecture) => {
     const lecCards = cards.filter((c) => c.lectureId === lecture.id);
     if (lecCards.length === 0) return;
-    setActiveSession({
+    openSession({
       title: `Weak Lecture Drill · ${lecture.code}`,
       mode: 'drill',
       cards: lecCards,
@@ -901,7 +1078,7 @@ export default function App() {
       matched = all.filter((c) => c.format === format);
     }
     if (matched.length === 0) return;
-    setActiveSession({
+    openSession({
       title: `${format} Quick Drill`,
       mode: 'drill',
       cards: matched,
@@ -937,7 +1114,7 @@ export default function App() {
     for (let i = 0; i < Math.min(config.stationCount, fallbackPool.length); i++) {
       circuitCards.push(fallbackPool[i]);
     }
-    setActiveSession({
+    openSession({
       title: `OSPE Bell Circuit (${circuitCards.length} Stations)`,
       mode: 'ospe-sim',
       cards: circuitCards,
@@ -971,7 +1148,7 @@ export default function App() {
       pool = pool.slice(0, config.questionCount);
     }
     if (pool.length === 0) return;
-    setActiveSession({
+    openSession({
       title: `Mock Paper (${config.format})`,
       mode: 'mock-paper',
       cards: pool,
@@ -995,7 +1172,7 @@ export default function App() {
       (c) => c.module === module && c.discipline === discipline
     );
     if (matched.length === 0) return;
-    setActiveSession({
+    openSession({
       title: `Instant Drill · ${module} ${discipline}`,
       mode: 'drill',
       cards: matched,
@@ -1159,7 +1336,13 @@ export default function App() {
             id: `custom_${now}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
           }
     );
-    setCustomCards((prev) => [...normalizedCards, ...prev]);
+    const incomingIds = new Set(normalizedCards.map((c) => c.id));
+    setDeletedCardIds((prev) => prev.filter((id) => !incomingIds.has(id)));
+    setCustomCards((prev) => {
+      const existingIds = new Set(prev.map((c) => c.id));
+      const fresh = normalizedCards.filter((c) => !existingIds.has(c.id));
+      return fresh.length > 0 ? [...fresh, ...prev] : prev;
+    });
     if (authUser) {
       for (const c of normalizedCards) {
         void saveStudyItemRemote(c).catch(() => {});
@@ -1384,7 +1567,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* 5 Top-Level Tabs */}
+          {/* Top-Level Navigation Tabs */}
           <nav className="space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -1394,10 +1577,9 @@ export default function App() {
                   key={item.id}
                   type="button"
                   aria-current={active ? 'page' : undefined}
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    if (item.id !== 'create') setCreateInitialStudio(null);
-                  }}
+                  onMouseEnter={() => preloadTabChunk(item.id)}
+                  onFocus={() => preloadTabChunk(item.id)}
+                  onClick={() => navigateToTab(item.id)}
                   className={`relative w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer whitespace-nowrap border ${
                     active
                       ? 'text-[#1D4ED8] border-transparent dark:text-[#82B8FF]'
@@ -1627,7 +1809,7 @@ export default function App() {
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => setActiveTab('home')}
+              onClick={() => navigateToTab('home')}
               className="min-h-[40px] px-2 min-[400px]:px-2.5 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
             >
               {settings.scopeAllModules ? 'All' : settings.activeModule}
@@ -1739,8 +1921,11 @@ export default function App() {
               weakLectures={weakLectures}
               onStartPrimaryStudy={handleStartPrimaryStudy}
               onGoToUploadPdf={() => {
-                setCreateInitialStudio('pdf');
-                setActiveTab('create');
+                void loadCreateTab();
+                startTransition(() => {
+                  setCreateInitialStudio('pdf');
+                  setActiveTab('create');
+                });
               }}
               onToggleScopeAll={(all) => {
                 setSettings((prev) => ({ ...prev, scopeAllModules: all }));
@@ -1760,17 +1945,7 @@ export default function App() {
             />
           )}
 
-          <Suspense
-            fallback={
-              <div
-                role="status"
-                aria-live="polite"
-                className="rounded-3xl mc-card p-8 text-center text-sm font-medium text-[#4C688C] dark:text-[#96B2D6]"
-              >
-                Loading study workspace…
-              </div>
-            }
-          >
+          <Suspense fallback={null}>
             {activeTab === 'practice' && (
               <PracticeTab
                 cards={cards}
@@ -1782,7 +1957,7 @@ export default function App() {
                 onRequestAllModulesLoad={handleRequestAllModulesLoad}
                 onLaunchFormatDrill={(fmt) => void handleLaunchFormatDrill(fmt)}
                 onDrillCards={(title, deck) =>
-                  setActiveSession({
+                  openSession({
                     title,
                     mode: 'drill',
                     cards: deck,
@@ -1827,7 +2002,7 @@ export default function App() {
                 onRequestModuleLoad={handleRequestModuleLoad}
                 onRequestAllModulesLoad={handleRequestAllModulesLoad}
                 onDrillCards={(title, deck) =>
-                  setActiveSession({
+                  openSession({
                     title,
                     mode: 'drill',
                     cards: deck,
@@ -1868,7 +2043,7 @@ export default function App() {
                   void handleInstantDrillFromAnalytics(mod, disc)
                 }
                 onDrillCards={(title, deck) =>
-                  setActiveSession({
+                  openSession({
                     title,
                     mode: 'drill',
                     cards: deck,
@@ -1878,6 +2053,47 @@ export default function App() {
               />
             )}
           </Suspense>
+
+          {activeTab === 'rxvault' && (
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="mc-card rounded-3xl p-8 flex flex-col items-center justify-center gap-3 text-center min-h-[260px]"
+                >
+                  <div className="w-11 h-11 rounded-2xl mc-pill-sky flex items-center justify-center">
+                    <Pill className="w-5 h-5 animate-pulse" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                      Loading RxVault…
+                    </p>
+                    <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                      Preparing Pharmacology Archive &amp; Pharmacy Counter
+                    </p>
+                  </div>
+                </div>
+              }
+            >
+              <RxVaultTab
+                theme={settings.theme}
+                existingMedChampCards={cards}
+                activeModule={settings.activeModule}
+                ownerUid={authUser?.uid ?? null}
+                onAddMedChampCards={handleAddCards}
+                onDrillMedChampCards={(title, deck) =>
+                  openSession({
+                    title,
+                    mode: 'drill',
+                    cards: deck,
+                    mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+                  })
+                }
+                onOpenLibrary={() => navigateToTab('library')}
+              />
+            </Suspense>
+          )}
         </main>
 
         {/* Mobile Home-Screen Install & Share Quick Actions + Educational Disclaimer Footer */}
@@ -1925,19 +2141,19 @@ export default function App() {
 
           <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8 text-xs text-[#4C688C] dark:text-[#96B2D6] text-center sm:text-left">
             <p className="italic max-w-2xl">
-              Every small move you made, you will never know how big the impact will be or whose life it touches next. -domino block-
+              Every small move you made, you will never know how big the impact will be or whose life it touches next. - domino block -
             </p>
             <p className="font-medium shrink-0">made by atoy</p>
           </div>
         </footer>
       </div>
 
-      {/* Mobile Fixed 5-Tab Bottom Navigation Bar (h-16 + standalone safe-area bottom) */}
+      {/* Mobile Fixed Bottom Navigation Bar (h-16 + standalone safe-area bottom) */}
       <nav
         aria-label="Mobile navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 z-30 mc-safe-bottom mc-nav-surface border-t"
       >
-        <div className="h-16 grid grid-cols-5 items-center px-1">
+        <div className="h-16 grid grid-cols-6 items-center px-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -1946,11 +2162,10 @@ export default function App() {
                 key={item.id}
                 type="button"
                 aria-current={active ? 'page' : undefined}
-                onClick={() => {
-                  setActiveTab(item.id);
-                  if (item.id !== 'create') setCreateInitialStudio(null);
-                }}
-                className={`relative h-full flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                onTouchStart={() => preloadTabChunk(item.id)}
+                onMouseEnter={() => preloadTabChunk(item.id)}
+                onClick={() => navigateToTab(item.id)}
+                className={`relative h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
                   active
                     ? 'text-[#1D4ED8] dark:text-[#82B8FF]'
                     : 'text-[#4C688C] dark:text-[#96B2D6]'
@@ -1960,12 +2175,12 @@ export default function App() {
                   <motion.span
                     layoutId="mobile-nav-active-pill"
                     transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                    className="absolute inset-x-1.5 inset-y-2 rounded-2xl bg-[#DCEBFF]/85 border border-[#BED9F7]/70 dark:bg-[#172A46] dark:border-[#32548A]"
+                    className="absolute inset-x-1 inset-y-2 rounded-2xl bg-[#DCEBFF]/85 border border-[#BED9F7]/70 dark:bg-[#172A46] dark:border-[#32548A]"
                     aria-hidden="true"
                   />
                 )}
-                <Icon className={`relative z-10 w-5 h-5 ${active ? 'stroke-[2.3]' : ''}`} />
-                <span className="relative z-10 text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <Icon className={`relative z-10 w-[18px] h-[18px] sm:w-5 sm:h-5 ${active ? 'stroke-[2.3]' : ''}`} />
+                <span className="relative z-10 text-[10px] min-[420px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
                   {item.label}
                 </span>
               </button>
@@ -1980,7 +2195,8 @@ export default function App() {
           initialModule={settings.activeModule}
           initialExamName={settings.examName}
           initialExamDate={settings.examDate}
-          hasCards={cards.length > 0}
+          hasCards={totalAvailableCardCount > 0}
+          moduleCardCounts={effectiveModuleCounts}
           onComplete={(cfg) => void handleCompleteOnboarding(cfg)}
           onDismiss={
             settings.hasCompletedOnboarding
@@ -2003,19 +2219,7 @@ export default function App() {
 
       {/* Interactive Study Runner or Timed Exam Simulator Overlay */}
       {activeSession && (
-        <Suspense
-          fallback={
-            <div
-              role="status"
-              aria-live="polite"
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#F9FAFD]/90 dark:bg-[#091323]/90 backdrop-blur-xs"
-            >
-              <div className="rounded-2xl mc-card px-6 py-4 text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
-                Preparing study session…
-              </div>
-            </div>
-          }
-        >
+        <Suspense fallback={null}>
           {activeSession.mode === 'ospe-sim' ||
           activeSession.mode === 'mock-paper' ? (
             <ExamSimulatorRunner

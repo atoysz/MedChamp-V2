@@ -202,6 +202,18 @@ test('pwaShare platform detection, WebView detection, shortcut routing, and cano
     tab: 'create',
     studio: 'pdf',
   });
+  assert.deepEqual(resolveInitialShortcutRoute('?tab=rxvault'), {
+    tab: 'rxvault',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/rxvault'), {
+    tab: 'rxvault',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/rxvault/'), {
+    tab: 'rxvault',
+    studio: null,
+  });
   assert.deepEqual(resolveInitialShortcutRoute('?tab=unknown&studio=invalid'), {
     tab: null,
     studio: null,

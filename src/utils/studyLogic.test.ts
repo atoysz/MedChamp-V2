@@ -19,6 +19,7 @@ import {
   matchesKeywordFlexibly,
   parseClozeSegments,
   parsePastYearBank,
+  resolveFirstPopulatedModule,
   validateCardFormat,
 } from './studyLogic';
 import {
@@ -381,4 +382,28 @@ test('P1 helpers compute exam pace, recurring missed statements/traps, per-lectu
   const studied = sem3Mastery.filter((e) => e.masteryPercent !== null);
   assert.equal(studied.length, 2);
   assert.ok((studied[0].masteryPercent ?? 100) <= (studied[1].masteryPercent ?? 100));
+});
+
+test('resolveFirstPopulatedModule avoids empty default modules like CNS when other modules have cards', () => {
+  const ordered = MODULES.map((m) => m.id);
+  // Empty preferred module (CNS) falls back to first populated seed module (MSK)
+  assert.equal(
+    resolveFirstPopulatedModule('CNS', SEED_MODULE_COUNTS, ordered),
+    'MSK'
+  );
+  // Populated preferred module (GIT) is preserved
+  assert.equal(
+    resolveFirstPopulatedModule('GIT', SEED_MODULE_COUNTS, ordered),
+    'GIT'
+  );
+  // If only GIT has cards, empty CNS resolves to GIT
+  assert.equal(
+    resolveFirstPopulatedModule('CNS', { GIT: 12, CNS: 0 }, ordered),
+    'GIT'
+  );
+  // If every module is empty, keep preferred module
+  assert.equal(
+    resolveFirstPopulatedModule('CNS', { CNS: 0, MSK: 0 }, ordered),
+    'CNS'
+  );
 });

@@ -900,3 +900,22 @@ export function parsePastYearBank(
 
   return results;
 }
+
+/**
+ * Resolves the preferred module if it has cards; otherwise falls back to the
+ * first populated module in `orderedModules` so users never land on an empty
+ * default view when built-in or custom cards exist elsewhere.
+ */
+export function resolveFirstPopulatedModule(
+  preferred: ModuleId,
+  countsByModule: Partial<Record<ModuleId, number>>,
+  orderedModules: ModuleId[]
+): ModuleId {
+  if ((countsByModule[preferred] ?? 0) > 0) {
+    return preferred;
+  }
+  const firstPopulated = orderedModules.find(
+    (mod) => (countsByModule[mod] ?? 0) > 0
+  );
+  return firstPopulated ?? preferred;
+}

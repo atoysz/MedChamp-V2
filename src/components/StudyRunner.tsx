@@ -1051,15 +1051,23 @@ export default function StudyRunner({
                         const isRight = opt.letter === currentCard.correctLetter;
                         let style =
                           'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B] hover:border-[#4F86E8] dark:hover:border-[#82B8FF]';
+                        let badgeStyle =
+                          'bg-[#EAF3FE] dark:bg-[#172A46] text-[#13294B] dark:text-[#EDF4FF] border-[#C7DDF6] dark:border-[#32548A]';
                         if (!revealed && selected) {
                           style =
-                            'bg-[#EEF6FF] dark:bg-[#132847] border-[#4F86E8] dark:border-[#82B8FF]';
+                            'bg-[#E4F1FF] dark:bg-[#1B3763] border-[#376ED4] dark:border-[#82B8FF] ring-2 ring-[#4F86E8]/30 dark:ring-[#82B8FF]/45 shadow-xs';
+                          badgeStyle =
+                            'bg-[#376ED4] text-white border-[#376ED4] dark:bg-[#82B8FF] dark:text-[#091323] dark:border-[#82B8FF]';
                         } else if (revealed && isRight) {
                           style =
                             'bg-[#EEF8F1] dark:bg-[#112C24] border-[#266042] dark:border-[#8BE2B6]';
+                          badgeStyle =
+                            'bg-[#266042] text-white border-[#266042] dark:bg-[#8BE2B6] dark:text-[#091323] dark:border-[#8BE2B6]';
                         } else if (revealed && selected && !isRight) {
                           style =
                             'bg-[#FFF2F6] dark:bg-[#2D1826] border-[#9C365C] dark:border-[#F9ADC7]';
+                          badgeStyle =
+                            'bg-[#9C365C] text-white border-[#9C365C] dark:bg-[#F9ADC7] dark:text-[#091323] dark:border-[#F9ADC7]';
                         }
 
                         return (
@@ -1067,11 +1075,12 @@ export default function StudyRunner({
                             key={opt.letter}
                             type="button"
                             disabled={revealed}
+                            aria-pressed={selected}
                             onClick={() => setSbaqPick(opt.letter)}
-                            className={`w-full text-left rounded-2xl p-4 border transition-colors cursor-pointer disabled:cursor-default ${style}`}
+                            className={`w-full text-left rounded-2xl p-4 border transition-all cursor-pointer disabled:cursor-default ${style}`}
                           >
                             <div className="flex items-start gap-3">
-                              <span className="font-mono text-xs font-bold w-6 h-6 rounded-lg bg-[#EAF3FE] dark:bg-[#172A46] text-[#13294B] dark:text-[#EDF4FF] border border-[#C7DDF6] dark:border-[#32548A] inline-flex items-center justify-center shrink-0 mt-0.5">
+                              <span className={`font-mono text-xs font-bold w-6 h-6 rounded-lg border inline-flex items-center justify-center shrink-0 mt-0.5 transition-colors ${badgeStyle}`}>
                                 {opt.letter}
                               </span>
                               <div className="space-y-1.5 flex-1">

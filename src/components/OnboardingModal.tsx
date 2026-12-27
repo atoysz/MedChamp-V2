@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Play, LayoutDashboard, X } from 'lucide-react';
 import { MODULES } from '../data/seedData';
+import { SEED_MODULE_COUNTS } from '../data/seeds';
 import type { ModuleId } from '../types/medchamp';
 
 interface OnboardingModalProps {
@@ -8,6 +9,7 @@ interface OnboardingModalProps {
   initialExamName: string;
   initialExamDate: string;
   hasCards?: boolean;
+  moduleCardCounts?: Partial<Record<ModuleId, number>>;
   onComplete: (config: {
     module: ModuleId;
     examName: string;
@@ -35,15 +37,22 @@ export default function OnboardingModal({
   initialExamName,
   initialExamDate,
   hasCards = false,
+  moduleCardCounts = SEED_MODULE_COUNTS,
   onComplete,
   onDismiss,
 }: OnboardingModalProps) {
   const [step, setStep] = useState<1 | 2>(1);
-  const [selectedModule, setSelectedModule] = useState<ModuleId>(initialModule || 'CNS');
+  const [selectedModule, setSelectedModule] = useState<ModuleId>(initialModule || 'MSK');
   const [examName, setExamName] = useState<string>(initialExamName);
   const [examDate, setExamDate] = useState<string>(initialExamDate);
 
   const selectedInfo = MODULES.find((m) => m.id === selectedModule);
+  const selectedModuleHasCards = (moduleCardCounts[selectedModule] ?? 0) > 0;
+  const fallbackModule = MODULE_PILL_ORDER.find(
+    (mod) => (moduleCardCounts[mod] ?? 0) > 0
+  );
+  const hasAnyWarmupCards =
+    selectedModuleHasCards || hasCards || Boolean(fallbackModule);
 
   const handleModulePick = (mod: ModuleId) => {
     setSelectedModule(mod);
@@ -205,9 +214,11 @@ export default function OnboardingModal({
                 Start with a quick win
               </h2>
               <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
-                {hasCards
+                {selectedModuleHasCards
                   ? `Active recall works best in short bursts. Try 3 curated ${selectedModule} cards right now, or head straight into your calm daily dashboard.`
-                  : `Your ${selectedModule} workspace is fresh and empty. Upload a lecture PDF, import a JSON deck, or jump straight into your dashboard.`}
+                  : hasAnyWarmupCards
+                    ? `No ${selectedModule} cards are loaded yet, so your 3-card warm-up will pull from curated built-in MBBS cards${fallbackModule ? ` (${fallbackModule})` : ''} while keeping All Modules ready on Home.`
+                    : `Your ${selectedModule} workspace is fresh and empty. Upload a lecture PDF, import a JSON deck, or jump straight into your dashboard.`}
               </p>
             </div>
 
@@ -229,12 +240,14 @@ export default function OnboardingModal({
                 </span>
                 <div>
                   <span className="block text-base font-bold leading-snug">
-                    {hasCards ? 'Start 3-Card Warm-Up' : 'Upload or Create Cards'}
+                    {hasAnyWarmupCards ? 'Start 3-Card Warm-Up' : 'Upload or Create Cards'}
                   </span>
                   <span className="block text-xs text-white/85 mt-1">
-                    {hasCards
-                      ? 'Launches Study Runner in ~90 seconds'
-                      : 'Open Create Studio to add your first deck'}
+                    {selectedModuleHasCards
+                      ? `Launches 3 ${selectedModule} cards in ~90 seconds`
+                      : hasAnyWarmupCards
+                        ? `Uses curated built-in${fallbackModule ? ` ${fallbackModule}` : ''} cards (~90 seconds)`
+                        : 'Open Create Studio to add your first deck'}
                   </span>
                 </div>
               </button>

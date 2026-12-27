@@ -913,19 +913,26 @@ export default function ExamSimulatorRunner({
                           <button
                             key={opt.letter}
                             type="button"
+                            aria-pressed={selected}
                             onClick={() =>
                               setSbaqPickByCard((prev) => ({
                                 ...prev,
                                 [currentCard.id]: opt.letter,
                               }))
                             }
-                            className={`w-full text-left rounded-2xl p-3.5 border flex items-start gap-3 cursor-pointer ${
+                            className={`w-full text-left rounded-2xl p-3.5 border flex items-start gap-3 transition-all cursor-pointer ${
                               selected
-                                ? 'bg-[#EEF6FF] dark:bg-[#132847] border-[#4F86E8] dark:border-[#82B8FF]'
-                                : 'bg-white dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B]'
+                                ? 'bg-[#E4F1FF] dark:bg-[#1B3763] border-[#376ED4] dark:border-[#82B8FF] ring-2 ring-[#4F86E8]/30 dark:ring-[#82B8FF]/45 shadow-xs'
+                                : 'bg-white dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B] hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
                             }`}
                           >
-                            <span className="font-mono text-xs font-bold w-6 h-6 rounded-lg bg-[#EAF3FE] dark:bg-[#172A46] inline-flex items-center justify-center shrink-0">
+                            <span
+                              className={`font-mono text-xs font-bold w-6 h-6 rounded-lg border inline-flex items-center justify-center shrink-0 transition-colors ${
+                                selected
+                                  ? 'bg-[#376ED4] text-white border-[#376ED4] dark:bg-[#82B8FF] dark:text-[#091323] dark:border-[#82B8FF]'
+                                  : 'bg-[#EAF3FE] dark:bg-[#172A46] text-[#13294B] dark:text-[#EDF4FF] border-[#C7DDF6] dark:border-[#32548A]'
+                              }`}
+                            >
                               {opt.letter}
                             </span>
                             <span className="text-sm">{opt.text}</span>

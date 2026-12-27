@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, startTransition, useState } from 'react';
 import {
   CheckCircle2,
   ClipboardPaste,
@@ -9,8 +9,10 @@ import {
 import type { Lecture, ModuleId, StudyCard } from '../types/medchamp';
 import ManualCardBuilder from './create/ManualCardBuilder';
 import PastYearPanel from './create/PastYearPanel';
-import PdfStudioPanel from './create/PdfStudioPanel';
 import TopicGeneratorPanel from './create/TopicGeneratorPanel';
+
+const loadPdfStudioPanel = () => import('./create/PdfStudioPanel');
+const PdfStudioPanel = lazy(loadPdfStudioPanel);
 
 interface CreateTabProps {
   activeModule: ModuleId;
@@ -65,9 +67,14 @@ export default function CreateTab({
         <button
           type="button"
           aria-label="Upload Lecture PDF"
+          onMouseEnter={() => void loadPdfStudioPanel()}
+          onFocus={() => void loadPdfStudioPanel()}
           onClick={() => {
-            setStudio('pdf');
-            setStatusBanner(null);
+            void loadPdfStudioPanel();
+            startTransition(() => {
+              setStudio('pdf');
+              setStatusBanner(null);
+            });
           }}
           aria-pressed={studio === 'pdf'}
           className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
@@ -172,13 +179,15 @@ export default function CreateTab({
       </div>
 
       {studio === 'pdf' && (
-        <PdfStudioPanel
-          activeModule={activeModule}
-          isSignedIn={isSignedIn}
-          onSignIn={onSignIn}
-          onAddCards={handleAddWithBanner}
-          onClose={() => setStudio(null)}
-        />
+        <Suspense fallback={null}>
+          <PdfStudioPanel
+            activeModule={activeModule}
+            isSignedIn={isSignedIn}
+            onSignIn={onSignIn}
+            onAddCards={handleAddWithBanner}
+            onClose={() => setStudio(null)}
+          />
+        </Suspense>
       )}
 
       {studio === 'pyq' && (

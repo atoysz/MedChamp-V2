@@ -93,8 +93,8 @@ export default function PastYearPanel({
 
   return (
     <section className="rounded-3xl mc-card p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-start sm:items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
             Paste Past-Year Bank
           </h3>
@@ -102,11 +102,11 @@ export default function PastYearPanel({
             Supports V1 headers (LEC N, MCQ/MTF, SBAQ, SEQ/SAQ/PBQ), (4M) mark splits, source tags, and Q:/A: blocks.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-end gap-3 shrink-0 ml-auto">
           <button
             type="button"
             onClick={() => setPyqText(SAMPLE_PAST_YEAR_SNIPPET)}
-            className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline whitespace-nowrap cursor-pointer"
           >
             Load sample PYQ text
           </button>
@@ -206,10 +206,11 @@ export default function PastYearPanel({
               <input
                 type="password"
                 aria-label="Optional session Gemini API key"
+                title="Optional session Gemini API key for AI Draft Keys (tab memory only)"
                 value={sessionApiKey}
                 onChange={(e) => updateSessionKey(e.target.value)}
-                placeholder="Optional session Gemini API key for AI Draft Keys (tab memory only)"
-                className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                placeholder="Optional Gemini API key (session only)"
+                className="flex-1 min-w-0 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
               />
             </div>
 

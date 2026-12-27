@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
@@ -44,7 +44,10 @@ import {
 import { copyTextToClipboard } from '../utils/pwaShare';
 import type { SharedPackRecord } from '../utils/localDb';
 import type { PreparedSharedPack } from '../utils/packUploader';
-import { findPossibleDuplicateCardIds } from '../utils/studyLogic';
+import {
+  findPossibleDuplicateCardIds,
+  resolveFirstPopulatedModule,
+} from '../utils/studyLogic';
 import InlineCardEditor from './InlineCardEditor';
 import DeckAdminPackUploader from './library/DeckAdminPackUploader';
 
@@ -124,14 +127,60 @@ export default function LibraryTab({
   onClonePack,
 }: LibraryTabProps) {
   const [subTab, setSubTab] = useState<'folders' | 'cohort'>('folders');
-  const [selectedModule, setSelectedModule] = useState<ModuleId>(activeModule);
+  const [selectedModule, setSelectedModule] = useState<ModuleId>(() => {
+    const counts: Partial<Record<ModuleId, number>> = { ...seedModuleCounts };
+    for (const c of cards) {
+      counts[c.module] = (counts[c.module] ?? 0) + 1;
+    }
+    return resolveFirstPopulatedModule(
+      activeModule,
+      counts,
+      MODULES.map((m) => m.id)
+    );
+  });
+  const userPickedModuleRef = useRef(false);
   const [selectedLectureId, setSelectedLectureId] = useState<string>(() => {
-    const first = lectures.find((l) => l.module === activeModule);
+    const counts: Partial<Record<ModuleId, number>> = { ...seedModuleCounts };
+    for (const c of cards) {
+      counts[c.module] = (counts[c.module] ?? 0) + 1;
+    }
+    const initialMod = resolveFirstPopulatedModule(
+      activeModule,
+      counts,
+      MODULES.map((m) => m.id)
+    );
+    const first = lectures.find((l) => l.module === initialMod);
     return first?.id ?? lectures[0]?.id ?? '';
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
   const [visibleCardCount, setVisibleCardCount] = useState(LIBRARY_CARD_PAGE_SIZE);
+
+  // Ensure the auto-selected (or active) module's cards are loaded when opening Library
+  useEffect(() => {
+    onRequestModuleLoad?.(selectedModule);
+  }, [selectedModule, onRequestModuleLoad]);
+
+  // If the initially selected module turns out to be empty once cards hydrate,
+  // auto-switch to the first populated module (unless the user manually picked a module)
+  useEffect(() => {
+    if (userPickedModuleRef.current) return;
+    const counts: Partial<Record<ModuleId, number>> = { ...seedModuleCounts };
+    for (const c of cards) {
+      counts[c.module] = (counts[c.module] ?? 0) + 1;
+    }
+    if ((counts[selectedModule] ?? 0) > 0) return;
+    const best = resolveFirstPopulatedModule(
+      selectedModule,
+      counts,
+      MODULES.map((m) => m.id)
+    );
+    if (best !== selectedModule) {
+      setSelectedModule(best);
+      const firstLec = lectures.find((l) => l.module === best);
+      setSelectedLectureId(firstLec?.id ?? '');
+    }
+  }, [cards, lectures, seedModuleCounts, selectedModule]);
 
   useEffect(() => {
     setVisibleCardCount(LIBRARY_CARD_PAGE_SIZE);
@@ -304,6 +353,7 @@ export default function LibraryTab({
   }, [cohortPacks, hubSearch, hubModuleFilter]);
 
   const handleSelectModule = (modId: ModuleId) => {
+    userPickedModuleRef.current = true;
     setSelectedModule(modId);
     setCheatSheetMode(false);
     setSelectedIds([]);
@@ -583,9 +633,15 @@ export default function LibraryTab({
                   setSemesterFilter(nextSem);
                   onRequestAllModulesLoad?.();
                   if (nextSem !== 'ALL') {
-                    const firstInSem = MODULES.find((m) => m.semester === nextSem);
-                    if (firstInSem && firstInSem.id !== selectedModule) {
-                      handleSelectModule(firstInSem.id);
+                    const semMods = MODULES.filter((m) => m.semester === nextSem);
+                    const populatedInSem = semMods.find(
+                      (m) =>
+                        (moduleCardCounts.get(m.id) ?? 0) > 0 ||
+                        (seedModuleCounts?.[m.id] ?? 0) > 0
+                    );
+                    const targetMod = populatedInSem ?? semMods[0];
+                    if (targetMod && targetMod.id !== selectedModule) {
+                      handleSelectModule(targetMod.id);
                     }
                   }
                 }}

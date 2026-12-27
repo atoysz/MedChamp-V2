@@ -64,15 +64,28 @@ export function detectInstallPlatform(
   return 'desktop';
 }
 
-export function resolveInitialShortcutRoute(search: string): {
+export function resolveInitialShortcutRoute(
+  search: string,
+  pathname = ''
+): {
   tab: TabId | null;
   studio: 'pdf' | 'pyq' | 'manual' | null;
 } {
-  if (!search) return { tab: null, studio: null };
+  const normalizedPath = pathname.trim().replace(/\/+$/, '').toLowerCase();
+  const pathTab: TabId | null = normalizedPath === '/rxvault' ? 'rxvault' : null;
+
+  if (!search) return { tab: pathTab, studio: null };
   const params = new URLSearchParams(search);
   const rawTab = (params.get('tab') || '').trim().toLowerCase();
-  const validTabs: TabId[] = ['home', 'practice', 'library', 'create', 'analytics'];
-  const tab = validTabs.includes(rawTab as TabId) ? (rawTab as TabId) : null;
+  const validTabs: TabId[] = [
+    'home',
+    'practice',
+    'library',
+    'create',
+    'analytics',
+    'rxvault',
+  ];
+  const tab = validTabs.includes(rawTab as TabId) ? (rawTab as TabId) : pathTab;
 
   const rawStudio = (params.get('studio') || '').trim().toLowerCase();
   const validStudios = ['pdf', 'pyq', 'manual'] as const;

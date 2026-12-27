@@ -17,6 +17,7 @@ const STORE_SHARED_PACKS = 'sharedPacks';
 const STORE_PACK_META = 'packMeta';
 
 export const PREFS_STORAGE_KEY = 'medchamp_v2_prefs_v1';
+export const CUSTOM_CARDS_FALLBACK_KEY = 'medchamp_v2_custom_cards_fallback_v1';
 export const LEGACY_V4_KEY = 'medchamp_v2_state_v4';
 export const LEGACY_V3_KEY = 'medchamp_v2_state_v3';
 export const LEGACY_V2_KEY = 'medchamp_v2_state_v2';
@@ -219,13 +220,40 @@ export function loadPrefsFromLocalStorage(
 }
 
 /**
- * Saves heavy card bank, FSRS review states, attempts, and annotations to IndexedDB.
+ * Saves heavy card bank, FSRS review states, attempts, and annotations to IndexedDB,
+ * falling back cleanly to localStorage for custom cards if IndexedDB is unavailable.
  */
 export async function saveWorkspaceToIndexedDb(
   data: HeavyWorkspaceData
 ): Promise<void> {
   memKv.set('workspace', data);
-  await idbPut(STORE_KV, data, 'workspace');
+  const db = await openMedChampDb();
+  if (db) {
+    await idbPut(STORE_KV, data, 'workspace');
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.removeItem(CUSTOM_CARDS_FALLBACK_KEY);
+      } catch {
+        // Ignore restricted storage environments
+      }
+    }
+    return;
+  }
+
+  // Safe localStorage fallback when IndexedDB is blocked/unavailable (e.g. restricted private mode)
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(
+        CUSTOM_CARDS_FALLBACK_KEY,
+        JSON.stringify({
+          customCards: data.customCards,
+          deletedCardIds: data.deletedCardIds,
+        })
+      );
+    } catch {
+      // Ignore quota or privacy-mode errors
+    }
+  }
 }
 
 /**
@@ -286,6 +314,31 @@ export async function loadAndMigrateWorkspaceFromIndexedDb(): Promise<{
       } catch {
         // Continue to next legacy key if malformed
       }
+    }
+
+    // Recover from localStorage custom-cards fallback if IndexedDB was unavailable earlier
+    try {
+      const fallbackRaw = window.localStorage.getItem(CUSTOM_CARDS_FALLBACK_KEY);
+      if (fallbackRaw) {
+        const parsed = JSON.parse(fallbackRaw) as {
+          customCards?: StudyCard[];
+          deletedCardIds?: string[];
+        };
+        if (Array.isArray(parsed.customCards)) {
+          return {
+            data: {
+              ...EMPTY_HEAVY_WORKSPACE,
+              customCards: parsed.customCards,
+              deletedCardIds: Array.isArray(parsed.deletedCardIds)
+                ? parsed.deletedCardIds
+                : [],
+            },
+            migrated: false,
+          };
+        }
+      }
+    } catch {
+      // Ignore malformed fallback payload
     }
   }
 
