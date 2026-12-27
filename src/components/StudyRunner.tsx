@@ -139,6 +139,7 @@ export default function StudyRunner({
 
   const [sbaqPick, setSbaqPick] = useState<string | null>(null);
   const [seqText, setSeqText] = useState('');
+  const [seqRubricExpanded, setSeqRubricExpanded] = useState(false);
   const [seqOverrides, setSeqOverrides] = useState<Record<string, boolean>>({});
   const [seqAiBusy, setSeqAiBusy] = useState(false);
   const [seqAiFeedback, setSeqAiFeedback] = useState<Record<number, string>>({});
@@ -191,6 +192,7 @@ export default function StudyRunner({
     setActiveMtfIndex(0);
     setSbaqPick(null);
     setSeqText('');
+    setSeqRubricExpanded(false);
     setSeqOverrides({});
     setSeqAiBusy(false);
     setSeqAiFeedback({});
@@ -226,6 +228,13 @@ export default function StudyRunner({
       );
     }
   }, [currentCard?.id, index]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Auto-expand the full SEQ rubric breakdown once answer is revealed
+  useEffect(() => {
+    if (revealed && currentCard?.format === 'SEQ') {
+      setSeqRubricExpanded(true);
+    }
+  }, [revealed, currentCard?.format]);
 
   // Countdown tick for OSPE or Mock Paper
   const timerActive =
@@ -1140,7 +1149,13 @@ export default function StudyRunner({
 
                     {/* Mark-by-Mark Examiner Rubric */}
                     <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#D2E4F8] dark:border-[#26416B]">
+                      <div
+                        className={`flex flex-wrap items-center justify-between gap-2 ${
+                          seqRubricExpanded
+                            ? 'pb-2 border-b border-[#D2E4F8] dark:border-[#26416B]'
+                            : ''
+                        }`}
+                      >
                         <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
                           {revealed ? 'Mark-by-Mark Examiner Breakdown' : 'Live Rubric Point Tracker'}
                         </span>
@@ -1152,7 +1167,7 @@ export default function StudyRunner({
                                 onClick={() => setShowKeyInput((v) => !v)}
                                 title="Set optional session Gemini API key"
                                 aria-label="Set optional session Gemini API key"
-                                className="px-2 py-1 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
+                                className="min-h-[32px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <KeyRound className="w-3 h-3 text-[#4F86E8]" />
                                 <span>{sessionApiKey ? 'Key Set' : 'Key'}</span>
@@ -1161,7 +1176,7 @@ export default function StudyRunner({
                                 type="button"
                                 disabled={seqAiBusy}
                                 onClick={() => void handleAiSeqCheck()}
-                                className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                className="min-h-[32px] px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                               >
                                 <Sparkles className="w-3 h-3" />
                                 {seqAiBusy ? 'Checking...' : 'AI Rubric Check'}
@@ -1176,6 +1191,24 @@ export default function StudyRunner({
                               · {seqEval.missedIds.length} missed
                             </span>
                           )}
+                          <button
+                            type="button"
+                            aria-expanded={seqRubricExpanded}
+                            aria-controls="seq-live-rubric-list"
+                            onClick={() => setSeqRubricExpanded((v) => !v)}
+                            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#EAF3FE] dark:bg-[#122138] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          >
+                            <span>
+                              {seqRubricExpanded
+                                ? 'Hide Rubric'
+                                : `Show Rubric (${seqEval.points.length})`}
+                            </span>
+                            {seqRubricExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            )}
+                          </button>
                         </div>
                       </div>
 
@@ -1188,7 +1221,7 @@ export default function StudyRunner({
                             value={sessionApiKey}
                             onChange={(e) => handleUpdateSessionKey(e.target.value)}
                             placeholder="Optional session Gemini API key (tab memory only)"
-                            className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                            className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6] focus:outline-none"
                           />
                         </div>
                       )}
@@ -1203,93 +1236,104 @@ export default function StudyRunner({
                         </div>
                       )}
 
-                      <ul className="space-y-2.5">
-                        {seqEval.points.map((pt, ptIdx) => (
-                          <li
-                            key={pt.id}
-                            className={`rounded-xl p-3 border transition-colors ${
-                              revealed
-                                ? pt.matched
-                                  ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
-                                  : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
-                                : 'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B]'
-                            }`}
+                      <AnimatePresence initial={false}>
+                        {seqRubricExpanded && (
+                          <motion.ul
+                            id="seq-live-rubric-list"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                            className="space-y-2.5"
                           >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="flex items-start gap-2.5 min-w-0">
-                                <span
-                                  className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold ${
-                                    pt.matched
-                                      ? 'bg-[#266042] text-white dark:bg-[#8BE2B6] dark:text-[#091323]'
-                                      : revealed
-                                        ? 'bg-[#9C365C] text-white dark:bg-[#F9ADC7] dark:text-[#091323]'
-                                        : 'border border-[#BED9F7] dark:border-[#32548A] text-[#5C799B] dark:text-[#96B2D6]'
-                                  }`}
-                                >
-                                  {pt.matched ? (
-                                    <Check className="w-3.5 h-3.5" />
-                                  ) : revealed ? (
-                                    <X className="w-3.5 h-3.5" />
-                                  ) : (
-                                    ptIdx + 1
-                                  )}
-                                </span>
-                                <div className="min-w-0 space-y-1">
-                                  <span
-                                    className={`block text-xs font-medium leading-snug ${
-                                      pt.matched || revealed
-                                        ? 'text-[#13294B] dark:text-[#EDF4FF]'
-                                        : 'text-[#5C799B] dark:text-[#96B2D6]'
-                                    }`}
-                                  >
-                                    {revealed || pt.matched
-                                      ? pt.label
-                                      : `Mark point ${ptIdx + 1} — hidden until keyword hit or reveal`}
-                                  </span>
-                                  {revealed && (
-                                    <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
-                                      {seqAiFeedback[ptIdx] ? `AI: ${seqAiFeedback[ptIdx]} · ` : ''}
-                                      {pt.feedback}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div className="flex flex-col items-end gap-1.5 shrink-0">
-                                <span
-                                  className={`font-mono text-xs font-bold tabular-nums whitespace-nowrap ${
-                                    pt.matched
-                                      ? 'text-[#266042] dark:text-[#8BE2B6]'
-                                      : revealed
-                                        ? 'text-[#9C365C] dark:text-[#F9ADC7]'
-                                        : 'text-[#5C799B] dark:text-[#96B2D6]'
-                                  }`}
-                                >
-                                  {revealed
+                            {seqEval.points.map((pt, ptIdx) => (
+                              <li
+                                key={pt.id}
+                                className={`rounded-xl p-3 border transition-colors ${
+                                  revealed
                                     ? pt.matched
-                                      ? `+${pt.earned}/${pt.marks} Earned`
-                                      : `0/${pt.marks} Missed`
-                                    : `${pt.matched ? `+${pt.earned}` : '0'}/${pt.marks}`}
-                                </span>
-                                {revealed && (
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      setSeqOverrides((prev) => ({
-                                        ...prev,
-                                        [pt.id]: !pt.matched,
-                                      }))
-                                    }
-                                    className="text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer whitespace-nowrap"
-                                  >
-                                    {pt.matched ? 'Undo mark' : 'Award mark'}
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
+                                      ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
+                                      : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
+                                    : 'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B]'
+                                }`}
+                              >
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="flex items-start gap-2.5 min-w-0">
+                                    <span
+                                      className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold ${
+                                        pt.matched
+                                          ? 'bg-[#266042] text-white dark:bg-[#8BE2B6] dark:text-[#091323]'
+                                          : revealed
+                                            ? 'bg-[#9C365C] text-white dark:bg-[#F9ADC7] dark:text-[#091323]'
+                                            : 'border border-[#BED9F7] dark:border-[#32548A] text-[#4C688C] dark:text-[#96B2D6]'
+                                      }`}
+                                    >
+                                      {pt.matched ? (
+                                        <Check className="w-3.5 h-3.5" />
+                                      ) : revealed ? (
+                                        <X className="w-3.5 h-3.5" />
+                                      ) : (
+                                        ptIdx + 1
+                                      )}
+                                    </span>
+                                    <div className="min-w-0 space-y-1">
+                                      <span
+                                        className={`block text-xs font-medium leading-snug ${
+                                          pt.matched || revealed
+                                            ? 'text-[#13294B] dark:text-[#EDF4FF]'
+                                            : 'text-[#4C688C] dark:text-[#96B2D6]'
+                                        }`}
+                                      >
+                                        {revealed || pt.matched
+                                          ? pt.label
+                                          : `Mark point ${ptIdx + 1} — hidden until keyword hit or reveal`}
+                                      </span>
+                                      {revealed && (
+                                        <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
+                                          {seqAiFeedback[ptIdx] ? `AI: ${seqAiFeedback[ptIdx]} · ` : ''}
+                                          {pt.feedback}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                                    <span
+                                      className={`font-mono text-xs font-bold tabular-nums whitespace-nowrap ${
+                                        pt.matched
+                                          ? 'text-[#266042] dark:text-[#8BE2B6]'
+                                          : revealed
+                                            ? 'text-[#9C365C] dark:text-[#F9ADC7]'
+                                            : 'text-[#4C688C] dark:text-[#96B2D6]'
+                                      }`}
+                                    >
+                                      {revealed
+                                        ? pt.matched
+                                          ? `+${pt.earned}/${pt.marks} Earned`
+                                          : `0/${pt.marks} Missed`
+                                        : `${pt.matched ? `+${pt.earned}` : '0'}/${pt.marks}`}
+                                    </span>
+                                    {revealed && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setSeqOverrides((prev) => ({
+                                            ...prev,
+                                            [pt.id]: !pt.matched,
+                                          }))
+                                        }
+                                        className="text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer whitespace-nowrap"
+                                      >
+                                        {pt.matched ? 'Undo mark' : 'Award mark'}
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                              </li>
+                            ))}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
                 )}

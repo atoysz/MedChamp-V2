@@ -58,7 +58,7 @@ export default function HomeTab({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             {/* Exam Countdown Badge */}
-            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-full mc-pill-lavender text-xs font-semibold tabular-nums">
+            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-2xl sm:rounded-full mc-pill-lavender text-xs font-semibold tabular-nums">
               <CalendarClock className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {examName || `${activeModule} End-of-Block`}
@@ -125,7 +125,7 @@ export default function HomeTab({
               type="button"
               onClick={() => onToggleScopeAll(false)}
               aria-pressed={!scopeAllModules}
-              className={`min-h-[34px] px-4 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[36px] px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 !scopeAllModules
                   ? 'mc-btn-primary shadow-xs'
                   : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
@@ -137,7 +137,7 @@ export default function HomeTab({
               type="button"
               onClick={() => onToggleScopeAll(true)}
               aria-pressed={scopeAllModules}
-              className={`min-h-[34px] px-4 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[36px] px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 scopeAllModules
                   ? 'mc-btn-primary shadow-xs'
                   : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
@@ -160,7 +160,7 @@ export default function HomeTab({
             id="home-switch-block"
             value={activeModule}
             onChange={(e) => onChangeActiveModule(e.target.value as ModuleId)}
-            className="flex-1 sm:flex-initial sm:w-auto max-w-full min-w-0 h-[38px] px-3 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 cursor-pointer"
+            className="flex-1 sm:flex-initial sm:w-auto max-w-full min-w-0 h-10 sm:h-[38px] px-3 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] cursor-pointer"
           >
             {MODULES.map((m) => (
               <option key={m.id} value={m.id}>
@@ -189,11 +189,11 @@ export default function HomeTab({
           <div>
             <div className="text-3xl font-bold text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
               {streakDays}{' '}
-              <span className="text-base font-medium text-[#5C799B] dark:text-[#96B2D6]">
+              <span className="text-base font-medium text-[#4C688C] dark:text-[#96B2D6]">
                 {streakDays === 1 ? 'day' : 'days'}
               </span>
             </div>
-            <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] mt-1 tabular-nums">
+            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-1 tabular-nums">
               {cardsReviewedToday}{' '}
               {cardsReviewedToday === 1 ? 'card' : 'cards'} reviewed today
             </p>
@@ -213,11 +213,11 @@ export default function HomeTab({
           <div>
             <div className="text-3xl font-bold text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
               {dueCount}{' '}
-              <span className="text-base font-medium text-[#5C799B] dark:text-[#96B2D6]">
+              <span className="text-base font-medium text-[#4C688C] dark:text-[#96B2D6]">
                 {dueCount === 1 ? 'item' : 'items'}
               </span>
             </div>
-            <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] mt-1">
+            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-1">
               In {scopeLabel} active-recall queue
             </p>
           </div>
@@ -225,11 +225,11 @@ export default function HomeTab({
 
         {/* Mini-Card 3: Top 2 Weak Lectures */}
         <div className="rounded-2xl mc-card p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
               Top 2 Weak Lectures
             </span>
-            <span className="text-xs text-[#9C365C] dark:text-[#F9ADC7] font-semibold">
+            <span className="text-xs text-[#9C365C] dark:text-[#F9ADC7] font-semibold whitespace-nowrap shrink-0">
               Tap to drill
             </span>
           </div>
@@ -244,10 +244,10 @@ export default function HomeTab({
                   className="w-full text-left px-3 py-2.5 rounded-xl mc-pill-blush hover:brightness-[0.98] dark:hover:brightness-110 transition-all flex items-center justify-between gap-2.5 cursor-pointer min-h-[44px]"
                 >
                   <div className="min-w-0">
-                    <span className="block text-xs font-semibold text-[#16263D] dark:text-[#EDF4FF] truncate">
+                    <span className="block text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] truncate">
                       {lecture.title}
                     </span>
-                    <span className="block text-[11px] text-[#4C688C] dark:text-[#C2D6F2]">
+                    <span className="block text-xs text-[#4C688C] dark:text-[#C2D6F2]">
                       {lecture.module} · {lecture.discipline}
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export default function HomeTab({
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] py-2 leading-relaxed">
+            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] py-2 leading-relaxed">
               {totalAttempts === 0
                 ? 'Complete a few recall cards to automatically surface your weakest lectures.'
                 : scopeAllModules

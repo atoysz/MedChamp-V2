@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T07:45:00Z",
+  "title": "Design System: MedChamp V2",
+  "extensions": {
+    "colorMeta": {
+      "sanctuary-cobalt": {
+        "role": "primary",
+        "displayName": "Sanctuary Cobalt Accent",
+        "canonical": "#4F86E8",
+        "tonalRamp": [
+          "#112347",
+          "#1B3A75",
+          "#2753A3",
+          "#3B73D9",
+          "#4F86E8",
+          "#7AA6F0",
+          "#B4CEF8",
+          "#EEF5FE"
+        ]
+      },
+      "cobalt-button": {
+        "role": "primary",
+        "displayName": "Cobalt Button Fill (WCAG AA)",
+        "canonical": "#376ED4",
+        "tonalRamp": [
+          "#0D1E42",
+          "#16336E",
+          "#214A9C",
+          "#376ED4",
+          "#5A8BE0",
+          "#89B0EC",
+          "#BED5F7",
+          "#EFF5FE"
+        ]
+      },
+      "cobalt-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Hover",
+        "canonical": "#2B5FC2",
+        "tonalRamp": [
+          "#0C1B3D",
+          "#152F66",
+          "#1F4594",
+          "#2B5FC2",
+          "#5180D9",
+          "#83A8E8",
+          "#BBD0F5",
+          "#EEF4FE"
+        ]
+      },
+      "cobalt-press": {
+        "role": "primary",
+        "displayName": "Cobalt Press",
+        "canonical": "#1D4ED8",
+        "tonalRamp": [
+          "#0A1B4D",
+          "#122F82",
+          "#183FA8",
+          "#1D4ED8",
+          "#4B74E4",
+          "#819FEF",
+          "#BCCBF8",
+          "#EEF2FE"
+        ]
+      },
+      "cobalt-link": {
+        "role": "primary",
+        "displayName": "Daylight Link Cobalt",
+        "canonical": "#1D4ED8",
+        "tonalRamp": [
+          "#0A1B4D",
+          "#122F82",
+          "#183FA8",
+          "#1D4ED8",
+          "#4B74E4",
+          "#819FEF",
+          "#BCCBF8",
+          "#EEF2FE"
+        ]
+      },
+      "midnight-link": {
+        "role": "primary",
+        "displayName": "Midnight Link Sky",
+        "canonical": "#82B8FF",
+        "tonalRamp": [
+          "#102542",
+          "#1C3E6E",
+          "#2A5A9C",
+          "#427EC9",
+          "#659FED",
+          "#82B8FF",
+          "#B5D5FF",
+          "#ECF4FF"
+        ]
+      },
+      "daylight-canvas": {
+        "role": "neutral",
+        "displayName": "Daylight Canvas",
+        "canonical": "#F9FAFD",
+        "tonalRamp": [
+          "#1E2638",
+          "#3B465E",
+          "#5C6A85",
+          "#8392AD",
+          "#AAB7CE",
+          "#CDD6E6",
+          "#E7ECF5",
+          "#F9FAFD"
+        ]
+      },
+      "daylight-card": {
+        "role": "neutral",
+        "displayName": "Daylight Translucent Card",
+        "canonical": "rgba(255, 255, 255, 0.94)",
+        "tonalRamp": [
+          "#1F242E",
+          "#3D4452",
+          "#60697A",
+          "#8690A3",
+          "#ADB6C7",
+          "#D0D7E3",
+          "#EBEEF5",
+          "#FFFFFF"
+        ]
+      },
+      "daylight-card-elevated": {
+        "role": "neutral",
+        "displayName": "Daylight Elevated Card",
+        "canonical": "rgba(255, 255, 255, 0.97)",
+        "tonalRamp": [
+          "#1F242E",
+          "#3D4452",
+          "#60697A",
+          "#8690A3",
+          "#ADB6C7",
+          "#D0D7E3",
+          "#EBEEF5",
+          "#FFFFFF"
+        ]
+      },
+      "daylight-nav": {
+        "role": "neutral",
+        "displayName": "Daylight Frosted Nav",
+        "canonical": "rgba(246, 250, 255, 0.92)",
+        "tonalRamp": [
+          "#1A2433",
+          "#34445C",
+          "#546987",
+          "#7990B0",
+          "#A3B6D1",
+          "#C8D6EA",
+          "#E3ECF7",
+          "#F6FAFF"
+        ]
+      },
+      "daylight-surface": {
+        "role": "neutral",
+        "displayName": "Daylight Recessed Surface",
+        "canonical": "#F6FAFF",
+        "tonalRamp": [
+          "#1A2433",
+          "#34445C",
+          "#546987",
+          "#7990B0",
+          "#A3B6D1",
+          "#C8D6EA",
+          "#E3ECF7",
+          "#F6FAFF"
+        ]
+      },
+      "daylight-tint": {
+        "role": "neutral",
+        "displayName": "Daylight Button Tint",
+        "canonical": "#F5FAFF",
+        "tonalRamp": [
+          "#192433",
+          "#32445C",
+          "#526987",
+          "#7890B0",
+          "#A1B6D1",
+          "#C6D6EA",
+          "#E1ECF7",
+          "#F5FAFF"
+        ]
+      },
+      "daylight-well": {
+        "role": "neutral",
+        "displayName": "Daylight Segmented Well",
+        "canonical": "#EAF3FE",
+        "tonalRamp": [
+          "#162438",
+          "#2B4366",
+          "#456899",
+          "#658CC2",
+          "#8DB1DF",
+          "#B4CEF0",
+          "#D5E5FA",
+          "#EAF3FE"
+        ]
+      },
+      "daylight-active": {
+        "role": "neutral",
+        "displayName": "Daylight Active Pill",
+        "canonical": "#DCEBFF",
+        "tonalRamp": [
+          "#13233B",
+          "#26426E",
+          "#3C65A3",
+          "#5989CF",
+          "#80ACE8",
+          "#A9C8F5",
+          "#C7DDFB",
+          "#DCEBFF"
+        ]
+      },
+      "daylight-border": {
+        "role": "neutral",
+        "displayName": "Daylight Card Border",
+        "canonical": "#D7E3F4",
+        "tonalRamp": [
+          "#192333",
+          "#31425C",
+          "#4F6587",
+          "#728AB0",
+          "#9AB0D1",
+          "#BACBE3",
+          "#D7E3F4",
+          "#F2F6FC"
+        ]
+      },
+      "daylight-hairline": {
+        "role": "neutral",
+        "displayName": "Daylight Hairline Divider",
+        "canonical": "#D2E4F8",
+        "tonalRamp": [
+          "#162336",
+          "#2C4261",
+          "#47658F",
+          "#698BB8",
+          "#91AFD6",
+          "#B5CBE8",
+          "#D2E4F8",
+          "#EFF6FD"
+        ]
+      },
+      "daylight-control-border": {
+        "role": "neutral",
+        "displayName": "Daylight Control Border",
+        "canonical": "#C7DDF6",
+        "tonalRamp": [
+          "#152336",
+          "#2A4261",
+          "#43648F",
+          "#6388B8",
+          "#8AACD6",
+          "#ADC7E8",
+          "#C7DDF6",
+          "#EDF5FD"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Deep Navy Primary Ink",
+        "canonical": "#13294B",
+        "tonalRamp": [
+          "#091529",
+          "#13294B",
+          "#21406E",
+          "#355B91",
+          "#5479B0",
+          "#7F9ECB",
+          "#B5C8E6",
+          "#E8EFFA"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Slate Navy Secondary Ink",
+        "canonical": "#3C587A",
+        "tonalRamp": [
+          "#152233",
+          "#263A54",
+          "#3C587A",
+          "#54749C",
+          "#7593B8",
+          "#9EB6D4",
+          "#C8D7EA",
+          "#EDF2F8"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Navy Ink",
+        "canonical": "#4C688C",
+        "tonalRamp": [
+          "#182433",
+          "#2D4059",
+          "#4C688C",
+          "#6584AB",
+          "#85A1C4",
+          "#ACC1DB",
+          "#D0DDEC",
+          "#EFF4FA"
+        ]
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Metadata Ink",
+        "canonical": "#5C799B",
+        "tonalRamp": [
+          "#1A2533",
+          "#31445C",
+          "#486382",
+          "#5C799B",
+          "#7E9AB8",
+          "#A5BBD1",
+          "#CCD9E8",
+          "#F0F4F9"
+        ]
+      },
+      "midnight-abyss": {
+        "role": "neutral",
+        "displayName": "Midnight Abyss",
+        "canonical": "#091323",
+        "tonalRamp": [
+          "#091323",
+          "#12223D",
+          "#1E355C",
+          "#2F4E80",
+          "#4A6BA1",
+          "#7391C2",
+          "#A9BFE0",
+          "#E4ECF7"
+        ]
+      },
+      "midnight-deep": {
+        "role": "neutral",
+        "displayName": "Midnight Mid-Sky",
+        "canonical": "#0D192D",
+        "tonalRamp": [
+          "#0D192D",
+          "#162847",
+          "#233C66",
+          "#36568A",
+          "#5273AB",
+          "#7B99C9",
+          "#AFC4E6",
+          "#E6EEF9"
+        ]
+      },
+      "midnight-top": {
+        "role": "neutral",
+        "displayName": "Midnight Top Glow",
+        "canonical": "#10203A",
+        "tonalRamp": [
+          "#10203A",
+          "#1A3054",
+          "#274575",
+          "#3B6099",
+          "#597EBA",
+          "#81A2D4",
+          "#B3C9EB",
+          "#E8F0FA"
+        ]
+      },
+      "midnight-well": {
+        "role": "neutral",
+        "displayName": "Midnight Well",
+        "canonical": "#0E1B30",
+        "tonalRamp": [
+          "#0E1B30",
+          "#172A4A",
+          "#243F6B",
+          "#375A91",
+          "#5477B0",
+          "#7D9CCE",
+          "#B0C6E8",
+          "#E7EFFA"
+        ]
+      },
+      "midnight-card": {
+        "role": "neutral",
+        "displayName": "Midnight Card Surface",
+        "canonical": "#122138",
+        "tonalRamp": [
+          "#122138",
+          "#1C3254",
+          "#2A4775",
+          "#3E6299",
+          "#5C80BA",
+          "#85A4D4",
+          "#B6CBEB",
+          "#E9F1FA"
+        ]
+      },
+      "midnight-elevated": {
+        "role": "neutral",
+        "displayName": "Midnight Elevated Surface",
+        "canonical": "#172A46",
+        "tonalRamp": [
+          "#172A46",
+          "#223C63",
+          "#305285",
+          "#446CA8",
+          "#638AC4",
+          "#8BABDA",
+          "#B9CFEE",
+          "#EBF2FB"
+        ]
+      },
+      "midnight-hover": {
+        "role": "neutral",
+        "displayName": "Midnight Hover Surface",
+        "canonical": "#1E3557",
+        "tonalRamp": [
+          "#14243D",
+          "#1E3557",
+          "#2E4E7D",
+          "#436BA3",
+          "#638BC2",
+          "#8CACDA",
+          "#BAD0EE",
+          "#ECF3FB"
+        ]
+      },
+      "midnight-nav": {
+        "role": "neutral",
+        "displayName": "Midnight Frosted Nav",
+        "canonical": "rgba(14, 27, 48, 0.96)",
+        "tonalRamp": [
+          "#0E1B30",
+          "#172A4A",
+          "#243F6B",
+          "#375A91",
+          "#5477B0",
+          "#7D9CCE",
+          "#B0C6E8",
+          "#E7EFFA"
+        ]
+      },
+      "midnight-border": {
+        "role": "neutral",
+        "displayName": "Midnight Standard Border",
+        "canonical": "#26416B",
+        "tonalRamp": [
+          "#122036",
+          "#1C3052",
+          "#26416B",
+          "#3A5D94",
+          "#597EB8",
+          "#83A2D4",
+          "#B5CAEB",
+          "#E8F0FA"
+        ]
+      },
+      "midnight-border-strong": {
+        "role": "neutral",
+        "displayName": "Midnight Control Border",
+        "canonical": "#32548A",
+        "tonalRamp": [
+          "#14243D",
+          "#223A61",
+          "#32548A",
+          "#4871B0",
+          "#6990CC",
+          "#92B2E0",
+          "#C0D4F0",
+          "#EDF3FC"
+        ]
+      },
+      "midnight-ink": {
+        "role": "neutral",
+        "displayName": "Midnight Primary Ink",
+        "canonical": "#EDF4FF",
+        "tonalRamp": [
+          "#182336",
+          "#31425E",
+          "#506587",
+          "#748BB0",
+          "#9AB0D1",
+          "#BECEEB",
+          "#DCE7FA",
+          "#EDF4FF"
+        ]
+      },
+      "midnight-ink-secondary": {
+        "role": "neutral",
+        "displayName": "Midnight Secondary Ink",
+        "canonical": "#C2D6F2",
+        "tonalRamp": [
+          "#182436",
+          "#31445E",
+          "#4E688A",
+          "#718FB5",
+          "#96B2D6",
+          "#C2D6F2",
+          "#DCE8F9",
+          "#F1F6FD"
+        ]
+      },
+      "midnight-ink-muted": {
+        "role": "neutral",
+        "displayName": "Midnight Muted Ink",
+        "canonical": "#96B2D6",
+        "tonalRamp": [
+          "#172436",
+          "#2E435E",
+          "#4A668A",
+          "#6D8DB5",
+          "#96B2D6",
+          "#B7CCE6",
+          "#D6E3F4",
+          "#F0F5FB"
+        ]
+      },
+      "sky-wash": {
+        "role": "secondary",
+        "displayName": "Pastel Sky Wash",
+        "canonical": "#EEF6FF",
+        "tonalRamp": [
+          "#142742",
+          "#264775",
+          "#3C6CAD",
+          "#598ED4",
+          "#81B0EB",
+          "#ACCDF7",
+          "#D1E5FC",
+          "#EEF6FF"
+        ]
+      },
+      "sky-border": {
+        "role": "secondary",
+        "displayName": "Pastel Sky Border",
+        "canonical": "#BED9F7",
+        "tonalRamp": [
+          "#14263D",
+          "#27466E",
+          "#3D69A3",
+          "#5A8ACC",
+          "#81ABE3",
+          "#A4C5F0",
+          "#BED9F7",
+          "#EEF5FD"
+        ]
+      },
+      "sky-ink": {
+        "role": "secondary",
+        "displayName": "Pastel Sky Ink",
+        "canonical": "#1D4ED8",
+        "tonalRamp": [
+          "#0A1B4D",
+          "#122F82",
+          "#183FA8",
+          "#1D4ED8",
+          "#4B74E4",
+          "#819FEF",
+          "#BCCBF8",
+          "#EEF2FE"
+        ]
+      },
+      "sky-dark-wash": {
+        "role": "secondary",
+        "displayName": "Midnight Sky Wash",
+        "canonical": "#132847",
+        "tonalRamp": [
+          "#132847",
+          "#1D3B66",
+          "#2B538C",
+          "#3E70B5",
+          "#5F90D4",
+          "#89B1E8",
+          "#B8D2F5",
+          "#EBF3FC"
+        ]
+      },
+      "sky-dark-border": {
+        "role": "secondary",
+        "displayName": "Midnight Sky Border",
+        "canonical": "#2D558A",
+        "tonalRamp": [
+          "#13253D",
+          "#203D63",
+          "#2D558A",
+          "#4372B0",
+          "#6693CC",
+          "#90B4E0",
+          "#BED5F0",
+          "#EDF4FC"
+        ]
+      },
+      "sky-dark-ink": {
+        "role": "secondary",
+        "displayName": "Midnight Sky Ink",
+        "canonical": "#8CC2FF",
+        "tonalRamp": [
+          "#102642",
+          "#1D4170",
+          "#2C5FA1",
+          "#4382CF",
+          "#67A2ED",
+          "#8CC2FF",
+          "#BADBFF",
+          "#EDF6FF"
+        ]
+      },
+      "blush-wash": {
+        "role": "tertiary",
+        "displayName": "Pastel Blush Wash",
+        "canonical": "#FFF2F6",
+        "tonalRamp": [
+          "#421626",
+          "#702641",
+          "#A33B61",
+          "#CC5A83",
+          "#E687AA",
+          "#F5B5CD",
+          "#FAD7E4",
+          "#FFF2F6"
+        ]
+      },
+      "blush-border": {
+        "role": "tertiary",
+        "displayName": "Pastel Blush Border",
+        "canonical": "#F4C6D7",
+        "tonalRamp": [
+          "#3D1826",
+          "#6B2B43",
+          "#994162",
+          "#C26085",
+          "#DB88A7",
+          "#EBB0C6",
+          "#F4C6D7",
+          "#FDF0F5"
+        ]
+      },
+      "blush-ink": {
+        "role": "tertiary",
+        "displayName": "Pastel Blush Ink",
+        "canonical": "#9C365C",
+        "tonalRamp": [
+          "#3D1323",
+          "#6B233E",
+          "#9C365C",
+          "#BD527A",
+          "#D67A9C",
+          "#E8A6BE",
+          "#F5CEDC",
+          "#FDF0F5"
+        ]
+      },
+      "blush-dark-wash": {
+        "role": "tertiary",
+        "displayName": "Midnight Blush Wash",
+        "canonical": "#2D1826",
+        "tonalRamp": [
+          "#2D1826",
+          "#4A273E",
+          "#6E3A5C",
+          "#94527D",
+          "#B874A0",
+          "#D49EC1",
+          "#E9C7DD",
+          "#F9EEF5"
+        ]
+      },
+      "blush-dark-border": {
+        "role": "tertiary",
+        "displayName": "Midnight Blush Border",
+        "canonical": "#6F3551",
+        "tonalRamp": [
+          "#2E1521",
+          "#4D2438",
+          "#6F3551",
+          "#964E71",
+          "#B87194",
+          "#D49BB7",
+          "#E9C6D7",
+          "#F9EFF4"
+        ]
+      },
+      "blush-dark-ink": {
+        "role": "tertiary",
+        "displayName": "Midnight Blush Ink",
+        "canonical": "#F9ADC7",
+        "tonalRamp": [
+          "#421425",
+          "#70233F",
+          "#A3365E",
+          "#CF5581",
+          "#EB7FA6",
+          "#F9ADC7",
+          "#FCCFE0",
+          "#FEF0F5"
+        ]
+      },
+      "sage-wash": {
+        "role": "secondary",
+        "displayName": "Pastel Sage Wash",
+        "canonical": "#EEF8F1",
+        "tonalRamp": [
+          "#163822",
+          "#265E39",
+          "#3B8A56",
+          "#57B076",
+          "#80CC9B",
+          "#ADDFBF",
+          "#D1EFE0",
+          "#EEF8F1"
+        ]
+      },
+      "sage-border": {
+        "role": "secondary",
+        "displayName": "Pastel Sage Border",
+        "canonical": "#BDDDC8",
+        "tonalRamp": [
+          "#173321",
+          "#285739",
+          "#3E8056",
+          "#5BA375",
+          "#81BF98",
+          "#A4D1B4",
+          "#BDDDC8",
+          "#EEF7F1"
+        ]
+      },
+      "sage-ink": {
+        "role": "secondary",
+        "displayName": "Pastel Sage Ink",
+        "canonical": "#266042",
+        "tonalRamp": [
+          "#123020",
+          "#1C4731",
+          "#266042",
+          "#3A825D",
+          "#5BA37E",
+          "#88C2A4",
+          "#BCE0CD",
+          "#ECF7F1"
+        ]
+      },
+      "sage-dark-wash": {
+        "role": "secondary",
+        "displayName": "Midnight Sage Wash",
+        "canonical": "#112C24",
+        "tonalRamp": [
+          "#112C24",
+          "#1B473A",
+          "#296956",
+          "#3B8F76",
+          "#5BB398",
+          "#88CCB8",
+          "#BBE3D7",
+          "#ECF7F4"
+        ]
+      },
+      "sage-dark-border": {
+        "role": "secondary",
+        "displayName": "Midnight Sage Border",
+        "canonical": "#276650",
+        "tonalRamp": [
+          "#123026",
+          "#1C4A3B",
+          "#276650",
+          "#3B8C70",
+          "#5CB093",
+          "#8ACBB4",
+          "#BDE3D5",
+          "#EDF7F4"
+        ]
+      },
+      "sage-dark-ink": {
+        "role": "secondary",
+        "displayName": "Midnight Sage Ink",
+        "canonical": "#8BE2B6",
+        "tonalRamp": [
+          "#113825",
+          "#1E5E3F",
+          "#2E8A5D",
+          "#45B37D",
+          "#66D19D",
+          "#8BE2B6",
+          "#BAEFD5",
+          "#ECFAF3"
+        ]
+      },
+      "lavender-wash": {
+        "role": "tertiary",
+        "displayName": "Pastel Lavender Wash",
+        "canonical": "#F4F0FF",
+        "tonalRamp": [
+          "#26194A",
+          "#412C7D",
+          "#6043B5",
+          "#8264DB",
+          "#A68EED",
+          "#C8B8F7",
+          "#E1D8FC",
+          "#F4F0FF"
+        ]
+      },
+      "lavender-border": {
+        "role": "tertiary",
+        "displayName": "Pastel Lavender Border",
+        "canonical": "#D5C6F7",
+        "tonalRamp": [
+          "#261B42",
+          "#412E70",
+          "#6146A3",
+          "#8165C9",
+          "#A28BE0",
+          "#C0B0EE",
+          "#D5C6F7",
+          "#F3EEFD"
+        ]
+      },
+      "lavender-ink": {
+        "role": "tertiary",
+        "displayName": "Pastel Lavender Ink",
+        "canonical": "#5B3E9E",
+        "tonalRamp": [
+          "#231640",
+          "#3E296E",
+          "#5B3E9E",
+          "#7A5BBE",
+          "#9C82D4",
+          "#BDA9E6",
+          "#DBD0F4",
+          "#F4F0FC"
+        ]
+      },
+      "lavender-dark-wash": {
+        "role": "tertiary",
+        "displayName": "Midnight Lavender Wash",
+        "canonical": "#231C3F",
+        "tonalRamp": [
+          "#231C3F",
+          "#382E63",
+          "#52448F",
+          "#7060BA",
+          "#9385D6",
+          "#B6ACE8",
+          "#D7D1F5",
+          "#F2F0FC"
+        ]
+      },
+      "lavender-dark-border": {
+        "role": "tertiary",
+        "displayName": "Midnight Lavender Border",
+        "canonical": "#54428D",
+        "tonalRamp": [
+          "#211A38",
+          "#3A2D61",
+          "#54428D",
+          "#735EB5",
+          "#9583CE",
+          "#B8ABE3",
+          "#D8D0F2",
+          "#F3F0FB"
+        ]
+      },
+      "lavender-dark-ink": {
+        "role": "tertiary",
+        "displayName": "Midnight Lavender Ink",
+        "canonical": "#CBB9FF",
+        "tonalRamp": [
+          "#25174D",
+          "#402982",
+          "#5F3EBA",
+          "#805CE0",
+          "#A687F7",
+          "#CBB9FF",
+          "#E2D7FF",
+          "#F6F2FF"
+        ]
+      },
+      "peach-wash": {
+        "role": "tertiary",
+        "displayName": "Pastel Peach Wash",
+        "canonical": "#FFF7EB",
+        "tonalRamp": [
+          "#422B0D",
+          "#704917",
+          "#A36B22",
+          "#CC8B37",
+          "#E6AF65",
+          "#F5CE98",
+          "#FAE4C5",
+          "#FFF7EB"
+        ]
+      },
+      "peach-border": {
+        "role": "tertiary",
+        "displayName": "Pastel Peach Border",
+        "canonical": "#F3D4A7",
+        "tonalRamp": [
+          "#3D2A0F",
+          "#6B4A1B",
+          "#996B29",
+          "#C28E42",
+          "#DBB06E",
+          "#EBC891",
+          "#F3D4A7",
+          "#FDF4E7"
+        ]
+      },
+      "peach-ink": {
+        "role": "tertiary",
+        "displayName": "Pastel Peach Ink",
+        "canonical": "#8C521B",
+        "tonalRamp": [
+          "#3B210A",
+          "#633912",
+          "#8C521B",
+          "#B37032",
+          "#CF9259",
+          "#E3B68B",
+          "#F2D8BF",
+          "#FCF3EB"
+        ]
+      },
+      "peach-dark-wash": {
+        "role": "tertiary",
+        "displayName": "Midnight Peach Wash",
+        "canonical": "#332512",
+        "tonalRamp": [
+          "#332512",
+          "#543D1F",
+          "#7A5A2E",
+          "#A37A43",
+          "#C49E6A",
+          "#DEC199",
+          "#EEDEC7",
+          "#FAF5EE"
+        ]
+      },
+      "peach-dark-border": {
+        "role": "tertiary",
+        "displayName": "Midnight Peach Border",
+        "canonical": "#7C5924",
+        "tonalRamp": [
+          "#33240E",
+          "#573E18",
+          "#7C5924",
+          "#A37838",
+          "#C49C60",
+          "#DEC092",
+          "#EEDEC5",
+          "#FAF5ED"
+        ]
+      },
+      "peach-dark-ink": {
+        "role": "tertiary",
+        "displayName": "Midnight Peach Ink",
+        "canonical": "#F8C982",
+        "tonalRamp": [
+          "#422A09",
+          "#704811",
+          "#A36B1B",
+          "#CF8F34",
+          "#EBAC54",
+          "#F8C982",
+          "#FCE0B6",
+          "#FEF5E8"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#1C1F24",
+          "#3B404A",
+          "#5F6673",
+          "#858E9E",
+          "#ACB4C2",
+          "#CFD5DF",
+          "#EAEDF2",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero Headline",
+        "purpose": "Primary Home focus statement above the fold."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Top-level view headings across Practice, Library, Create, and Analytics."
+      },
+      "section-title": {
+        "displayName": "Section / Card Title",
+        "purpose": "Format drill cards, simulator headings, cohort pack titles, and modals."
+      },
+      "metric-kpi": {
+        "displayName": "Metric KPI",
+        "purpose": "Daily streak and cards due counters with tabular numerals."
+      },
+      "body": {
+        "displayName": "Body Copy",
+        "purpose": "Clinical vignettes, descriptions, explanations, and educational disclaimer."
+      },
+      "label": {
+        "displayName": "UI Label & Control",
+        "purpose": "Buttons, navigation items, pills, and form labels."
+      },
+      "mono-meta": {
+        "displayName": "Monospace Data",
+        "purpose": "Card counts, timers, lecture codes, rubric marks, and hotspot multipliers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-light",
+        "value": "0 8px 24px -14px rgba(37, 99, 235, 0.14)",
+        "purpose": "Standard .mc-card ambient lift in Pastel Light mode."
+      },
+      {
+        "name": "card-dark",
+        "value": "0 10px 28px -16px rgba(2, 8, 18, 0.48)",
+        "purpose": "Standard .mc-card ambient lift in Midnight Dark mode."
+      },
+      {
+        "name": "hero-light",
+        "value": "0 10px 28px -14px rgba(37, 99, 235, 0.16)",
+        "purpose": "Primary Focus .mc-hero-card lift in Pastel Light mode."
+      },
+      {
+        "name": "hero-dark",
+        "value": "0 14px 34px -16px rgba(3, 9, 20, 0.55)",
+        "purpose": "Primary Focus .mc-hero-card lift in Midnight Dark mode."
+      },
+      {
+        "name": "elevated-light",
+        "value": "0 14px 36px -14px rgba(37, 99, 235, 0.18)",
+        "purpose": "Modal & overlay .mc-card-elevated lift in Pastel Light mode."
+      },
+      {
+        "name": "elevated-dark",
+        "value": "0 18px 42px -16px rgba(2, 8, 18, 0.65)",
+        "purpose": "Modal & overlay .mc-card-elevated lift in Midnight Dark mode."
+      },
+      {
+        "name": "thinking-pill-light",
+        "value": "inset 0 0 0 1px #BED9F7, 0 2px 8px -4px rgba(37, 99, 235, 0.16)",
+        "purpose": "ThinkingLoader status capsule in Pastel Light mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-sanctuary",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "180ms Practice card slide/fade, 240ms Flashcard 3D flip, and ThinkingLoader transitions."
+      },
+      {
+        "name": "spring-nav-pill",
+        "value": "spring(stiffness: 460, damping: 36, mass: 0.8)",
+        "purpose": "Shared layoutId active navigation pill on desktop rail and mobile bottom bar."
+      },
+      {
+        "name": "spring-rationale",
+        "value": "spring(stiffness: 420, damping: 32)",
+        "purpose": "MTF and SBAQ option rationale reveals after checking answer."
+      },
+      {
+        "name": "spring-pearl",
+        "value": "spring(stiffness: 380, damping: 28)",
+        "purpose": "Clinical Pearl and Flashcard explanation card reveals."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sanctuary Cobalt primary CTA for starting study sessions and simulators.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span>Continue CNS — 12 Due</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 16px; border: none; background: #376ED4; color: #FFFFFF; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #2B5FC2; } .ds-btn-primary:active { background: #1D4ED8; } .ds-btn-primary:focus-visible { outline: 2px solid #376ED4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Surface Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Translucent Daylight surface button for secondary actions like uploading lecture PDFs.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#4F86E8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/></svg><span>Upload Lecture PDF</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px; border-radius: 16px; border: 1px solid #C7DDF6; background: rgba(255, 255, 255, 0.85); color: #13294B; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background: #FFFFFF; border-color: #4F86E8; } .ds-btn-secondary:active { background: #EAF3FE; } .ds-btn-secondary:focus-visible { outline: 2px solid #4F86E8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hero Focus Card",
+      "kind": "card",
+      "refersTo": "card-standard",
+      "description": "Primary Home study focus banner with tri-pastel daylight radial gradient and exam countdown.",
+      "html": "<section class=\"ds-hero\"><span class=\"ds-countdown\">CNS End-of-Block in 14 days · pace: 8 cards/day</span><h2 class=\"ds-hero-title\">Stay steady on Central Nervous System.</h2><p class=\"ds-hero-copy\">You have 12 spaced-repetition items queued for active recall today.</p></section>",
+      "css": ".ds-hero { border-radius: 24px; padding: 24px 28px; background: linear-gradient(135deg, #E1F0FF 0%, #FCEBF2 52%, #E4F5EB 100%); border: 1px solid #D6D9F3; box-shadow: 0 10px 28px -14px rgba(37, 99, 235, 0.16); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-countdown { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 9999px; background: #F4F0FF; border: 1px solid #D5C6F7; color: #5B3E9E; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-hero-title { margin: 12px 0 8px; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; color: #13294B; } .ds-hero-copy { margin: 0; font-size: 14px; line-height: 1.6; color: #3C587A; }"
+    },
+    {
+      "name": "Semantic Pastel Pills",
+      "kind": "chip",
+      "refersTo": "pill-sky",
+      "description": "Five semantic highlighter capsules for Sky, Sage, Blush, Lavender, and Peach states.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-sky\">MTF · 18 Due</span><span class=\"ds-pill ds-pill-sage\">Verified · Clinical Pearl</span><span class=\"ds-pill ds-pill-blush\">Trap Word · Weak</span><span class=\"ds-pill ds-pill-lavender\">SEQ · AI Draft</span><span class=\"ds-pill ds-pill-peach\">7-Day Streak · Clash</span></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 8px; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; line-height: 1.3; } .ds-pill-sky { background: #EEF6FF; border: 1px solid #BED9F7; color: #1D4ED8; } .ds-pill-sage { background: #EEF8F1; border: 1px solid #BDDDC8; color: #266042; } .ds-pill-blush { background: #FFF2F6; border: 1px solid #F4C6D7; color: #9C365C; } .ds-pill-lavender { background: #F4F0FF; border: 1px solid #D5C6F7; color: #5B3E9E; } .ds-pill-peach { background: #FFF7EB; border: 1px solid #F3D4A7; color: #8C521B; }"
+    },
+    {
+      "name": "Sidebar Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Primary sidebar navigation row with active pastel pill surface and crisp hover state.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-btn ds-nav-btn-active\" type=\"button\">Home</button><button class=\"ds-nav-btn\" type=\"button\">Practice</button><button class=\"ds-nav-btn\" type=\"button\">Library</button></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 4px; width: 220px; padding: 12px; border-radius: 16px; background: rgba(246, 250, 255, 0.92); border: 1px solid #D2E4F8; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-nav-btn { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 16px; border: 1px solid transparent; background: transparent; color: #3C587A; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-btn:hover { background: rgba(234, 243, 254, 0.8); color: #13294B; } .ds-nav-btn:focus-visible { outline: 2px solid #4F86E8; outline-offset: 2px; } .ds-nav-btn-active { background: #DCEBFF; border-color: #BED9F7; color: #1D4ED8; }"
+    },
+    {
+      "name": "Filter Select Control",
+      "kind": "input",
+      "refersTo": "input-select",
+      "description": "Recessed cool-tinted select dropdown for module, discipline, and exam scope filters.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-mod\">Module Scope</label><select id=\"ds-mod\" class=\"ds-select\"><option>CNS — Central Nervous System</option><option>MSK — Musculoskeletal</option></select></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-label { font-size: 12px; font-weight: 500; color: #3C587A; } .ds-select { height: 40px; padding: 8px 12px; border-radius: 12px; background: #F6FAFF; border: 1px solid #C7DDF6; color: #13294B; font-size: 14px; font-weight: 500; cursor: pointer; } .ds-select:focus-visible { outline: none; border-color: #4F86E8; box-shadow: 0 0 0 3px rgba(79, 134, 232, 0.25); }"
+    },
+    {
+      "name": "ThinkingLoader Status Pill",
+      "kind": "custom",
+      "refersTo": "pill-sky",
+      "description": "Live AI generation status capsule with 8-ray Cobalt spinner and shimmering phase text.",
+      "html": "<span class=\"ds-thinking\" role=\"status\"><svg class=\"ds-thinking-svg\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(45 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.8\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(90 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(135 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.4\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(180 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.25\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(225 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.25\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(270 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.35\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"4.6\" transform=\"rotate(315 8 8)\" stroke=\"#4F86E8\" stroke-width=\"1.75\" stroke-linecap=\"round\" opacity=\"0.55\"/></svg><span>Drafting MBBS questions</span></span>",
+      "css": ".ds-thinking { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 11px; border-radius: 9999px; background: #EEF6FF; box-shadow: inset 0 0 0 1px #BED9F7, 0 2px 8px -4px rgba(37, 99, 235, 0.16); color: #3C587A; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12.5px; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Study Sanctuary",
+    "overview": "MedChamp V2 is crafted to lower exam anxiety during long MBBS revision sessions while preserving crisp academic clarity. In Pastel Light mode, soft radial daylight washes of sky, blush, and sage breathe behind translucent white cards (`rgba(255, 255, 255, 0.94)`), giving students a serene desk that never feels sterile or harsh. At night, Soft Midnight-Blue Dark Mode shifts smoothly into a quiet navy sky (`#10203A` → `#0D192D` → `#091323`) paired with cool slate-blue cards (`#122138`) and gentle luminous pastels that protect tired eyes without high-glare pure black or neon saturation.\n\nEvery decision favors scanability, restraint, and gentle ambient lift. Primary focus actions use a single confident Sanctuary Cobalt (`#4F86E8`), while five curated pastel families (Sky, Sage, Lavender, Blush, Peach) carry semantic meaning—distinguishing question formats, verified status, clinical pearls, trap words, weak lectures, and streaks at a glance. Visual noise, pure `#000000` dark surfaces, aggressive gamification chrome, and crowded multi-column dashboard walls are explicitly rejected.",
+    "keyCharacteristics": [
+      "Soft multi-pastel daylight radial canvas (`#F9FAFD`) paired with a calm Soft Midnight-Blue gradient dark mode (`#10203A` → `#091323`).",
+      "Gentle ambient lift using translucent cards, subtle blue-tinted shadows, crisp `1px` borders, and frosted-glass (`12px` blur) navigation chrome.",
+      "Five semantic pastel pill families (Sky, Sage, Lavender, Blush, Peach) with dedicated high-contrast light and midnight ink pairs.",
+      "Tightly structured typography pairing `Inter` with tabular `JetBrains Mono` for exam countdowns, scores, card counts, and rubric marks.",
+      "Fast, respectful micro-interactions (`150–250ms`, `MotionConfig reducedMotion=\"user\"`) that confirm navigation and recall transitions without delaying study cadence."
+    ],
+    "rules": [
+      {
+        "name": "The Calm Sanctuary Palette Rule",
+        "body": "Never introduce pure `#000000` backgrounds, neon glows, or cold neutral grays (`#808080`); all neutrals remain cool-navy tinted in both Daylight (`#13294B`–`#F9FAFD`) and Midnight (`#091323`–`#EDF4FF`) modes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Pastel Coding Rule",
+        "body": "Keep every `.mc-pill-*` family tied to its established study meaning (Sky = queue/MTF/info, Sage = verified/pearl/correct, Blush = weak/trap/error/OSPE, Lavender = countdown/SEQ/AI Draft, Peach = streak/Clash/Admin) so students recognize card metadata peripherally without reading labels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Score Rule",
+        "body": "Every numerical score, countdown timer, percentage mastery, and card counter must apply `tabular-nums` (and `font-mono` for inline metadata badges) to prevent horizontal layout jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Crisp Hairline + Soft Ambient Lift Rule",
+        "body": "Every floating surface pairs a `1px` cool-tinted border with a negative-spread downward shadow (`-14px` to `-16px` spread), avoiding muddy gray halos or stark borderless flat boxes.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve the calm 3-block Home layout above the fold (Primary Focus Card, Active Block Scope Bar, Compact 3-Card Focus Strip) and keep heavy filter matrices inside collapsible drawers or dedicated tabs.",
+      "Do use semantic `.mc-pill-*` classes and `.mc-card` / `.mc-hero-card` / `.mc-btn-primary` / `.mc-nav-surface` utility classes so Pastel Light and Soft Midnight-Blue Dark Mode stay synchronized.",
+      "Do pair every numeric counter, percentage, exam timer, and rubric mark with `tabular-nums` (and `font-mono` for compact metadata badges).",
+      "Do keep micro-interactions fast (`150–250ms`), subtle, and wrapped inside `<MotionConfig reducedMotion=\"user\">`.",
+      "Do ensure interactive controls meet accessible contrast (`≥4.5:1` text) and comfortable touch targets (`44px` preferred on mobile, `≥24px` WCAG 2.5.8 minimum) across both Light and Midnight Dark themes."
+    ],
+    "donts": [
+      "Don't use pure `#000000` or harsh neutral gray backgrounds in dark mode—always stay within the Soft Midnight-Blue palette (`#091323`–`#1E3557`).",
+      "Don't swap pastel pill colors arbitrarily across semantic roles (e.g., never style an error/trap warning with `.mc-pill-sage` or a Clinical Pearl with `.mc-pill-blush`).",
+      "Don't bypass focus-visible indicators on buttons, selects, or custom switches, or hide primary navigation chrome behind gesture-only controls.",
+      "Don't add clinical-diagnosis visual tropes (e.g., red hospital cross alarms, emergency siren reds) or gamified casino popups that break MedChamp's calm educational sanctuary tone."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "55b17ad78d0e58ee1e0f21ba36933bfb7f562763bc178429156a7eeb6a9bd7f8"
+  }
+}

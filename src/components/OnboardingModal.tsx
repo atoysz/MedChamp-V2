@@ -127,7 +127,7 @@ export default function OnboardingModal({
                     className={`min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap cursor-pointer border ${
                       active
                         ? 'mc-btn-primary border-transparent shadow-xs'
-                        : 'bg-[#F5FAFF] text-[#16263D] hover:bg-[#EAF3FE] border-[#C7DDF6] dark:bg-[#122138] dark:text-[#C2D6F2] dark:hover:bg-[#1E3557] dark:border-[#26416B]'
+                        : 'bg-[#F5FAFF] text-[#13294B] hover:bg-[#EAF3FE] border-[#C7DDF6] dark:bg-[#122138] dark:text-[#C2D6F2] dark:hover:bg-[#1E3557] dark:border-[#26416B]'
                     }`}
                   >
                     {modId}
@@ -161,7 +161,7 @@ export default function OnboardingModal({
                   value={examName}
                   onChange={(e) => setExamName(e.target.value)}
                   placeholder={`${selectedModule} End-of-Block`}
-                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#26416B] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
+                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#26416B] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
                 />
               </div>
               <div>
@@ -274,7 +274,7 @@ export default function OnboardingModal({
                 <ArrowLeft className="w-4 h-4" />
                 Back to block selection
               </button>
-              <span className="text-xs text-[#5C799B] dark:text-[#96B2D6]">
+              <span className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
                 Educational revision only
               </span>
             </div>

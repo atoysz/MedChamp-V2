@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medchamp-v2-4';
+const CACHE_NAME = 'medchamp-v2-5';
 const CORE_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -31,6 +31,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  // Never intercept Vite dev server / HMR / source module requests
+  if (
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname.startsWith('/src/') ||
+    url.searchParams.has('v')
+  ) {
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(
