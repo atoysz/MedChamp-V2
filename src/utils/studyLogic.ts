@@ -16,6 +16,10 @@ import type {
   StudyFormat,
 } from '../types/medchamp';
 import {
+  isReviewDue,
+  isReviewWeak,
+} from './fsrs';
+import {
   gradeSeqLocally,
   matchesKeywordFlexibly,
   normalizeMedicalText,
@@ -918,4 +922,82 @@ export function resolveFirstPopulatedModule(
     (mod) => (countsByModule[mod] ?? 0) > 0
   );
   return firstPopulated ?? preferred;
+}
+
+/**
+ * Merges local custom cards, cloud-synced Firestore `studyItems`, shared overrides,
+ * and loaded seed/pack bank cards into a deduplicated study pool with deletions,
+ * inline edits, and live FSRS due/weak status applied consistently across all launchers.
+ */
+export function mergeUserAndBankCards(params: {
+  customCards: readonly StudyCard[];
+  remoteStudyItems: readonly StudyCard[];
+  remoteSharedItems?: readonly StudyCard[];
+  bankCards: readonly StudyCard[];
+  moduleFilter?: ModuleId | 'ALL';
+  deletedCardIds: readonly string[];
+  editedCards: Readonly<Record<string, StudyCard>>;
+  cardStatusOverrides: Readonly<Record<string, { due: boolean; weak: boolean }>>;
+  reviewStates?: Readonly<Record<string, ReviewStateRecord>>;
+}): StudyCard[] {
+  const {
+    customCards,
+    remoteStudyItems,
+    remoteSharedItems = [],
+    bankCards,
+    moduleFilter = 'ALL',
+    deletedCardIds,
+    editedCards,
+    cardStatusOverrides,
+    reviewStates = {},
+  } = params;
+
+  const matchesModule = (c: StudyCard) =>
+    moduleFilter === 'ALL' || c.module === moduleFilter;
+
+  const customById = new Map<string, StudyCard>();
+  for (const c of customCards) {
+    if (matchesModule(c)) customById.set(c.id, c);
+  }
+  for (const r of remoteStudyItems) {
+    if (matchesModule(r)) customById.set(r.id, r);
+  }
+
+  const sharedById = new Map<string, StudyCard>();
+  for (const s of remoteSharedItems) {
+    if (matchesModule(s)) sharedById.set(s.id, s);
+  }
+
+  const bankIds = new Set<string>();
+  const resolvedBank: StudyCard[] = [];
+  for (const b of bankCards) {
+    if (!matchesModule(b) || bankIds.has(b.id) || customById.has(b.id)) continue;
+    bankIds.add(b.id);
+    resolvedBank.push(sharedById.get(b.id) ?? b);
+  }
+
+  const extraShared: StudyCard[] = [];
+  for (const s of sharedById.values()) {
+    if (!bankIds.has(s.id) && !customById.has(s.id) && !s.id.startsWith('seed_')) {
+      extraShared.push(s);
+    }
+  }
+
+  const deletedSet = new Set(deletedCardIds);
+  const combined = [...customById.values(), ...extraShared, ...resolvedBank];
+
+  return combined
+    .filter((c) => !deletedSet.has(c.id))
+    .map((c) => {
+      const base = editedCards[c.id] ?? c;
+      const fsrsState = reviewStates[base.id];
+      const status = cardStatusOverrides[base.id];
+      const due = fsrsState
+        ? isReviewDue(fsrsState, base.due)
+        : (status?.due ?? base.due);
+      const weak = fsrsState
+        ? isReviewWeak(fsrsState, base.weak)
+        : (status?.weak ?? base.weak);
+      return { ...base, due, weak };
+    });
 }

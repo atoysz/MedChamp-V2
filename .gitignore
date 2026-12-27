@@ -7,4 +7,6 @@ coverage/
 .env*
 !.env.example
 
+.firebase/
+.gemini/
 _v1_ref/

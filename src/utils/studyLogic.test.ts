@@ -17,6 +17,7 @@ import {
   findPossibleDuplicateCardIds,
   gradeSeqLocally,
   matchesKeywordFlexibly,
+  mergeUserAndBankCards,
   parseClozeSegments,
   parsePastYearBank,
   resolveFirstPopulatedModule,
@@ -405,5 +406,89 @@ test('resolveFirstPopulatedModule avoids empty default modules like CNS when oth
   assert.equal(
     resolveFirstPopulatedModule('CNS', { CNS: 0, MSK: 0 }, ordered),
     'CNS'
+  );
+});
+
+test('mergeUserAndBankCards includes cloud-synced remoteStudyItems, deduplicates, and derives live FSRS due/weak state', () => {
+  const now = Date.now();
+  const localCustom = {
+    ...FIXTURE_FLASHCARD,
+    id: 'custom_local_1',
+    module: 'CVS' as const,
+    due: false,
+    weak: false,
+  };
+  const remoteSynced = {
+    ...FIXTURE_FLASHCARD,
+    id: 'custom_remote_rxvault_1',
+    module: 'ICD' as const,
+    title: 'Amoxicillin — Mechanism of Action',
+    due: true,
+    weak: true,
+  };
+  const remoteOverride = {
+    ...localCustom,
+    title: 'Updated Cloud Copy',
+  };
+
+  const mergedAll = mergeUserAndBankCards({
+    customCards: [localCustom],
+    remoteStudyItems: [remoteOverride, remoteSynced],
+    bankCards: [FIXTURE_MTF],
+    moduleFilter: 'ALL',
+    deletedCardIds: [],
+    editedCards: {},
+    cardStatusOverrides: {},
+    reviewStates: {
+      [localCustom.id]: {
+        id: `u_${localCustom.id}`,
+        ownerId: 'u',
+        itemId: localCustom.id,
+        module: 'CVS',
+        discipline: 'PHM',
+        lecture: 'RxVault Weak Drugs',
+        itemType: 'flashcard',
+        confidence: 'Blanked',
+        errorTags: ['Memory Gap'],
+        overconfidentMiss: false,
+        lastScore: 20,
+        mtfNetScore: 0,
+        attempts: 1,
+        correctCount: 0,
+        intervalDays: 0.25,
+        nextReviewAt: now - 60_000, // overdue -> due: true
+        lastReviewedAt: now - 3_600_000,
+        missedSubItems: [],
+        stability: 0.25,
+        difficulty: 7,
+        reps: 1,
+        lapses: 1,
+        fsrsState: 'relearning',
+        retrievability: 0.5,
+      },
+    },
+  });
+
+  // Deduplicated by ID (remote wins) + includes remote-only card + bank card
+  assert.equal(mergedAll.length, 3);
+  const localResolved = mergedAll.find((c) => c.id === localCustom.id)!;
+  assert.equal(localResolved.title, 'Updated Cloud Copy');
+  assert.equal(localResolved.due, true);
+  assert.equal(localResolved.weak, true);
+  assert.ok(mergedAll.some((c) => c.id === remoteSynced.id));
+
+  // Single-module filter isolates ICD cleanly
+  const icdOnly = mergeUserAndBankCards({
+    customCards: [localCustom],
+    remoteStudyItems: [remoteOverride, remoteSynced],
+    bankCards: [FIXTURE_MTF],
+    moduleFilter: 'ICD',
+    deletedCardIds: [],
+    editedCards: {},
+    cardStatusOverrides: {},
+  });
+  assert.deepEqual(
+    icdOnly.map((c) => c.id),
+    [remoteSynced.id]
   );
 });

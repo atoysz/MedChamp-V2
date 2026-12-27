@@ -114,6 +114,7 @@ import {
   computeDaysUntilExam,
   computeWeakLectures,
   filterStudyCards,
+  mergeUserAndBankCards,
   resolveFirstPopulatedModule,
 } from './utils/studyLogic';
 import {
@@ -347,6 +348,11 @@ export default function App() {
   const [createInitialStudio, setCreateInitialStudio] = useState<
     'pdf' | 'pyq' | 'manual' | 'topic' | null
   >(() => (initialShortcut.tab === 'create' ? initialShortcut.studio : null));
+  const [libraryBrowseIntent, setLibraryBrowseIntent] = useState<{
+    quickFilter?: 'ALL' | 'MY_CARDS';
+    searchQuery?: string;
+    token: number;
+  } | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -442,15 +448,15 @@ export default function App() {
     });
   }, []);
 
-  // Warm lazy tab & runner chunks in the background right after mount so
-  // switching tabs or launching study sessions feels instant with zero overlays
+  // Warm lightweight tab & runner chunks in the background right after mount so
+  // switching tabs or launching study sessions feels instant with zero overlays.
+  // Heavy Create Studio and RxVault chunks stay strictly on-demand (preloaded on hover/focus/click).
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const warm = () => {
       void Promise.all([
         loadPracticeTab(),
         loadLibraryTab(),
-        loadCreateTab(),
         loadAnalyticsTab(),
         loadStudyRunner(),
         loadExamSimulatorRunner(),
@@ -907,18 +913,28 @@ export default function App() {
   const todayEntry = { cardsReviewed: todayReviewed };
   const isDeckAdmin = useMemo(() => isDeckAdminUser(authUser), [authUser]);
 
-  const applyOverrides = useCallback(
-    (list: StudyCard[]) => {
-      const deletedSet = new Set(deletedCardIds);
-      return list
-        .filter((c) => !deletedSet.has(c.id))
-        .map((c) => {
-          const base = editedCards[c.id] ?? c;
-          const status = cardStatusOverrides[base.id];
-          return status ? { ...base, due: status.due, weak: status.weak } : base;
-        });
-    },
-    [editedCards, deletedCardIds, cardStatusOverrides]
+  const buildSessionPool = useCallback(
+    (bankCards: StudyCard[], moduleFilter: ModuleId | 'ALL' = 'ALL') =>
+      mergeUserAndBankCards({
+        customCards,
+        remoteStudyItems,
+        remoteSharedItems,
+        bankCards,
+        moduleFilter,
+        deletedCardIds,
+        editedCards,
+        cardStatusOverrides,
+        reviewStates,
+      }),
+    [
+      customCards,
+      remoteStudyItems,
+      remoteSharedItems,
+      deletedCardIds,
+      editedCards,
+      cardStatusOverrides,
+      reviewStates,
+    ]
   );
 
   // Onboarding handler
@@ -945,10 +961,7 @@ export default function App() {
     setShowOnboarding(false);
 
     const modSeeds = await ensureModuleLoaded(config.module);
-    const modCards = applyOverrides([
-      ...customCards.filter((c) => c.module === config.module),
-      ...modSeeds,
-    ]);
+    const modCards = buildSessionPool(modSeeds, config.module);
 
     if (modCards.length > 0 && !selectedHasKnownCards) {
       setSettings((prev) => ({ ...prev, scopeAllModules: false }));
@@ -973,16 +986,13 @@ export default function App() {
 
       if (warmupCards.length === 0) {
         const fallbackSeeds = await ensureModuleLoaded(FIRST_POPULATED_SEED_MODULE);
-        const fallbackPool = applyOverrides([
-          ...customCards,
-          ...fallbackSeeds,
-        ]);
+        const fallbackPool = buildSessionPool(fallbackSeeds, 'ALL');
         warmupCards = fallbackPool.slice(0, 3);
         if (warmupCards.length === 0) {
-          const allFallback = applyOverrides([
-            ...customCards,
-            ...(await ensureAllModulesLoaded()),
-          ]);
+          const allFallback = buildSessionPool(
+            await ensureAllModulesLoaded(),
+            'ALL'
+          );
           warmupCards = allFallback.slice(0, 3);
         }
         const fallbackMod = warmupCards[0]?.module;
@@ -1007,15 +1017,18 @@ export default function App() {
   // Launch handlers
   const handleStartPrimaryStudy = async () => {
     if (settings.scopeAllModules) {
-      const all = applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]);
-      const pool = all.filter((c) => c.due);
-      const chosen = pool.length > 0 ? pool : all.slice(0, 5);
+      const all = buildSessionPool(await ensureAllModulesLoaded(), 'ALL');
+      const duePool = rankDueCardsByFsrsUrgency(
+        all.filter((c) => c.due),
+        reviewStates
+      );
+      const chosen = duePool.length > 0 ? duePool : all.slice(0, 5);
       if (chosen.length === 0) {
         navigateToTab('create');
         return;
       }
       openSession({
-        title: pool.length > 0 ? 'All Modules Due Queue' : '5-Min Quick Sprint',
+        title: duePool.length > 0 ? 'All Modules Due Queue' : '5-Min Quick Sprint',
         mode: 'drill',
         cards: chosen,
         mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
@@ -1024,14 +1037,7 @@ export default function App() {
     }
 
     const modSeeds = await ensureModuleLoaded(settings.activeModule);
-    const modPool = applyOverrides([
-      ...customCards.filter((c) => c.module === settings.activeModule),
-      ...modSeeds,
-    ]).map((c) => ({
-      ...c,
-      due: isReviewDue(reviewStates[c.id], c.due),
-      weak: isReviewWeak(reviewStates[c.id], c.weak),
-    }));
+    const modPool = buildSessionPool(modSeeds, settings.activeModule);
     const duePool = rankDueCardsByFsrsUrgency(
       modPool.filter((c) => c.due),
       reviewStates
@@ -1066,15 +1072,15 @@ export default function App() {
   const handleLaunchFormatDrill = async (format: StudyFormat) => {
     const pool =
       practiceFilters.module === 'ALL'
-        ? applyOverrides([...customCards, ...(await ensureAllModulesLoaded())])
-        : applyOverrides([
-            ...customCards.filter((c) => c.module === practiceFilters.module),
-            ...(await ensureModuleLoaded(practiceFilters.module)),
-          ]);
+        ? buildSessionPool(await ensureAllModulesLoaded(), 'ALL')
+        : buildSessionPool(
+            await ensureModuleLoaded(practiceFilters.module),
+            practiceFilters.module
+          );
 
     let matched = filterStudyCards(pool, practiceFilters, format);
     if (matched.length === 0) {
-      const all = applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]);
+      const all = buildSessionPool(await ensureAllModulesLoaded(), 'ALL');
       matched = all.filter((c) => c.format === format);
     }
     if (matched.length === 0) return;
@@ -1089,11 +1095,11 @@ export default function App() {
   const handleLaunchOspeSim = async (config: OspeSimConfig) => {
     const pool =
       config.module === 'ALL'
-        ? applyOverrides([...customCards, ...(await ensureAllModulesLoaded())])
-        : applyOverrides([
-            ...customCards.filter((c) => c.module === config.module),
-            ...(await ensureModuleLoaded(config.module)),
-          ]);
+        ? buildSessionPool(await ensureAllModulesLoaded(), 'ALL')
+        : buildSessionPool(
+            await ensureModuleLoaded(config.module),
+            config.module
+          );
 
     const ospePool = pool.filter((c) => {
       if (c.format !== 'OSPE') return false;
@@ -1105,7 +1111,7 @@ export default function App() {
     const fallbackPool =
       ospePool.length > 0
         ? ospePool
-        : applyOverrides([...customCards, ...(await ensureAllModulesLoaded())]).filter(
+        : buildSessionPool(await ensureAllModulesLoaded(), 'ALL').filter(
             (c) => c.format === 'OSPE'
           );
     if (fallbackPool.length === 0) return;
@@ -1128,11 +1134,11 @@ export default function App() {
   const handleLaunchMockPaper = async (config: MockPaperConfig) => {
     const base =
       config.module === 'ALL'
-        ? applyOverrides([...customCards, ...(await ensureAllModulesLoaded())])
-        : applyOverrides([
-            ...customCards.filter((c) => c.module === config.module),
-            ...(await ensureModuleLoaded(config.module)),
-          ]);
+        ? buildSessionPool(await ensureAllModulesLoaded(), 'ALL')
+        : buildSessionPool(
+            await ensureModuleLoaded(config.module),
+            config.module
+          );
 
     let pool = base.filter((c) => {
       if (config.semester && config.semester !== 'ALL' && c.semester !== config.semester) {
@@ -1164,10 +1170,7 @@ export default function App() {
     discipline: DisciplineId
   ) => {
     const modSeeds = await ensureModuleLoaded(module);
-    const pool = applyOverrides([
-      ...customCards.filter((c) => c.module === module),
-      ...modSeeds,
-    ]);
+    const pool = buildSessionPool(modSeeds, module);
     const matched = pool.filter(
       (c) => c.module === module && c.discipline === discipline
     );
@@ -1972,6 +1975,7 @@ export default function App() {
             {activeTab === 'library' && (
               <LibraryTab
                 activeModule={settings.activeModule}
+                initialBrowseIntent={libraryBrowseIntent}
                 lectures={lectures}
                 cards={cards}
                 seedModuleCounts={SEED_MODULE_COUNTS}
@@ -2090,7 +2094,14 @@ export default function App() {
                     mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
                   })
                 }
-                onOpenLibrary={() => navigateToTab('library')}
+                onOpenLibrary={() => {
+                  setLibraryBrowseIntent({
+                    quickFilter: 'MY_CARDS',
+                    searchQuery: 'RxVault Weak Drugs',
+                    token: Date.now(),
+                  });
+                  navigateToTab('library');
+                }}
               />
             </Suspense>
           )}

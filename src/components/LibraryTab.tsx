@@ -64,6 +64,11 @@ type LibraryQuickFilter =
 
 interface LibraryTabProps {
   activeModule: ModuleId;
+  initialBrowseIntent?: {
+    quickFilter?: LibraryQuickFilter;
+    searchQuery?: string;
+    token: number;
+  } | null;
   lectures: Lecture[];
   cards: StudyCard[];
   seedModuleCounts?: Record<ModuleId, number>;
@@ -98,6 +103,7 @@ interface LibraryTabProps {
 
 export default function LibraryTab({
   activeModule,
+  initialBrowseIntent = null,
   lectures,
   cards,
   seedModuleCounts,
@@ -191,6 +197,24 @@ export default function LibraryTab({
   >('ALL');
   const [formatFilter, setFormatFilter] = useState<'ALL' | StudyFormat>('ALL');
   const [cheatSheetMode, setCheatSheetMode] = useState(false);
+  const lastAppliedIntentTokenRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!initialBrowseIntent) return;
+    if (lastAppliedIntentTokenRef.current === initialBrowseIntent.token) return;
+    lastAppliedIntentTokenRef.current = initialBrowseIntent.token;
+    setSubTab('folders');
+    setSemesterFilter('ALL');
+    setCheatSheetMode(false);
+    setVerificationFilter('ALL');
+    setFormatFilter('ALL');
+    if (initialBrowseIntent.quickFilter) {
+      setQuickFilter(initialBrowseIntent.quickFilter);
+    }
+    if (typeof initialBrowseIntent.searchQuery === 'string') {
+      setSearchQuery(initialBrowseIntent.searchQuery);
+    }
+  }, [initialBrowseIntent]);
 
   // Bulk selection & actions
   const [selectedIds, setSelectedIds] = useState<string[]>([]);

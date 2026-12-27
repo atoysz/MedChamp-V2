@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
@@ -70,6 +70,38 @@ export interface RxShellProps {
   onOpenLibrary?: () => void;
 }
 
+const RXVAULT_SESSION_KEY = 'rxvault_session_v1';
+const RXVAULT_COUNTER_DRAFT_KEY = 'rxvault_counter_draft_v1';
+
+function loadRxSessionState(): { activeTab: RxTabId; targetCaseIndex: number } {
+  if (typeof window === 'undefined') {
+    return { activeTab: 'archive', targetCaseIndex: 0 };
+  }
+  try {
+    const raw = window.sessionStorage.getItem(RXVAULT_SESSION_KEY);
+    if (!raw) return { activeTab: 'archive', targetCaseIndex: 0 };
+    const parsed = JSON.parse(raw) as {
+      activeTab?: unknown;
+      targetCaseIndex?: unknown;
+    };
+    const activeTab: RxTabId =
+      parsed.activeTab === 'archive' ||
+      parsed.activeTab === 'counter' ||
+      parsed.activeTab === 'weak'
+        ? parsed.activeTab
+        : 'archive';
+    const targetCaseIndex =
+      typeof parsed.targetCaseIndex === 'number' &&
+      Number.isInteger(parsed.targetCaseIndex) &&
+      parsed.targetCaseIndex >= 0
+        ? parsed.targetCaseIndex
+        : 0;
+    return { activeTab, targetCaseIndex };
+  } catch {
+    return { activeTab: 'archive', targetCaseIndex: 0 };
+  }
+}
+
 export function RxShell({
   theme = 'light',
   existingMedChampCards = [],
@@ -79,10 +111,25 @@ export function RxShell({
   onDrillMedChampCards,
   onOpenLibrary,
 }: RxShellProps = {}) {
+  const initialSession = useMemo(() => loadRxSessionState(), []);
   const [progress, setProgress] = useState<RxProgress>(() => loadRxProgress());
-  const [activeTab, setActiveTab] = useState<RxTabId>('archive');
-  const [targetCaseIndex, setTargetCaseIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<RxTabId>(initialSession.activeTab);
+  const [targetCaseIndex, setTargetCaseIndex] = useState(
+    initialSession.targetCaseIndex,
+  );
   const [counterMountKey, setCounterMountKey] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.sessionStorage.setItem(
+        RXVAULT_SESSION_KEY,
+        JSON.stringify({ activeTab, targetCaseIndex }),
+      );
+    } catch {
+      // Ignore restricted storage environments
+    }
+  }, [activeTab, targetCaseIndex]);
 
   const allDrugs = useMemo<DrugEntry[]>(
     () => [...DRUGS, ...progress.customDrugs],
@@ -122,12 +169,29 @@ export function RxShell({
   };
 
   const handleRetryCase = (caseIndex: number) => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.sessionStorage.setItem(
+          RXVAULT_COUNTER_DRAFT_KEY,
+          JSON.stringify({ caseIndex, itemsByCase: {} }),
+        );
+      } catch {
+        // Ignore restricted storage environments
+      }
+    }
     setTargetCaseIndex(caseIndex);
     setCounterMountKey((k) => k + 1);
     setActiveTab('counter');
   };
 
   const handleResetProgress = () => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.sessionStorage.removeItem(RXVAULT_COUNTER_DRAFT_KEY);
+      } catch {
+        // Ignore restricted storage environments
+      }
+    }
     setProgress((prev) => resetRxProgress(theme, prev.customDrugs));
     setTargetCaseIndex(0);
     setCounterMountKey((k) => k + 1);

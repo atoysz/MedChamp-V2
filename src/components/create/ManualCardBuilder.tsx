@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { DISCIPLINES, MODULES } from '../../data/seedData';
 import { MODULE_MAP, makeLectureId } from '../../data/taxonomy';
@@ -15,7 +15,8 @@ import type {
   VerificationStatus,
 } from '../../types/medchamp';
 import { validateCardFormat } from '../../utils/studyLogic';
-import SlideToOspeBuilder from './SlideToOspeBuilder';
+
+const SlideToOspeBuilder = lazy(() => import('./SlideToOspeBuilder'));
 
 interface ManualCardBuilderProps {
   activeModule: ModuleId;
@@ -467,15 +468,23 @@ export default function ManualCardBuilder({
       </div>
 
       {format === 'OSPE' ? (
-        <SlideToOspeBuilder
-          module={module}
-          discipline={discipline}
-          lectureTitle={lectureTitle}
-          allowBuiltInDiagrams
-          onSaveOspe={(ospeCard) =>
-            onAddCards([ospeCard], `Saved OSPE station "${ospeCard.title}"`)
+        <Suspense
+          fallback={
+            <div className="mc-card rounded-2xl p-6 text-center text-xs text-[#4C688C] dark:text-[#96B2D6]">
+              Loading OSPE Pin Builder…
+            </div>
           }
-        />
+        >
+          <SlideToOspeBuilder
+            module={module}
+            discipline={discipline}
+            lectureTitle={lectureTitle}
+            allowBuiltInDiagrams
+            onSaveOspe={(ospeCard) =>
+              onAddCards([ospeCard], `Saved OSPE station "${ospeCard.title}"`)
+            }
+          />
+        </Suspense>
       ) : (
         <form onSubmit={handleSave} className="space-y-4">
           {!(format === 'FLASHCARD' && bulkMode) && (

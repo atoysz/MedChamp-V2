@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   AlertOctagon,
@@ -37,6 +37,58 @@ import { gradeRx } from '../utils/grader';
 import { DrugDetailModal } from './DrugDetailModal';
 
 const ROUTES: readonly RxRoute[] = ['PO', 'IV', 'IM', 'PR', 'Neb', 'SL', 'SC'];
+const VALID_ROUTE_SET = new Set<string>(ROUTES);
+const RXVAULT_COUNTER_DRAFT_KEY = 'rxvault_counter_draft_v1';
+
+interface CounterDraftState {
+  caseIndex: number;
+  itemsByCase: Record<string, SelectedRxItem[]>;
+}
+
+function loadCounterDraft(fallbackCaseIndex: number): CounterDraftState {
+  const safeFallback = Math.max(
+    0,
+    Math.min(COUNTER_CASES.length - 1, fallbackCaseIndex),
+  );
+  if (typeof window === 'undefined') {
+    return { caseIndex: safeFallback, itemsByCase: {} };
+  }
+  try {
+    const raw = window.sessionStorage.getItem(RXVAULT_COUNTER_DRAFT_KEY);
+    if (!raw) return { caseIndex: safeFallback, itemsByCase: {} };
+    const parsed = JSON.parse(raw) as {
+      caseIndex?: unknown;
+      itemsByCase?: Record<string, unknown>;
+    };
+    const caseIndex =
+      typeof parsed.caseIndex === 'number' &&
+      Number.isInteger(parsed.caseIndex) &&
+      parsed.caseIndex >= 0 &&
+      parsed.caseIndex < COUNTER_CASES.length
+        ? parsed.caseIndex
+        : safeFallback;
+
+    const itemsByCase: Record<string, SelectedRxItem[]> = {};
+    if (parsed.itemsByCase && typeof parsed.itemsByCase === 'object') {
+      for (const [cid, list] of Object.entries(parsed.itemsByCase)) {
+        if (!Array.isArray(list)) continue;
+        const clean = list.filter(
+          (entry): entry is SelectedRxItem =>
+            Boolean(entry) &&
+            typeof entry === 'object' &&
+            typeof (entry as SelectedRxItem).drugId === 'string' &&
+            VALID_ROUTE_SET.has(String((entry as SelectedRxItem).route)),
+        );
+        if (clean.length > 0) {
+          itemsByCase[cid] = clean;
+        }
+      }
+    }
+    return { caseIndex, itemsByCase };
+  } catch {
+    return { caseIndex: safeFallback, itemsByCase: {} };
+  }
+}
 
 const ALERT_KIND_LABELS: Record<SafetyAlertKind, string> = {
   ALLERGY: 'Allergy Alert',
@@ -126,10 +178,14 @@ export function PharmacyCounter({
   onToggleWeak: controlledToggleWeak,
   onRecordAttempt,
 }: PharmacyCounterProps = {}) {
-  const [caseIndex, setCaseIndex] = useState(() =>
-    Math.max(0, Math.min(COUNTER_CASES.length - 1, initialCaseIndex)),
+  const initialDraft = useMemo(
+    () => loadCounterDraft(initialCaseIndex),
+    [initialCaseIndex],
   );
-  const [selectedItems, setSelectedItems] = useState<SelectedRxItem[]>([]);
+  const [caseIndex, setCaseIndex] = useState(initialDraft.caseIndex);
+  const [draftItemsByCase, setDraftItemsByCase] = useState<
+    Record<string, SelectedRxItem[]>
+  >(initialDraft.itemsByCase);
   const [drugQuery, setDrugQuery] = useState('');
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
@@ -149,8 +205,64 @@ export function PharmacyCounter({
   );
 
   const resultRef = useRef<HTMLDivElement | null>(null);
+  const pickerRef = useRef<HTMLDivElement | null>(null);
   const currentCase = COUNTER_CASES[caseIndex];
   const totalCases = COUNTER_CASES.length;
+  const selectedItems = draftItemsByCase[currentCase.id] ?? [];
+
+  const setSelectedItems = (
+    updater:
+      | SelectedRxItem[]
+      | ((prev: SelectedRxItem[]) => SelectedRxItem[]),
+  ) => {
+    setDraftItemsByCase((prev) => {
+      const current = prev[currentCase.id] ?? [];
+      const nextList =
+        typeof updater === 'function' ? updater(current) : updater;
+      if (nextList.length === 0) {
+        if (!(currentCase.id in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[currentCase.id];
+        return copy;
+      }
+      return { ...prev, [currentCase.id]: nextList };
+    });
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.sessionStorage.setItem(
+        RXVAULT_COUNTER_DRAFT_KEY,
+        JSON.stringify({ caseIndex, itemsByCase: draftItemsByCase }),
+      );
+    } catch {
+      // Ignore restricted storage environments
+    }
+  }, [caseIndex, draftItemsByCase]);
+
+  useEffect(() => {
+    if (!isPickerOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        pickerRef.current &&
+        !pickerRef.current.contains(event.target as Node)
+      ) {
+        setIsPickerOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsPickerOpen(false);
+      }
+    };
+    window.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isPickerOpen]);
 
   const filteredFormulary = useMemo(() => {
     const q = drugQuery.trim().toLowerCase();
@@ -167,7 +279,6 @@ export function PharmacyCounter({
   const switchCase = (nextIndex: number) => {
     const clamped = Math.max(0, Math.min(totalCases - 1, nextIndex));
     setCaseIndex(clamped);
-    setSelectedItems([]);
     setDrugQuery('');
     setIsPickerOpen(false);
     setResult(null);
@@ -574,7 +685,7 @@ export function PharmacyCounter({
           </div>
 
           {/* Searchable Drug Picker */}
-          <div className="relative mt-3.5">
+          <div ref={pickerRef} className="relative mt-3.5">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4C688C] dark:text-[#96B2D6]"
               aria-hidden="true"
