@@ -326,10 +326,10 @@ export default function ManualCardBuilder({
                 setFormat(fmt);
                 setError(null);
               }}
-              className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 format === fmt
-                  ? 'mc-btn-primary border-transparent'
-                  : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                  ? 'mc-btn-primary border-transparent shadow-xs'
+                  : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:border-[#4F86E8] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:border-[#82B8FF]'
               }`}
             >
               {fmt}
@@ -343,7 +343,7 @@ export default function ManualCardBuilder({
             role="switch"
             aria-checked={bulkMode}
             onClick={() => setBulkMode((v) => !v)}
-            className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border cursor-pointer ${
+            className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border cursor-pointer ${
               bulkMode
                 ? 'mc-pill-sage'
                 : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
@@ -355,15 +355,29 @@ export default function ManualCardBuilder({
       </div>
 
       {/* Shared Metadata */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div>
-          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
-            Module
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end">
+        <div className="min-w-0">
+          <label
+            htmlFor="manual-module"
+            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+          >
+            Block / Module
           </label>
           <select
+            id="manual-module"
             value={module}
-            onChange={(e) => setModule(e.target.value as ModuleId)}
-            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+            onChange={(e) => {
+              const nextMod = e.target.value as ModuleId;
+              const prevDefault =
+                lectures.find((l) => l.module === module)?.title ??
+                `${module} Custom Lecture`;
+              setModule(nextMod);
+              if (!lectureTitle.trim() || lectureTitle === prevDefault) {
+                const nextFirst = lectures.find((l) => l.module === nextMod);
+                setLectureTitle(nextFirst?.title ?? `${nextMod} Custom Lecture`);
+              }
+            }}
+            className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
           >
             {MODULES.map((m) => (
               <option key={m.id} value={m.id}>
@@ -373,14 +387,18 @@ export default function ManualCardBuilder({
           </select>
         </div>
 
-        <div>
-          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+        <div className="min-w-0">
+          <label
+            htmlFor="manual-discipline"
+            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+          >
             Discipline
           </label>
           <select
+            id="manual-discipline"
             value={discipline}
             onChange={(e) => setDiscipline(e.target.value as DisciplineId)}
-            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+            className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
           >
             {DISCIPLINES.map((d) => (
               <option key={d.id} value={d.id}>
@@ -390,15 +408,20 @@ export default function ManualCardBuilder({
           </select>
         </div>
 
-        <div>
-          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+        <div className="min-w-0">
+          <label
+            htmlFor="manual-lecture"
+            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+          >
             Lecture Folder
           </label>
           <input
+            id="manual-lecture"
             list="manual-lecture-list"
             value={lectureTitle}
             onChange={(e) => setLectureTitle(e.target.value)}
-            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+            placeholder={`e.g. ${module} Lecture 1`}
+            className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
           />
           <datalist id="manual-lecture-list">
             {moduleLectures.map((l) => (
@@ -407,31 +430,39 @@ export default function ManualCardBuilder({
           </datalist>
         </div>
 
-        <div className="flex items-end gap-2">
-          <select
-            value={verification}
-            onChange={(e) =>
-              setVerification(e.target.value as VerificationStatus)
-            }
-            aria-label="Verification status"
-            className="h-10 px-3 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+        <div className="min-w-0">
+          <label
+            htmlFor="manual-verification"
+            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
           >
-            <option value="Verified">Verified</option>
-            <option value="AI Draft">AI Draft</option>
-          </select>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={highYield}
-            onClick={() => setHighYield((v) => !v)}
-            className={`h-10 px-3 rounded-xl text-xs font-semibold border cursor-pointer ${
-              highYield
-                ? 'mc-pill-peach'
-                : 'bg-[#F6FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
-            }`}
-          >
-            HY: {highYield ? 'ON' : 'OFF'}
-          </button>
+            Status &amp; High-Yield
+          </label>
+          <div className="flex items-center gap-2">
+            <select
+              id="manual-verification"
+              value={verification}
+              onChange={(e) =>
+                setVerification(e.target.value as VerificationStatus)
+              }
+              className="flex-1 min-w-0 h-11 px-3 rounded-xl text-sm font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+            >
+              <option value="Verified">Verified</option>
+              <option value="AI Draft">AI Draft</option>
+            </select>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={highYield}
+              onClick={() => setHighYield((v) => !v)}
+              className={`h-11 px-3.5 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                highYield
+                  ? 'mc-pill-peach'
+                  : 'bg-[#F6FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+              }`}
+            >
+              High-Yield: {highYield ? 'ON' : 'OFF'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -449,15 +480,19 @@ export default function ManualCardBuilder({
         <form onSubmit={handleSave} className="space-y-4">
           {!(format === 'FLASHCARD' && bulkMode) && (
             <div>
-              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+              <label
+                htmlFor="manual-card-title"
+                className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+              >
                 Card Title
               </label>
               <input
+                id="manual-card-title"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={`e.g. ${module} High-Yield ${format} Concept`}
-                className="w-full h-10 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
               />
             </div>
           )}
@@ -466,15 +501,19 @@ export default function ManualCardBuilder({
           {format === 'MTF' && (
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label
+                  htmlFor="manual-mtf-stem"
+                  className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                >
                   MTF Stem
                 </label>
                 <input
+                  id="manual-mtf-stem"
                   type="text"
                   value={mtfStem}
                   onChange={(e) => setMtfStem(e.target.value)}
                   placeholder="e.g. Regarding the Circle of Willis:"
-                  className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
                 />
               </div>
               <div className="space-y-2">
@@ -575,7 +614,7 @@ export default function ManualCardBuilder({
                         className={`px-2.5 py-1 rounded-lg font-mono text-xs font-bold border cursor-pointer ${
                           sbaqCorrect === opt.letter
                             ? 'mc-pill-sage'
-                            : 'bg-white dark:bg-[#122138] border-[#C7DDF6] dark:border-[#32548A]'
+                            : 'bg-white text-[#3C587A] dark:bg-[#122138] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
                         }`}
                       >
                         {opt.letter} {sbaqCorrect === opt.letter ? '✓' : ''}
@@ -625,10 +664,10 @@ export default function ManualCardBuilder({
                     key={k}
                     type="button"
                     onClick={() => setSeqKind(k)}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                       seqKind === k
                         ? 'mc-pill-lavender'
-                        : 'bg-[#F5FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
+                        : 'bg-[#F5FAFF] text-[#3C587A] dark:bg-[#172A46] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
                     }`}
                   >
                     {k}
@@ -929,10 +968,10 @@ export default function ManualCardBuilder({
                       key={st}
                       type="button"
                       onClick={() => setFcStyle(st)}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer capitalize ${
+                      className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer capitalize ${
                         fcStyle === st
                           ? 'mc-pill-sky'
-                          : 'bg-[#F5FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
+                          : 'bg-[#F5FAFF] text-[#3C587A] dark:bg-[#172A46] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
                       }`}
                     >
                       {st === 'cloze' ? 'Cloze ({{blank}})' : 'Flip Card'}

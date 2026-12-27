@@ -114,12 +114,17 @@ export default function PracticeTab({
   onLaunchOspeSim,
   onLaunchMockPaper,
 }: PracticeTabProps) {
-  useEffect(() => {
-    onRequestAllModulesLoad?.();
-  }, [onRequestAllModulesLoad]);
-
   const [subTab, setSubTab] = useState<'drill' | 'simulator'>('drill');
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+
+  // Load all modules on demand only when viewing All Modules or Exam Simulator
+  useEffect(() => {
+    if (filters.module === 'ALL' || subTab === 'simulator') {
+      onRequestAllModulesLoad?.();
+    } else {
+      onRequestModuleLoad?.(filters.module);
+    }
+  }, [filters.module, subTab, onRequestAllModulesLoad, onRequestModuleLoad]);
 
   // Simulator states
   const [simMode, setSimMode] = useState<'ospe' | 'mock'>('ospe');
@@ -261,6 +266,28 @@ export default function PracticeTab({
     filters.mtfNegativeMarking,
   ].filter(Boolean).length;
 
+  const formatCounts = useMemo(() => {
+    const counts = {} as Record<StudyFormat, { filtered: number; total: number }>;
+    const totals = new Map<StudyFormat, number>();
+    for (const c of cards) {
+      totals.set(c.format, (totals.get(c.format) ?? 0) + 1);
+    }
+    for (const fmt of FORMAT_CARDS) {
+      counts[fmt.id] = {
+        filtered: filterStudyCards(cards, filters, fmt.id).length,
+        total: totals.get(fmt.id) ?? 0,
+      };
+    }
+    return counts;
+  }, [cards, filters]);
+
+  const handleSubTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setSubTab((prev) => (prev === 'drill' ? 'simulator' : 'drill'));
+    }
+  };
+
   const toneClasses = (tone: 'sky' | 'sage' | 'lavender' | 'blush' | 'peach') => {
     if (tone === 'sage') return 'mc-pill-sage';
     if (tone === 'lavender') return 'mc-pill-lavender';
@@ -288,11 +315,15 @@ export default function PracticeTab({
           aria-label="Practice mode"
         >
           <button
+            id="practice-tab-drill"
             type="button"
             role="tab"
             aria-selected={subTab === 'drill'}
+            aria-controls="practice-panel-drill"
+            tabIndex={subTab === 'drill' ? 0 : -1}
             onClick={() => setSubTab('drill')}
-            className={`min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            onKeyDown={handleSubTabKeyDown}
+            className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'drill'
                 ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
                 : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
@@ -301,11 +332,15 @@ export default function PracticeTab({
             Quick Drill
           </button>
           <button
+            id="practice-tab-simulator"
             type="button"
             role="tab"
             aria-selected={subTab === 'simulator'}
+            aria-controls="practice-panel-simulator"
+            tabIndex={subTab === 'simulator' ? 0 : -1}
             onClick={() => setSubTab('simulator')}
-            className={`min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            onKeyDown={handleSubTabKeyDown}
+            className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'simulator'
                 ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
                 : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
@@ -317,7 +352,12 @@ export default function PracticeTab({
       </div>
 
       {subTab === 'drill' ? (
-        <div className="space-y-5">
+        <div
+          id="practice-panel-drill"
+          role="tabpanel"
+          aria-labelledby="practice-tab-drill"
+          className="space-y-5"
+        >
           {/* Collapsible Customize Filter Trigger */}
           <div className="rounded-2xl mc-card overflow-hidden">
             <button
@@ -347,7 +387,7 @@ export default function PracticeTab({
 
             {filterDrawerOpen && (
               <div className="px-5 pb-5 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B] space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-end">
                   {/* Semester */}
                   <div>
                     <label
@@ -483,7 +523,7 @@ export default function PracticeTab({
                           onClick={() =>
                             onChangeFilters({ ...filters, [item.key]: !active })
                           }
-                          className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                          className={`min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                             active
                               ? 'mc-btn-primary border-transparent'
                               : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
@@ -509,7 +549,7 @@ export default function PracticeTab({
                         mtfNegativeMarking: false,
                       })
                     }
-                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer px-2 py-1"
+                    className="min-h-[40px] sm:min-h-[36px] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer px-3 py-1.5 rounded-xl"
                   >
                     Reset filters
                   </button>
@@ -522,8 +562,8 @@ export default function PracticeTab({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FORMAT_CARDS.map((fmt) => {
               const Icon = fmt.icon;
-              const filteredCount = filterStudyCards(cards, filters, fmt.id).length;
-              const totalFormatCount = cards.filter((c) => c.format === fmt.id).length;
+              const { filtered: filteredCount, total: totalFormatCount } =
+                formatCounts[fmt.id];
               const isDisabled = filteredCount === 0 && totalFormatCount === 0;
               return (
                 <button
@@ -545,7 +585,7 @@ export default function PracticeTab({
                     >
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-xs font-mono text-[#5C799B] dark:text-[#96B2D6] tabular-nums">
+                    <span className="text-xs font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
                       {filteredCount > 0
                         ? `${filteredCount} matching`
                         : `${totalFormatCount} in bank`}
@@ -568,7 +608,7 @@ export default function PracticeTab({
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
-                    <span className="text-xs font-semibold text-[#16263D] dark:text-[#EDF4FF]">
+                    <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
                       {filteredCount > 0
                         ? 'Start Quick Drill'
                         : totalFormatCount > 0
@@ -615,7 +655,7 @@ export default function PracticeTab({
                           flaggedCards
                         )
                       }
-                      className="min-h-[38px] px-3.5 py-2 rounded-xl mc-pill-blush hover:brightness-95 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="min-h-[42px] sm:min-h-[38px] px-3.5 py-2 rounded-xl mc-pill-blush hover:brightness-95 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <Flag className="w-3.5 h-3.5 fill-current" />
                       Flagged ({flaggedCards.length})
@@ -631,7 +671,7 @@ export default function PracticeTab({
                           activeHotspots
                         )
                       }
-                      className="min-h-[38px] px-4 py-2 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="min-h-[42px] sm:min-h-[38px] px-4 py-2 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
                       Start High-Yield Sprint ({activeHotspots.length})
@@ -654,7 +694,7 @@ export default function PracticeTab({
                           <span className="font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
                             {card.format}
                           </span>
-                          <span className="text-[#5C799B] dark:text-[#96B2D6]">
+                          <span className="text-[#4C688C] dark:text-[#96B2D6]">
                             · {card.module} · {card.discipline}
                           </span>
                         </div>
@@ -674,7 +714,12 @@ export default function PracticeTab({
         </div>
       ) : (
         /* Sub-Tab B: Exam Simulator */
-        <div className="rounded-3xl mc-card p-6 sm:p-7 space-y-6">
+        <div
+          id="practice-panel-simulator"
+          role="tabpanel"
+          aria-labelledby="practice-tab-simulator"
+          className="rounded-3xl mc-card p-6 sm:p-7 space-y-6"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#D2E4F8] dark:border-[#26416B]">
             <div>
               <h2 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
@@ -719,7 +764,7 @@ export default function PracticeTab({
 
           {simMode === 'ospe' ? (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
                 <div>
                   <label
                     htmlFor="sim-ospe-stations"
@@ -869,7 +914,7 @@ export default function PracticeTab({
                         module: 'ALL',
                       }));
                     }}
-                    className="px-3 py-1 rounded-lg bg-white dark:bg-[#122138] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer shrink-0"
+                    className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer shrink-0"
                   >
                     Use All Modules ({totalBankOspeCount})
                   </button>
@@ -926,7 +971,7 @@ export default function PracticeTab({
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
                 <div>
                   <label
                     htmlFor="sim-mock-count"

@@ -178,6 +178,24 @@ export default function LibraryTab({
     [cards]
   );
 
+  // Precompute O(1) lookup maps for module & lecture card counts
+  const { moduleCardCounts, lectureCardCounts } = useMemo(() => {
+    const byModule = new Map<ModuleId, number>();
+    const byLecture = new Map<string, number>();
+    for (const c of cards) {
+      byModule.set(c.module, (byModule.get(c.module) ?? 0) + 1);
+      byLecture.set(c.lectureId, (byLecture.get(c.lectureId) ?? 0) + 1);
+    }
+    return { moduleCardCounts: byModule, lectureCardCounts: byLecture };
+  }, [cards]);
+
+  const handleSubTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setSubTab((prev) => (prev === 'folders' ? 'cohort' : 'folders'));
+    }
+  };
+
   const quickFilterCounts = useMemo(() => {
     const semCards =
       semesterFilter === 'ALL'
@@ -396,11 +414,15 @@ export default function LibraryTab({
           aria-label="Library view"
         >
           <button
+            id="library-tab-folders"
             type="button"
             role="tab"
             aria-selected={subTab === 'folders'}
+            aria-controls="library-panel-folders"
+            tabIndex={subTab === 'folders' ? 0 : -1}
             onClick={() => setSubTab('folders')}
-            className={`min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            onKeyDown={handleSubTabKeyDown}
+            className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'folders'
                 ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
                 : 'text-[#3C587A] dark:text-[#C2D6F2]'
@@ -409,11 +431,15 @@ export default function LibraryTab({
             My Folders
           </button>
           <button
+            id="library-tab-cohort"
             type="button"
             role="tab"
             aria-selected={subTab === 'cohort'}
+            aria-controls="library-panel-cohort"
+            tabIndex={subTab === 'cohort' ? 0 : -1}
             onClick={() => setSubTab('cohort')}
-            className={`min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+            onKeyDown={handleSubTabKeyDown}
+            className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'cohort'
                 ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
                 : 'text-[#3C587A] dark:text-[#C2D6F2]'
@@ -474,7 +500,7 @@ export default function LibraryTab({
       {libraryBanner && (
         <div
           role="status"
-          className="rounded-2xl mc-pill-sage px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-2"
+          className="rounded-2xl mc-pill-sage pl-4 pr-2 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-2"
         >
           <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -483,16 +509,21 @@ export default function LibraryTab({
           <button
             type="button"
             onClick={() => setLibraryBanner(null)}
-            className="p-1 cursor-pointer"
+            className="min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl inline-flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             aria-label="Dismiss message"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {subTab === 'folders' ? (
-        <div className="space-y-4">
+        <div
+          id="library-panel-folders"
+          role="tabpanel"
+          aria-labelledby="library-tab-folders"
+          className="space-y-4"
+        >
           {isDeckAdmin && onPublishSharedPacks && onDeleteSharedPack && (
             <DeckAdminPackUploader
               publishedPacks={publishedSharedPacks}
@@ -505,7 +536,7 @@ export default function LibraryTab({
           {/* Search + Backup + Filter Toolbar */}
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-[#5C799B] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 aria-label="Search library cards by title, module, or format"
@@ -518,7 +549,7 @@ export default function LibraryTab({
                   }
                 }}
                 placeholder="Search cards, topics..."
-                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
+                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
               />
             </div>
 
@@ -530,7 +561,7 @@ export default function LibraryTab({
                     key={status}
                     type="button"
                     onClick={() => setVerificationFilter(status)}
-                    className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    className={`min-h-[38px] sm:min-h-[34px] px-3 sm:px-2.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       verificationFilter === status
                         ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
                         : 'text-[#4C688C] dark:text-[#96B2D6]'
@@ -558,7 +589,7 @@ export default function LibraryTab({
                     }
                   }
                 }}
-                className="h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
+                className="h-10 sm:h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
               >
                 <option value="ALL">All Semesters</option>
                 <option value="1">Sem 1</option>
@@ -573,7 +604,7 @@ export default function LibraryTab({
                 onChange={(e) =>
                   setFormatFilter(e.target.value as 'ALL' | StudyFormat)
                 }
-                className="h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
+                className="h-10 sm:h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
               >
                 <option value="ALL">All Formats</option>
                 <option value="MTF">MTF</option>
@@ -587,13 +618,13 @@ export default function LibraryTab({
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-10 sm:h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-[#4F86E8]" />
                 Export JSON
               </button>
 
-              <label className="h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer">
+              <label className="h-10 sm:h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer">
                 <Upload className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6]" />
                 Import JSON
                 <input
@@ -611,7 +642,7 @@ export default function LibraryTab({
                     onRestoreDeletedSeeds();
                     setLibraryBanner('Restored deleted seed cards.');
                   }}
-                  className="h-9 px-3 rounded-xl mc-pill-peach text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="h-10 sm:h-9 px-3 rounded-xl mc-pill-peach text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Restore ({deletedSeedCount})
@@ -665,7 +696,7 @@ export default function LibraryTab({
                       onRequestAllModulesLoad?.();
                     }
                   }}
-                  className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                  className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                     active
                       ? 'mc-btn-primary border-transparent shadow-xs'
                       : 'mc-card text-[#3C587A] dark:text-[#C2D6F2] hover:border-[#4F86E8]'
@@ -679,17 +710,17 @@ export default function LibraryTab({
 
           {/* 3-Column Folder Browser: Module -> Lecture -> Cards/CheatSheet */}
           <div className="grid grid-cols-1 lg:grid-cols-[172px_minmax(0,0.85fr)_minmax(0,1.35fr)] gap-4 items-start">
-            {/* Column 1: Modules */}
+            {/* Column 1: Modules (horizontal chip strip on <lg, vertical list on lg+) */}
             <div className="rounded-2xl mc-card overflow-hidden min-w-0">
               <div className="px-3.5 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
                 Modules
               </div>
-              <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[320px] lg:max-h-[540px] overflow-y-auto">
+              <div className="flex lg:block gap-1.5 lg:gap-0 p-2 lg:p-0 overflow-x-auto lg:overflow-x-visible mc-no-scrollbar lg:divide-y lg:divide-[#EAF3FE] dark:lg:divide-[#26416B]/60 lg:max-h-[540px] lg:overflow-y-auto">
                 {visibleModules.map((mod) => {
-                  const loadedModCards = cards.filter((c) => c.module === mod.id);
+                  const loadedCount = moduleCardCounts.get(mod.id) ?? 0;
                   const modCardCount =
-                    loadedModCards.length > 0
-                      ? loadedModCards.length
+                    loadedCount > 0
+                      ? loadedCount
                       : seedModuleCounts?.[mod.id] ?? 0;
                   const active = selectedModule === mod.id;
                   return (
@@ -697,10 +728,10 @@ export default function LibraryTab({
                       key={mod.id}
                       type="button"
                       onClick={() => handleSelectModule(mod.id)}
-                      className={`w-full min-h-[44px] px-3.5 py-2 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
+                      className={`shrink-0 lg:w-full min-h-[42px] lg:min-h-[44px] px-3 lg:px-3.5 py-2 rounded-xl lg:rounded-none flex items-center justify-between gap-2 text-left transition-colors cursor-pointer border lg:border-0 ${
                         active
-                          ? 'bg-[#DCEBFF]/80 text-[#1D4ED8] dark:bg-[#172A46] dark:text-[#82B8FF]'
-                          : 'hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 text-[#3C587A] dark:text-[#C2D6F2]'
+                          ? 'bg-[#DCEBFF]/85 border-[#BED9F7] text-[#1D4ED8] dark:bg-[#172A46] dark:border-[#32548A] dark:text-[#82B8FF]'
+                          : 'border-[#D2E4F8]/80 dark:border-[#26416B]/80 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 text-[#3C587A] dark:text-[#C2D6F2]'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2 min-w-0">
@@ -709,7 +740,7 @@ export default function LibraryTab({
                           {mod.id}
                         </span>
                       </span>
-                      <span className="text-xs font-mono tabular-nums opacity-80 shrink-0">
+                      <span className="text-xs font-mono tabular-nums text-[#4C688C] dark:text-[#96B2D6] shrink-0">
                         {modCardCount}
                       </span>
                     </button>
@@ -727,11 +758,9 @@ export default function LibraryTab({
                 </span>
               </div>
               {moduleLectures.length > 0 ? (
-                <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[540px] overflow-y-auto">
+                <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 lg:max-h-[540px] lg:overflow-y-auto">
                   {moduleLectures.map((lec) => {
-                    const count = cards.filter(
-                      (c) => c.lectureId === lec.id
-                    ).length;
+                    const count = lectureCardCounts.get(lec.id) ?? 0;
                     const active = selectedLecture?.id === lec.id;
                     return (
                       <button
@@ -750,14 +779,14 @@ export default function LibraryTab({
                         }`}
                       >
                         <div className="min-w-0 space-y-0.5">
-                          <span className="block text-[11px] font-mono text-[#5C799B] dark:text-[#96B2D6]">
+                          <span className="block text-[11px] font-mono text-[#4C688C] dark:text-[#96B2D6]">
                             {lec.code} · {lec.discipline} · Sem {lec.semester}
                           </span>
                           <span className="block text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
                             {lec.title}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 shrink-0 text-xs font-mono text-[#5C799B] dark:text-[#96B2D6] pt-1">
+                        <div className="flex items-center gap-1 shrink-0 text-xs font-mono text-[#4C688C] dark:text-[#96B2D6] pt-1">
                           <span>{count}</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </div>
@@ -770,7 +799,7 @@ export default function LibraryTab({
                   <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
                     No lectures in {selectedModule} yet
                   </p>
-                  <p className="text-xs text-[#5C799B] dark:text-[#96B2D6]">
+                  <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
                     Upload a lecture PDF in the Create tab or clone a Cohort Pack to populate this block.
                   </p>
                 </div>
@@ -779,9 +808,9 @@ export default function LibraryTab({
 
             {/* Column 3: Cards List OR Pre-Exam Cheat Sheet */}
             <div className="rounded-2xl mc-card overflow-hidden min-w-0">
-              <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] block truncate">
+                  <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] block line-clamp-2 leading-snug">
                     {searchQuery.trim()
                       ? `Search Results (${lectureCards.length})`
                       : quickFilter !== 'ALL'
@@ -811,7 +840,7 @@ export default function LibraryTab({
                         type="button"
                         onClick={handleShareLecturePack}
                         title="Share lecture pack link"
-                        className="min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-semibold bg-white text-[#13294B] border border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A] inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 py-1 rounded-xl text-xs font-semibold bg-white text-[#13294B] border border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Share2 className="w-3.5 h-3.5 text-[#4F86E8]" />
                         <span className="hidden sm:inline">Share</span>
@@ -823,7 +852,7 @@ export default function LibraryTab({
                       role="switch"
                       aria-checked={cheatSheetMode}
                       onClick={() => setCheatSheetMode((v) => !v)}
-                      className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[40px] sm:min-h-[34px] px-3 py-1 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap cursor-pointer ${
                         cheatSheetMode
                           ? 'mc-btn-primary border-transparent'
                           : 'bg-white text-[#13294B] border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
@@ -857,7 +886,7 @@ export default function LibraryTab({
                           (pearl, i) => (
                             <li
                               key={i}
-                              className="rounded-xl mc-pill-sage p-3 text-xs sm:text-sm text-[#16263D] dark:text-[#EDF4FF] leading-relaxed"
+                              className="rounded-xl mc-pill-sage p-3 text-xs sm:text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed"
                             >
                               {pearl}
                             </li>
@@ -865,7 +894,7 @@ export default function LibraryTab({
                         )}
                       </ul>
                     ) : (
-                      <p className="text-xs text-[#5C799B]">
+                      <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
                         No pearls extracted yet.
                       </p>
                     )}
@@ -1043,17 +1072,18 @@ export default function LibraryTab({
 
                       {/* Inline Bulk Move Bar */}
                       {moveOpen && selectedIds.length > 0 && (
-                        <div className="p-3.5 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#EEF6FF] dark:bg-[#132847] space-y-2 text-xs">
+                        <div className="p-3.5 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#EEF6FF] dark:bg-[#132847] space-y-2.5 text-xs">
                           <div className="font-bold text-[#13294B] dark:text-[#EDF4FF]">
                             Move {selectedIds.length} selected card(s) to:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <select
+                              aria-label="Target module"
                               value={moveModule}
                               onChange={(e) =>
                                 setMoveModule(e.target.value as ModuleId)
                               }
-                              className="h-8 px-2 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
                             >
                               {MODULES.map((m) => (
                                 <option key={m.id} value={m.id}>
@@ -1062,13 +1092,14 @@ export default function LibraryTab({
                               ))}
                             </select>
                             <select
+                              aria-label="Target discipline"
                               value={moveDiscipline}
                               onChange={(e) =>
                                 setMoveDiscipline(
                                   e.target.value as DisciplineId
                                 )
                               }
-                              className="h-8 px-2 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
                             >
                               {DISCIPLINES.map((d) => (
                                 <option key={d.id} value={d.id}>
@@ -1078,19 +1109,20 @@ export default function LibraryTab({
                             </select>
                             <input
                               type="text"
+                              aria-label="Target lecture title"
                               value={moveLectureTitle}
                               onChange={(e) =>
                                 setMoveLectureTitle(e.target.value)
                               }
                               placeholder="Target lecture title"
-                              className="h-8 px-2.5 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
                             />
                           </div>
                           <div className="flex justify-end gap-2">
                             <button
                               type="button"
                               onClick={() => setMoveOpen(false)}
-                              className="px-3 py-1 rounded-lg bg-white dark:bg-[#122138] cursor-pointer"
+                              className="min-h-[38px] sm:min-h-[34px] px-3.5 py-1 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] font-semibold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1110,7 +1142,7 @@ export default function LibraryTab({
                                 setSelectedIds([]);
                                 setMoveOpen(false);
                               }}
-                              className="px-3 py-1 rounded-lg mc-btn-primary font-semibold cursor-pointer"
+                              className="min-h-[38px] sm:min-h-[34px] px-3.5 py-1 rounded-xl mc-btn-primary font-semibold cursor-pointer"
                             >
                               Confirm Move
                             </button>
@@ -1128,7 +1160,7 @@ export default function LibraryTab({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteOpen(false)}
-                              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#122138] cursor-pointer"
+                              className="min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] font-semibold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1142,7 +1174,7 @@ export default function LibraryTab({
                                 setSelectedIds([]);
                                 setConfirmDeleteOpen(false);
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-[#9C365C] text-white font-semibold cursor-pointer"
+                              className="min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-xl bg-[#9C365C] text-white font-semibold cursor-pointer"
                             >
                               Confirm Delete
                             </button>
@@ -1150,26 +1182,28 @@ export default function LibraryTab({
                         </div>
                       )}
 
-                      <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 max-h-[440px] overflow-y-auto">
+                      <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 lg:max-h-[440px] lg:overflow-y-auto">
                         {lectureCards.slice(0, visibleCardCount).map((card) => (
                           <div
                             key={card.id}
-                            className="p-4 flex items-start justify-between gap-3 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 transition-colors"
+                            className="p-4 flex flex-col gap-2.5 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 transition-colors"
                           >
-                            <div className="flex items-start gap-2.5 min-w-0">
-                              <input
-                                type="checkbox"
-                                aria-label={`Select ${card.title}`}
-                                checked={selectedIds.includes(card.id)}
-                                onChange={() => toggleSelectId(card.id)}
-                                className="mt-1 rounded border-[#C7DDF6] shrink-0"
-                              />
-                              <div className="min-w-0 space-y-1">
+                            <div className="flex items-start gap-1.5 min-w-0">
+                              <label className="min-h-[36px] min-w-[36px] -ml-2 -mt-1.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0">
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Select ${card.title}`}
+                                  checked={selectedIds.includes(card.id)}
+                                  onChange={() => toggleSelectId(card.id)}
+                                  className="w-4 h-4 rounded border-[#C7DDF6]"
+                                />
+                              </label>
+                              <div className="flex-1 min-w-0 space-y-1">
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
                                     {card.format}
                                   </span>
-                                  <span className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+                                  <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
                                     · {card.module} · {card.discipline}
                                   </span>
                                   <button
@@ -1216,7 +1250,7 @@ export default function LibraryTab({
                                 </p>
                               </div>
                             </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="pl-8 flex flex-wrap items-center justify-end gap-1.5">
                               {isDeckAdmin && onSaveSharedCard && (
                                 <button
                                   type="button"
@@ -1268,7 +1302,7 @@ export default function LibraryTab({
                                   type="button"
                                   onClick={() => setEditingCard(card)}
                                   aria-label={`Edit ${card.title}`}
-                                  className="min-h-[36px] min-w-[36px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] cursor-pointer"
+                                  className="min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] cursor-pointer"
                                 >
                                   <Pencil className="w-3.5 h-3.5" />
                                 </button>
@@ -1277,7 +1311,7 @@ export default function LibraryTab({
                                 type="button"
                                 onClick={() => onDrillCards(card.title, [card])}
                                 aria-label={`Study ${card.title}`}
-                                className="min-h-[36px] px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                className="min-h-[40px] sm:min-h-[36px] px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Play className="w-3 h-3 fill-current" />
                                 Study
@@ -1318,7 +1352,7 @@ export default function LibraryTab({
                       </div>
                     </>
                   ) : (
-                    <div className="p-8 text-center text-sm text-[#5C799B] dark:text-[#96B2D6]">
+                    <div className="p-8 text-center text-sm text-[#4C688C] dark:text-[#96B2D6]">
                       No cards match this filter yet.
                     </div>
                   )}
@@ -1329,29 +1363,36 @@ export default function LibraryTab({
         </div>
       ) : (
         /* Sub-Tab: Cohort Packs & Browsable Batch Deck Hub */
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 text-[#5C799B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div
+          id="library-panel-cohort"
+          role="tabpanel"
+          aria-labelledby="library-tab-cohort"
+          className="space-y-4"
+        >
+          <div className="flex flex-col gap-3">
+            <div className="relative w-full">
+              <Search className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
+                aria-label="Search batch decks"
                 value={hubSearch}
                 onChange={(e) => setHubSearch(e.target.value)}
                 placeholder="Search batch decks..."
-                className="w-full h-10 pl-10 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(['ALL', 'CNS', 'CVS', 'MSK', 'URS'] as const).map((mod) => (
+            <div className="flex md:flex-wrap items-center gap-1.5 overflow-x-auto md:overflow-visible mc-no-scrollbar pb-0.5">
+              {(['ALL', ...MODULES.map((m) => m.id)] as const).map((mod) => (
                 <button
                   key={mod}
                   type="button"
+                  aria-pressed={hubModuleFilter === mod}
                   onClick={() => setHubModuleFilter(mod)}
-                  className={`min-h-[34px] px-3 rounded-xl text-xs font-semibold border cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-[34px] px-3 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     hubModuleFilter === mod
-                      ? 'mc-btn-primary border-transparent'
-                      : 'mc-card text-[#3C587A] dark:text-[#C2D6F2]'
+                      ? 'mc-btn-primary border-transparent shadow-xs'
+                      : 'mc-card text-[#3C587A] dark:text-[#C2D6F2] hover:border-[#4F86E8]'
                   }`}
                 >
                   {mod === 'ALL' ? 'All Blocks' : mod}
@@ -1360,6 +1401,37 @@ export default function LibraryTab({
             </div>
           </div>
 
+          {filteredCohortPacks.length === 0 ? (
+            <div className="rounded-3xl mc-card p-8 text-center space-y-3">
+              <div className="w-11 h-11 rounded-2xl mc-pill-sky mx-auto inline-flex items-center justify-center">
+                <Users className="w-5 h-5" />
+              </div>
+              <div className="space-y-1 max-w-md mx-auto">
+                <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                  {hubSearch.trim() || hubModuleFilter !== 'ALL'
+                    ? 'No cohort packs match this filter'
+                    : 'No cohort packs published yet'}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4C688C] dark:text-[#96B2D6]">
+                  {hubSearch.trim() || hubModuleFilter !== 'ALL'
+                    ? 'Try switching back to All Blocks or clearing your search query.'
+                    : 'Share any lecture from My Folders using the Share button to publish a peer pack link here, or open a classmate’s ?pack= link.'}
+                </p>
+              </div>
+              {(hubSearch.trim() || hubModuleFilter !== 'ALL') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHubSearch('');
+                    setHubModuleFilter('ALL');
+                  }}
+                  className="min-h-[40px] px-4 py-2 rounded-xl mc-btn-primary text-xs font-semibold cursor-pointer"
+                >
+                  Show All Blocks
+                </button>
+              )}
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredCohortPacks.map((pack) => {
               const isCloned = clonedPackIds.includes(pack.id);
@@ -1515,6 +1587,7 @@ export default function LibraryTab({
               );
             })}
           </div>
+          )}
         </div>
       )}
 

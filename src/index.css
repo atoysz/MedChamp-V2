@@ -7,10 +7,49 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* MedChamp V2 Semantic Design Tokens (synced with DESIGN.md) */
+:root {
+  --mc-ink-primary: #13294B;
+  --mc-ink-secondary: #3C587A;
+  --mc-ink-muted: #4C688C;
+  --mc-link: #1D4ED8;
+  --mc-accent: #4F86E8;
+  --mc-btn-bg: #376ED4;
+  --mc-btn-bg-hover: #2B5FC2;
+  --mc-btn-bg-active: #1D4ED8;
+  --mc-surface: #F6FAFF;
+  --mc-surface-tint: #F5FAFF;
+  --mc-surface-well: #EAF3FE;
+  --mc-border: #D7E3F4;
+  --mc-border-hairline: #D2E4F8;
+  --mc-border-control: #C7DDF6;
+  --mc-focus-ring: #376ED4;
+}
+
+.dark {
+  --mc-ink-primary: #EDF4FF;
+  --mc-ink-secondary: #C2D6F2;
+  --mc-ink-muted: #96B2D6;
+  --mc-link: #82B8FF;
+  --mc-accent: #82B8FF;
+  --mc-btn-bg: #376ED4;
+  --mc-btn-bg-hover: #2B5FC2;
+  --mc-btn-bg-active: #1D4ED8;
+  --mc-surface: #122138;
+  --mc-surface-tint: #172A46;
+  --mc-surface-well: #0E1B30;
+  --mc-border: #26416B;
+  --mc-border-hairline: #26416B;
+  --mc-border-control: #32548A;
+  --mc-focus-ring: #82B8FF;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    accent-color: var(--mc-btn-bg);
+    caret-color: var(--mc-link);
   }
 
   h1, h2, h3, h4 {
@@ -18,10 +57,30 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   select {
     line-height: 1.25;
     padding-top: 0.45rem;
     padding-bottom: 0.45rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [role="switch"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--mc-focus-ring);
+    outline-offset: 2px;
   }
 
   .dark body {
@@ -36,13 +95,18 @@
     radial-gradient(ellipse 62% 46% at 10% 0%, rgba(212, 234, 255, 0.72) 0%, transparent 70%),
     radial-gradient(ellipse 56% 42% at 90% 4%, rgba(252, 224, 236, 0.68) 0%, transparent 70%),
     radial-gradient(ellipse 62% 46% at 50% 100%, rgba(219, 242, 228, 0.62) 0%, transparent 70%);
-  background-attachment: fixed;
 }
 
 .dark .mc-page-bg {
   background-color: #091323;
   background-image: radial-gradient(circle at top, #10203A 0%, #0D192D 55%, #091323 100%);
-  background-attachment: fixed;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  .mc-page-bg,
+  .dark .mc-page-bg {
+    background-attachment: fixed;
+  }
 }
 
 /* Primary Focus / Hero Card */
@@ -96,18 +160,18 @@
   backdrop-filter: blur(12px);
 }
 
-/* Primary CTA Buttons */
+/* Primary CTA Buttons (WCAG 2.1 AA >= 4.77:1 contrast with white text) */
 .mc-btn-primary {
-  background-color: #4F86E8;
+  background-color: var(--mc-btn-bg);
   color: #FFFFFF;
 }
 
 .mc-btn-primary:hover:not(:disabled) {
-  background-color: #3B73D9;
+  background-color: var(--mc-btn-bg-hover);
 }
 
 .mc-btn-primary:active:not(:disabled) {
-  background-color: #1D4ED8;
+  background-color: var(--mc-btn-bg-active);
 }
 
 /* Multi-Pastel Category Pills & Badges */
@@ -170,6 +234,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Hide native scrollbar on horizontal chip rails while keeping touch/trackpad scroll */
+.mc-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Standalone Mobile Home-Screen Safe Areas (iOS Notch / Home Indicator) */
 .mc-safe-top {
   padding-top: env(safe-area-inset-top, 0px);
@@ -190,11 +263,15 @@
   }
 }
 
+/* Intentional reduced-motion fallback: disable spatial motion & smooth scrolling
+   while preserving subtle opacity/color state transitions for clear feedback */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, opacity, box-shadow;
+    transition-duration: 120ms;
   }
 }

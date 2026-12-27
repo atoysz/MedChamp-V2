@@ -396,8 +396,8 @@ export default function PdfStudioPanel({
       {extracted && (
         <div className="space-y-5">
           {/* Metadata & Slide Range */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
+            <div className="sm:col-span-2 lg:col-span-4 min-w-0">
               <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
                 Lecture Title
               </label>
@@ -405,47 +405,11 @@ export default function PdfStudioPanel({
                 type="text"
                 value={lectureTitle}
                 onChange={(e) => setLectureTitle(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
-                Module
-              </label>
-              <select
-                value={pdfModule}
-                onChange={(e) => setPdfModule(e.target.value as ModuleId)}
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
-              >
-                {MODULES.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.id} — {m.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
-                Discipline
-              </label>
-              <select
-                value={pdfDiscipline}
-                onChange={(e) =>
-                  setPdfDiscipline(e.target.value as DisciplineId)
-                }
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
-              >
-                {DISCIPLINES.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.id} — {d.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
+            <div className="sm:col-span-2 lg:col-span-2 grid grid-cols-2 gap-2">
               <div>
                 <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
                   From
@@ -456,7 +420,7 @@ export default function PdfStudioPanel({
                   max={extracted.pageCount}
                   value={fromPage}
                   onChange={(e) => setFromPage(Number(e.target.value) || 1)}
-                  className="w-full h-10 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] tabular-nums"
+                  className="w-full h-11 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                 />
               </div>
               <div>
@@ -471,9 +435,45 @@ export default function PdfStudioPanel({
                   onChange={(e) =>
                     setToPage(Number(e.target.value) || extracted.pageCount)
                   }
-                  className="w-full h-10 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] tabular-nums"
+                  className="w-full h-11 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
                 />
               </div>
+            </div>
+
+            <div className="lg:col-span-3 min-w-0">
+              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                Block / Module
+              </label>
+              <select
+                value={pdfModule}
+                onChange={(e) => setPdfModule(e.target.value as ModuleId)}
+                className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              >
+                {MODULES.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.id} — {m.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="lg:col-span-3 min-w-0">
+              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                Discipline
+              </label>
+              <select
+                value={pdfDiscipline}
+                onChange={(e) =>
+                  setPdfDiscipline(e.target.value as DisciplineId)
+                }
+                className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              >
+                {DISCIPLINES.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.id} — {d.name}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 

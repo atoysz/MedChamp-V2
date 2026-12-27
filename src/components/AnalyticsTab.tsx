@@ -65,6 +65,7 @@ export default function AnalyticsTab({
   const [semesterFilter, setSemesterFilter] = useState<SemesterId | 'ALL'>('ALL');
   const [hideEmpty, setHideEmpty] = useState(false);
   const [selectedCell, setSelectedCell] = useState<HeatmapCell | null>(null);
+  const [showAllMissed, setShowAllMissed] = useState(false);
   const [showAllLectures, setShowAllLectures] = useState(false);
 
   const disciplineIds = DISCIPLINES.map((d) => d.id);
@@ -114,9 +115,13 @@ export default function AnalyticsTab({
     [lectures, cards, attempts, reviewStates, semesterFilter]
   );
 
+  const visibleRecurringMissed = showAllMissed
+    ? recurringMissed
+    : recurringMissed.slice(0, 4);
+
   const visibleLectures = showAllLectures
     ? lectureMastery
-    : lectureMastery.slice(0, 8);
+    : lectureMastery.slice(0, 4);
 
   const maxTagCount = Math.max(1, ...errorBreakdown.map((b) => b.count));
 
@@ -627,61 +632,88 @@ export default function AnalyticsTab({
         </div>
 
         {recurringMissed.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {recurringMissed.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 flex flex-col justify-between gap-2.5"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="px-2 py-0.5 rounded-md mc-pill-sky font-mono font-semibold">
-                      {item.card.module} · {item.subLabel}
-                    </span>
-                    {item.trapWord && (
-                      <span className="px-2 py-0.5 rounded-md mc-pill-blush font-semibold">
-                        Trap: “{item.trapWord}”
+          <>
+            <div
+              id="analytics-recurring-missed-list"
+              className="grid grid-cols-1 md:grid-cols-2 gap-3"
+            >
+              {visibleRecurringMissed.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 flex flex-col justify-between gap-2.5"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <span className="px-2 py-0.5 rounded-md mc-pill-sky font-mono font-semibold">
+                        {item.card.module} · {item.subLabel}
                       </span>
-                    )}
-                    {item.overconfident && (
-                      <span className="px-2 py-0.5 rounded-md mc-pill-peach font-semibold">
-                        Overconfident
-                      </span>
-                    )}
-                    {item.missCount > 1 && (
-                      <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-mono font-bold text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
-                        ×{item.missCount}
-                      </span>
+                      {item.trapWord && (
+                        <span className="px-2 py-0.5 rounded-md mc-pill-blush font-semibold">
+                          Trap: “{item.trapWord}”
+                        </span>
+                      )}
+                      {item.overconfident && (
+                        <span className="px-2 py-0.5 rounded-md mc-pill-peach font-semibold">
+                          Overconfident
+                        </span>
+                      )}
+                      {item.missCount > 1 && (
+                        <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-mono font-bold text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
+                          ×{item.missCount}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                      {item.text}
+                    </p>
+                    {item.rationale && (
+                      <p className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] leading-relaxed line-clamp-2">
+                        {item.rationale}
+                      </p>
                     )}
                   </div>
-                  <p className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
-                    {item.text}
-                  </p>
-                  {item.rationale && (
-                    <p className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] leading-relaxed line-clamp-2">
-                      {item.rationale}
-                    </p>
-                  )}
-                </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
-                  <span className="text-[11px] text-[#5C799B] dark:text-[#96B2D6] truncate">
-                    {item.card.title}
-                  </span>
-                  {onDrillCards && (
-                    <button
-                      type="button"
-                      onClick={() => onDrillCards(`Fix Trap · ${item.card.title}`, [item.card])}
-                      className="min-h-[30px] px-2.5 rounded-lg mc-pill-sky text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
-                    >
-                      <Play className="w-3 h-3 fill-current" />
-                      Drill
-                    </button>
-                  )}
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
+                    <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] truncate">
+                      {item.card.title}
+                    </span>
+                    {onDrillCards && (
+                      <button
+                        type="button"
+                        onClick={() => onDrillCards(`Fix Trap · ${item.card.title}`, [item.card])}
+                        className="min-h-[34px] px-2.5 rounded-lg mc-pill-sky text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                      >
+                        <Play className="w-3 h-3 fill-current" />
+                        Drill
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+
+            {recurringMissed.length > 4 && (
+              <button
+                type="button"
+                aria-expanded={showAllMissed}
+                aria-controls="analytics-recurring-missed-list"
+                onClick={() => setShowAllMissed((v) => !v)}
+                className="w-full min-h-[40px] sm:min-h-[38px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              >
+                {showAllMissed ? (
+                  <>
+                    <ChevronUp className="w-4 h-4" />
+                    Show Top 4 Missed
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4" />
+                    Show More ({recurringMissed.length - 4} more missed)
+                  </>
+                )}
+              </button>
+            )}
+          </>
         ) : (
           <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#0E1B30]/70 border border-[#D7E3F4] dark:border-[#26416B] p-4 text-xs text-[#4C688C] dark:text-[#96B2D6]">
             No missed statements or traps logged yet. As you complete MTF, SEQ, and OSPE drills, missed sub-items will appear here automatically for targeted review.
@@ -703,7 +735,10 @@ export default function AnalyticsTab({
           </div>
         </div>
 
-        <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/70 rounded-2xl border border-[#D7E3F4] dark:border-[#26416B] overflow-hidden">
+        <div
+          id="analytics-lecture-mastery-list"
+          className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/70 rounded-2xl border border-[#D7E3F4] dark:border-[#26416B] overflow-hidden"
+        >
           {visibleLectures.map((entry) => {
             const pct = entry.masteryPercent;
             const barClass =
@@ -768,16 +803,18 @@ export default function AnalyticsTab({
           })}
         </div>
 
-        {lectureMastery.length > 8 && (
+        {lectureMastery.length > 4 && (
           <button
             type="button"
+            aria-expanded={showAllLectures}
+            aria-controls="analytics-lecture-mastery-list"
             onClick={() => setShowAllLectures((v) => !v)}
-            className="w-full min-h-[38px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full min-h-[40px] sm:min-h-[38px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             {showAllLectures ? (
               <>
                 <ChevronUp className="w-4 h-4" />
-                Show Top 8 Lectures
+                Show Top 4 Lectures
               </>
             ) : (
               <>
