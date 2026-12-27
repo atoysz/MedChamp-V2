@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  AlertCircle,
   BookOpen,
   RotateCcw,
   Stethoscope,
@@ -274,18 +273,6 @@ export function RxShell({
             );
           })}
         </div>
-      </div>
-
-      {/* Subtle educational disclaimer strip */}
-      <div
-        role="note"
-        className="flex items-center gap-2 rounded-2xl mc-pill-peach px-3.5 py-2 text-xs font-medium"
-      >
-        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>
-          Educational revision only — verify clinical doses against BNF /
-          Malaysian CPG.
-        </span>
       </div>
 
       {/* Active Inner Tab Panel */}

@@ -1091,18 +1091,6 @@ export function PharmacyCounter({
         </div>
       )}
 
-      {/* Subtle educational-use-only disclaimer */}
-      <div
-        role="note"
-        className="mc-card flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-center text-[11px] font-medium text-[#4C688C] dark:text-[#96B2D6]"
-      >
-        <ShieldAlert
-          className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
-          aria-hidden="true"
-        />
-        <span>For MBBS revision only — not for clinical prescribing</span>
-      </div>
-
       {/* DrugDetailModal opened directly from clickable chips */}
       <DrugDetailModal
         drug={modalDrug}
