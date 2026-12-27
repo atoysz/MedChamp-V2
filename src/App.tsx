@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import type { User } from 'firebase/auth';
 import {
   BarChart3,
@@ -1394,14 +1395,22 @@ export default function App() {
                     setActiveTab(item.id);
                     if (item.id !== 'create') setCreateInitialStudio(null);
                   }}
-                  className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer whitespace-nowrap border ${
+                  className={`relative w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer whitespace-nowrap border ${
                     active
-                      ? 'bg-[#DCEBFF] text-[#1D4ED8] border-[#BED9F7] dark:bg-[#172A46] dark:text-[#82B8FF] dark:border-[#32548A]'
+                      ? 'text-[#1D4ED8] border-transparent dark:text-[#82B8FF]'
                       : 'border-transparent text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE]/80 dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46]/65'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="desktop-nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
+                      className="absolute inset-0 rounded-2xl bg-[#DCEBFF] border border-[#BED9F7] dark:bg-[#172A46] dark:border-[#32548A]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon className="relative z-10 w-4 h-4 shrink-0" />
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
@@ -1873,14 +1882,22 @@ export default function App() {
                   setActiveTab(item.id);
                   if (item.id !== 'create') setCreateInitialStudio(null);
                 }}
-                className={`h-full flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                className={`relative h-full flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
                   active
                     ? 'text-[#1D4ED8] dark:text-[#82B8FF]'
                     : 'text-[#4C688C] dark:text-[#96B2D6]'
                 }`}
               >
-                <Icon className={`w-5 h-5 ${active ? 'stroke-[2.3]' : ''}`} />
-                <span className="text-[10px] font-semibold tracking-tight whitespace-nowrap">
+                {active && (
+                  <motion.span
+                    layoutId="mobile-nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
+                    className="absolute inset-x-1.5 inset-y-2 rounded-2xl bg-[#DCEBFF]/85 border border-[#BED9F7]/70 dark:bg-[#172A46] dark:border-[#32548A]"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon className={`relative z-10 w-5 h-5 ${active ? 'stroke-[2.3]' : ''}`} />
+                <span className="relative z-10 text-[10px] font-semibold tracking-tight whitespace-nowrap">
                   {item.label}
                 </span>
               </button>

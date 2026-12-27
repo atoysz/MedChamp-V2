@@ -26,6 +26,7 @@ import {
   runStrictAiGenerate,
   setSessionGeminiKey,
 } from '../../utils/aiClient';
+import { ThinkingLoader } from '../ThinkingLoader';
 import { generateFromLectureNotes } from '../../utils/lectureGenerator';
 import {
   buildFullLectureText,
@@ -535,10 +536,23 @@ export default function PdfStudioPanel({
                   </button>
                 </div>
               </div>
-              {ocrProgress && (
-                <p className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
-                  {ocrProgress}
-                </p>
+              {ocrBusy ? (
+                <div className="pt-1">
+                  <ThinkingLoader
+                    size="sm"
+                    phases={[
+                      ocrProgress || 'Rendering slides for OCR',
+                      'Reading slide text with Gemini Vision',
+                      'Cleaning OCR layout',
+                    ]}
+                  />
+                </div>
+              ) : (
+                ocrProgress && (
+                  <p className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                    {ocrProgress}
+                  </p>
+                )
               )}
             </div>
           )}
@@ -689,6 +703,19 @@ export default function PdfStudioPanel({
                         Sign in with Google
                       </button>
                     )}
+                </div>
+              )}
+
+              {generatingAi && (
+                <div className="flex items-center justify-end pt-1">
+                  <ThinkingLoader
+                    phases={[
+                      'Scanning lecture slides',
+                      'Drafting strict lecture-only items',
+                      'Verifying A–E / A–D structure',
+                      'Attaching source citations',
+                    ]}
+                  />
                 </div>
               )}
 

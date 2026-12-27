@@ -11,6 +11,7 @@ import {
   SAMPLE_PAST_YEAR_SNIPPET,
   parsePastYearBankFull,
 } from '../../utils/pastYearParser';
+import { ThinkingLoader } from '../ThinkingLoader';
 
 interface PastYearPanelProps {
   activeModule: ModuleId;
@@ -290,6 +291,19 @@ export default function PastYearPanel({
                   Sign in with Google
                 </button>
               )}
+            </div>
+          )}
+
+          {aiBusy && (
+            <div className="flex items-center justify-center sm:justify-start py-1">
+              <ThinkingLoader
+                size="sm"
+                phases={[
+                  'Parsing past-year stems',
+                  'Drafting answer keys',
+                  'Writing rationales',
+                ]}
+              />
             </div>
           )}
 

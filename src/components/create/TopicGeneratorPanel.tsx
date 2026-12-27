@@ -19,6 +19,7 @@ import {
   runStrictAiGenerate,
   setSessionGeminiKey,
 } from '../../utils/aiClient';
+import { ThinkingLoader } from '../ThinkingLoader';
 
 interface TopicGeneratorPanelProps {
   activeModule: ModuleId;
@@ -296,6 +297,19 @@ export default function TopicGeneratorPanel({
                 Sign in with Google
               </button>
             )}
+          </div>
+        )}
+
+        {busy && (
+          <div className="flex items-center justify-center sm:justify-start py-1">
+            <ThinkingLoader
+              phases={[
+                'Analyzing topic scope',
+                'Drafting MBBS questions',
+                'Adding rationales & pearls',
+                'Checking format lock',
+              ]}
+            />
           </div>
         )}
 
