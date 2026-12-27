@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -798,7 +799,15 @@ export default function StudyRunner({
               )}
 
               {/* Active Card Container */}
-              <article className="mc-card rounded-3xl p-5 sm:p-7 space-y-5">
+              <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                key={currentCard.id}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="mc-card rounded-3xl p-5 sm:p-7 space-y-5"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D2E4F8] dark:border-[#26416B]">
                   <div className="text-xs font-medium text-[#4C688C] dark:text-[#96B2D6] flex flex-wrap items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-md border mc-pill-sky font-semibold">
@@ -959,8 +968,14 @@ export default function StudyRunner({
                               </div>
                             </div>
 
+                            <AnimatePresence initial={false}>
                             {revealed && (
-                              <div className="mt-3 pt-2.5 border-t border-[#D2E4F8]/80 dark:border-[#26416B] flex flex-wrap items-center justify-between gap-2 text-xs">
+                              <motion.div
+                                initial={{ opacity: 0, y: 6 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                className="mt-3 pt-2.5 border-t border-[#D2E4F8]/80 dark:border-[#26416B] flex flex-wrap items-center justify-between gap-2 text-xs"
+                              >
                                 <p className="text-[#3C587A] dark:text-[#C2D6F2]">
                                   <strong className="font-mono mr-1">
                                     [{stmt.isTrue ? 'TRUE' : 'FALSE'}]
@@ -976,8 +991,9 @@ export default function StudyRunner({
                                     Trap word: “{stmt.trapWord}”
                                   </span>
                                 )}
-                              </div>
+                              </motion.div>
                             )}
+                            </AnimatePresence>
                           </div>
                         );
                       })}
@@ -1054,9 +1070,14 @@ export default function StudyRunner({
                                   {opt.text}
                                 </span>
                                 {revealed && (
-                                  <span className="block text-xs text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
+                                  <motion.span
+                                    initial={{ opacity: 0, y: 4 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                    className="block text-xs text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed"
+                                  >
                                     {opt.rationale}
-                                  </span>
+                                  </motion.span>
                                 )}
                               </div>
                             </div>
@@ -1066,7 +1087,12 @@ export default function StudyRunner({
                     </div>
 
                     {revealed && (
-                      <div className="rounded-2xl mc-pill-sage border p-4 space-y-1">
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.985 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                        className="rounded-2xl mc-pill-sage border p-4 space-y-1"
+                      >
                         <div className="text-xs font-bold inline-flex items-center gap-1.5">
                           <Lightbulb className="w-4 h-4" />
                           Clinical Pearl
@@ -1074,7 +1100,7 @@ export default function StudyRunner({
                         <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
                           {currentCard.clinicalPearl}
                         </p>
-                      </div>
+                      </motion.div>
                     )}
                   </div>
                 )}
@@ -1754,8 +1780,17 @@ export default function StudyRunner({
                         )}
                       </div>
                     ) : (
-                      <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg font-medium leading-relaxed text-[#13294B] dark:text-[#EDF4FF]">
-                        {currentCard.frontPrompt}
+                      <div style={{ perspective: 1000 }}>
+                        <motion.div
+                          key={revealed ? 'fc-back-tilt' : 'fc-front'}
+                          initial={{ rotateY: revealed ? -90 : 0, opacity: revealed ? 0.6 : 1 }}
+                          animate={{ rotateY: 0, opacity: 1 }}
+                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ transformStyle: 'preserve-3d' }}
+                          className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg font-medium leading-relaxed text-[#13294B] dark:text-[#EDF4FF]"
+                        >
+                          {currentCard.frontPrompt}
+                        </motion.div>
                       </div>
                     )}
 
@@ -1778,7 +1813,12 @@ export default function StudyRunner({
                     )}
 
                     {revealed && (
-                      <div className="space-y-3">
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.985 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                        className="space-y-3"
+                      >
                         <div className="rounded-2xl mc-pill-lavender border p-4 text-sm">
                           <span className="block text-xs font-bold mb-1">
                             Explanation
@@ -1798,7 +1838,7 @@ export default function StudyRunner({
                             </p>
                           </div>
                         )}
-                      </div>
+                      </motion.div>
                     )}
                   </div>
                 )}
@@ -1830,7 +1870,8 @@ export default function StudyRunner({
                     </button>
                   </div>
                 )}
-              </article>
+              </motion.article>
+              </AnimatePresence>
 
               {/* Post-Reveal Bottom Action Bar */}
               {revealed && (

@@ -21,6 +21,7 @@
     "firebase": "^13.5.1",
     "firebase-admin": "^14.7.0",
     "lucide-react": "^0.546.0",
+    "motion": "^15.0.3",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",

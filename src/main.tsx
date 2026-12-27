@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'motion/react';
 import { ensureFirebaseInitialized } from './lib/firebase.ts';
 import './index.css';
 
@@ -21,7 +22,11 @@ if (
 async function bootstrap() {
   await ensureFirebaseInitialized();
   const { default: App } = await import('./App.tsx');
-  createRoot(rootEl).render(<App />);
+  createRoot(rootEl).render(
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
+  );
 }
 
 void bootstrap();
