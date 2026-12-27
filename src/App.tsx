@@ -1923,9 +1923,9 @@ export default function App() {
             </button>
           </div>
 
-          <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-[#4C688C] dark:text-[#96B2D6] text-center sm:text-left">
-            <p>
-              MedChamp is an educational exam-revision tool for medical students—not for clinical diagnosis or medical advice.
+          <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8 text-xs text-[#4C688C] dark:text-[#96B2D6] text-center sm:text-left">
+            <p className="italic max-w-2xl">
+              Every small move you made, you will never know how big the impact will be or whose life it touches next. -domino block-
             </p>
             <p className="font-medium shrink-0">made by atoy</p>
           </div>
