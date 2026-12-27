@@ -9,11 +9,13 @@ import type { User } from 'firebase/auth';
 import {
   BarChart3,
   BookOpen,
+  Box,
   Check,
   Cloud,
   CloudOff,
   Compass,
   Download,
+  ExternalLink,
   Home,
   LogIn,
   LogOut,
@@ -25,6 +27,7 @@ import {
   Share2,
   Sun,
 } from 'lucide-react';
+import { ANATOLAB_URL } from './config/constants';
 import {
   SEED_COHORT_PACKS,
   SEED_LECTURES,
@@ -128,12 +131,17 @@ import {
 import OnboardingModal from './components/OnboardingModal';
 import InstallAppModal from './components/InstallAppModal';
 import HomeTab from './components/HomeTab';
+import RxVaultErrorBoundary from './components/RxVaultErrorBoundary';
 
 const loadPracticeTab = () => import('./components/PracticeTab');
 const loadLibraryTab = () => import('./components/LibraryTab');
 const loadCreateTab = () => import('./components/CreateTab');
 const loadAnalyticsTab = () => import('./components/AnalyticsTab');
-const loadRxVaultTab = () => import('./features/rxvault/RxShell');
+const loadRxVaultTab = () =>
+  import('./features/rxvault/RxShell').catch(async () => {
+    await new Promise((resolve) => window.setTimeout(resolve, 250));
+    return import('./features/rxvault/RxShell');
+  });
 const loadStudyRunner = () => import('./components/StudyRunner');
 const loadExamSimulatorRunner = () => import('./components/ExamSimulatorRunner');
 
@@ -415,24 +423,29 @@ export default function App() {
     null
   );
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
+  const [rxVaultRetryKey, setRxVaultRetryKey] = useState(0);
 
-  const navigateToTab = useCallback((nextTab: TabId) => {
-    preloadTabChunk(nextTab);
-    if (typeof window !== 'undefined') {
-      const normalizedPath = window.location.pathname
-        .replace(/\/+$/, '')
-        .toLowerCase();
-      if (nextTab === 'rxvault' && normalizedPath !== '/rxvault') {
-        window.history.pushState({ tab: 'rxvault' }, '', '/rxvault');
-      } else if (nextTab !== 'rxvault' && normalizedPath === '/rxvault') {
-        window.history.pushState({ tab: nextTab }, '', '/');
+  const navigateToTab = useCallback(
+    (nextTab: TabId) => {
+      preloadTabChunk(nextTab);
+      if (typeof window !== 'undefined') {
+        const normalizedPath = window.location.pathname
+          .replace(/\/+$/, '')
+          .toLowerCase();
+        if (nextTab === 'rxvault' && normalizedPath !== '/rxvault') {
+          window.history.replaceState({ tab: activeTab }, '', window.location.href);
+          window.history.pushState({ tab: 'rxvault' }, '', '/rxvault');
+        } else if (nextTab !== 'rxvault' && normalizedPath === '/rxvault') {
+          window.history.pushState({ tab: nextTab }, '', '/');
+        }
       }
-    }
-    startTransition(() => {
-      setActiveTab(nextTab);
-      if (nextTab !== 'create') setCreateInitialStudio(null);
-    });
-  }, []);
+      startTransition(() => {
+        setActiveTab(nextTab);
+        if (nextTab !== 'create') setCreateInitialStudio(null);
+      });
+    },
+    [activeTab]
+  );
 
   const openSession = useCallback((nextSession: ActiveSession) => {
     if (
@@ -1602,6 +1615,22 @@ export default function App() {
                 </button>
               );
             })}
+            <a
+              href={ANATOLAB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="AnatoLab 3D (opens in a new tab)"
+              className="group relative w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer whitespace-nowrap border border-transparent text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE]/80 dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46]/65"
+            >
+              <span className="flex items-center gap-3 min-w-0">
+                <Box className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">AnatoLab 3D</span>
+              </span>
+              <ExternalLink
+                className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 text-[#4C688C] group-hover:text-[#4F86E8] dark:text-[#96B2D6] dark:group-hover:text-[#82B8FF] transition-all"
+                aria-hidden="true"
+              />
+            </a>
           </nav>
         </div>
 
@@ -2059,51 +2088,58 @@ export default function App() {
           </Suspense>
 
           {activeTab === 'rxvault' && (
-            <Suspense
-              fallback={
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="mc-card rounded-3xl p-8 flex flex-col items-center justify-center gap-3 text-center min-h-[260px]"
-                >
-                  <div className="w-11 h-11 rounded-2xl mc-pill-sky flex items-center justify-center">
-                    <Pill className="w-5 h-5 animate-pulse" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
-                      Loading RxVault…
-                    </p>
-                    <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
-                      Preparing Pharmacology Archive &amp; Pharmacy Counter
-                    </p>
-                  </div>
-                </div>
-              }
+            <RxVaultErrorBoundary
+              key={`rxvault-boundary-${rxVaultRetryKey}`}
+              onRetry={() => setRxVaultRetryKey((k) => k + 1)}
+              onGoHome={() => navigateToTab('home')}
             >
-              <RxVaultTab
-                theme={settings.theme}
-                existingMedChampCards={cards}
-                activeModule={settings.activeModule}
-                ownerUid={authUser?.uid ?? null}
-                onAddMedChampCards={handleAddCards}
-                onDrillMedChampCards={(title, deck) =>
-                  openSession({
-                    title,
-                    mode: 'drill',
-                    cards: deck,
-                    mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
-                  })
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mc-card rounded-3xl p-8 flex flex-col items-center justify-center gap-3 text-center min-h-[260px]"
+                  >
+                    <div className="w-11 h-11 rounded-2xl mc-pill-sky flex items-center justify-center">
+                      <Pill className="w-5 h-5 animate-pulse" aria-hidden="true" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                        Loading RxVault…
+                      </p>
+                      <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                        Preparing Pharmacology Archive &amp; Pharmacy Counter
+                      </p>
+                    </div>
+                  </div>
                 }
-                onOpenLibrary={() => {
-                  setLibraryBrowseIntent({
-                    quickFilter: 'MY_CARDS',
-                    searchQuery: 'RxVault Weak Drugs',
-                    token: Date.now(),
-                  });
-                  navigateToTab('library');
-                }}
-              />
-            </Suspense>
+              >
+                <RxVaultTab
+                  key={`rxvault-${rxVaultRetryKey}`}
+                  theme={settings.theme}
+                  existingMedChampCards={cards}
+                  activeModule={settings.activeModule}
+                  ownerUid={authUser?.uid ?? null}
+                  onAddMedChampCards={handleAddCards}
+                  onDrillMedChampCards={(title, deck) =>
+                    openSession({
+                      title,
+                      mode: 'drill',
+                      cards: deck,
+                      mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+                    })
+                  }
+                  onOpenLibrary={() => {
+                    setLibraryBrowseIntent({
+                      quickFilter: 'MY_CARDS',
+                      searchQuery: 'RxVault Weak Drugs',
+                      token: Date.now(),
+                    });
+                    navigateToTab('library');
+                  }}
+                />
+              </Suspense>
+            </RxVaultErrorBoundary>
           )}
         </main>
 
@@ -2164,7 +2200,7 @@ export default function App() {
         aria-label="Mobile navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 z-30 mc-safe-bottom mc-nav-surface border-t"
       >
-        <div className="h-16 grid grid-cols-6 items-center px-1">
+        <div className="h-16 grid grid-cols-7 items-center px-0.5 sm:px-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -2186,17 +2222,37 @@ export default function App() {
                   <motion.span
                     layoutId="mobile-nav-active-pill"
                     transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                    className="absolute inset-x-1 inset-y-2 rounded-2xl bg-[#DCEBFF]/85 border border-[#BED9F7]/70 dark:bg-[#172A46] dark:border-[#32548A]"
+                    className="absolute inset-x-0.5 sm:inset-x-1 inset-y-2 rounded-2xl bg-[#DCEBFF]/85 border border-[#BED9F7]/70 dark:bg-[#172A46] dark:border-[#32548A]"
                     aria-hidden="true"
                   />
                 )}
                 <Icon className={`relative z-10 w-[18px] h-[18px] sm:w-5 sm:h-5 ${active ? 'stroke-[2.3]' : ''}`} />
-                <span className="relative z-10 text-[10px] min-[420px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <span className="relative z-10 text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
                   {item.label}
                 </span>
               </button>
             );
           })}
+          <a
+            href={ANATOLAB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="AnatoLab 3D (opens in a new tab)"
+            title="AnatoLab 3D"
+            className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[#4C688C] hover:text-[#1D4ED8] dark:text-[#96B2D6] dark:hover:text-[#82B8FF] transition-colors cursor-pointer"
+          >
+            <span className="relative inline-flex items-center justify-center">
+              <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
+              <ExternalLink
+                className="w-2.5 h-2.5 absolute -top-1 -right-2 opacity-75 text-[#4F86E8] dark:text-[#82B8FF]"
+                aria-hidden="true"
+              />
+            </span>
+            <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+              <span className="min-[460px]:hidden">AnatoLab</span>
+              <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
+            </span>
+          </a>
         </div>
       </nav>
 

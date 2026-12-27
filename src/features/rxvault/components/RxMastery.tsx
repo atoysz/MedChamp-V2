@@ -232,8 +232,8 @@ export function RxMastery({
   return (
     <section aria-label="My Weak Drugs and Mastery" className="space-y-4">
       {/* Header + Send to MedChamp / Export / Reset Actions */}
-      <div className="mc-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div>
+      <div className="mc-card flex flex-col gap-3 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between sm:p-5">
+        <div className="min-w-0">
           <h2 className="text-base font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF]">
             My Weak Drugs &amp; Mastery
           </h2>
@@ -243,15 +243,15 @@ export function RxMastery({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap lg:shrink-0">
           {onAddMedChampCards && (
             <button
               type="button"
               disabled={weakDrugs.length === 0}
               onClick={handleAddWeakDrugsToMedChamp}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl mc-btn-primary px-3.5 py-2 text-xs font-semibold shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl mc-btn-primary px-3 py-1.5 text-xs font-semibold whitespace-nowrap shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Add Weak Drugs to MedChamp
             </button>
           )}
@@ -260,9 +260,9 @@ export function RxMastery({
             type="button"
             disabled={weakDrugs.length === 0}
             onClick={handleExportJson}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl mc-pill-sky px-3.5 py-2 text-xs font-semibold transition-colors hover:brightness-[0.97] disabled:cursor-not-allowed disabled:opacity-45 dark:hover:brightness-110"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl mc-pill-sky px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:brightness-[0.97] disabled:cursor-not-allowed disabled:opacity-45 dark:hover:brightness-110"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Export JSON
           </button>
 
@@ -270,27 +270,27 @@ export function RxMastery({
             <button
               type="button"
               onClick={() => setConfirmingReset(true)}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3.5 py-2 text-xs font-semibold text-[#3C587A] transition-colors hover:border-rose-500/40 hover:text-rose-600 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:border-rose-400/40 dark:hover:text-rose-300"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#3C587A] transition-colors hover:border-rose-500/40 hover:text-rose-600 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:border-rose-400/40 dark:hover:text-rose-300"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Reset Progress
             </button>
           ) : (
-            <div className="flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-50 px-2.5 py-1.5 dark:border-rose-400/35 dark:bg-rose-500/15">
-              <span className="text-xs font-semibold text-rose-700 dark:text-rose-200">
+            <div className="flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-50 px-2.5 py-1 dark:border-rose-400/35 dark:bg-rose-500/15">
+              <span className="text-xs font-semibold whitespace-nowrap text-rose-700 dark:text-rose-200">
                 Clear all data?
               </span>
               <button
                 type="button"
                 onClick={handleConfirmReset}
-                className="min-h-9 cursor-pointer rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+                className="min-h-8 cursor-pointer rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-rose-700"
               >
                 Confirm
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingReset(false)}
-                className="min-h-9 cursor-pointer rounded-lg border border-[#C7DDF6] bg-white px-3 py-1.5 text-xs font-medium text-[#3C587A] hover:bg-[#EAF3FE] dark:border-[#32548A] dark:bg-[#122138] dark:text-[#C2D6F2]"
+                className="min-h-8 cursor-pointer rounded-lg border border-[#C7DDF6] bg-white px-2.5 py-1 text-xs font-medium text-[#3C587A] hover:bg-[#EAF3FE] dark:border-[#32548A] dark:bg-[#122138] dark:text-[#C2D6F2]"
               >
                 Cancel
               </button>
