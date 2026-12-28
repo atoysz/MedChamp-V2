@@ -26,6 +26,9 @@ const SYSTEM_TO_MODULE: Record<Exclude<DrugSystem, 'Emergency'>, ModuleId> = {
   Respi: 'RESPI',
   CNS: 'CNS',
   GIT: 'GIT',
+  URS: 'URS',
+  MSK: 'MSK',
+  HNL: 'HNL',
   Endocrine: 'ENDOCRINE',
   Antimicrobials: 'ICD',
 };

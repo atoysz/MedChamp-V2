@@ -1,16 +1,20 @@
 import type { DrugEntry, DrugSystem } from '../types';
+import { CURRICULUM_DRUGS } from './blocks';
 
 export const DRUG_SYSTEMS: readonly DrugSystem[] = [
-  'Antimicrobials',
-  'CNS',
   'CVS',
   'Respi',
+  'CNS',
   'GIT',
+  'URS',
+  'MSK',
+  'HNL',
   'Endocrine',
+  'Antimicrobials',
   'Emergency',
 ] as const;
 
-export const DRUGS: DrugEntry[] = [
+const CORE_DRUGS: DrugEntry[] = [
   // ─── ANTIMICROBIALS ──────────────────────────────────────────────────────────
   {
     id: 'amoxicillin',
@@ -157,6 +161,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Flagyl'],
     class: 'Nitroimidazole',
     systems: ['Antimicrobials', 'GIT'],
+    isPrototype: true,
     summary:
       'Obligate anaerobe and antiprotozoal agent; infamous for alcohol disulfiram reaction and CYP2C9 warfarin boost.',
     moaPD:
@@ -413,6 +418,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Valium'],
     class: 'Long-Acting Benzodiazepine',
     systems: ['CNS', 'Emergency'],
+    isPrototype: true,
     summary:
       'Rapid-onset GABA-A modulator for status epilepticus and alcohol withdrawal; accumulates active metabolites in liver disease.',
     moaPD:
@@ -478,6 +484,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Ativan'],
     class: 'Intermediate-Acting Benzodiazepine',
     systems: ['CNS', 'Emergency'],
+    isPrototype: true,
     summary:
       'Phase II glucuronidation-only benzodiazepine ("LOT"); preferred IV first-line in status epilepticus and liver disease.',
     moaPD:
@@ -541,6 +548,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Dilantin', 'Epanutin'],
     class: 'Hydantoin Antiepileptic (Na+ Channel Blocker)',
     systems: ['CNS', 'Emergency'],
+    isPrototype: true,
     summary:
       'Zero-order kinetics & potent CYP450 inducer for status epilepticus; watch for HLA-B*1502 SJS and albumin correction.',
     moaPD:
@@ -944,6 +952,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Nitroglycerin', 'Nitrolingual'],
     class: 'Organic Nitrate (Vasodilator)',
     systems: ['CVS', 'Emergency'],
+    isPrototype: true,
     summary:
       'Rapid NO-mediated venodilator for acute angina & pulmonary edema; lethal hypotension with PDE5 inhibitors (sildenafil).',
     moaPD:
@@ -1008,6 +1017,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Cardiprin', 'Acetylsalicylic Acid (ASA)'],
     class: 'Irreversible COX-1 Inhibitor (Antiplatelet / NSAID)',
     systems: ['CVS', 'CNS'],
+    isPrototype: true,
     summary:
       'Irreversible antiplatelet for ACS & stroke prevention; avoid in children <16 years (Reye syndrome) and aspirin-induced asthma.',
     moaPD:
@@ -1079,7 +1089,8 @@ export const DRUGS: DrugEntry[] = [
     genericName: 'Salbutamol',
     brandExamples: ['Ventolin', 'Albuterol'],
     class: 'Short-Acting β2-Agonist (SABA)',
-    systems: ['Respi', 'Emergency'],
+    systems: ['Respi', 'CVS', 'Emergency'],
+    isPrototype: true,
     summary:
       'Fast-acting bronchodilator for acute asthma/COPD and emergency hyperkalemia; watch for tremor, tachycardia, and hypokalemia.',
     moaPD:
@@ -1140,8 +1151,8 @@ export const DRUGS: DrugEntry[] = [
     id: 'budesonide',
     genericName: 'Budesonide',
     brandExamples: ['Pulmicort', 'Symbicort (with formoterol)'],
-    class: 'Inhaled Corticosteroid (ICS)',
-    systems: ['Respi'],
+    class: 'Inhaled & High First-Pass GI Corticosteroid',
+    systems: ['Respi', 'GIT'],
     summary:
       'First-line anti-inflammatory asthma controller; counsel mouth-rinsing for thrush and watch CYP3A4 inhibitors.',
     moaPD:
@@ -1160,6 +1171,7 @@ export const DRUGS: DrugEntry[] = [
       'First-line maintenance controller therapy in persistent asthma (or ICS-formoterol MART per GINA)',
       'COPD with frequent exacerbations and elevated blood eosinophils (combined with LABA)',
       'Moderate-to-severe pediatric croup (nebulized budesonide)',
+      'IBD flare induction (oral high first-pass hepatic metabolism → fewer systemic steroid ADRs than Prednisolone)',
     ],
     adrs: {
       common: [
@@ -1199,6 +1211,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Losec', 'Prilosec'],
     class: 'Proton Pump Inhibitor (PPI)',
     systems: ['GIT'],
+    isPrototype: true,
     summary:
       'Irreversible H+/K+-ATPase inhibitor taken pre-meal; inhibits CYP2C19 (blunts clopidogrel) and risks C. diff/hypomagnesemia.',
     moaPD:
@@ -1268,6 +1281,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Zofran'],
     class: 'Selective 5-HT3 Receptor Antagonist',
     systems: ['GIT'],
+    isPrototype: true,
     summary:
       'Potent antiemetic without extrapyramidal side effects; main exam red flags are QT prolongation and constipation.',
     moaPD:
@@ -1529,6 +1543,7 @@ export const DRUGS: DrugEntry[] = [
     brandExamples: ['Epinephrine', 'EpiPen'],
     class: 'Non-Selective α & β Adrenergic Agonist',
     systems: ['Emergency', 'CVS', 'Respi'],
+    isPrototype: true,
     summary:
       'Life-saving drug for anaphylaxis (IM 0.5 mg 1:1,000) & cardiac arrest (IV 1 mg 1:10,000); never confuse the dilutions!',
     moaPD:
@@ -1642,7 +1657,8 @@ export const DRUGS: DrugEntry[] = [
     genericName: 'Atropine',
     brandExamples: ['AtroPen'],
     class: 'Muscarinic Acetylcholine Antagonist (Anticholinergic)',
-    systems: ['Emergency', 'CVS'],
+    systems: ['Emergency', 'CVS', 'MSK'],
+    isPrototype: true,
     summary:
       'First-line for symptomatic bradycardia and organophosphate muscarinic crisis; titrate to dry lung secretions in OP poisoning.',
     moaPD:
@@ -1703,7 +1719,7 @@ export const DRUGS: DrugEntry[] = [
     genericName: 'Hydrocortisone',
     brandExamples: ['Solu-Cortef', 'Cortef'],
     class: 'Short-Acting Systemic Corticosteroid',
-    systems: ['Emergency', 'Endocrine'],
+    systems: ['Emergency', 'Endocrine', 'GIT', 'HNL'],
     summary:
       'Balanced glucocorticoid + mineralocorticoid — drug of choice in adrenal crisis, IV acute severe asthma, and anaphylaxis adjunct.',
     moaPD:
@@ -1720,8 +1736,8 @@ export const DRUGS: DrugEntry[] = [
     indications: [
       'Acute adrenal (Addisonian) crisis (FIRST-LINE: 100 mg IV stat, then 50–100 mg q6–8h + IV saline)',
       'Acute severe or life-threatening asthma (IV when unable to tolerate oral prednisolone)',
-      'Anaphylaxis adjunct (after IM adrenaline, to reduce biphasic reaction risk)',
-      'Vasopressor-refractory septic shock and physiological replacement in adrenal insufficiency',
+      'IBD flare induction ONLY: IV for acute severe Ulcerative Colitis / rectal enema for distal disease',
+      'Anaphylaxis adjunct, acute severe autoimmune/inflammatory flares, and vasopressor-refractory septic shock',
     ],
     adrs: {
       common: [
@@ -1767,3 +1783,5 @@ export const DRUGS: DrugEntry[] = [
     highYieldTags: ['Adrenal crisis first-line', 'Gluco + Mineralocorticoid', 'Never stop abruptly'],
   },
 ];
+
+export const DRUGS: DrugEntry[] = [...CORE_DRUGS, ...CURRICULUM_DRUGS];

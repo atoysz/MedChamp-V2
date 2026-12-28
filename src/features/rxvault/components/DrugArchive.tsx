@@ -26,11 +26,16 @@ function matchesQuery(drug: DrugEntry, normalizedQuery: string): boolean {
     drug.genericName,
     drug.class,
     drug.summary,
+    drug.moaPD,
+    drug.antidoteOrMonitoring,
+    drug.examPearl,
     ...drug.systems,
+    ...(drug.block ? [drug.block] : []),
     ...(drug.brandExamples ?? []),
     ...drug.indications,
     ...drug.adrs.common,
     ...drug.adrs.redFlag,
+    ...drug.contraindications,
     ...(drug.highYieldTags ?? []),
     ...drug.ddis.map((d) => d.interactingDrug),
   ];
@@ -61,6 +66,7 @@ export function DrugArchive({
 }: DrugArchiveProps = {}) {
   const [query, setQuery] = useState('');
   const [activeSystem, setActiveSystem] = useState<SystemFilter>('All');
+  const [prototypesOnly, setPrototypesOnly] = useState(false);
   const [selectedDrug, setSelectedDrug] = useState<DrugEntry | null>(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importNotice, setImportNotice] = useState<string | null>(null);
@@ -71,33 +77,33 @@ export function DrugArchive({
   const weakDrugIds = controlledWeakIds ?? localWeakDrugIds;
 
   const systemCounts = useMemo(() => {
-    const counts: Record<SystemFilter, number> = {
-      All: drugs.length,
-      Antimicrobials: 0,
-      CNS: 0,
-      CVS: 0,
-      Respi: 0,
-      GIT: 0,
-      Endocrine: 0,
-      Emergency: 0,
-    };
+    const counts = { All: drugs.length } as Record<SystemFilter, number>;
+    for (const sys of DRUG_SYSTEMS) {
+      counts[sys] = 0;
+    }
     for (const drug of drugs) {
       for (const sys of drug.systems) {
-        counts[sys] += 1;
+        counts[sys] = (counts[sys] ?? 0) + 1;
       }
     }
     return counts;
   }, [drugs]);
 
+  const prototypeCount = useMemo(
+    () => drugs.filter((drug) => drug.isPrototype).length,
+    [drugs],
+  );
+
   const filteredDrugs = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     return drugs.filter((drug) => {
+      if (prototypesOnly && !drug.isPrototype) return false;
       const matchesSystem =
         activeSystem === 'All' || drug.systems.includes(activeSystem);
       if (!matchesSystem) return false;
       return matchesQuery(drug, normalizedQuery);
     });
-  }, [drugs, query, activeSystem]);
+  }, [drugs, query, activeSystem, prototypesOnly]);
 
   const handleToggleWeak = (drugId: string) => {
     if (controlledToggleWeak) {
@@ -118,6 +124,7 @@ export function DrugArchive({
   const resetFilters = () => {
     setQuery('');
     setActiveSystem('All');
+    setPrototypesOnly(false);
   };
 
   const handleImportSuccess = (newDrugs: DrugEntry[]) => {
@@ -263,6 +270,31 @@ export function DrugArchive({
               </button>
             );
           })}
+
+          {prototypeCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setPrototypesOnly((prev) => !prev)}
+              aria-pressed={prototypesOnly}
+              className={`inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                prototypesOnly
+                  ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs dark:border-emerald-400 dark:bg-emerald-500 dark:text-slate-950'
+                  : 'border-[#B9E2CC] bg-[#ECFBF2] text-[#1E6040] hover:border-emerald-500/60 dark:border-[#245340] dark:bg-[#122D25] dark:text-[#9BE2BD]'
+              }`}
+            >
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              <span>Prototypes</span>
+              <span
+                className={`rounded-full px-1.5 py-0.25 text-[10px] font-semibold tabular-nums ${
+                  prototypesOnly
+                    ? 'bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950'
+                    : 'bg-emerald-600/12 text-[#1E6040] dark:bg-emerald-400/15 dark:text-[#9BE2BD]'
+                }`}
+              >
+                {prototypeCount}
+              </span>
+            </button>
+          )}
         </div>
       </div>
 

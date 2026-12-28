@@ -3,12 +3,15 @@ export type RxTheme = 'dark' | 'light';
 export type RxTabId = 'archive' | 'counter' | 'weak';
 
 export type DrugSystem =
-  | 'Antimicrobials'
-  | 'CNS'
   | 'CVS'
   | 'Respi'
+  | 'CNS'
   | 'GIT'
+  | 'URS'
+  | 'MSK'
+  | 'HNL'
   | 'Endocrine'
+  | 'Antimicrobials'
   | 'Emergency';
 
 export interface DrugPK {

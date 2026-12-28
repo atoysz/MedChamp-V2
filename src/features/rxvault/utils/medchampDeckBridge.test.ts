@@ -5,7 +5,7 @@ import {
   validateCardFormat,
 } from '../../../utils/studyLogic';
 import { studyCardToV1DocData } from '../../../lib/firestoreStore';
-import { DRUGS } from '../data/drugs';
+import { DRUGS, DRUG_SYSTEMS } from '../data/drugs';
 import { RXVAULT_STORAGE_KEY } from './storage';
 import {
   CUSTOM_CARDS_FALLBACK_KEY,
@@ -26,9 +26,48 @@ describe('RxVault -> MedChamp V2 Flashcard Bridge', () => {
     assert.equal(mapDrugSystemsToModule(['Respi']), 'RESPI');
     assert.equal(mapDrugSystemsToModule(['CNS']), 'CNS');
     assert.equal(mapDrugSystemsToModule(['GIT']), 'GIT');
+    assert.equal(mapDrugSystemsToModule(['URS']), 'URS');
+    assert.equal(mapDrugSystemsToModule(['MSK']), 'MSK');
+    assert.equal(mapDrugSystemsToModule(['HNL']), 'HNL');
     assert.equal(mapDrugSystemsToModule(['Endocrine']), 'ENDOCRINE');
     assert.equal(mapDrugSystemsToModule(['Emergency', 'CVS', 'Respi']), 'CVS');
     assert.equal(mapDrugSystemsToModule(['Emergency'], 'CNS'), 'CNS');
+  });
+
+  it('guarantees every built-in RxVault drug has a unique ID, valid systems, complete monograph fields, and valid MedChamp cloze cards', () => {
+    const validSystems = new Set<string>(DRUG_SYSTEMS);
+    const seenIds = new Set<string>();
+    const seenNames = new Set<string>();
+
+    assert.ok(DRUGS.length >= 210, `Expected full master formulary, got ${DRUGS.length}`);
+
+    for (const drug of DRUGS) {
+      assert.equal(seenIds.has(drug.id), false, `Duplicate drug id: ${drug.id}`);
+      seenIds.add(drug.id);
+
+      const normName = drug.genericName.trim().toLowerCase();
+      assert.equal(seenNames.has(normName), false, `Duplicate genericName: ${drug.genericName}`);
+      seenNames.add(normName);
+
+      assert.ok(drug.systems.length > 0, `Missing systems on ${drug.id}`);
+      for (const sys of drug.systems) {
+        assert.ok(validSystems.has(sys), `Invalid system ${sys} on ${drug.id}`);
+      }
+      assert.ok(drug.moaPD.trim().length > 0, `Missing moaPD on ${drug.id}`);
+      assert.ok(drug.indications.length > 0, `Missing indications on ${drug.id}`);
+      assert.ok(drug.adrs.common.length > 0, `Missing common ADRs on ${drug.id}`);
+      assert.ok(drug.adrs.redFlag.length > 0, `Missing redFlag ADRs on ${drug.id}`);
+      assert.ok(drug.ddis.length > 0, `Missing DDIs on ${drug.id}`);
+      assert.ok(drug.contraindications.length > 0, `Missing contraindications on ${drug.id}`);
+      assert.ok(drug.antidoteOrMonitoring.trim().length > 0, `Missing antidoteOrMonitoring on ${drug.id}`);
+      assert.ok(drug.examPearl.trim().length > 0, `Missing examPearl on ${drug.id}`);
+
+      const cards = convertDrugToMedChampFlashcards(drug, { ownerUid: 'testuid' });
+      assert.equal(cards.length, 4, `Expected 4 cloze cards for ${drug.id}`);
+      for (const card of cards) {
+        assert.deepEqual(validateCardFormat(card), [], `Invalid flashcard format for ${drug.id}: ${card.title}`);
+      }
+    }
   });
 
   it('converts flagged drugs into strictly valid MedChamp V2 cloze Flashcards with native {{...}} syntax', async () => {
