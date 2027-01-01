@@ -14,6 +14,7 @@ import {
   type PricingPlanOption,
 } from '../services/subscriptionService';
 import { copyTextToClipboard } from '../utils/pwaShare';
+import DuitNowPaymentCard from './DuitNowPaymentCard';
 
 export interface ActivationModalProps {
   plan: PricingPlanOption | null;
@@ -73,9 +74,9 @@ export default function ActivationModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full sm:max-w-md mc-card-elevated rounded-t-[19px] sm:rounded-[19px] overflow-hidden">
+      <div className="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto mc-card-elevated rounded-t-[19px] sm:rounded-[19px]">
         {/* Header */}
-        <div className="px-5 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3">
+        <div className="px-5 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3 sticky top-0 bg-[var(--bg-elevated)] z-10">
           <div className="flex items-start gap-2.5 min-w-0">
             <span className="w-9 h-9 rounded-xl mc-pill-sage inline-flex items-center justify-center shrink-0">
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
@@ -126,6 +127,12 @@ export default function ActivationModal({
               </span>
             </div>
           </div>
+
+          {/* DuitNow QR Payment Card & 3-Step Flow */}
+          <DuitNowPaymentCard
+            planName={plan.name}
+            planPriceLabel={plan.priceLabel}
+          />
 
           {/* Student Email */}
           <div className="space-y-1.5">
@@ -185,7 +192,7 @@ export default function ActivationModal({
             className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Send DuitNow Request on WhatsApp</span>
+            <span>Send Receipt via WhatsApp</span>
             <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
           </a>
 

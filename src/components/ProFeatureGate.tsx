@@ -24,6 +24,7 @@ import {
   type ResolvedSubscription,
 } from '../services/subscriptionService';
 import { copyTextToClipboard } from '../utils/pwaShare';
+import DuitNowPaymentCard from './DuitNowPaymentCard';
 
 export interface ProBadgeProps {
   size?: 'xs' | 'sm';
@@ -245,6 +246,12 @@ export function ProUpgradeModal({
             </div>
           </div>
 
+          {/* DuitNow QR Payment Card & 3-Step Flow */}
+          <DuitNowPaymentCard
+            planName={selectedPlan.name}
+            planPriceLabel={selectedPlan.priceLabel}
+          />
+
           {/* Account Email */}
           {authUser && email ? (
             <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-3.5 py-2 flex items-center justify-between gap-2">
@@ -300,7 +307,7 @@ export function ProUpgradeModal({
               className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Activate via WhatsApp / DuitNow ({selectedPlan.priceLabel})</span>
+              <span>Send Receipt via WhatsApp ({selectedPlan.priceLabel})</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
             </a>
 
