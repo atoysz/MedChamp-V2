@@ -12,6 +12,7 @@ import {
   Pill,
   PlusCircle,
   Search,
+  Settings,
   Trophy,
   X,
 } from 'lucide-react';
@@ -228,6 +229,19 @@ export default function CommandPalette({
           onClose();
         },
       },
+      {
+        id: 'nav-settings',
+        category: 'navigation',
+        title: 'Settings',
+        subtitle: 'Profile photo, nickname, leaderboard privacy, contact developer & reset',
+        badge: activeTab === 'settings' ? 'Current' : '/settings',
+        keywords: 'settings profile photo avatar nickname anonymous privacy contact support whatsapp email reset delete account',
+        icon: Settings,
+        onSelect: () => {
+          onNavigateTab('settings');
+          onClose();
+        },
+      },
     ];
 
     const moduleItems: PaletteItem[] = MODULES.map((mod) => {
@@ -322,7 +336,7 @@ export default function CommandPalette({
     scored.sort((a, b) => b.score - a.score);
     // Keep categories grouped in deterministic order, capped for instant responsiveness
     const perCategoryCap: Record<PaletteCategory, number> = {
-      navigation: 8,
+      navigation: 10,
       modules: 10,
       drugs: 12,
       tools: 3,

@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -12,6 +13,7 @@ import {
   type DocumentData,
 } from 'firebase/firestore';
 import { auth, db, ensureFirebaseInitialized } from '../lib/firebase';
+import { isValidProfilePhotoDataUrl } from '../utils/imageCompress';
 
 export type YearTag =
   | 'Year 1'
@@ -64,6 +66,7 @@ export interface LeaderboardProfile {
   username: string;
   yearTag: YearTag;
   avatarColor: string;
+  photoDataUrl?: string;
   isAnonymous: boolean;
   anonCode: string;
   dayKey: string;
@@ -82,6 +85,8 @@ export interface SaveLeaderboardProfileInput {
   username: string;
   yearTag: YearTag;
   avatarColor: string;
+  /** undefined preserves existing photo, null or "" removes it, valid data URL replaces it. */
+  photoDataUrl?: string | null;
   isAnonymous: boolean;
   streakDays?: number;
 }
@@ -268,6 +273,23 @@ export function getAvatarInitials(
   return entry.username.trim().slice(0, 2).toUpperCase() || 'MC';
 }
 
+export function sanitizePhotoDataUrl(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  return isValidProfilePhotoDataUrl(trimmed) ? trimmed : undefined;
+}
+
+/**
+ * Returns the custom profile photo only when the user is not in Anonymous Mode.
+ */
+export function getVisibleAvatarPhoto(
+  entry: Pick<LeaderboardProfile, 'photoDataUrl' | 'isAnonymous'> | null | undefined
+): string | undefined {
+  if (!entry || entry.isAnonymous) return undefined;
+  return sanitizePhotoDataUrl(entry.photoDataUrl);
+}
+
 function sanitizeAvatarColor(raw: unknown): string {
   if (typeof raw === 'string' && /^#[0-9A-Fa-f]{6}$/.test(raw.trim())) {
     return raw.trim();
@@ -310,11 +332,14 @@ export function normalizeLeaderboardDoc(
       ? raw.monthKey
       : fallbackMonth;
 
+  const photoDataUrl = sanitizePhotoDataUrl(raw.photoDataUrl);
+
   return {
     uid,
     username: checked.valid ? checked.normalized : 'MedChamp',
     yearTag: sanitizeYearTag(raw.yearTag),
     avatarColor: sanitizeAvatarColor(raw.avatarColor),
+    ...(photoDataUrl ? { photoDataUrl } : {}),
     isAnonymous: Boolean(raw.isAnonymous),
     anonCode,
     dayKey,
@@ -513,11 +538,25 @@ export async function saveUserLeaderboardProfile(
   const sameDay = existing?.dayKey === todayKey;
   const sameMonth = existing?.monthKey === monthKey;
 
+  let nextPhoto: string | undefined;
+  if (input.photoDataUrl === undefined) {
+    nextPhoto = existing?.photoDataUrl;
+  } else if (input.photoDataUrl === null || input.photoDataUrl === '') {
+    nextPhoto = undefined;
+  } else {
+    const validatedPhoto = sanitizePhotoDataUrl(input.photoDataUrl);
+    if (!validatedPhoto) {
+      throw new Error('Invalid profile photo format or size. Please re-upload your photo.');
+    }
+    nextPhoto = validatedPhoto;
+  }
+
   const payload: LeaderboardProfile = {
     uid,
     username: checked.normalized,
     yearTag: sanitizeYearTag(input.yearTag),
     avatarColor: sanitizeAvatarColor(input.avatarColor),
+    ...(nextPhoto ? { photoDataUrl: nextPhoto } : {}),
     isAnonymous: Boolean(input.isAnonymous),
     anonCode: existing?.anonCode || deriveAnonCode(uid),
     dayKey: todayKey,
@@ -535,8 +574,73 @@ export async function saveUserLeaderboardProfile(
     updatedAt: now.getTime(),
   };
 
-  await setDoc(ref, payload, { merge: true });
+  // Full document write so removing photoDataUrl deletes the field in Firestore.
+  await setDoc(ref, payload);
   return payload;
+}
+
+/**
+ * Resets all XP, card counts, and streakDays to 0 while keeping the user's profile intact.
+ */
+export async function resetLeaderboardProgress(
+  uid: string
+): Promise<LeaderboardProfile | null> {
+  if (!uid) return null;
+  if (!db) {
+    await ensureFirebaseInitialized();
+  }
+  if (!db || !auth?.currentUser || auth.currentUser.uid !== uid) {
+    return null;
+  }
+
+  const ref = doc(db, LEADERBOARD_COLLECTION, uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return null;
+
+  const existing = normalizeLeaderboardDoc(uid, snap.data() as Record<string, unknown>);
+  const now = new Date();
+  const resetDoc: LeaderboardProfile = {
+    uid,
+    username: existing.username,
+    yearTag: existing.yearTag,
+    avatarColor: existing.avatarColor,
+    ...(existing.photoDataUrl ? { photoDataUrl: existing.photoDataUrl } : {}),
+    isAnonymous: existing.isAnonymous,
+    anonCode: existing.anonCode || deriveAnonCode(uid),
+    dayKey: getMYTDayKey(now),
+    dailyXp: 0,
+    dailyCards: 0,
+    monthKey: getMYTMonthKey(now),
+    monthlyXp: 0,
+    monthlyCards: 0,
+    allTimeXp: 0,
+    allTimeCards: 0,
+    streakDays: 0,
+    updatedAt: now.getTime(),
+  };
+
+  await setDoc(ref, resetDoc);
+  return resetDoc;
+}
+
+/**
+ * Permanently deletes the signed-in user's leaderboard profile document.
+ */
+export async function deleteLeaderboardProfile(uid: string): Promise<void> {
+  if (!uid) return;
+  if (!db) {
+    await ensureFirebaseInitialized();
+  }
+  if (!db || !auth?.currentUser || auth.currentUser.uid !== uid) {
+    return;
+  }
+  try {
+    await deleteDoc(doc(db, LEADERBOARD_COLLECTION, uid));
+  } catch (err) {
+    const code = String((err as { code?: string })?.code || '').toLowerCase();
+    if (code === 'not-found') return;
+    throw err;
+  }
 }
 
 /**
@@ -590,6 +694,7 @@ export async function awardStudyXp(
       username: existing?.username || 'MedChamp',
       yearTag: existing?.yearTag || 'Med Student',
       avatarColor: existing?.avatarColor || DEFAULT_AVATAR_COLOR,
+      ...(existing?.photoDataUrl ? { photoDataUrl: existing.photoDataUrl } : {}),
       isAnonymous: existing ? existing.isAnonymous : true,
       anonCode: existing?.anonCode || deriveAnonCode(uid),
       streakDays: clampNonNegInt(

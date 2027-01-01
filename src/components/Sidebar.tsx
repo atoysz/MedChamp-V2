@@ -16,6 +16,7 @@ import {
   Pill,
   PlusCircle,
   RotateCcw,
+  Settings,
   Share2,
   Star,
   Trophy,
@@ -29,7 +30,7 @@ export interface SidebarNavEntry {
   id: SidebarNavId;
   label: string;
   icon: typeof Home;
-  group: 'core' | 'labs';
+  group: 'core' | 'labs' | 'footer';
   externalUrl?: string;
 }
 
@@ -48,6 +49,7 @@ export const SIDEBAR_NAV_ENTRIES: readonly SidebarNavEntry[] = [
     group: 'labs',
     externalUrl: ANATOLAB_URL,
   },
+  { id: 'settings', label: 'Settings', icon: Settings, group: 'footer' },
 ] as const;
 
 const SIDEBAR_COLLAPSED_KEY = 'medchamp_sidebar_collapsed';
@@ -199,6 +201,11 @@ export default function Sidebar({
 
   const labsEntries = useMemo(
     () => SIDEBAR_NAV_ENTRIES.filter((e) => e.group === 'labs'),
+    []
+  );
+
+  const footerEntries = useMemo(
+    () => SIDEBAR_NAV_ENTRIES.filter((e) => e.group === 'footer'),
     []
   );
 
@@ -450,6 +457,20 @@ export default function Sidebar({
             </div>
           )}
         </div>
+
+        {/* Account / Settings Footer Nav Group (supports star-to-favourite pinning) */}
+        {footerEntries.length > 0 && (
+          <div className="space-y-1 pt-2 border-t border-[var(--border-subtle)]/70">
+            {!collapsed && (
+              <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                Account
+              </div>
+            )}
+            <div className="space-y-0.5">
+              {footerEntries.map((entry) => renderNavItem(entry, 'footer'))}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Bottom Compact Utilities */}

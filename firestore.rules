@@ -58,9 +58,10 @@ rules_version = '2';
 //     anonCode (string 4, pattern ^[0-9]{4}$), dayKey (string 10, pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$),
 //     dailyXp (int 0..100000), dailyCards (int 0..10000),
 //     monthKey (string 7, pattern ^[0-9]{4}-[0-9]{2}$), monthlyXp (int 0..1000000),
-//     monthlyCards (int 0..100000), allTimeXp (int 0..100000000, non-decreasing on update),
-//     allTimeCards (int 0..10000000, non-decreasing on update), streakDays (int 0..36500),
+//     monthlyCards (int 0..100000), allTimeXp (int 0..100000000, non-decreasing on update unless full zero-reset),
+//     allTimeCards (int 0..10000000, non-decreasing on update unless full zero-reset), streakDays (int 0..36500),
 //     updatedAt (int ms).
+//     Optional fields: photoDataUrl (string, empty or <=70000 chars, pattern ^data:image/(webp|jpeg);base64,[A-Za-z0-9+/=]+$).
 //
 // Access Matrix:
 // - studyItems: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid)
@@ -79,7 +80,7 @@ rules_version = '2';
 // - aiUsageLimits: get -> non-anonymous owner only; list/write -> denied (Admin SDK only)
 // - subscriptions: get -> non-anonymous user where uid == request.auth.uid; list/write -> denied
 // - leaderboard: get/list -> public (signed-out visitors and signed-in students);
-//                create/update/delete -> non-anonymous owner only (request.auth.uid == uid, strict 16-field schema, non-decreasing allTimeXp/allTimeCards)
+//                create/update/delete -> non-anonymous owner only (request.auth.uid == uid, strict 16 required + optional photoDataUrl schema, non-decreasing allTimeXp/allTimeCards or explicit full zero-reset)
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -294,7 +295,7 @@ service cloud.firestore {
         && hasOnlyAllowedFields([
           'uid', 'username', 'yearTag', 'avatarColor', 'isAnonymous', 'anonCode',
           'dayKey', 'dailyXp', 'dailyCards', 'monthKey', 'monthlyXp', 'monthlyCards',
-          'allTimeXp', 'allTimeCards', 'streakDays', 'updatedAt'
+          'allTimeXp', 'allTimeCards', 'streakDays', 'updatedAt', 'photoDataUrl'
         ])
         && uid is string && uid.size() > 0 && uid.size() <= 128
         && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
@@ -319,7 +320,8 @@ service cloud.firestore {
         && data.allTimeXp is int && data.allTimeXp >= 0 && data.allTimeXp <= 100000000
         && data.allTimeCards is int && data.allTimeCards >= 0 && data.allTimeCards <= 10000000
         && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
-        && isValidEpochMs(data.updatedAt);
+        && isValidEpochMs(data.updatedAt)
+        && (!('photoDataUrl' in data) || (data.photoDataUrl is string && (data.photoDataUrl.size() == 0 || (data.photoDataUrl.size() <= 70000 && data.photoDataUrl.matches('^data:image/(webp|jpeg);base64,[A-Za-z0-9+/=]+$')))));
     }
 
     match /studyItems/{itemId} {
@@ -450,8 +452,17 @@ service cloud.firestore {
         && request.auth.uid == uid
         && isValidLeaderboardEntry(request.resource.data, uid)
         && areImmutableFieldsUnchanged(['uid'])
-        && request.resource.data.allTimeXp >= resource.data.allTimeXp
-        && request.resource.data.allTimeCards >= resource.data.allTimeCards;
+        && (
+          (request.resource.data.allTimeXp >= resource.data.allTimeXp
+           && request.resource.data.allTimeCards >= resource.data.allTimeCards)
+          || (request.resource.data.dailyXp == 0
+              && request.resource.data.dailyCards == 0
+              && request.resource.data.monthlyXp == 0
+              && request.resource.data.monthlyCards == 0
+              && request.resource.data.allTimeXp == 0
+              && request.resource.data.allTimeCards == 0
+              && request.resource.data.streakDays == 0)
+        );
       allow delete: if isAuthenticated() && request.auth.uid == uid;
     }
 

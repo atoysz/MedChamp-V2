@@ -35,12 +35,14 @@ import {
 import { MODULES, MODULE_MAP, makeLectureId } from './data/taxonomy';
 import {
   completeRedirectSignIn,
+  deleteCurrentUserAccount,
   isFirebaseConfigured,
   signInWithGoogle,
   signOutUser,
   subscribeAuthState,
 } from './lib/firebase';
 import {
+  deleteAllUserCloudData,
   deleteSharedItem,
   deleteSharedPack,
   deleteStudyItem,
@@ -49,6 +51,7 @@ import {
   isDeckAdminUser,
   publishCohortPack as publishCohortPackRemote,
   recordDailyActivity as recordDailyActivityRemote,
+  resetUserCloudProgress,
   saveCardAnnotation as saveCardAnnotationRemote,
   saveSharedItem,
   saveSharedPack,
@@ -68,6 +71,7 @@ import {
 } from './lib/firestoreStore';
 import {
   EMPTY_HEAVY_WORKSPACE,
+  clearLocalStudyProgress,
   getAllCachedSharedPacks,
   loadAndMigrateWorkspaceFromIndexedDb,
   loadPrefsFromLocalStorage,
@@ -111,6 +115,7 @@ import {
 import {
   awardStudyXp,
   getUserLeaderboardProfile,
+  resetLeaderboardProgress,
   type LeaderboardProfile,
 } from './services/leaderboardService';
 import {
@@ -145,6 +150,7 @@ const loadLibraryTab = () => import('./components/LibraryTab');
 const loadCreateTab = () => import('./components/CreateTab');
 const loadAnalyticsTab = () => import('./components/AnalyticsTab');
 const loadLeaderboardPage = () => import('./pages/LeaderboardPage');
+const loadSettingsPage = () => import('./pages/SettingsPage');
 const loadRxVaultTab = () =>
   import('./features/rxvault/RxShell').catch(async () => {
     await new Promise((resolve) => window.setTimeout(resolve, 250));
@@ -158,6 +164,7 @@ const LibraryTab = lazy(loadLibraryTab);
 const CreateTab = lazy(loadCreateTab);
 const AnalyticsTab = lazy(loadAnalyticsTab);
 const LeaderboardPage = lazy(loadLeaderboardPage);
+const SettingsPage = lazy(loadSettingsPage);
 const RxVaultTab = lazy(loadRxVaultTab);
 const StudyRunner = lazy(loadStudyRunner);
 const ExamSimulatorRunner = lazy(loadExamSimulatorRunner);
@@ -168,6 +175,7 @@ function preloadTabChunk(tab: TabId): void {
   else if (tab === 'create') void loadCreateTab();
   else if (tab === 'analytics') void loadAnalyticsTab();
   else if (tab === 'leaderboard') void loadLeaderboardPage();
+  else if (tab === 'settings') void loadSettingsPage();
   else if (tab === 'rxvault') void loadRxVaultTab();
 }
 
@@ -416,6 +424,12 @@ export default function App() {
     ) {
       url.pathname = '/leaderboard';
       mutated = true;
+    } else if (
+      initialShortcut.tab === 'settings' &&
+      url.pathname.replace(/\/+$/, '').toLowerCase() !== '/settings'
+    ) {
+      url.pathname = '/settings';
+      mutated = true;
     }
     if (mutated) {
       window.history.replaceState({ tab: initialShortcut.tab }, '', url.toString());
@@ -432,6 +446,7 @@ export default function App() {
       'analytics',
       'leaderboard',
       'rxvault',
+      'settings',
     ]);
     const handlePopState = (event: PopStateEvent) => {
       const normalizedPath = window.location.pathname
@@ -443,9 +458,11 @@ export default function App() {
           ? 'rxvault'
           : normalizedPath === '/leaderboard'
             ? 'leaderboard'
-            : stateTab && validTabIds.has(stateTab)
-              ? stateTab
-              : 'home';
+            : normalizedPath === '/settings'
+              ? 'settings'
+              : stateTab && validTabIds.has(stateTab)
+                ? stateTab
+                : 'home';
       preloadTabChunk(nextTab);
       startTransition(() => {
         setActiveTab(nextTab);
@@ -483,10 +500,16 @@ export default function App() {
         } else if (nextTab === 'leaderboard' && normalizedPath !== '/leaderboard') {
           window.history.replaceState({ tab: activeTab }, '', window.location.href);
           window.history.pushState({ tab: 'leaderboard' }, '', '/leaderboard');
+        } else if (nextTab === 'settings' && normalizedPath !== '/settings') {
+          window.history.replaceState({ tab: activeTab }, '', window.location.href);
+          window.history.pushState({ tab: 'settings' }, '', '/settings');
         } else if (
           nextTab !== 'rxvault' &&
           nextTab !== 'leaderboard' &&
-          (normalizedPath === '/rxvault' || normalizedPath === '/leaderboard')
+          nextTab !== 'settings' &&
+          (normalizedPath === '/rxvault' ||
+            normalizedPath === '/leaderboard' ||
+            normalizedPath === '/settings')
         ) {
           window.history.pushState({ tab: nextTab }, '', '/');
         }
@@ -1633,6 +1656,56 @@ export default function App() {
     setAuthBusy(false);
   };
 
+  const handleResetStudyProgress = useCallback(async () => {
+    if (authUser) {
+      await resetUserCloudProgress(authUser.uid);
+      const resetProfile = await resetLeaderboardProgress(authUser.uid);
+      if (resetProfile) {
+        setLeaderboardProfile(resetProfile);
+      }
+    }
+    await clearLocalStudyProgress({ includeCustomCards: false });
+    setAttempts([]);
+    setReviewStates({});
+    setDailyActivity({});
+    setStreak([]);
+    setCardStatusOverrides({});
+    setFlaggedCardIds([]);
+    setSavedMnemonics({});
+    setLeaderboardRefreshToken((t) => t + 1);
+    setRxVaultRetryKey((k) => k + 1);
+  }, [authUser]);
+
+  const handleDeleteAccount = useCallback(async () => {
+    if (!authUser) return;
+    await deleteAllUserCloudData(authUser.uid);
+    const result = await deleteCurrentUserAccount();
+    if (!result.ok) {
+      throw new Error(
+        result.errorMessage || 'Unable to delete account right now. Please try again.'
+      );
+    }
+    await clearLocalStudyProgress({ includeCustomCards: true });
+    setCustomCards([]);
+    setEditedCards({});
+    setDeletedCardIds([]);
+    setCardStatusOverrides({});
+    setAttempts([]);
+    setReviewStates({});
+    setDailyActivity({});
+    setStreak([]);
+    setClonedPackIds([]);
+    setCustomCohortPacks([]);
+    setFlaggedCardIds([]);
+    setSavedMnemonics({});
+    setRemoteStudyItems([]);
+    setLeaderboardProfile(null);
+    setLeaderboardProfileLoadedUid(null);
+    setLeaderboardRefreshToken((t) => t + 1);
+    setRxVaultRetryKey((k) => k + 1);
+    navigateToTab('home');
+  }, [authUser, navigateToTab]);
+
   const handleInstallApp = async () => {
     if (deferredInstallPrompt) {
       try {
@@ -1780,6 +1853,8 @@ export default function App() {
             onOpenLeaderboardProfile={() =>
               setUsernameModalState({ open: true, mode: 'edit' })
             }
+            onOpenSettings={() => navigateToTab('settings')}
+            leaderboardProfile={leaderboardProfile}
             authUser={authUser}
             authBusy={authBusy}
             isFirebaseConfigured={isFirebaseConfigured}
@@ -1975,6 +2050,23 @@ export default function App() {
                   setUsernameModalState({ open: true, mode: 'edit' })
                 }
                 onSignIn={() => void handleSignIn()}
+              />
+            )}
+
+            {activeTab === 'settings' && (
+              <SettingsPage
+                authUser={authUser}
+                authBusy={authBusy}
+                userProfile={leaderboardProfile}
+                streakDays={streakCount}
+                onSignIn={() => void handleSignIn()}
+                onProfileSaved={(savedProfile) => {
+                  setLeaderboardProfile(savedProfile);
+                  if (authUser) setLeaderboardProfileLoadedUid(authUser.uid);
+                  setLeaderboardRefreshToken((t) => t + 1);
+                }}
+                onResetStudyProgress={handleResetStudyProgress}
+                onDeleteAccount={handleDeleteAccount}
               />
             )}
           </Suspense>

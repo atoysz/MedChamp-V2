@@ -22,9 +22,39 @@ import {
   getPeriodCards,
   getPeriodXp,
   getPublicDisplayName,
+  getVisibleAvatarPhoto,
   type LeaderboardPeriod,
   type LeaderboardProfile,
 } from '../services/leaderboardService';
+
+function LeaderboardAvatar({
+  entry,
+  sizeClass,
+}: {
+  entry: LeaderboardProfile;
+  sizeClass: string;
+}) {
+  const photo = getVisibleAvatarPhoto(entry);
+  if (photo) {
+    return (
+      <img
+        src={photo}
+        alt=""
+        className={`${sizeClass} rounded-full object-cover shadow-xs shrink-0 border border-black/10 dark:border-white/15`}
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <span
+      className={`${sizeClass} rounded-full flex items-center justify-center font-bold text-white shadow-xs shrink-0`}
+      style={{ backgroundColor: entry.avatarColor }}
+      aria-hidden="true"
+    >
+      {getAvatarInitials(entry)}
+    </span>
+  );
+}
 
 export interface LeaderboardPageProps {
   authUser: User | null;
@@ -320,7 +350,6 @@ export default function LeaderboardPage({
               const xp = getPeriodXp(entry, period, now);
               const cardsCount = getPeriodCards(entry, period, now);
               const displayName = getPublicDisplayName(entry);
-              const initials = getAvatarInitials(entry);
 
               // Desktop podium ordering: #2 Left, #1 Center (elevated), #3 Right
               const orderClass =
@@ -394,15 +423,10 @@ export default function LeaderboardPage({
 
                     {/* Avatar + Identity */}
                     <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`${
-                          rank === 1 ? 'w-13 h-13 text-base' : 'w-11 h-11 text-sm'
-                        } rounded-full flex items-center justify-center font-bold text-white shadow-xs shrink-0`}
-                        style={{ backgroundColor: entry.avatarColor }}
-                        aria-hidden="true"
-                      >
-                        {initials}
-                      </span>
+                      <LeaderboardAvatar
+                        entry={entry}
+                        sizeClass={rank === 1 ? 'w-13 h-13 text-base' : 'w-11 h-11 text-sm'}
+                      />
                       <div className="min-w-0">
                         <h2 className="text-base font-bold text-[var(--text-primary)] truncate">
                           {displayName}
@@ -453,7 +477,6 @@ export default function LeaderboardPage({
                   const xp = getPeriodXp(entry, period, now);
                   const cardsCount = getPeriodCards(entry, period, now);
                   const displayName = getPublicDisplayName(entry);
-                  const initials = getAvatarInitials(entry);
 
                   return (
                     <li
@@ -471,13 +494,7 @@ export default function LeaderboardPage({
 
                       {/* Student Avatar + Name + Year */}
                       <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
-                          style={{ backgroundColor: entry.avatarColor }}
-                          aria-hidden="true"
-                        >
-                          {initials}
-                        </span>
+                        <LeaderboardAvatar entry={entry} sizeClass="w-9 h-9 text-xs" />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
@@ -598,13 +615,10 @@ export default function LeaderboardPage({
                       : '—'}
                 </span>
 
-                <span
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
-                  style={{ backgroundColor: effectiveUserEntry.avatarColor }}
-                  aria-hidden="true"
-                >
-                  {getAvatarInitials(effectiveUserEntry)}
-                </span>
+                <LeaderboardAvatar
+                  entry={effectiveUserEntry}
+                  sizeClass="w-9 h-9 text-xs"
+                />
 
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">

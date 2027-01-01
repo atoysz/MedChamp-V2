@@ -13,6 +13,7 @@ import {
   Palette,
   RotateCcw,
   Search,
+  Settings,
   Share2,
   Sun,
   Trophy,
@@ -22,6 +23,12 @@ import {
   THEME_MAP,
   type MedChampThemeId,
 } from '../hooks/useTheme';
+import {
+  getAvatarInitials,
+  getPublicDisplayName,
+  getVisibleAvatarPhoto,
+  type LeaderboardProfile,
+} from '../services/leaderboardService';
 import type { ModuleId, TabId } from '../types/medchamp';
 
 export interface TopHeaderProps {
@@ -35,6 +42,8 @@ export interface TopHeaderProps {
   onClickBrandOrScope: () => void;
   onOpenLeaderboard?: () => void;
   onOpenLeaderboardProfile?: () => void;
+  onOpenSettings: () => void;
+  leaderboardProfile?: LeaderboardProfile | null;
   authUser: User | null;
   authBusy: boolean;
   isFirebaseConfigured: boolean;
@@ -59,6 +68,8 @@ export default function TopHeader({
   onClickBrandOrScope,
   onOpenLeaderboard,
   onOpenLeaderboardProfile,
+  onOpenSettings,
+  leaderboardProfile,
   authUser,
   authBusy,
   isFirebaseConfigured,
@@ -103,13 +114,21 @@ export default function TopHeader({
     };
   }, [themeMenuOpen, accountMenuOpen]);
 
-  const userInitials = authUser?.displayName
-    ? authUser.displayName
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((p) => p[0]?.toUpperCase() ?? '')
-        .join('')
-    : authUser?.email?.[0]?.toUpperCase() || 'M';
+  const visibleAvatarPhoto = getVisibleAvatarPhoto(leaderboardProfile);
+  const userInitials = leaderboardProfile
+    ? getAvatarInitials(leaderboardProfile)
+    : authUser?.displayName
+      ? authUser.displayName
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((p) => p[0]?.toUpperCase() ?? '')
+          .join('')
+      : authUser?.email?.[0]?.toUpperCase() || 'M';
+  const profileChipLabel = isDeckAdmin
+    ? 'Admin'
+    : leaderboardProfile
+      ? getPublicDisplayName(leaderboardProfile)
+      : authUser?.displayName?.split(' ')[0] || 'Synced';
 
   return (
     <header className="sticky top-0 z-30 mc-safe-top mc-header-surface border-b border-[var(--border-subtle)]">
@@ -186,6 +205,22 @@ export default function TopHeader({
               <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
           )}
+
+          {/* Mobile Settings Quick Button (Desktop uses Sidebar & profile chip) */}
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            aria-label="Open Settings"
+            aria-current={activeTab === 'settings' ? 'page' : undefined}
+            title="Settings"
+            className={`md:hidden min-h-[38px] min-w-[36px] rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer ${
+              activeTab === 'settings'
+                ? 'mc-pill-sky'
+                : 'mc-btn-secondary text-[var(--text-secondary)]'
+            }`}
+          >
+            <Settings className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </button>
 
           {/* Focus Mode Toggle */}
           <button
@@ -300,35 +335,65 @@ export default function TopHeader({
           {/* Auth / Profile / Sync Indicator */}
           <div ref={accountMenuRef} className="relative">
             {authUser ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setAccountMenuOpen((v) => !v);
-                  setThemeMenuOpen(false);
-                }}
-                aria-haspopup="menu"
-                aria-expanded={accountMenuOpen}
-                aria-label={`Account menu for ${authUser.displayName || authUser.email || 'Cloud Synced user'}`}
-                className="min-h-[38px] pl-1.5 pr-2.5 rounded-xl mc-btn-secondary inline-flex items-center gap-2 text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <span className="w-6 h-6 rounded-lg mc-pill-sage inline-flex items-center justify-center text-[11px] font-bold shrink-0">
-                  {userInitials}
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5">
-                  <Cloud className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span className="max-w-[110px] truncate text-[var(--text-primary)]">
-                    {isDeckAdmin
-                      ? 'Admin'
-                      : authUser.displayName?.split(' ')[0] || 'Synced'}
+              <div className="inline-flex items-center rounded-xl mc-btn-secondary overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAccountMenuOpen(false);
+                    setThemeMenuOpen(false);
+                    onOpenSettings();
+                  }}
+                  aria-label="Open Settings"
+                  aria-current={activeTab === 'settings' ? 'page' : undefined}
+                  title="Profile & Settings"
+                  className="min-h-[38px] pl-1.5 pr-2 inline-flex items-center gap-2 text-xs font-semibold transition-colors hover:bg-[var(--soft-tint)]/70 cursor-pointer"
+                >
+                  {visibleAvatarPhoto ? (
+                    <img
+                      src={visibleAvatarPhoto}
+                      alt=""
+                      className="w-6 h-6 rounded-full object-cover shrink-0 border border-black/10 dark:border-white/15"
+                    />
+                  ) : leaderboardProfile ? (
+                    <span
+                      className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-bold text-white shrink-0"
+                      style={{ backgroundColor: leaderboardProfile.avatarColor }}
+                      aria-hidden="true"
+                    >
+                      {userInitials}
+                    </span>
+                  ) : (
+                    <span className="w-6 h-6 rounded-full mc-pill-sage inline-flex items-center justify-center text-[11px] font-bold shrink-0">
+                      {userInitials}
+                    </span>
+                  )}
+                  <span className="hidden sm:inline-flex items-center gap-1.5">
+                    <Cloud className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                    <span className="max-w-[116px] truncate text-[var(--text-primary)]">
+                      {profileChipLabel}
+                    </span>
                   </span>
-                </span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] transition-transform ${
-                    accountMenuOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAccountMenuOpen((v) => !v);
+                    setThemeMenuOpen(false);
+                  }}
+                  aria-haspopup="menu"
+                  aria-expanded={accountMenuOpen}
+                  aria-label={`Account menu for ${authUser.displayName || authUser.email || 'Cloud Synced user'}`}
+                  title="Account menu"
+                  className="min-h-[38px] px-1.5 border-l border-[var(--border-subtle)] hover:bg-[var(--soft-tint)]/70 inline-flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] transition-transform ${
+                      accountMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             ) : (
               <div className="flex items-center gap-1.5">
                 <span
@@ -426,6 +491,18 @@ export default function TopHeader({
                     <span>Replay Onboarding</span>
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAccountMenuOpen(false);
+                    onOpenSettings();
+                  }}
+                  className="w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--soft-tint)] flex items-center gap-2 cursor-pointer"
+                >
+                  <Settings className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Settings</span>
+                </button>
 
                 {onOpenLeaderboardProfile && (
                   <button

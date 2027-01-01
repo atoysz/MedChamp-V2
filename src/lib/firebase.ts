@@ -1,9 +1,11 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import {
+  deleteUser,
   getAuth,
   getRedirectResult,
   GoogleAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithPopup,
   signInWithPopup,
   signInWithRedirect,
   signOut as fbSignOut,
@@ -425,6 +427,77 @@ export async function signInWithGoogle(): Promise<AuthResult> {
 export async function signOutUser(): Promise<void> {
   if (!auth) return;
   await fbSignOut(auth);
+}
+
+/**
+ * Permanently deletes the signed-in Firebase Auth account.
+ * If Firebase requires recent login, automatically re-authenticates Google accounts
+ * via popup and retries deletion.
+ */
+export async function deleteCurrentUserAccount(): Promise<{
+  ok: boolean;
+  errorMessage?: string;
+}> {
+  if (!auth?.currentUser) {
+    return {
+      ok: false,
+      errorMessage: 'No signed-in account found to delete.',
+    };
+  }
+
+  const user = auth.currentUser;
+  try {
+    await deleteUser(user);
+    return { ok: true };
+  } catch (err: unknown) {
+    const code = String((err as { code?: string })?.code || '');
+    if (code === 'auth/requires-recent-login') {
+      const hasGoogleProvider = user.providerData.some(
+        (p) => p.providerId === 'google.com'
+      );
+      if (!hasGoogleProvider) {
+        return {
+          ok: false,
+          errorMessage:
+            'For security, please sign out and sign back in recently before deleting your account.',
+        };
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await reauthenticateWithPopup(user, provider);
+        await deleteUser(auth.currentUser ?? user);
+        return { ok: true };
+      } catch (reauthErr: unknown) {
+        const reauthCode = String((reauthErr as { code?: string })?.code || '');
+        if (
+          reauthCode === 'auth/popup-closed-by-user' ||
+          reauthCode === 'auth/cancelled-popup-request' ||
+          reauthCode === 'auth/popup-blocked'
+        ) {
+          return {
+            ok: false,
+            errorMessage:
+              'Re-authentication popup was closed or blocked. Please sign out, sign back in, and try deleting your account again.',
+          };
+        }
+        return {
+          ok: false,
+          errorMessage:
+            reauthCode
+              ? `Could not re-authenticate to delete account (${reauthCode}). Please sign out, sign back in, and try again.`
+              : 'Could not re-authenticate to delete account. Please sign out, sign back in, and try again.',
+        };
+      }
+    }
+
+    return {
+      ok: false,
+      errorMessage: code
+        ? `Unable to delete account (${code}). Please try again.`
+        : 'Unable to delete account right now. Please try again.',
+    };
+  }
 }
 
 export function subscribeAuthState(

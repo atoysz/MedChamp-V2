@@ -10,8 +10,10 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore';
+import { deleteLeaderboardProfile } from '../services/leaderboardService';
 import {
   MODULE_MAP,
   VALID_DISCIPLINES,
@@ -1673,4 +1675,56 @@ export async function deleteSharedPack(
       packUpdatedAt: nextMap,
     });
   }
+}
+
+async function deleteOwnedDocsInCollection(
+  collectionName: string,
+  uid: string
+): Promise<number> {
+  if (!db || !auth?.currentUser || auth.currentUser.uid !== uid) return 0;
+  const q = query(collection(db, collectionName), where('ownerId', '==', uid));
+  const snap = await getDocs(q);
+  if (snap.empty) return 0;
+
+  const docs = snap.docs;
+  const chunkSize = 400;
+  for (let i = 0; i < docs.length; i += chunkSize) {
+    const batch = writeBatch(db);
+    for (const d of docs.slice(i, i + chunkSize)) {
+      batch.delete(d.ref);
+    }
+    await batch.commit();
+  }
+  return docs.length;
+}
+
+/**
+ * Deletes cloud study progress (FSRS review states, daily activity, card annotations)
+ * for the signed-in user while keeping their account and custom cards intact.
+ */
+export async function resetUserCloudProgress(uid: string): Promise<void> {
+  if (!db || !uid || !auth?.currentUser || auth.currentUser.uid !== uid) return;
+  const collections = ['reviewStates', 'dailyActivity', 'cardAnnotations'];
+  for (const col of collections) {
+    await deleteOwnedDocsInCollection(col, uid);
+  }
+}
+
+/**
+ * Permanently deletes all user-owned Firestore documents and the leaderboard profile.
+ */
+export async function deleteAllUserCloudData(uid: string): Promise<void> {
+  if (!db || !uid || !auth?.currentUser || auth.currentUser.uid !== uid) return;
+  const collections = [
+    'reviewStates',
+    'dailyActivity',
+    'cardAnnotations',
+    'studyItems',
+    'cohortPacks',
+    'ospeMedia',
+  ];
+  for (const col of collections) {
+    await deleteOwnedDocsInCollection(col, uid);
+  }
+  await deleteLeaderboardProfile(uid);
 }

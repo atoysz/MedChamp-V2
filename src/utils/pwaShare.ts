@@ -77,7 +77,9 @@ export function resolveInitialShortcutRoute(
       ? 'rxvault'
       : normalizedPath === '/leaderboard'
         ? 'leaderboard'
-        : null;
+        : normalizedPath === '/settings'
+          ? 'settings'
+          : null;
 
   if (!search) return { tab: pathTab, studio: null };
   const params = new URLSearchParams(search);
@@ -90,6 +92,7 @@ export function resolveInitialShortcutRoute(
     'analytics',
     'leaderboard',
     'rxvault',
+    'settings',
   ];
   const tab = validTabs.includes(rawTab as TabId) ? (rawTab as TabId) : pathTab;
 

@@ -10,6 +10,9 @@ import {
   getPeriodCards,
   getPeriodXp,
   getPublicDisplayName,
+  getVisibleAvatarPhoto,
+  normalizeLeaderboardDoc,
+  sanitizePhotoDataUrl,
   sortLeaderboardEntries,
   suggestUsernameFromDisplayName,
   validateUsername,
@@ -210,4 +213,44 @@ test('sortLeaderboardEntries filters by MYT period and sorts descending by XP th
     allTime.map((e) => e.uid),
     ['u1', 'u3', 'u2']
   );
+});
+
+test('photoDataUrl normalization and getVisibleAvatarPhoto respect privacy and format checks', () => {
+  const validPhoto = 'data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=';
+  assert.equal(sanitizePhotoDataUrl(validPhoto), validPhoto);
+  assert.equal(sanitizePhotoDataUrl('data:image/svg+xml;base64,PHN2Zz4='), undefined);
+  assert.equal(sanitizePhotoDataUrl(''), undefined);
+
+  const publicDoc = normalizeLeaderboardDoc('u-photo', {
+    username: 'Farhana',
+    yearTag: 'Year 3',
+    avatarColor: '#4F86E8',
+    photoDataUrl: validPhoto,
+    isAnonymous: false,
+    anonCode: '1234',
+  });
+  assert.equal(publicDoc.photoDataUrl, validPhoto);
+  assert.equal(getVisibleAvatarPhoto(publicDoc), validPhoto);
+
+  const anonDoc = normalizeLeaderboardDoc('u-anon', {
+    username: 'Farhana',
+    yearTag: 'Year 3',
+    avatarColor: '#4F86E8',
+    photoDataUrl: validPhoto,
+    isAnonymous: true,
+    anonCode: '5678',
+  });
+  assert.equal(anonDoc.photoDataUrl, validPhoto);
+  assert.equal(getVisibleAvatarPhoto(anonDoc), undefined);
+
+  const noPhotoDoc = normalizeLeaderboardDoc('u-empty', {
+    username: 'Aiman',
+    yearTag: 'Year 2',
+    avatarColor: '#10B981',
+    photoDataUrl: 'data:image/svg+xml;base64,PHN2Zz4=',
+    isAnonymous: false,
+    anonCode: '9999',
+  });
+  assert.equal('photoDataUrl' in noPhotoDoc, false);
+  assert.equal(getVisibleAvatarPhoto(noPhotoDoc), undefined);
 });

@@ -7,6 +7,7 @@ import {
   deriveAnonCode,
   getAvatarInitials,
   getPublicDisplayName,
+  getVisibleAvatarPhoto,
   saveUserLeaderboardProfile,
   suggestUsernameFromDisplayName,
   validateUsername,
@@ -137,6 +138,10 @@ export default function UsernameModal({
     isAnonymous,
     anonCode,
   });
+  const previewPhoto = getVisibleAvatarPhoto({
+    photoDataUrl: existingProfile?.photoDataUrl,
+    isAnonymous,
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -224,13 +229,22 @@ export default function UsernameModal({
           {/* Live Public Card Preview */}
           <div className="rounded-2xl bg-[var(--bg-well)] border border-[var(--border-subtle)] p-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <span
-                className="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-xs shrink-0 transition-colors"
-                style={{ backgroundColor: avatarColor }}
-                aria-hidden="true"
-              >
-                {previewInitials}
-              </span>
+              {previewPhoto ? (
+                <img
+                  src={previewPhoto}
+                  alt=""
+                  className="w-11 h-11 rounded-full object-cover shadow-xs shrink-0 border border-black/10 dark:border-white/15"
+                  aria-hidden="true"
+                />
+              ) : (
+                <span
+                  className="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-white shadow-xs shrink-0 transition-colors"
+                  style={{ backgroundColor: avatarColor }}
+                  aria-hidden="true"
+                >
+                  {previewInitials}
+                </span>
+              )}
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-sm font-bold text-[var(--text-primary)] truncate">

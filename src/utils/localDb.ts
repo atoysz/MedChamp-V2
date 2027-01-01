@@ -22,6 +22,13 @@ export const LEGACY_V4_KEY = 'medchamp_v2_state_v4';
 export const LEGACY_V3_KEY = 'medchamp_v2_state_v3';
 export const LEGACY_V2_KEY = 'medchamp_v2_state_v2';
 
+export const PRESERVED_LOCAL_STORAGE_KEYS: ReadonlySet<string> = new Set([
+  'medchamp_theme',
+  'medchamp_sidebar_collapsed',
+  'medchamp_nav_favorites',
+  PREFS_STORAGE_KEY,
+]);
+
 export interface HeavyWorkspaceData {
   customCards: StudyCard[];
   editedCards: Record<string, StudyCard>;
@@ -408,4 +415,95 @@ export function resetMemoryLocalDbForTests(): void {
   memKv.clear();
   memSharedPacks.clear();
   memPackMeta.clear();
+}
+
+function shouldClearLocalStorageKey(
+  key: string,
+  includeCustomCards: boolean
+): boolean {
+  if (PRESERVED_LOCAL_STORAGE_KEYS.has(key)) return false;
+  if (key === CUSTOM_CARDS_FALLBACK_KEY) return includeCustomCards;
+  if (
+    key === 'rxvault_state_v1' ||
+    key === LEGACY_V4_KEY ||
+    key === LEGACY_V3_KEY ||
+    key === LEGACY_V2_KEY ||
+    key === 'medchamp_session_energy'
+  ) {
+    return true;
+  }
+  const lower = key.toLowerCase();
+  return (
+    lower.startsWith('medchamp_') ||
+    lower.startsWith('rxvault_') ||
+    lower.startsWith('micro')
+  );
+}
+
+/**
+ * Clears MedChamp/RxVault study progress from localStorage, sessionStorage, and IndexedDB
+ * while strictly preserving theme, sidebar collapse, pinned favourites, and app preferences.
+ */
+export async function clearLocalStudyProgress(options?: {
+  includeCustomCards?: boolean;
+}): Promise<void> {
+  const includeCustomCards = Boolean(options?.includeCustomCards);
+
+  if (typeof window !== 'undefined') {
+    try {
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (key && shouldClearLocalStorageKey(key, includeCustomCards)) {
+          keysToRemove.push(key);
+        }
+      }
+      for (const key of keysToRemove) {
+        window.localStorage.removeItem(key);
+      }
+    } catch {
+      // Ignore restricted storage environments
+    }
+
+    try {
+      window.sessionStorage.removeItem('rxvault_session_v1');
+      window.sessionStorage.removeItem('rxvault_counter_draft_v1');
+      if (includeCustomCards) {
+        const sessionKeys: string[] = [];
+        for (let i = 0; i < window.sessionStorage.length; i += 1) {
+          const key = window.sessionStorage.key(i);
+          if (key && key.startsWith('medchamp_username_modal_dismissed_')) {
+            sessionKeys.push(key);
+          }
+        }
+        for (const key of sessionKeys) {
+          window.sessionStorage.removeItem(key);
+        }
+      }
+    } catch {
+      // Ignore restricted sessionStorage environments
+    }
+  }
+
+  if (includeCustomCards) {
+    await saveWorkspaceToIndexedDb({ ...EMPTY_HEAVY_WORKSPACE });
+    return;
+  }
+
+  const existing =
+    (await idbGet<HeavyWorkspaceData>(STORE_KV, 'workspace')) ??
+    (memKv.get('workspace') as HeavyWorkspaceData | undefined) ??
+    EMPTY_HEAVY_WORKSPACE;
+
+  await saveWorkspaceToIndexedDb({
+    ...EMPTY_HEAVY_WORKSPACE,
+    ...existing,
+    attempts: [],
+    reviewStates: {},
+    dailyActivity: {},
+    streak: [],
+    cardStatusOverrides: {},
+    flaggedCardIds: [],
+    savedMnemonics: {},
+  });
 }
