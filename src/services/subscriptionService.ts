@@ -9,6 +9,8 @@ import {
   setDoc,
 } from 'firebase/firestore';
 import { auth, db, ensureFirebaseInitialized } from '../lib/firebase';
+import type { MedChampThemeId } from '../hooks/useTheme';
+import type { StudyFormat } from '../types/medchamp';
 import { getMYTDayKey } from './leaderboardService';
 
 export const OWNER_EMAIL = 'adamummi12@gmail.com';
@@ -20,12 +22,82 @@ const MS_PER_DAY = 86_400_000;
 const MYT_TIME_ZONE = 'Asia/Kuala_Lumpur';
 
 export type SubscriptionPlan =
+  | 'free'
   | 'jan_trial'
   | 'monthly'
   | 'semester'
   | 'yearly'
   | 'founder'
   | 'expired';
+
+export type FreemiumPlanId =
+  | 'free'
+  | 'jan_trial'
+  | 'monthly'
+  | 'semester'
+  | 'yearly'
+  | 'founder';
+
+export interface DerivedProAccessState {
+  isPro: boolean;
+  plan: FreemiumPlanId;
+  daysRemaining: number;
+  isTrial: boolean;
+  isFounder: boolean;
+}
+
+export const PRO_STUDY_FORMATS: ReadonlySet<StudyFormat> = new Set<StudyFormat>([
+  'OSPE',
+  'CLASH',
+  'FLASHCARD',
+]);
+
+export function isProStudyFormat(format: StudyFormat): boolean {
+  return PRO_STUDY_FORMATS.has(format);
+}
+
+export function isProTheme(theme: MedChampThemeId): boolean {
+  return theme === 'matcha-light' || theme === 'slate-focus';
+}
+
+export function resolveFallbackFreeTheme(theme: MedChampThemeId): MedChampThemeId {
+  if (theme === 'matcha-light') return 'pastel-light';
+  if (theme === 'slate-focus') return 'midnight-dark';
+  return theme;
+}
+
+export function deriveProAccessState(
+  sub: ResolvedSubscription | null,
+  isOwner: boolean
+): DerivedProAccessState {
+  if (isOwner || sub?.isFounder) {
+    return {
+      isPro: true,
+      plan: 'founder',
+      daysRemaining: sub?.daysRemaining ?? 9999,
+      isTrial: false,
+      isFounder: true,
+    };
+  }
+  if (sub?.isActive) {
+    const mappedPlan: FreemiumPlanId =
+      sub.plan === 'expired' ? 'free' : sub.plan;
+    return {
+      isPro: true,
+      plan: mappedPlan,
+      daysRemaining: sub.daysRemaining,
+      isTrial: sub.isTrial,
+      isFounder: false,
+    };
+  }
+  return {
+    isPro: false,
+    plan: 'free',
+    daysRemaining: 0,
+    isTrial: false,
+    isFounder: false,
+  };
+}
 
 export type SubscriptionStatus = 'active' | 'expired';
 
@@ -119,6 +191,7 @@ export const PRICING_PLANS: readonly PricingPlanOption[] = [
 ] as const;
 
 const VALID_PLANS: ReadonlySet<SubscriptionPlan> = new Set<SubscriptionPlan>([
+  'free',
   'jan_trial',
   'monthly',
   'semester',
@@ -142,6 +215,8 @@ export function isWithinJanuary2027MYT(date: Date = new Date()): boolean {
 
 export function getPlanDisplayLabel(plan: SubscriptionPlan): string {
   switch (plan) {
+    case 'free':
+      return 'Free Plan';
     case 'jan_trial':
       return 'January Launch Free Trial';
     case 'monthly':

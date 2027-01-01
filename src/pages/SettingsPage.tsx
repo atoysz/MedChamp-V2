@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  deriveProAccessState,
   formatMytExpiryDate,
   getPlanDisplayLabel,
   type ResolvedSubscription,
@@ -642,65 +643,71 @@ export default function SettingsPage({
         aria-labelledby="settings-subscription-heading"
         className="mc-card rounded-[19px] p-5 sm:p-6 space-y-4"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2
-                id="settings-subscription-heading"
-                className="text-lg font-bold tracking-tight text-[var(--text-primary)]"
-              >
-                Subscription &amp; Plan
-              </h2>
-              {authUser && subscription && (
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                    subscription.isFounder
-                      ? 'mc-pill-peach'
-                      : !subscription.isActive
-                        ? 'mc-pill-blush'
-                        : subscription.isTrial
-                          ? 'mc-pill-sky'
-                          : 'mc-pill-sage'
-                  }`}
-                >
-                  {getPlanDisplayLabel(subscription.plan)}
-                </span>
-              )}
-            </div>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-              {!authUser
-                ? 'View MedChamp pricing or sign in to check your January 2027 30-day free trial status.'
-                : subscription
-                  ? subscription.isFounder
-                    ? 'Permanent unlimited Founder access is active on your account.'
-                    : subscription.isActive
-                      ? `Expires ${formatMytExpiryDate(subscription.expiresAt)} (MYT) · ${subscription.daysRemaining} ${subscription.daysRemaining === 1 ? 'day' : 'days'} remaining.`
-                      : `Expired on ${formatMytExpiryDate(subscription.expiresAt)} (MYT). Your progress is safely saved.`
-                  : 'Checking your current plan status…'}
-            </p>
-          </div>
+        {(() => {
+          const proState = deriveProAccessState(subscription, isOwnerAdmin);
+          return (
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h2
+                    id="settings-subscription-heading"
+                    className="text-lg font-bold tracking-tight text-[var(--text-primary)]"
+                  >
+                    Subscription &amp; Plan
+                  </h2>
+                  {proState.isFounder ? (
+                    <span className="px-2.5 py-0.5 rounded-full mc-pill-peach text-[11px] font-bold">
+                      Founder
+                    </span>
+                  ) : proState.isTrial ? (
+                    <span className="px-2.5 py-0.5 rounded-full mc-pill-sky text-[11px] font-bold tabular-nums">
+                      January Free Pro Trial · {proState.daysRemaining}{' '}
+                      {proState.daysRemaining === 1 ? 'day' : 'days'} left
+                    </span>
+                  ) : proState.isPro ? (
+                    <span className="px-2.5 py-0.5 rounded-full mc-pill-sage text-[11px] font-bold">
+                      {getPlanDisplayLabel(proState.plan)}
+                    </span>
+                  ) : (
+                    <span className="px-2.5 py-0.5 rounded-full mc-pill-sky text-[11px] font-bold">
+                      Free Plan
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                  {!authUser
+                    ? 'Core MTF, SBAQ, SEQ & FSRS are free forever. Sign in during January 2027 for a 30-day Pro trial.'
+                    : proState.isFounder
+                      ? 'Permanent unlimited Founder Pro access is active on your account.'
+                      : proState.isPro && subscription
+                        ? `Pro expires ${formatMytExpiryDate(subscription.expiresAt)} (MYT) · ${proState.daysRemaining} ${proState.daysRemaining === 1 ? 'day' : 'days'} remaining.`
+                        : 'You are on the Free Plan — core MTF, SBAQ, SEQ & FSRS stay unlocked forever. Upgrade anytime for OSPE, Flashcards, Clash Decks, RxVault, AnatoLab 3D & Live AI.'}
+                </p>
+              </div>
 
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <button
-              type="button"
-              onClick={onOpenPricing}
-              className="min-h-[40px] px-4 py-2 rounded-xl mc-btn-primary text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Crown className="w-4 h-4" aria-hidden="true" />
-              <span>Manage Plan &amp; Pricing</span>
-            </button>
-            {isOwnerAdmin && (
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="min-h-[40px] px-3.5 py-2 rounded-xl mc-btn-secondary text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-                <span>Admin</span>
-              </button>
-            )}
-          </div>
-        </div>
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
+                  type="button"
+                  onClick={onOpenPricing}
+                  className="min-h-[40px] px-4 py-2 rounded-xl mc-btn-primary text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Crown className="w-4 h-4" aria-hidden="true" />
+                  <span>Manage Plan &amp; Pricing</span>
+                </button>
+                {isOwnerAdmin && (
+                  <button
+                    type="button"
+                    onClick={onOpenAdmin}
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl mc-btn-secondary text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                    <span>Admin</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* Section 3: Support & Contact Developer */}

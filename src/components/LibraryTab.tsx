@@ -50,6 +50,9 @@ import {
 } from '../utils/studyLogic';
 import InlineCardEditor from './InlineCardEditor';
 import DeckAdminPackUploader from './library/DeckAdminPackUploader';
+import { useProAccess } from '../contexts/ProAccessContext';
+import { isProStudyFormat } from '../services/subscriptionService';
+import { ProBadge } from './ProFeatureGate';
 
 const LIBRARY_CARD_PAGE_SIZE = 40;
 
@@ -133,6 +136,7 @@ export default function LibraryTab({
   onImportBackupCards,
   onClonePack,
 }: LibraryTabProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [subTab, setSubTab] = useState<'folders' | 'cohort'>('folders');
   const [selectedModule, setSelectedModule] = useState<ModuleId>(() => {
     const counts: Partial<Record<ModuleId, number>> = { ...seedModuleCounts };
@@ -556,6 +560,10 @@ export default function LibraryTab({
             <button
               type="button"
               onClick={() => {
+                if (!isPro) {
+                  openUpgradeModal('Curated UiTM Module Packs & Batch Hub');
+                  return;
+                }
                 onClonePack(incomingSharedPack);
                 setLibraryBanner(
                   `Cloned "${incomingSharedPack.title}" into your Library!`
@@ -565,7 +573,8 @@ export default function LibraryTab({
               className="min-h-[40px] px-4 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              Clone Pack
+              <span>Clone Pack</span>
+              {!isPro && <ProBadge size="xs" />}
             </button>
             <button
               type="button"
@@ -1397,12 +1406,27 @@ export default function LibraryTab({
                               )}
                               <button
                                 type="button"
-                                onClick={() => onDrillCards(card.title, [card])}
+                                onClick={() => {
+                                  const lockedCard =
+                                    !isPro && (Boolean(card.isShared) || isProStudyFormat(card.format));
+                                  if (lockedCard) {
+                                    openUpgradeModal(
+                                      card.isShared
+                                        ? 'Curated UiTM Module Packs'
+                                        : `${card.format} Study Mode`
+                                    );
+                                    return;
+                                  }
+                                  onDrillCards(card.title, [card]);
+                                }}
                                 aria-label={`Study ${card.title}`}
                                 className="min-h-[40px] sm:min-h-[36px] px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Play className="w-3 h-3 fill-current" />
-                                Study
+                                <span>Study</span>
+                                {!isPro && (Boolean(card.isShared) || isProStudyFormat(card.format)) && (
+                                  <ProBadge size="xs" />
+                                )}
                               </button>
                             </div>
                           </div>
@@ -1422,21 +1446,42 @@ export default function LibraryTab({
                         </div>
                       )}
                       <div className="p-4 border-t border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onDrillCards(
-                              selectedLecture?.title ?? 'Filtered Deck',
-                              lectureCards
-                            )
-                          }
-                          className="w-full min-h-[42px] rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <Play className="w-3.5 h-3.5 fill-current" />
-                          {lectureCards.length === 1
-                            ? 'Drill 1 Card'
-                            : `Drill All ${lectureCards.length} Cards`}
-                        </button>
+                        {(() => {
+                          const drillableCards = isPro
+                            ? lectureCards
+                            : lectureCards.filter(
+                                (c) => !c.isShared && !isProStudyFormat(c.format)
+                              );
+                          const allLockedForFree = !isPro && drillableCards.length === 0;
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (allLockedForFree) {
+                                  openUpgradeModal('Curated UiTM Module Packs & Pro Formats');
+                                  return;
+                                }
+                                onDrillCards(
+                                  selectedLecture?.title ?? 'Filtered Deck',
+                                  drillableCards
+                                );
+                              }}
+                              className="w-full min-h-[42px] rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                              <Play className="w-3.5 h-3.5 fill-current" />
+                              <span>
+                                {allLockedForFree
+                                  ? 'Unlock Folder with Pro'
+                                  : drillableCards.length === 1
+                                    ? 'Drill 1 Card'
+                                    : !isPro && drillableCards.length < lectureCards.length
+                                      ? `Drill ${drillableCards.length} Free Cards`
+                                      : `Drill All ${drillableCards.length} Cards`}
+                              </span>
+                              {allLockedForFree && <ProBadge size="xs" />}
+                            </button>
+                          );
+                        })()}
                       </div>
                     </>
                   ) : (
@@ -1627,13 +1672,19 @@ export default function LibraryTab({
                   <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
                     <button
                       type="button"
-                      disabled={isCloned}
-                      onClick={() => onClonePack(pack)}
+                      disabled={isPro && isCloned}
+                      onClick={() => {
+                        if (!isPro) {
+                          openUpgradeModal('Curated UiTM Module Packs & Batch Hub');
+                          return;
+                        }
+                        onClonePack(pack);
+                      }}
                       className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer disabled:cursor-default ${
-                        isCloned ? 'mc-pill-sage' : 'mc-btn-primary'
+                        isPro && isCloned ? 'mc-pill-sage' : 'mc-btn-primary'
                       }`}
                     >
-                      {isCloned ? (
+                      {isPro && isCloned ? (
                         <>
                           <Check className="w-3.5 h-3.5" />
                           Cloned
@@ -1641,7 +1692,8 @@ export default function LibraryTab({
                       ) : (
                         <>
                           <Download className="w-3.5 h-3.5" />
-                          Clone to Library
+                          <span>Clone to Library</span>
+                          {!isPro && <ProBadge size="xs" />}
                         </>
                       )}
                     </button>

@@ -36,6 +36,9 @@ import {
   type ExtractedLecture,
 } from '../../utils/pdfExtractor';
 import SlideToOspeBuilder from './SlideToOspeBuilder';
+import { useProAccess } from '../../contexts/ProAccessContext';
+import { isProStudyFormat } from '../../services/subscriptionService';
+import { ProBadge } from '../ProFeatureGate';
 
 interface PdfStudioPanelProps {
   activeModule: ModuleId;
@@ -60,6 +63,7 @@ export default function PdfStudioPanel({
   onAddCards,
   onClose,
 }: PdfStudioPanelProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [extracted, setExtracted] = useState<ExtractedLecture | null>(null);
   const [extracting, setExtracting] = useState(false);
@@ -72,11 +76,9 @@ export default function PdfStudioPanel({
   const [toPage, setToPage] = useState(1);
 
   const [subMode, setSubMode] = useState<'questions' | 'ospe'>('questions');
-  const [selectedFormats, setSelectedFormats] = useState<StudyFormat[]>([
-    'MTF',
-    'SBAQ',
-    'FLASHCARD',
-  ]);
+  const [selectedFormats, setSelectedFormats] = useState<StudyFormat[]>(() =>
+    ['MTF', 'SBAQ']
+  );
   const [questionCount, setQuestionCount] = useState(6);
   const [strictLectureOnly, setStrictLectureOnly] = useState(true);
 
@@ -223,6 +225,9 @@ export default function PdfStudioPanel({
     if (!extracted) return;
     setExtractError(null);
     setActionMessage(null);
+    const effectiveFormats = isPro
+      ? selectedFormats
+      : selectedFormats.filter((f) => !isProStudyFormat(f));
     try {
       const pages = getSelectedPages();
       const generated = generateFromLectureNotes({
@@ -231,7 +236,7 @@ export default function PdfStudioPanel({
         lectureTitle: lectureTitle || extracted.lectureTitle,
         module: pdfModule,
         discipline: pdfDiscipline,
-        formats: selectedFormats.length ? selectedFormats : ['MTF', 'SBAQ'],
+        formats: effectiveFormats.length ? effectiveFormats : ['MTF', 'SBAQ'],
         count: questionCount,
       });
       setDraftCards(generated);
@@ -286,6 +291,10 @@ export default function PdfStudioPanel({
   };
 
   const toggleFormat = (fmt: StudyFormat) => {
+    if (!isPro && isProStudyFormat(fmt)) {
+      openUpgradeModal(`${fmt} Generation`);
+      return;
+    }
     setSelectedFormats((prev) =>
       prev.includes(fmt)
         ? prev.length > 1
@@ -528,11 +537,18 @@ export default function PdfStudioPanel({
                   <button
                     type="button"
                     disabled={ocrBusy}
-                    onClick={() => void handleVisionOcr()}
+                    onClick={() => {
+                      if (!isPro) {
+                        openUpgradeModal('Live AI Vision OCR');
+                        return;
+                      }
+                      void handleVisionOcr();
+                    }}
                     className="min-h-[36px] px-3.5 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    Gemini Vision OCR
+                    <span>Gemini Vision OCR</span>
+                    {!isPro && <ProBadge size="xs" />}
                   </button>
                 </div>
               </div>
@@ -583,7 +599,13 @@ export default function PdfStudioPanel({
             {pdfFile && /\.pdf$/i.test(pdfFile.name) && (
               <button
                 type="button"
-                onClick={() => setSubMode('ospe')}
+                onClick={() => {
+                  if (!isPro) {
+                    openUpgradeModal('Slide-to-OSPE Pin Builder');
+                    return;
+                  }
+                  setSubMode('ospe');
+                }}
                 className={`min-h-[36px] px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
                   subMode === 'ospe'
                     ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
@@ -591,7 +613,8 @@ export default function PdfStudioPanel({
                 }`}
               >
                 <MapPin className="w-3.5 h-3.5" />
-                Slide-to-OSPE Pin Builder
+                <span>Slide-to-OSPE Pin Builder</span>
+                {!isPro && <ProBadge size="xs" />}
               </button>
             )}
           </div>
@@ -616,20 +639,22 @@ export default function PdfStudioPanel({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {GENERATABLE_FORMATS.map((fmt) => {
-                    const active = selectedFormats.includes(fmt);
+                    const lockedFmt = !isPro && isProStudyFormat(fmt);
+                    const active = !lockedFmt && selectedFormats.includes(fmt);
                     return (
                       <button
                         key={fmt}
                         type="button"
                         aria-pressed={active}
                         onClick={() => toggleFormat(fmt)}
-                        className={`min-h-[34px] px-3 rounded-xl text-xs font-semibold border cursor-pointer ${
+                        className={`min-h-[34px] px-3 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 cursor-pointer ${
                           active
                             ? 'mc-btn-primary border-transparent'
                             : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
                         }`}
                       >
-                        {fmt}
+                        <span>{fmt}</span>
+                        {lockedFmt && <ProBadge size="xs" />}
                       </button>
                     );
                   })}
@@ -731,13 +756,22 @@ export default function PdfStudioPanel({
                 <button
                   type="button"
                   disabled={generatingAi}
-                  onClick={() => void handleGenerateAi()}
+                  onClick={() => {
+                    if (!isPro) {
+                      openUpgradeModal('AI Question Generator');
+                      return;
+                    }
+                    void handleGenerateAi();
+                  }}
                   className="min-h-[44px] px-5 py-2.5 rounded-2xl mc-btn-primary disabled:opacity-50 text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
-                  {generatingAi
-                    ? 'Generating with AI...'
-                    : 'Generate with AI (Strict Lecture-Only)'}
+                  <span>
+                    {generatingAi
+                      ? 'Generating with AI...'
+                      : 'Generate with AI (Strict Lecture-Only)'}
+                  </span>
+                  {!isPro && <ProBadge size="xs" />}
                 </button>
               </div>
             </div>

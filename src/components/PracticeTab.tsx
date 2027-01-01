@@ -32,6 +32,9 @@ import type {
 } from '../types/medchamp';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
 import { ANATOLAB_URL } from '../config/constants';
+import { useProAccess } from '../contexts/ProAccessContext';
+import { isProStudyFormat } from '../services/subscriptionService';
+import { ProBadge } from './ProFeatureGate';
 import {
   computeNightBeforeHotspots,
   filterStudyCards,
@@ -115,6 +118,7 @@ export default function PracticeTab({
   onLaunchOspeSim,
   onLaunchMockPaper,
 }: PracticeTabProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [subTab, setSubTab] = useState<'drill' | 'simulator'>('drill');
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
@@ -565,13 +569,20 @@ export default function PracticeTab({
               const Icon = fmt.icon;
               const { filtered: filteredCount, total: totalFormatCount } =
                 formatCounts[fmt.id];
-              const isDisabled = filteredCount === 0 && totalFormatCount === 0;
+              const isLockedPro = !isPro && isProStudyFormat(fmt.id);
+              const isDisabled = !isLockedPro && filteredCount === 0 && totalFormatCount === 0;
               return (
                 <button
                   key={fmt.id}
                   type="button"
                   disabled={isDisabled}
-                  onClick={() => onLaunchFormatDrill(fmt.id)}
+                  onClick={() => {
+                    if (isLockedPro) {
+                      openUpgradeModal(fmt.name);
+                      return;
+                    }
+                    onLaunchFormatDrill(fmt.id);
+                  }}
                   className={`group text-left rounded-2xl mc-card p-5 transition-all flex flex-col justify-between gap-4 min-h-[164px] ${
                     isDisabled
                       ? 'opacity-50 cursor-not-allowed'
@@ -586,11 +597,14 @@ export default function PracticeTab({
                     >
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-xs font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
-                      {filteredCount > 0
-                        ? `${filteredCount} matching`
-                        : `${totalFormatCount} in bank`}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {isLockedPro && <ProBadge size="xs" />}
+                      <span className="text-xs font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+                        {filteredCount > 0
+                          ? `${filteredCount} matching`
+                          : `${totalFormatCount} in bank`}
+                      </span>
+                    </div>
                   </div>
 
                   <div>
@@ -610,11 +624,13 @@ export default function PracticeTab({
 
                   <div className="flex items-center justify-between pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
                     <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
-                      {filteredCount > 0
-                        ? 'Start Quick Drill'
-                        : totalFormatCount > 0
-                          ? `Drill All Available (${totalFormatCount})`
-                          : 'No cards yet'}
+                      {isLockedPro
+                        ? 'Unlock with Pro'
+                        : filteredCount > 0
+                          ? 'Start Quick Drill'
+                          : totalFormatCount > 0
+                            ? `Drill All Available (${totalFormatCount})`
+                            : 'No cards yet'}
                     </span>
                     <Play
                       className={`w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] transition-transform ${
@@ -683,31 +699,41 @@ export default function PracticeTab({
 
               {activeHotspots.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                  {activeHotspots.slice(0, 6).map((card) => (
-                    <button
-                      key={card.id}
-                      type="button"
-                      onClick={() => onDrillCards(`Hotspot · ${card.title}`, [card])}
-                      className="text-left rounded-2xl bg-[#F6FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#D2E4F8] dark:border-[#26416B] p-3 flex items-start justify-between gap-2.5 transition-colors cursor-pointer"
-                    >
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono">
-                          <span className="font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
-                            {card.format}
-                          </span>
-                          <span className="text-[#4C688C] dark:text-[#96B2D6]">
-                            · {card.module} · {card.discipline}
-                          </span>
+                  {activeHotspots.slice(0, 6).map((card) => {
+                    const lockedCard = !isPro && (isProStudyFormat(card.format) || Boolean(card.isShared));
+                    return (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => {
+                          if (lockedCard) {
+                            openUpgradeModal(card.isShared ? 'Curated UiTM Module Packs' : `${card.format} Study Mode`);
+                            return;
+                          }
+                          onDrillCards(`Hotspot · ${card.title}`, [card]);
+                        }}
+                        className="text-left rounded-2xl bg-[#F6FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#D2E4F8] dark:border-[#26416B] p-3 flex items-start justify-between gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex items-center gap-1.5 text-[11px] font-mono flex-wrap">
+                            <span className="font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                              {card.format}
+                            </span>
+                            <span className="text-[#4C688C] dark:text-[#96B2D6]">
+                              · {card.module} · {card.discipline}
+                            </span>
+                            {lockedCard && <ProBadge size="xs" />}
+                          </div>
+                          <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] line-clamp-2 leading-snug">
+                            {card.title}
+                          </p>
                         </div>
-                        <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] line-clamp-2 leading-snug">
-                          {card.title}
-                        </p>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-full mc-pill-peach text-[11px] font-mono font-bold shrink-0 tabular-nums">
-                        ×{card.highYieldCount ?? 2}
-                      </span>
-                    </button>
-                  ))}
+                        <span className="px-2 py-0.5 rounded-full mc-pill-peach text-[11px] font-mono font-bold shrink-0 tabular-nums">
+                          ×{card.highYieldCount ?? 2}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </section>
@@ -740,13 +766,14 @@ export default function PracticeTab({
                 type="button"
                 aria-pressed={simMode === 'ospe'}
                 onClick={() => setSimMode('ospe')}
-                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
                   simMode === 'ospe'
                     ? 'mc-btn-primary shadow-xs'
                     : 'text-[#3C587A] dark:text-[#C2D6F2]'
                 }`}
               >
-                OSPE Bell Circuit
+                <span>OSPE Bell Circuit</span>
+                {!isPro && <ProBadge size="xs" />}
               </button>
               <button
                 type="button"
@@ -927,14 +954,25 @@ export default function PracticeTab({
                   <span>
                     No OSPE stations are loaded yet. Add some in Create → Slide to OSPE, or practise spotting structures in 3D with AnatoLab&apos;s timed OSPE Spotter.
                   </span>
-                  <a
-                    href={ANATOLAB_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center shrink-0"
-                  >
-                    Open AnatoLab OSPE Spotter ↗
-                  </a>
+                  {isPro ? (
+                    <a
+                      href={ANATOLAB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center shrink-0"
+                    >
+                      Open AnatoLab OSPE Spotter ↗
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openUpgradeModal('AnatoLab 3D')}
+                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    >
+                      <span>Open AnatoLab OSPE Spotter</span>
+                      <ProBadge size="xs" />
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -978,13 +1016,20 @@ export default function PracticeTab({
 
                 <button
                   type="button"
-                  onClick={() => onLaunchOspeSim(ospeConfig)}
-                  disabled={totalBankOspeCount === 0}
-                  title={totalBankOspeCount === 0 ? 'No OSPE stations loaded yet' : undefined}
+                  onClick={() => {
+                    if (!isPro) {
+                      openUpgradeModal('OSPE Bell Circuit');
+                      return;
+                    }
+                    onLaunchOspeSim(ospeConfig);
+                  }}
+                  disabled={isPro && totalBankOspeCount === 0}
+                  title={isPro && totalBankOspeCount === 0 ? 'No OSPE stations loaded yet' : undefined}
                   className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  Start OSPE Bell Circuit
+                  <span>Start OSPE Bell Circuit</span>
+                  {!isPro && <ProBadge size="xs" />}
                 </button>
               </div>
             </div>

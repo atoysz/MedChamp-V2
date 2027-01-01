@@ -22,6 +22,8 @@ import {
   Trophy,
 } from 'lucide-react';
 import { ANATOLAB_URL } from '../config/constants';
+import { useProAccess } from '../contexts/ProAccessContext';
+import { ProBadge } from './ProFeatureGate';
 import type { TabId } from '../types/medchamp';
 
 export type SidebarNavId = TabId | 'anatolab';
@@ -146,6 +148,7 @@ export default function Sidebar({
   onShareMedChamp,
   onReplayOnboarding,
 }: SidebarProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [collapsed, setCollapsed] = useState<boolean>(readCollapsedState);
   const [favoriteIds, setFavoriteIds] = useState<SidebarNavId[]>(readFavoriteNavIds);
   const [openGroups, setOpenGroups] = useState<{
@@ -212,6 +215,10 @@ export default function Sidebar({
   const renderNavItem = (entry: SidebarNavEntry, sectionPrefix: string) => {
     const Icon = entry.icon;
     const isExternal = Boolean(entry.externalUrl);
+    const isRxVault = entry.id === 'rxvault';
+    const isAnatoLab = entry.id === 'anatolab';
+    const isLockedExternal = isExternal && isAnatoLab && !isPro;
+    const showProPill = !isPro && (isRxVault || isAnatoLab);
     const isActive = !isExternal && activeTab === entry.id;
     const isStarred = favoriteIds.includes(entry.id);
     const showActiveMotion = isActive && sectionPrefix !== 'pinned';
@@ -230,7 +237,23 @@ export default function Sidebar({
 
     return (
       <div key={`${sectionPrefix}-${entry.id}`} className={baseRowClass}>
-        {isExternal ? (
+        {isLockedExternal ? (
+          <button
+            type="button"
+            title={collapsed ? `${entry.label} (PRO)` : undefined}
+            aria-label={`${entry.label} (Pro feature)`}
+            onClick={() => openUpgradeModal('AnatoLab 3D')}
+            className={linkContentClass}
+          >
+            <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+            {!collapsed && (
+              <>
+                <span className="relative z-10 truncate">{entry.label}</span>
+                <ProBadge size="xs" className="relative z-10 ml-auto" />
+              </>
+            )}
+          </button>
+        ) : isExternal ? (
           <a
             href={entry.externalUrl}
             target="_blank"
@@ -276,7 +299,12 @@ export default function Sidebar({
               />
             )}
             <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-            {!collapsed && <span className="relative z-10 truncate">{entry.label}</span>}
+            {!collapsed && (
+              <>
+                <span className="relative z-10 truncate">{entry.label}</span>
+                {showProPill && <ProBadge size="xs" className="relative z-10 ml-auto" />}
+              </>
+            )}
           </button>
         )}
 

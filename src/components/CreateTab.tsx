@@ -7,6 +7,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { Lecture, ModuleId, StudyCard } from '../types/medchamp';
+import { useProAccess } from '../contexts/ProAccessContext';
+import { ProBadge } from './ProFeatureGate';
 import ManualCardBuilder from './create/ManualCardBuilder';
 import PastYearPanel from './create/PastYearPanel';
 import TopicGeneratorPanel from './create/TopicGeneratorPanel';
@@ -31,6 +33,7 @@ export default function CreateTab({
   onSignIn,
   onAddCards,
 }: CreateTabProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [studio, setStudio] = useState<'pdf' | 'pyq' | 'manual' | 'topic' | null>(
     initialStudio
   );
@@ -154,6 +157,10 @@ export default function CreateTab({
           type="button"
           aria-label="Generate from Topic"
           onClick={() => {
+            if (!isPro) {
+              openUpgradeModal('AI Question Generator');
+              return;
+            }
             setStudio('topic');
             setStatusBanner(null);
           }}
@@ -164,9 +171,12 @@ export default function CreateTab({
               : 'mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
           }`}
         >
-          <span className="w-11 h-11 rounded-2xl mc-pill-peach inline-flex items-center justify-center">
-            <Sparkles className="w-5 h-5" />
-          </span>
+          <div className="flex items-start justify-between gap-2">
+            <span className="w-11 h-11 rounded-2xl mc-pill-peach inline-flex items-center justify-center">
+              <Sparkles className="w-5 h-5" />
+            </span>
+            {!isPro && <ProBadge size="xs" />}
+          </div>
           <div>
             <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
               Generate from Topic

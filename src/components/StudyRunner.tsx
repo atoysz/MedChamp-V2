@@ -47,6 +47,8 @@ import { playStationBell, playWarningChime } from '../utils/examAudio';
 import OspeDiagram from './OspeDiagram';
 import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
 import InlineCardEditor from './InlineCardEditor';
+import { useProAccess } from '../contexts/ProAccessContext';
+import { ProBadge } from './ProFeatureGate';
 
 interface StudyRunnerProps {
   session: ActiveSession;
@@ -94,6 +96,7 @@ export default function StudyRunner({
   onUpdateCard,
   onClose,
 }: StudyRunnerProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
@@ -1190,11 +1193,18 @@ export default function StudyRunner({
                               <button
                                 type="button"
                                 disabled={seqAiBusy}
-                                onClick={() => void handleAiSeqCheck()}
+                                onClick={() => {
+                                  if (!isPro) {
+                                    openUpgradeModal('AI SEQ Rubric Grader');
+                                    return;
+                                  }
+                                  void handleAiSeqCheck();
+                                }}
                                 className="min-h-[32px] px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                               >
                                 <Sparkles className="w-3 h-3" />
-                                {seqAiBusy ? 'Checking...' : 'AI Rubric Check'}
+                                <span>{seqAiBusy ? 'Checking...' : 'AI Rubric Check'}</span>
+                                {!isPro && <ProBadge size="xs" />}
                               </button>
                             </>
                           )}
@@ -1465,11 +1475,18 @@ export default function StudyRunner({
                               <button
                                 type="button"
                                 disabled={ospeAiBusy}
-                                onClick={() => void handleAiOspeCheck()}
+                                onClick={() => {
+                                  if (!isPro) {
+                                    openUpgradeModal('AI OSPE Grader');
+                                    return;
+                                  }
+                                  void handleAiOspeCheck();
+                                }}
                                 className="px-2.5 py-1 rounded-lg mc-pill-lavender font-sans text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                               >
                                 <Sparkles className="w-3 h-3" />
-                                {ospeAiBusy ? 'Checking...' : 'AI Station Check'}
+                                <span>{ospeAiBusy ? 'Checking...' : 'AI Station Check'}</span>
+                                {!isPro && <ProBadge size="xs" />}
                               </button>
                             </>
                           )}

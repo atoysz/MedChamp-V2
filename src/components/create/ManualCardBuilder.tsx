@@ -15,6 +15,9 @@ import type {
   VerificationStatus,
 } from '../../types/medchamp';
 import { validateCardFormat } from '../../utils/studyLogic';
+import { useProAccess } from '../../contexts/ProAccessContext';
+import { isProStudyFormat } from '../../services/subscriptionService';
+import { ProBadge } from '../ProFeatureGate';
 
 const SlideToOspeBuilder = lazy(() => import('./SlideToOspeBuilder'));
 
@@ -31,6 +34,7 @@ export default function ManualCardBuilder({
   onAddCards,
   onClose,
 }: ManualCardBuilderProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [format, setFormat] = useState<StudyFormat>('MTF');
   const [module, setModule] = useState<ModuleId>(activeModule);
   const [discipline, setDiscipline] = useState<DisciplineId>('ANA');
@@ -317,25 +321,33 @@ export default function ManualCardBuilder({
         >
           {(
             ['MTF', 'SBAQ', 'SEQ', 'OSPE', 'CLASH', 'FLASHCARD'] as StudyFormat[]
-          ).map((fmt) => (
-            <button
-              key={fmt}
-              type="button"
-              role="radio"
-              aria-checked={format === fmt}
-              onClick={() => {
-                setFormat(fmt);
-                setError(null);
-              }}
-              className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                format === fmt
-                  ? 'mc-btn-primary border-transparent shadow-xs'
-                  : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:border-[#4F86E8] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:border-[#82B8FF]'
-              }`}
-            >
-              {fmt}
-            </button>
-          ))}
+          ).map((fmt) => {
+            const lockedFmt = !isPro && isProStudyFormat(fmt);
+            return (
+              <button
+                key={fmt}
+                type="button"
+                role="radio"
+                aria-checked={format === fmt}
+                onClick={() => {
+                  if (lockedFmt) {
+                    openUpgradeModal(`${fmt} Card Builder`);
+                    return;
+                  }
+                  setFormat(fmt);
+                  setError(null);
+                }}
+                className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  format === fmt
+                    ? 'mc-btn-primary border-transparent shadow-xs'
+                    : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:border-[#4F86E8] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:border-[#82B8FF]'
+                }`}
+              >
+                <span>{fmt}</span>
+                {lockedFmt && <ProBadge size="xs" />}
+              </button>
+            );
+          })}
         </div>
 
         {format === 'FLASHCARD' && (

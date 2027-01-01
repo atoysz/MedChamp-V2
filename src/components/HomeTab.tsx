@@ -17,7 +17,9 @@ import {
   Zap,
 } from 'lucide-react';
 import { ANATOLAB_URL } from '../config/constants';
+import { useProAccess } from '../contexts/ProAccessContext';
 import { MODULES } from '../data/seedData';
+import { ProBadge } from './ProFeatureGate';
 import type { Lecture, ModuleId } from '../types/medchamp';
 import {
   computeExamPacePerDay,
@@ -184,6 +186,7 @@ export default function HomeTab({
   onChangeActiveModule,
   onDrillWeakLecture,
 }: HomeTabProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [energyId, setEnergyId] = useState<EnergyLevelId>(readStoredEnergy);
 
   useEffect(() => {
@@ -387,8 +390,11 @@ export default function HomeTab({
               <Pill className="w-5 h-5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors">
-                Weak Drugs Drill
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
+                  Weak Drugs Drill
+                </span>
+                {!isPro && <ProBadge size="xs" />}
               </div>
               <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
                 Open RxVault pharmacology &amp; weak tracker.
@@ -397,31 +403,54 @@ export default function HomeTab({
           </button>
 
           {/* 5. 3D Anatomy OSPE */}
-          <a
-            href={ANATOLAB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="3D Anatomy OSPE — opens AnatoLab 3D in a new tab"
-            className={compassCardClass}
-          >
-            <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shrink-0">
-              <Box className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
-                  3D Anatomy OSPE
-                </span>
-                <ExternalLink
-                  className="w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors"
-                  aria-hidden="true"
-                />
+          {isPro ? (
+            <a
+              href={ANATOLAB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="3D Anatomy OSPE — opens AnatoLab 3D in a new tab"
+              className={compassCardClass}
+            >
+              <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shrink-0">
+                <Box className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
+                    3D Anatomy OSPE
+                  </span>
+                  <ExternalLink
+                    className="w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors"
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
+                  Launch AnatoLab 3D interactive models.
+                </p>
               </div>
-              <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
-                Launch AnatoLab 3D interactive models.
-              </p>
-            </div>
-          </a>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => openUpgradeModal('AnatoLab 3D')}
+              className={compassCardClass}
+            >
+              <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shrink-0">
+                <Box className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
+                    3D Anatomy OSPE
+                  </span>
+                  <ProBadge size="xs" />
+                </div>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
+                  Launch AnatoLab 3D interactive models.
+                </p>
+              </div>
+            </button>
+          )}
 
           {/* 6. Check My Progress */}
           <button

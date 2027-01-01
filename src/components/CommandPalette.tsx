@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { ANATOLAB_URL } from '../config/constants';
+import { useProAccess } from '../contexts/ProAccessContext';
 import { MODULES } from '../data/taxonomy';
 import type { ModuleId, TabId } from '../types/medchamp';
 
@@ -111,6 +112,7 @@ export default function CommandPalette({
   onSelectModule,
   onSelectDrug,
 }: CommandPaletteProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [drugs, setDrugs] = useState<IndexedDrug[]>([]);
@@ -225,7 +227,7 @@ export default function CommandPalette({
         category: 'navigation',
         title: 'RxVault',
         subtitle: 'Pharmacology archive, Pharmacy Counter prescribing cases, and weak drugs',
-        badge: activeTab === 'rxvault' ? 'Current' : '/rxvault',
+        badge: !isPro ? 'PRO' : activeTab === 'rxvault' ? 'Current' : '/rxvault',
         keywords: 'rxvault pharmacology drugs pharmacy counter prescribing monographs',
         icon: Pill,
         onSelect: () => {
@@ -301,13 +303,17 @@ export default function CommandPalette({
         category: 'tools',
         title: 'AnatoLab 3D',
         subtitle: 'Launch interactive 3D anatomy companion lab in a new tab',
-        badge: 'External',
+        badge: !isPro ? 'PRO' : 'External',
         keywords: 'anatolab 3d anatomy lab models dissection external',
         icon: Box,
-        external: true,
+        external: isPro,
         onSelect: () => {
-          window.open(ANATOLAB_URL, '_blank', 'noopener,noreferrer');
           onClose();
+          if (!isPro) {
+            openUpgradeModal('AnatoLab 3D');
+            return;
+          }
+          window.open(ANATOLAB_URL, '_blank', 'noopener,noreferrer');
         },
       },
     ];
@@ -317,7 +323,7 @@ export default function CommandPalette({
       category: 'drugs',
       title: drug.genericName,
       subtitle: [drug.drugClass, drug.systems.join(' · ')].filter(Boolean).join(' — '),
-      badge: drug.systems[0] || 'RxVault',
+      badge: !isPro ? 'PRO' : drug.systems[0] || 'RxVault',
       keywords: [
         drug.genericName,
         drug.drugClass,
@@ -335,7 +341,7 @@ export default function CommandPalette({
     }));
 
     return [...navItems, ...moduleItems, ...toolItems, ...drugItems];
-  }, [activeTab, isOwnerAdmin, moduleCardCounts, drugs, onClose, onNavigateTab, onSelectModule, onSelectDrug]);
+  }, [activeTab, isOwnerAdmin, isPro, openUpgradeModal, moduleCardCounts, drugs, onClose, onNavigateTab, onSelectModule, onSelectDrug]);
 
   const filteredItems = useMemo<PaletteItem[]>(() => {
     const q = query.trim().toLowerCase();

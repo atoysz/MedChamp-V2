@@ -5,15 +5,19 @@ import {
   Check,
   Crown,
   LogIn,
+  Minus,
   RefreshCw,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import ActivationModal from '../components/ActivationModal';
+import { ProBadge } from '../components/ProFeatureGate';
 import {
   PRICING_PLANS,
+  deriveProAccessState,
   formatMytExpiryDate,
   getPlanDisplayLabel,
+  isOwnerEmail,
   type PricingPlanOption,
   type ResolvedSubscription,
 } from '../services/subscriptionService';
@@ -27,12 +31,82 @@ export interface PricingPageProps {
   onRefreshSubscription?: () => Promise<void> | void;
 }
 
-function getPlanBadgeClass(sub: ResolvedSubscription): string {
-  if (sub.isFounder) return 'mc-pill-peach';
-  if (!sub.isActive) return 'mc-pill-blush';
-  if (sub.isTrial) return 'mc-pill-sky';
-  return 'mc-pill-sage';
+interface ComparisonRow {
+  feature: string;
+  note?: string;
+  free: boolean | string;
+  pro: boolean | string;
 }
+
+const COMPARISON_ROWS: readonly ComparisonRow[] = [
+  {
+    feature: 'Home Dashboard, Study Compass & Block Switcher',
+    free: true,
+    pro: true,
+  },
+  {
+    feature: 'FSRS Adaptive Spaced Repetition Queue',
+    free: true,
+    pro: true,
+  },
+  {
+    feature: 'Personal Analytics, Streaks & Leaderboard',
+    free: true,
+    pro: true,
+  },
+  {
+    feature: 'MTF (A–E), SBAQ (A–D) & SEQ/PBQ Practice',
+    note: 'Includes local keyword-stemming SEQ grading',
+    free: true,
+    pro: true,
+  },
+  {
+    feature: 'Manual Card Creation (MTF, SBAQ, SEQ) & Offline PYQ Parser',
+    free: true,
+    pro: true,
+  },
+  {
+    feature: 'Themes: Pastel Light & Midnight Dark',
+    free: true,
+    pro: true,
+  },
+  {
+    feature: 'OSPE Circuits, Pin Builder & Slide-to-OSPE',
+    free: false,
+    pro: true,
+  },
+  {
+    feature: 'Flashcards (Flip & Cloze) & Clash Decks',
+    free: false,
+    pro: true,
+  },
+  {
+    feature: 'Curated UiTM Module Packs & Batch Library Hub',
+    note: 'Free can browse titles & previews',
+    free: 'Browse only',
+    pro: 'Full access',
+  },
+  {
+    feature: 'Live AI Tools (Question Generator, SEQ Grader, Vision OCR)',
+    free: false,
+    pro: true,
+  },
+  {
+    feature: 'RxVault Pharmacology & Pharmacy Counter Cases',
+    free: false,
+    pro: true,
+  },
+  {
+    feature: 'AnatoLab 3D Companion Launch',
+    free: false,
+    pro: true,
+  },
+  {
+    feature: 'Extra Themes: Matcha Calm & Deep Focus',
+    free: false,
+    pro: true,
+  },
+] as const;
 
 export default function PricingPage({
   authUser,
@@ -45,6 +119,9 @@ export default function PricingPage({
   const [selectedPlan, setSelectedPlan] = useState<PricingPlanOption | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
+  const isOwner = isOwnerEmail(authUser?.email);
+  const proState = deriveProAccessState(subscription, isOwner);
+
   const handleRefresh = async () => {
     if (!onRefreshSubscription || refreshing) return;
     setRefreshing(true);
@@ -53,6 +130,36 @@ export default function PricingPage({
     } finally {
       setRefreshing(false);
     }
+  };
+
+  const renderCellValue = (val: boolean | string, isProCol: boolean) => {
+    if (typeof val === 'string') {
+      return (
+        <span
+          className={`text-xs font-semibold ${
+            isProCol
+              ? 'text-emerald-700 dark:text-emerald-300'
+              : 'text-[var(--text-secondary)]'
+          }`}
+        >
+          {val}
+        </span>
+      );
+    }
+    if (val) {
+      return (
+        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full mc-pill-sage">
+          <Check className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
+          <span className="sr-only">Included</span>
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--bg-well)] text-[var(--text-secondary)]/70">
+        <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+        <span className="sr-only">Not included</span>
+      </span>
+    );
   };
 
   return (
@@ -66,10 +173,10 @@ export default function PricingPage({
             </span>
             <div className="space-y-1 min-w-0">
               <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-                Subscription &amp; Pricing
+                Plans &amp; Pricing
               </h1>
               <p className="text-sm text-[var(--text-secondary)]">
-                Simple, student-friendly plans with one-time WhatsApp &amp; DuitNow activation. No hidden fees or auto-renewals.
+                Core MTF, SBAQ, SEQ &amp; FSRS revision stays free forever. Upgrade to Pro for OSPE, Flashcards, Clash Decks, RxVault, AnatoLab 3D &amp; Live AI.
               </p>
             </div>
           </div>
@@ -91,7 +198,7 @@ export default function PricingPage({
         </div>
       </section>
 
-      {/* Trial / Active Plan Status Card */}
+      {/* Trial / Active Plan / Free Status Card */}
       <section
         aria-labelledby="current-plan-heading"
         className="mc-card rounded-[19px] p-5 sm:p-6"
@@ -103,17 +210,17 @@ export default function PricingPage({
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2.5 py-0.5 rounded-full mc-pill-sky text-xs font-bold inline-flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                    January 2027 Launch Free Trial
+                    January 2027 Launch Free Pro Trial
                   </span>
                 </div>
                 <h2
                   id="current-plan-heading"
                   className="text-lg font-bold text-[var(--text-primary)]"
                 >
-                  Sign in to check your plan or activate your trial
+                  Currently browsing on Free Plan
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                  New students who sign in during January 2027 (MYT) automatically unlock 30 days of full MedChamp access free.
+                  New students who sign in during January 2027 (MYT) automatically unlock 30 days of MedChamp Pro free.
                 </p>
               </div>
               <button
@@ -132,88 +239,127 @@ export default function PricingPage({
                 id="current-plan-heading"
                 className="text-base font-bold text-[var(--text-primary)]"
               >
-                Checking your subscription status…
+                Checking your plan status…
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
                 Signed in as {authUser.email}
               </p>
             </div>
-          ) : subscription ? (
+          ) : proState.isFounder ? (
             <>
               <div className="space-y-1.5 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1 ${getPlanBadgeClass(
-                      subscription
-                    )}`}
-                  >
-                    {subscription.isFounder ? (
-                      <Crown className="w-3.5 h-3.5" aria-hidden="true" />
-                    ) : (
-                      <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                    {getPlanDisplayLabel(subscription.plan)}
+                  <span className="px-2.5 py-0.5 rounded-full mc-pill-peach text-xs font-bold inline-flex items-center gap-1">
+                    <Crown className="w-3.5 h-3.5" aria-hidden="true" />
+                    Founder
                   </span>
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                      subscription.isActive ? 'mc-pill-sage' : 'mc-pill-blush'
-                    }`}
-                  >
-                    {subscription.isActive ? 'Active' : 'Expired'}
+                  <span className="px-2 py-0.5 rounded-full mc-pill-sage text-[11px] font-bold">
+                    Pro Active
                   </span>
                 </div>
                 <h2
                   id="current-plan-heading"
                   className="text-lg font-bold text-[var(--text-primary)]"
                 >
-                  {subscription.isFounder
-                    ? 'Permanent Founder Access'
-                    : subscription.isActive
-                      ? `${subscription.daysRemaining} ${
-                          subscription.daysRemaining === 1 ? 'day' : 'days'
-                        } remaining`
-                      : 'Your access period has ended'}
+                  Permanent Unlimited Pro Access
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                  Signed in as{' '}
-                  <strong className="text-[var(--text-primary)]">
-                    {authUser.email}
-                  </strong>
-                  {!subscription.isActive &&
-                    ' — your study progress & FSRS streak are safely saved.'}
+                  Signed in as <strong className="text-[var(--text-primary)]">{authUser.email}</strong>
                 </p>
               </div>
-
               <div className="rounded-2xl bg-[var(--bg-well)] border border-[var(--border-subtle)] px-4 py-3 text-left sm:text-right shrink-0">
                 <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                  {subscription.isFounder ? 'Validity' : subscription.isActive ? 'Expires On (MYT)' : 'Expired On (MYT)'}
+                  Validity
                 </span>
-                <span className="block text-sm font-bold text-[var(--text-primary)] tabular-nums">
-                  {subscription.isFounder
-                    ? 'Lifetime'
-                    : formatMytExpiryDate(subscription.expiresAt)}
+                <span className="block text-sm font-bold text-[var(--text-primary)]">
+                  Lifetime
                 </span>
-                {!subscription.isFounder && (
-                  <span className="block text-[11px] text-[var(--text-secondary)] tabular-nums">
-                    {subscription.isActive
-                      ? `${subscription.daysRemaining} ${
-                          subscription.daysRemaining === 1 ? 'day' : 'days'
-                        } left`
-                      : 'Renew anytime below'}
-                  </span>
-                )}
               </div>
             </>
-          ) : null}
+          ) : proState.isPro && subscription ? (
+            <>
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1 ${
+                      proState.isTrial ? 'mc-pill-sky' : 'mc-pill-sage'
+                    }`}
+                  >
+                    <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" />
+                    {proState.isTrial
+                      ? `January Free Pro Trial · ${proState.daysRemaining} ${
+                          proState.daysRemaining === 1 ? 'day' : 'days'
+                        } left`
+                      : getPlanDisplayLabel(proState.plan)}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full mc-pill-sage text-[11px] font-bold">
+                    Pro Unlocked
+                  </span>
+                </div>
+                <h2
+                  id="current-plan-heading"
+                  className="text-lg font-bold text-[var(--text-primary)]"
+                >
+                  {proState.daysRemaining}{' '}
+                  {proState.daysRemaining === 1 ? 'day' : 'days'} of Pro access remaining
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                  Signed in as <strong className="text-[var(--text-primary)]">{authUser.email}</strong>. Renew anytime to stack extra days on top.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[var(--bg-well)] border border-[var(--border-subtle)] px-4 py-3 text-left sm:text-right shrink-0">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                  Expires On (MYT)
+                </span>
+                <span className="block text-sm font-bold text-[var(--text-primary)] tabular-nums">
+                  {formatMytExpiryDate(subscription.expiresAt)}
+                </span>
+                <span className="block text-[11px] text-[var(--text-secondary)] tabular-nums">
+                  {proState.daysRemaining} {proState.daysRemaining === 1 ? 'day' : 'days'} left
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2.5 py-0.5 rounded-full mc-pill-sky text-xs font-bold">
+                    Free Plan
+                  </span>
+                </div>
+                <h2
+                  id="current-plan-heading"
+                  className="text-lg font-bold text-[var(--text-primary)]"
+                >
+                  Core MBBS Revision — Free Forever
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                  Signed in as <strong className="text-[var(--text-primary)]">{authUser.email}</strong>. Your MTF, SBAQ, SEQ, FSRS queue, Analytics, and Leaderboard are active. Upgrade below anytime to unlock Pro tools.
+                </p>
+              </div>
+              {subscription && subscription.plan !== 'free' && (
+                <div className="rounded-2xl bg-[var(--bg-well)] border border-[var(--border-subtle)] px-4 py-3 text-left sm:text-right shrink-0">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                    Last Pro Period
+                  </span>
+                  <span className="block text-sm font-bold text-[var(--text-primary)] tabular-nums">
+                    {formatMytExpiryDate(subscription.expiresAt)}
+                  </span>
+                  <span className="block text-[11px] text-[var(--text-secondary)]">
+                    Moved cleanly to Free
+                  </span>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
 
       {/* 3 Pricing Cards */}
-      <section aria-label="MedChamp pricing plans" className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+      <section aria-label="MedChamp Pro pricing plans" className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
         {PRICING_PLANS.map((plan) => {
           const isFeatured = Boolean(plan.featured);
-          const isCurrentPlan =
-            Boolean(authUser && subscription?.isActive && subscription.plan === plan.id);
+          const isCurrentPlan = Boolean(proState.isPro && proState.plan === plan.id);
           return (
             <div
               key={plan.id}
@@ -223,7 +369,6 @@ export default function PricingPage({
                   : ''
               }`}
             >
-              {/* Top Badges */}
               <div className="min-h-[26px] mb-3 flex items-center gap-2 flex-wrap">
                 {plan.highlightBadge && (
                   <span className="px-2.5 py-1 rounded-full mc-pill-sky text-[11px] font-bold inline-flex items-center gap-1">
@@ -282,13 +427,71 @@ export default function PricingPage({
                   isFeatured ? 'mc-btn-primary' : 'mc-btn-secondary'
                 }`}
               >
-                {subscription?.isActive && !subscription.isFounder
+                {proState.isPro && !proState.isFounder
                   ? `Extend with ${plan.name}`
-                  : `Choose ${plan.name}`}
+                  : `Unlock with ${plan.name}`}
               </button>
             </div>
           );
         })}
+      </section>
+
+      {/* Free vs. Pro Comparison Table */}
+      <section aria-labelledby="comparison-heading" className="mc-card rounded-[19px] overflow-hidden">
+        <div className="px-5 py-4 sm:px-6 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2
+              id="comparison-heading"
+              className="text-lg font-bold tracking-tight text-[var(--text-primary)]"
+            >
+              Free vs. Pro Comparison
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+              Everything you need for daily recall stays free. Pro unlocks stations, AI, curated packs &amp; companion labs.
+            </p>
+          </div>
+          <ProBadge size="sm" />
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg-well)]/75 border-b border-[var(--border-subtle)]">
+                <th className="px-4 sm:px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                  Feature
+                </th>
+                <th className="px-3 sm:px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] w-28 sm:w-32">
+                  Free
+                </th>
+                <th className="px-3 sm:px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)] w-28 sm:w-32">
+                  Pro
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.feature} className="hover:bg-[var(--bg-well)]/40 transition-colors">
+                  <td className="px-4 sm:px-6 py-3 text-xs sm:text-sm">
+                    <span className="font-semibold text-[var(--text-primary)] block">
+                      {row.feature}
+                    </span>
+                    {row.note && (
+                      <span className="text-[11px] text-[var(--text-secondary)] block mt-0.5">
+                        {row.note}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-3 sm:px-5 py-3 text-center whitespace-nowrap">
+                    {renderCellValue(row.free, false)}
+                  </td>
+                  <td className="px-3 sm:px-5 py-3 text-center whitespace-nowrap">
+                    {renderCellValue(row.pro, true)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Reassurance Note */}
@@ -298,7 +501,7 @@ export default function PricingPage({
           aria-hidden="true"
         />
         <p>
-          Renewals always stack on top of any remaining days on your account. Your custom decks, FSRS intervals, and leaderboard XP are never lost even if a plan pauses.
+          Renewals stack automatically on top of any remaining Pro days. If a trial or pass ends, your account drops smoothly to the Free Plan with all progress, streaks, and custom cards preserved.
         </p>
       </section>
 

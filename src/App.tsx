@@ -15,6 +15,7 @@ import {
   Download,
   ExternalLink,
   Home,
+  Lock,
   Minimize2,
   Pill,
   PlusCircle,
@@ -119,11 +120,16 @@ import {
   type LeaderboardProfile,
 } from './services/leaderboardService';
 import {
+  deriveProAccessState,
   ensureUserSubscription,
   isOwnerEmail,
+  isProStudyFormat,
+  isProTheme,
+  resolveFallbackFreeTheme,
   subscribeUserSubscription,
   type ResolvedSubscription,
 } from './services/subscriptionService';
+import { ProAccessProvider } from './contexts/ProAccessContext';
 import {
   computeDaysUntilExam,
   computeWeakLectures,
@@ -150,7 +156,10 @@ import RxVaultErrorBoundary from './components/RxVaultErrorBoundary';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
 import CommandPalette from './components/CommandPalette';
-import PaywallGate, { TrialExpiryNoticeBanner } from './components/PaywallGate';
+import ProFeatureGate, {
+  ProUpgradeModal,
+  TrialExpiryNoticeBanner,
+} from './components/ProFeatureGate';
 
 const loadPracticeTab = () => import('./components/PracticeTab');
 const loadLibraryTab = () => import('./components/LibraryTab');
@@ -311,6 +320,10 @@ export default function App() {
   );
   const [subscriptionLoading, setSubscriptionLoading] = useState(false);
   const [expiryNoticeDismissed, setExpiryNoticeDismissed] = useState(false);
+  const [upgradeModalState, setUpgradeModalState] = useState<{
+    open: boolean;
+    featureName: string | null;
+  }>({ open: false, featureName: null });
   const [leaderboardProfile, setLeaderboardProfile] =
     useState<LeaderboardProfile | null>(null);
   const [leaderboardProfileLoadedUid, setLeaderboardProfileLoadedUid] =
@@ -1141,6 +1154,36 @@ export default function App() {
     };
   }, [authUser?.uid, authUser?.email]);
 
+  const proAccess = useMemo(
+    () => deriveProAccessState(subscription, isOwnerAdmin),
+    [subscription, isOwnerAdmin]
+  );
+
+  const openUpgradeModal = useCallback((featureName?: string) => {
+    setUpgradeModalState({
+      open: true,
+      featureName: featureName?.trim() || null,
+    });
+  }, []);
+
+  const proAccessContextValue = useMemo(
+    () => ({
+      ...proAccess,
+      isLoading: subscriptionLoading,
+      subscription,
+      openUpgradeModal,
+    }),
+    [proAccess, subscriptionLoading, subscription, openUpgradeModal]
+  );
+
+  // Auto-revert Pro-only themes when Free access is resolved (never while auth/subscription is still loading)
+  useEffect(() => {
+    if (!authResolved || subscriptionLoading) return;
+    if (!proAccess.isPro && isProTheme(activeTheme)) {
+      setTheme(resolveFallbackFreeTheme(activeTheme));
+    }
+  }, [authResolved, subscriptionLoading, proAccess.isPro, activeTheme, setTheme]);
+
   // Strict /admin route guard for non-owner users
   useEffect(() => {
     if (!authResolved) return;
@@ -1154,36 +1197,14 @@ export default function App() {
     }
   }, [authResolved, activeTab, isOwnerAdmin]);
 
-  const isPaywalled = Boolean(
-    authUser &&
-      !isOwnerAdmin &&
-      !subscriptionLoading &&
-      subscription &&
-      !subscription.isActive
-  );
-
-  // Close active study session if subscription expires
-  useEffect(() => {
-    if (isPaywalled && activeSession) {
-      setActiveSession(null);
-    }
-  }, [isPaywalled, activeSession]);
-
-  const isStudyTabBlocked =
-    isPaywalled &&
-    activeTab !== 'settings' &&
-    activeTab !== 'pricing' &&
-    activeTab !== 'admin';
-
   const showExpiryBanner = Boolean(
     !focusMode &&
       !expiryNoticeDismissed &&
       authUser &&
       !isOwnerAdmin &&
-      subscription &&
-      subscription.isActive &&
-      !subscription.isFounder &&
-      subscription.daysRemaining <= 5
+      proAccess.isPro &&
+      !proAccess.isFounder &&
+      proAccess.daysRemaining <= 5
   );
 
   const buildSessionPool = useCallback(
@@ -1300,21 +1321,24 @@ export default function App() {
           await ensureModuleLoaded(settings.activeModule),
           settings.activeModule
         );
+    const accessiblePool = proAccess.isPro
+      ? rawPool
+      : rawPool.filter((c) => !isProStudyFormat(c.format) && !c.isShared);
 
-    if (rawPool.length === 0) {
+    if (accessiblePool.length === 0) {
       navigateToTab('create');
       return;
     }
 
     const duePool = rankDueCardsByFsrsUrgency(
-      rawPool.filter((c) => c.due),
+      accessiblePool.filter((c) => c.due),
       reviewStates
     );
 
     let orderedPool: StudyCard[];
     if (options?.highYieldPriority) {
       const urgentHighYield = rankDueCardsByFsrsUrgency(
-        rawPool.filter((c) => c.highYield || c.weak),
+        accessiblePool.filter((c) => c.highYield || c.weak),
         reviewStates
       );
       const seen = new Set(urgentHighYield.map((c) => c.id));
@@ -1322,9 +1346,9 @@ export default function App() {
         ...urgentHighYield,
         ...duePool.filter((c) => !seen.has(c.id)),
       ];
-      if (orderedPool.length === 0) orderedPool = rawPool;
+      if (orderedPool.length === 0) orderedPool = accessiblePool;
     } else {
-      orderedPool = duePool.length > 0 ? duePool : rawPool;
+      orderedPool = duePool.length > 0 ? duePool : accessiblePool;
     }
 
     const limit = options?.limit;
@@ -1355,8 +1379,16 @@ export default function App() {
   const handleStartPrimaryStudy = () => handleStartStudySession();
 
   const handleDrillWeakLecture = (lecture: Lecture) => {
-    const lecCards = cards.filter((c) => c.lectureId === lecture.id);
-    if (lecCards.length === 0) return;
+    const rawLecCards = cards.filter((c) => c.lectureId === lecture.id);
+    const lecCards = proAccess.isPro
+      ? rawLecCards
+      : rawLecCards.filter((c) => !isProStudyFormat(c.format) && !c.isShared);
+    if (lecCards.length === 0) {
+      if (!proAccess.isPro && rawLecCards.length > 0) {
+        openUpgradeModal('Curated UiTM Module Packs & Pro Formats');
+      }
+      return;
+    }
     openSession({
       title: `Weak Lecture Drill · ${lecture.code}`,
       mode: 'drill',
@@ -1366,6 +1398,16 @@ export default function App() {
   };
 
   const handleLaunchFormatDrill = async (format: StudyFormat) => {
+    if (!proAccess.isPro && isProStudyFormat(format)) {
+      const label =
+        format === 'OSPE'
+          ? 'OSPE Stations'
+          : format === 'CLASH'
+            ? 'Clash Decks'
+            : 'Flashcards (Flip & Cloze)';
+      openUpgradeModal(label);
+      return;
+    }
     const pool =
       practiceFilters.module === 'ALL'
         ? buildSessionPool(await ensureAllModulesLoaded(), 'ALL')
@@ -1373,11 +1415,16 @@ export default function App() {
             await ensureModuleLoaded(practiceFilters.module),
             practiceFilters.module
           );
+    const accessiblePool = proAccess.isPro
+      ? pool
+      : pool.filter((c) => !c.isShared);
 
-    let matched = filterStudyCards(pool, practiceFilters, format);
+    let matched = filterStudyCards(accessiblePool, practiceFilters, format);
     if (matched.length === 0) {
       const all = buildSessionPool(await ensureAllModulesLoaded(), 'ALL');
-      matched = all.filter((c) => c.format === format);
+      matched = all.filter(
+        (c) => c.format === format && (proAccess.isPro || !c.isShared)
+      );
     }
     if (matched.length === 0) return;
     openSession({
@@ -1389,6 +1436,10 @@ export default function App() {
   };
 
   const handleLaunchOspeSim = async (config: OspeSimConfig) => {
+    if (!proAccess.isPro) {
+      openUpgradeModal('OSPE Bell Circuit');
+      return;
+    }
     const pool =
       config.module === 'ALL'
         ? buildSessionPool(await ensureAllModulesLoaded(), 'ALL')
@@ -1435,8 +1486,11 @@ export default function App() {
             await ensureModuleLoaded(config.module),
             config.module
           );
+    const accessibleBase = proAccess.isPro
+      ? base
+      : base.filter((c) => !isProStudyFormat(c.format) && !c.isShared);
 
-    let pool = base.filter((c) => {
+    let pool = accessibleBase.filter((c) => {
       if (config.semester && config.semester !== 'ALL' && c.semester !== config.semester) {
         return false;
       }
@@ -1445,7 +1499,7 @@ export default function App() {
       return true;
     });
     if (pool.length === 0) {
-      pool = base.slice(0, Math.min(config.questionCount, base.length));
+      pool = accessibleBase.slice(0, Math.min(config.questionCount, accessibleBase.length));
     } else {
       pool = pool.slice(0, config.questionCount);
     }
@@ -1468,9 +1522,17 @@ export default function App() {
     const modSeeds = await ensureModuleLoaded(module);
     const pool = buildSessionPool(modSeeds, module);
     const matched = pool.filter(
-      (c) => c.module === module && c.discipline === discipline
+      (c) =>
+        c.module === module &&
+        c.discipline === discipline &&
+        (proAccess.isPro || (!isProStudyFormat(c.format) && !c.isShared))
     );
-    if (matched.length === 0) return;
+    if (matched.length === 0) {
+      if (!proAccess.isPro) {
+        openUpgradeModal('Curated UiTM Module Packs & Pro Formats');
+      }
+      return;
+    }
     openSession({
       title: `Instant Drill · ${module} ${discipline}`,
       mode: 'drill',
@@ -1952,6 +2014,7 @@ export default function App() {
   }, [authUser]);
 
   return (
+    <ProAccessProvider value={proAccessContextValue}>
     <div className="min-h-screen mc-page-bg text-[var(--text-primary)] flex flex-col md:flex-row">
       {/* Collapsible Grouped Desktop Sidebar (hidden in Focus Mode) */}
       {!focusMode && (
@@ -2045,17 +2108,6 @@ export default function App() {
             focusMode ? 'pb-12 pt-14' : 'pb-24 md:pb-10'
           }`}
         >
-          {isStudyTabBlocked && authUser && subscription ? (
-            <PaywallGate
-              authUser={authUser}
-              subscription={subscription}
-              streakDays={streakCount}
-              totalAttempts={attempts.length}
-              onOpenPricing={() => navigateToTab('pricing')}
-              onOpenSettings={() => navigateToTab('settings')}
-            />
-          ) : (
-            <>
           {activeTab === 'home' && (
             <HomeTab
               userFirstName={userFirstName}
@@ -2260,72 +2312,82 @@ export default function App() {
           </Suspense>
 
           {activeTab === 'rxvault' && (
-            <RxVaultErrorBoundary
-              key={`rxvault-boundary-${rxVaultRetryKey}`}
-              onRetry={() => setRxVaultRetryKey((k) => k + 1)}
-              onGoHome={() => navigateToTab('home')}
+            <ProFeatureGate
+              featureName="RxVault Pharmacology"
+              description="Unlock interactive prescribing cases, drug safety traps, monograph archives, and weak-drug spaced repetition."
+              highlights={[
+                'Pharmacy Counter clinical prescribing cases',
+                'DDI, allergy & contraindication grader',
+                'Weak-drug tracker synced to MedChamp',
+                'Full pharmacology monograph archive',
+              ]}
+              onOpenPricing={() => navigateToTab('pricing')}
             >
-              <Suspense
-                fallback={
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="mc-card rounded-3xl p-8 flex flex-col items-center justify-center gap-3 text-center min-h-[260px]"
-                  >
-                    <div className="w-11 h-11 rounded-2xl mc-pill-sky flex items-center justify-center">
-                      <Pill className="w-5 h-5 animate-pulse" aria-hidden="true" />
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
-                        Loading RxVault…
-                      </p>
-                      <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
-                        Preparing Pharmacology Archive &amp; Pharmacy Counter
-                      </p>
-                    </div>
-                  </div>
-                }
+              <RxVaultErrorBoundary
+                key={`rxvault-boundary-${rxVaultRetryKey}`}
+                onRetry={() => setRxVaultRetryKey((k) => k + 1)}
+                onGoHome={() => navigateToTab('home')}
               >
-                <RxVaultTab
-                  key={`rxvault-${rxVaultRetryKey}`}
-                  theme={settings.theme}
-                  initialDrugIntent={rxVaultDrugIntent}
-                  existingMedChampCards={cards}
-                  activeModule={settings.activeModule}
-                  ownerUid={authUser?.uid ?? null}
-                  onAddMedChampCards={handleAddCards}
-                  onDrillMedChampCards={(title, deck) =>
-                    openSession({
-                      title,
-                      mode: 'drill',
-                      cards: deck,
-                      mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
-                    })
+                <Suspense
+                  fallback={
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="mc-card rounded-3xl p-8 flex flex-col items-center justify-center gap-3 text-center min-h-[260px]"
+                    >
+                      <div className="w-11 h-11 rounded-2xl mc-pill-sky flex items-center justify-center">
+                        <Pill className="w-5 h-5 animate-pulse" aria-hidden="true" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                          Loading RxVault…
+                        </p>
+                        <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                          Preparing Pharmacology Archive &amp; Pharmacy Counter
+                        </p>
+                      </div>
+                    </div>
                   }
-                  onOpenLibrary={() => {
-                    setLibraryBrowseIntent({
-                      quickFilter: 'MY_CARDS',
-                      searchQuery: 'RxVault Weak Drugs',
-                      token: Date.now(),
-                    });
-                    navigateToTab('library');
-                  }}
-                  onCaseCompleted={() => {
-                    if (!authUser) return;
-                    void awardStudyXp(authUser.uid, 25, 0, {
-                      streakDays: Math.max(1, streakCount),
-                    }).then((updated) => {
-                      if (updated) {
-                        setLeaderboardProfile(updated);
-                        setLeaderboardRefreshToken((t) => t + 1);
-                      }
-                    });
-                  }}
-                />
-              </Suspense>
-            </RxVaultErrorBoundary>
-          )}
-            </>
+                >
+                  <RxVaultTab
+                    key={`rxvault-${rxVaultRetryKey}`}
+                    theme={settings.theme}
+                    initialDrugIntent={rxVaultDrugIntent}
+                    existingMedChampCards={cards}
+                    activeModule={settings.activeModule}
+                    ownerUid={authUser?.uid ?? null}
+                    onAddMedChampCards={handleAddCards}
+                    onDrillMedChampCards={(title, deck) =>
+                      openSession({
+                        title,
+                        mode: 'drill',
+                        cards: deck,
+                        mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+                      })
+                    }
+                    onOpenLibrary={() => {
+                      setLibraryBrowseIntent({
+                        quickFilter: 'MY_CARDS',
+                        searchQuery: 'RxVault Weak Drugs',
+                        token: Date.now(),
+                      });
+                      navigateToTab('library');
+                    }}
+                    onCaseCompleted={() => {
+                      if (!authUser) return;
+                      void awardStudyXp(authUser.uid, 25, 0, {
+                        streakDays: Math.max(1, streakCount),
+                      }).then((updated) => {
+                        if (updated) {
+                          setLeaderboardProfile(updated);
+                          setLeaderboardRefreshToken((t) => t + 1);
+                        }
+                      });
+                    }}
+                  />
+                </Suspense>
+              </RxVaultErrorBoundary>
+            </ProFeatureGate>
           )}
         </main>
 
@@ -2424,26 +2486,48 @@ export default function App() {
                 </button>
               );
             })}
-            <a
-              href={ANATOLAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="AnatoLab 3D (opens in a new tab)"
-              title="AnatoLab 3D"
-              className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--accent-strong)] transition-colors cursor-pointer"
-            >
-              <span className="relative inline-flex items-center justify-center">
-                <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
-                <ExternalLink
-                  className="w-2.5 h-2.5 absolute -top-1 -right-2 opacity-75 text-[var(--accent)]"
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
-                <span className="min-[460px]:hidden">AnatoLab</span>
-                <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
-              </span>
-            </a>
+            {proAccess.isPro ? (
+              <a
+                href={ANATOLAB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AnatoLab 3D (opens in a new tab)"
+                title="AnatoLab 3D"
+                className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--accent-strong)] transition-colors cursor-pointer"
+              >
+                <span className="relative inline-flex items-center justify-center">
+                  <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
+                  <ExternalLink
+                    className="w-2.5 h-2.5 absolute -top-1 -right-2 opacity-75 text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                  <span className="min-[460px]:hidden">AnatoLab</span>
+                  <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
+                </span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openUpgradeModal('AnatoLab 3D')}
+                aria-label="AnatoLab 3D (Pro feature)"
+                title="AnatoLab 3D (Pro)"
+                className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--accent-strong)] transition-colors cursor-pointer"
+              >
+                <span className="relative inline-flex items-center justify-center">
+                  <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
+                  <Lock
+                    className="w-2.5 h-2.5 absolute -top-1 -right-2 text-amber-600 dark:text-amber-400"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                  <span className="min-[460px]:hidden">AnatoLab</span>
+                  <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
+                </span>
+              </button>
+            )}
           </div>
         </nav>
       )}
@@ -2539,6 +2623,18 @@ export default function App() {
           )}
         </Suspense>
       )}
+
+      {/* Freemium Pro Upgrade Modal */}
+      <ProUpgradeModal
+        open={upgradeModalState.open}
+        featureName={upgradeModalState.featureName}
+        authUser={authUser}
+        authBusy={authBusy}
+        onSignIn={() => void handleSignIn()}
+        onOpenPricing={() => navigateToTab('pricing')}
+        onClose={() => setUpgradeModalState((prev) => ({ ...prev, open: false }))}
+      />
     </div>
+    </ProAccessProvider>
   );
 }

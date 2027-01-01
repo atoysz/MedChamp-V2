@@ -7,6 +7,7 @@ import {
   CloudOff,
   Crown,
   Download,
+  Lock,
   LogIn,
   LogOut,
   Maximize2,
@@ -24,6 +25,8 @@ import {
   THEME_MAP,
   type MedChampThemeId,
 } from '../hooks/useTheme';
+import { useProAccess } from '../contexts/ProAccessContext';
+import { isProTheme } from '../services/subscriptionService';
 import {
   getAvatarInitials,
   getPublicDisplayName,
@@ -85,6 +88,7 @@ export default function TopHeader({
   onShareMedChamp,
   onReplayOnboarding,
 }: TopHeaderProps) {
+  const { isPro, openUpgradeModal } = useProAccess();
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const themeMenuRef = useRef<HTMLDivElement | null>(null);
@@ -285,6 +289,7 @@ export default function TopHeader({
                 <div className="space-y-0.5">
                   {MEDCHAMP_THEMES.map((item) => {
                     const selected = item.id === theme;
+                    const locked = !isPro && isProTheme(item.id);
                     return (
                       <button
                         key={item.id}
@@ -292,8 +297,12 @@ export default function TopHeader({
                         role="menuitemradio"
                         aria-checked={selected}
                         onClick={() => {
-                          onSelectTheme(item.id);
                           setThemeMenuOpen(false);
+                          if (locked) {
+                            openUpgradeModal(`${item.label} Theme`);
+                            return;
+                          }
+                          onSelectTheme(item.id);
                         }}
                         className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer ${
                           selected
@@ -321,12 +330,17 @@ export default function TopHeader({
                             </span>
                           </span>
                         </span>
-                        {selected && (
+                        {locked ? (
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full mc-pill-peach text-[9.5px] font-bold uppercase tracking-wider shrink-0">
+                            <Lock className="w-2.5 h-2.5" aria-hidden="true" />
+                            PRO
+                          </span>
+                        ) : selected ? (
                           <Check
                             className="w-4 h-4 shrink-0 text-[var(--accent)]"
                             aria-hidden="true"
                           />
-                        )}
+                        ) : null}
                       </button>
                     );
                   })}
