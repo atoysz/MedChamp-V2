@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
+import type { PaymentRequestRecord } from '../services/paymentRequestService';
 import type {
   FreemiumPlanId,
   ResolvedSubscription,
@@ -12,7 +13,10 @@ export interface ProAccessContextValue {
   isFounder: boolean;
   isLoading: boolean;
   subscription: ResolvedSubscription | null;
+  latestPaymentRequest: PaymentRequestRecord | null;
+  userUsername?: string;
   openUpgradeModal: (featureName?: string) => void;
+  notifyPaymentRequestSubmitted: (record: PaymentRequestRecord) => void;
 }
 
 const DEFAULT_PRO_ACCESS: ProAccessContextValue = {
@@ -23,7 +27,10 @@ const DEFAULT_PRO_ACCESS: ProAccessContextValue = {
   isFounder: false,
   isLoading: false,
   subscription: null,
+  latestPaymentRequest: null,
+  userUsername: undefined,
   openUpgradeModal: () => {},
+  notifyPaymentRequestSubmitted: () => {},
 };
 
 const ProAccessContext = createContext<ProAccessContextValue>(DEFAULT_PRO_ACCESS);

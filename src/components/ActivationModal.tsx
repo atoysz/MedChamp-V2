@@ -1,20 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { User } from 'firebase/auth';
-import {
-  Check,
-  Copy,
-  ExternalLink,
-  LogIn,
-  MessageCircle,
-  ShieldCheck,
-  X,
-} from 'lucide-react';
-import {
-  buildWhatsAppActivationUrl,
-  type PricingPlanOption,
-} from '../services/subscriptionService';
-import { copyTextToClipboard } from '../utils/pwaShare';
+import { QrCode, X } from 'lucide-react';
+import { useProAccess } from '../contexts/ProAccessContext';
+import type { PricingPlanOption } from '../services/subscriptionService';
 import DuitNowPaymentCard from './DuitNowPaymentCard';
+import ReceiptSubmissionForm from './ReceiptSubmissionForm';
 
 export interface ActivationModalProps {
   plan: PricingPlanOption | null;
@@ -31,11 +21,14 @@ export default function ActivationModal({
   onSignIn,
   onClose,
 }: ActivationModalProps) {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const {
+    latestPaymentRequest,
+    userUsername,
+    notifyPaymentRequestSubmitted,
+  } = useProAccess();
 
   useEffect(() => {
     if (!plan) return;
-    setCopiedEmail(false);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -47,22 +40,6 @@ export default function ActivationModal({
   }, [plan, onClose]);
 
   if (!plan) return null;
-
-  const email = authUser?.email?.trim() || '';
-  const whatsappUrl = buildWhatsAppActivationUrl(
-    plan.name,
-    plan.priceLabel,
-    email
-  );
-
-  const handleCopyEmail = async () => {
-    if (!email) return;
-    const ok = await copyTextToClipboard(email);
-    if (ok) {
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
-    }
-  };
 
   return (
     <div
@@ -79,17 +56,17 @@ export default function ActivationModal({
         <div className="px-5 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3 sticky top-0 bg-[var(--bg-elevated)] z-10">
           <div className="flex items-start gap-2.5 min-w-0">
             <span className="w-9 h-9 rounded-xl mc-pill-sage inline-flex items-center justify-center shrink-0">
-              <MessageCircle className="w-5 h-5" aria-hidden="true" />
+              <QrCode className="w-5 h-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <h2
                 id="activation-modal-title"
                 className="text-base font-bold text-[var(--text-primary)] leading-tight"
               >
-                Activate via WhatsApp / DuitNow
+                Activate with DuitNow QR
               </h2>
               <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                Quick manual verification — no auto-renewal traps.
+                Transfer and upload your receipt right here — no auto-renewal traps.
               </p>
             </div>
           </div>
@@ -134,78 +111,16 @@ export default function ActivationModal({
             planPriceLabel={plan.priceLabel}
           />
 
-          {/* Student Email */}
-          <div className="space-y-1.5">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-              Account to Activate
-            </span>
-            {authUser && email ? (
-              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-3.5 py-2.5 flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
-                  {email}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyEmail()}
-                  aria-label="Copy signed-in email"
-                  title={copiedEmail ? 'Copied!' : 'Copy email'}
-                  className="min-h-[34px] min-w-[34px] rounded-lg mc-btn-secondary inline-flex items-center justify-center shrink-0 cursor-pointer"
-                >
-                  {copiedEmail ? (
-                    <Check
-                      className="w-4 h-4 text-emerald-600 dark:text-emerald-400"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Copy
-                      className="w-4 h-4 text-[var(--text-secondary)]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              </div>
-            ) : (
-              <div className="rounded-xl bg-[var(--bg-well)] border border-[var(--border-subtle)] p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Sign in with Google so we know which account to activate.
-                </p>
-                {onSignIn && (
-                  <button
-                    type="button"
-                    disabled={authBusy}
-                    onClick={onSignIn}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-xl mc-btn-primary text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60"
-                  >
-                    <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{authBusy ? 'Signing in…' : 'Sign in'}</span>
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* WhatsApp CTA */}
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
-          >
-            <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Send Receipt via WhatsApp</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
-          </a>
-
-          {/* Verification Note */}
-          <div className="flex items-start gap-2 rounded-xl bg-[var(--soft-tint)]/75 border border-[var(--soft-tint-border)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
-            <ShieldCheck
-              className="w-4 h-4 shrink-0 mt-0.5 text-[var(--accent)]"
-              aria-hidden="true"
-            />
-            <p>
-              Your account is activated shortly after receipt verification.
-            </p>
-          </div>
+          {/* In-App Receipt Submission Form */}
+          <ReceiptSubmissionForm
+            plan={plan}
+            authUser={authUser}
+            authBusy={authBusy}
+            username={userUsername}
+            latestRequest={latestPaymentRequest}
+            onSignIn={onSignIn}
+            onSubmitted={(record) => notifyPaymentRequestSubmitted(record)}
+          />
         </div>
       </div>
     </div>

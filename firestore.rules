@@ -66,6 +66,13 @@ rules_version = '2';
 //     allTimeCards (int 0..10000000, non-decreasing on update unless full zero-reset), streakDays (int 0..36500),
 //     updatedAt (int ms).
 //     Optional fields: photoDataUrl (string, empty or <=70000 chars, pattern ^data:image/(webp|jpeg);base64,[A-Za-z0-9+/=]+$).
+// 13. Collection payment_requests (ID: auto-generated) — in-app DuitNow QR receipt submission & owner-only Admin Payment Inbox
+//     Required fields: uid (string 1..128, immutable), email (string 1..254, immutable),
+//     plan (enum monthly|semester|yearly, immutable), amountMYR (3|15|25 matched to plan, immutable),
+//     receiptDataUrl (string 30..250000, pattern ^data:image/(jpeg|webp);base64,[A-Za-z0-9+/=]+$, immutable),
+//     status (enum pending|approved|rejected), createdAt (timestamp, immutable),
+//     reviewedAt (null or timestamp).
+//     Optional fields: username (string <=80), referenceNote (string <=140), rejectionReason (string <=240).
 //
 // Access Matrix:
 // - studyItems: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid)
@@ -91,6 +98,10 @@ rules_version = '2';
 //                  delete -> verified Deck Admin only (isDeckAdmin())
 // - leaderboard: get/list -> public (signed-out visitors and signed-in students);
 //                create/update/delete -> non-anonymous owner only (request.auth.uid == uid, strict 16 required + optional photoDataUrl schema, non-decreasing allTimeXp/allTimeCards or explicit full zero-reset)
+// - payment_requests: get/list -> non-anonymous owner (resource.data.uid == request.auth.uid) OR verified Deck Admin (isDeckAdmin());
+//                     create -> non-anonymous owner only (uid == request.auth.uid, status == 'pending', reviewedAt == null, no rejectionReason, strict schema);
+//                     update -> verified Deck Admin only (isDeckAdmin(), strict schema, immutable uid/email/plan/amountMYR/receiptDataUrl/createdAt);
+//                     delete -> verified Deck Admin only (isDeckAdmin())
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -353,6 +364,32 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidPaymentRequestDoc(data) {
+      return hasRequiredFields([
+          'uid', 'email', 'plan', 'amountMYR', 'receiptDataUrl', 'status', 'createdAt', 'reviewedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'uid', 'email', 'username', 'plan', 'amountMYR', 'receiptDataUrl',
+          'referenceNote', 'status', 'rejectionReason', 'createdAt', 'reviewedAt'
+        ])
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 254
+        && (!('username' in data) || (data.username is string && data.username.size() <= 80))
+        && data.plan in ['monthly', 'semester', 'yearly']
+        && ((data.plan == 'monthly' && data.amountMYR == 3)
+            || (data.plan == 'semester' && data.amountMYR == 15)
+            || (data.plan == 'yearly' && data.amountMYR == 25))
+        && data.receiptDataUrl is string
+        && data.receiptDataUrl.size() >= 30
+        && data.receiptDataUrl.size() <= 250000
+        && data.receiptDataUrl.matches('^data:image/(jpeg|webp);base64,[A-Za-z0-9+/=]+$')
+        && (!('referenceNote' in data) || (data.referenceNote is string && data.referenceNote.size() <= 140))
+        && data.status in ['pending', 'approved', 'rejected']
+        && (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 240))
+        && data.createdAt is timestamp
+        && (data.reviewedAt == null || data.reviewedAt is timestamp);
+    }
+
     match /studyItems/{itemId} {
       allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
       allow create: if isAuthenticated()
@@ -509,6 +546,20 @@ service cloud.firestore {
               && request.resource.data.streakDays == 0)
         );
       allow delete: if isAuthenticated() && request.auth.uid == uid;
+    }
+
+    match /payment_requests/{requestId} {
+      allow get, list: if (isAuthenticated() && resource.data.uid == request.auth.uid) || isDeckAdmin();
+      allow create: if isAuthenticated()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedAt == null
+        && !('rejectionReason' in request.resource.data)
+        && isValidPaymentRequestDoc(request.resource.data);
+      allow update: if isDeckAdmin()
+        && isValidPaymentRequestDoc(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'email', 'plan', 'amountMYR', 'receiptDataUrl', 'createdAt']);
+      allow delete: if isDeckAdmin();
     }
 
     match /{document=**} {

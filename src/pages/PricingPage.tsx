@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
+  AlertCircle,
   CalendarClock,
   Check,
+  Clock,
   Crown,
   LogIn,
   Minus,
@@ -12,6 +14,7 @@ import {
 } from 'lucide-react';
 import ActivationModal from '../components/ActivationModal';
 import { ProBadge } from '../components/ProFeatureGate';
+import { useProAccess } from '../contexts/ProAccessContext';
 import {
   PRICING_PLANS,
   deriveProAccessState,
@@ -116,6 +119,7 @@ export default function PricingPage({
   onSignIn,
   onRefreshSubscription,
 }: PricingPageProps) {
+  const { latestPaymentRequest } = useProAccess();
   const [selectedPlan, setSelectedPlan] = useState<PricingPlanOption | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -354,6 +358,65 @@ export default function PricingPage({
           )}
         </div>
       </section>
+
+      {/* Live Payment Request Status Banner */}
+      {authUser && latestPaymentRequest?.status === 'pending' && (
+        <section
+          role="status"
+          aria-live="polite"
+          className="rounded-[19px] border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        >
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 text-xs font-bold">
+                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Payment Under Review</span>
+              </span>
+              <span className="text-xs font-bold text-[var(--text-primary)]">
+                {getPlanDisplayLabel(latestPaymentRequest.plan)} · RM {latestPaymentRequest.amountMYR}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+              Your receipt has been submitted. Admin will verify and activate Pro shortly.
+            </p>
+          </div>
+          {latestPaymentRequest.referenceNote && (
+            <span className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] shrink-0">
+              Ref: {latestPaymentRequest.referenceNote}
+            </span>
+          )}
+        </section>
+      )}
+
+      {authUser && latestPaymentRequest?.status === 'rejected' && !proState.isPro && (
+        <section
+          role="alert"
+          className="rounded-[19px] mc-pill-blush p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        >
+          <div className="space-y-1 min-w-0">
+            <p className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Previous payment receipt was not approved</span>
+            </p>
+            <p className="text-xs opacity-90">
+              {latestPaymentRequest.rejectionReason ||
+                'Please upload a clearer receipt showing the exact transfer amount and reference number.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              const target =
+                PRICING_PLANS.find((p) => p.id === latestPaymentRequest.plan) ??
+                PRICING_PLANS[1];
+              setSelectedPlan(target);
+            }}
+            className="min-h-[38px] px-4 py-1.5 rounded-xl mc-btn-primary text-xs font-bold shrink-0 cursor-pointer"
+          >
+            Resubmit Receipt
+          </button>
+        </section>
+      )}
 
       {/* 3 Pricing Cards */}
       <section aria-label="MedChamp Pro pricing plans" className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">

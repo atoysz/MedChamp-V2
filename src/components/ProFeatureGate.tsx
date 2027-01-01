@@ -3,28 +3,23 @@ import type { User } from 'firebase/auth';
 import {
   Check,
   Clock,
-  Copy,
   Crown,
-  ExternalLink,
   Lock,
   LogIn,
-  MessageCircle,
-  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
 import { useProAccess } from '../contexts/ProAccessContext';
 import {
   PRICING_PLANS,
-  buildWhatsAppActivationUrl,
   formatMytExpiryDate,
   getPlanDisplayLabel,
   isWithinJanuary2027MYT,
   type PricingPlanOption,
   type ResolvedSubscription,
 } from '../services/subscriptionService';
-import { copyTextToClipboard } from '../utils/pwaShare';
 import DuitNowPaymentCard from './DuitNowPaymentCard';
+import ReceiptSubmissionForm from './ReceiptSubmissionForm';
 
 export interface ProBadgeProps {
   size?: 'xs' | 'sm';
@@ -76,12 +71,15 @@ export function ProUpgradeModal({
   onOpenPricing,
   onClose,
 }: ProUpgradeModalProps) {
+  const {
+    latestPaymentRequest,
+    userUsername,
+    notifyPaymentRequestSubmitted,
+  } = useProAccess();
   const [selectedPlanId, setSelectedPlanId] = useState<PricingPlanOption['id']>('semester');
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     if (!open) return;
-    setCopiedEmail(false);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -96,23 +94,8 @@ export function ProUpgradeModal({
 
   const selectedPlan =
     PRICING_PLANS.find((p) => p.id === selectedPlanId) ?? PRICING_PLANS[1];
-  const email = authUser?.email?.trim() || '';
-  const whatsappUrl = buildWhatsAppActivationUrl(
-    selectedPlan.name,
-    selectedPlan.priceLabel,
-    email
-  );
   const titleFeature = featureName?.trim() || 'MedChamp Pro';
   const janTrialOpen = !authUser && isWithinJanuary2027MYT();
-
-  const handleCopyEmail = async () => {
-    if (!email) return;
-    const ok = await copyTextToClipboard(email);
-    if (ok) {
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
-    }
-  };
 
   return (
     <div
@@ -252,85 +235,31 @@ export function ProUpgradeModal({
             planPriceLabel={selectedPlan.priceLabel}
           />
 
-          {/* Account Email */}
-          {authUser && email ? (
-            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] px-3.5 py-2 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                  Account to Activate
-                </span>
-                <span className="block text-xs sm:text-sm font-semibold text-[var(--text-primary)] truncate">
-                  {email}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => void handleCopyEmail()}
-                aria-label="Copy signed-in email"
-                className="min-h-[34px] min-w-[34px] rounded-lg mc-btn-secondary inline-flex items-center justify-center shrink-0 cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-[var(--text-secondary)]" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          ) : (
-            onSignIn &&
-            !janTrialOpen && (
-              <div className="rounded-xl bg-[var(--bg-well)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-3">
-                <span className="text-xs text-[var(--text-secondary)]">
-                  Sign in with Google so we know which account to activate.
-                </span>
-                <button
-                  type="button"
-                  disabled={authBusy}
-                  onClick={() => {
-                    onClose();
-                    onSignIn();
-                  }}
-                  className="min-h-[34px] px-3 py-1 rounded-lg mc-btn-secondary text-xs font-semibold shrink-0 cursor-pointer"
-                >
-                  Sign in
-                </button>
-              </div>
-            )
-          )}
+          {/* In-App Receipt Submission Form */}
+          <ReceiptSubmissionForm
+            plan={selectedPlan}
+            authUser={authUser}
+            authBusy={authBusy}
+            username={userUsername}
+            latestRequest={latestPaymentRequest}
+            onSignIn={() => {
+              onClose();
+              onSignIn?.();
+            }}
+            onSubmitted={(record) => notifyPaymentRequestSubmitted(record)}
+          />
 
-          {/* Actions */}
-          <div className="space-y-2 pt-1">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Send Receipt via WhatsApp ({selectedPlan.priceLabel})</span>
-              <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-85" aria-hidden="true" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenPricing();
-              }}
-              className="w-full min-h-[40px] px-4 py-2 rounded-xl mc-btn-secondary text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Crown className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>View Full Pricing &amp; Free vs. Pro Comparison</span>
-            </button>
-          </div>
-
-          <div className="flex items-start gap-2 rounded-xl bg-[var(--soft-tint)]/75 border border-[var(--soft-tint-border)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-            <ShieldCheck
-              className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--accent)]"
-              aria-hidden="true"
-            />
-            <p>Your account is activated shortly after receipt verification.</p>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenPricing();
+            }}
+            className="w-full min-h-[40px] px-4 py-2 rounded-xl mc-btn-secondary text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Crown className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>View Full Pricing &amp; Free vs. Pro Comparison</span>
+          </button>
         </div>
       </div>
     </div>

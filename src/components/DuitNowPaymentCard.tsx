@@ -78,7 +78,7 @@ export default function DuitNowPaymentCard({
                   >
                     <QrCode className="w-7 h-7 text-slate-400" aria-hidden="true" />
                     <p className="text-[10.5px] font-medium text-slate-600 leading-snug">
-                      {opt.badge} unavailable — tap Send Receipt via WhatsApp below to request it.
+                      {opt.badge} image unavailable. Please try refreshing or contact support in Settings.
                     </p>
                   </div>
                 ) : (
@@ -126,8 +126,8 @@ export default function DuitNowPaymentCard({
             2
           </span>
           <span className="leading-snug">
-            Tap <strong className="text-[var(--text-primary)]">&ldquo;Send Receipt via WhatsApp&rdquo;</strong>{' '}
-            below (pre-filled with your email &amp; chosen plan).
+            Upload your receipt screenshot below and tap{' '}
+            <strong className="text-[var(--text-primary)]">&ldquo;Submit Payment for Verification&rdquo;</strong>.
           </span>
         </li>
         <li className="flex items-start gap-2.5">

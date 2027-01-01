@@ -129,6 +129,10 @@ import {
   subscribeUserSubscription,
   type ResolvedSubscription,
 } from './services/subscriptionService';
+import {
+  subscribeUserPaymentRequests,
+  type PaymentRequestRecord,
+} from './services/paymentRequestService';
 import { ProAccessProvider } from './contexts/ProAccessContext';
 import {
   computeDaysUntilExam,
@@ -319,6 +323,9 @@ export default function App() {
     null
   );
   const [subscriptionLoading, setSubscriptionLoading] = useState(false);
+  const [userPaymentRequests, setUserPaymentRequests] = useState<
+    PaymentRequestRecord[]
+  >([]);
   const [expiryNoticeDismissed, setExpiryNoticeDismissed] = useState(false);
   const [upgradeModalState, setUpgradeModalState] = useState<{
     open: boolean;
@@ -749,6 +756,7 @@ export default function App() {
         setRemotePublicPacks([]);
         setSubscription(null);
         setSubscriptionLoading(false);
+        setUserPaymentRequests([]);
         setExpiryNoticeDismissed(false);
       }
     });
@@ -1148,9 +1156,16 @@ export default function App() {
         }
       }
     );
+    const unsubPayments = subscribeUserPaymentRequests(
+      authUser.uid,
+      (items) => {
+        if (active) setUserPaymentRequests(items);
+      }
+    );
     return () => {
       active = false;
       unsub();
+      unsubPayments();
     };
   }, [authUser?.uid, authUser?.email]);
 
@@ -1166,14 +1181,38 @@ export default function App() {
     });
   }, []);
 
+  const notifyPaymentRequestSubmitted = useCallback(
+    (record: PaymentRequestRecord) => {
+      setUserPaymentRequests((prev) => [
+        record,
+        ...prev.filter((item) => item.id !== record.id),
+      ]);
+    },
+    []
+  );
+
+  const userUsername =
+    leaderboardProfile?.username || authUser?.displayName?.trim() || undefined;
+
   const proAccessContextValue = useMemo(
     () => ({
       ...proAccess,
       isLoading: subscriptionLoading,
       subscription,
+      latestPaymentRequest: userPaymentRequests[0] ?? null,
+      userUsername,
       openUpgradeModal,
+      notifyPaymentRequestSubmitted,
     }),
-    [proAccess, subscriptionLoading, subscription, openUpgradeModal]
+    [
+      proAccess,
+      subscriptionLoading,
+      subscription,
+      userPaymentRequests,
+      userUsername,
+      openUpgradeModal,
+      notifyPaymentRequestSubmitted,
+    ]
   );
 
   // Auto-revert Pro-only themes when Free access is resolved (never while auth/subscription is still loading)
