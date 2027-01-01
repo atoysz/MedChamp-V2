@@ -98,9 +98,19 @@ export interface SeqEvaluationResult {
 export function evaluateSeqRubric(
   answerText: string,
   rubric: SeqRubricItem[],
-  manualOverrides: Record<string, boolean> = {}
+  manualOverrides: Record<string, boolean> = {},
+  statedMaxMarks?: number
 ): SeqEvaluationResult {
   const local = gradeSeqLocally(answerText, rubric);
+  const rubricSum = rubric.reduce((s, r) => s + r.marks, 0);
+  // When the question states its paper total (e.g. "(2 M) + (4 M)"), keep the
+  // score consistent with it: scale an under-specified rubric up, and cap an
+  // "any N of M" over-specified rubric at the stated maximum.
+  const scale =
+    statedMaxMarks && statedMaxMarks > 0 && rubricSum > 0 && rubricSum < statedMaxMarks
+      ? statedMaxMarks / rubricSum
+      : 1;
+  const toQuarter = (n: number) => Math.round(n * 4) / 4;
   const matchedIds: string[] = [];
   const missedIds: string[] = [];
   const points: SeqRubricPointResult[] = [];
@@ -108,13 +118,14 @@ export function evaluateSeqRubric(
   let totalMarks = 0;
 
   rubric.forEach((item, idx) => {
-    totalMarks = Math.round((totalMarks + item.marks) * 100) / 100;
+    const itemMarks = scale === 1 ? item.marks : toQuarter(item.marks * scale);
+    totalMarks = Math.round((totalMarks + itemMarks) * 100) / 100;
     const res = local.results[idx];
     const autoHit = res?.hit ?? false;
     const matched =
       item.id in manualOverrides ? Boolean(manualOverrides[item.id]) : autoHit;
 
-    const earned = matched ? item.marks : 0;
+    const earned = matched ? itemMarks : 0;
     if (matched) {
       matchedIds.push(item.id);
       earnedMarks = Math.round((earnedMarks + earned) * 100) / 100;
@@ -126,7 +137,7 @@ export function evaluateSeqRubric(
     points.push({
       id: item.id,
       label: item.label,
-      marks: item.marks,
+      marks: itemMarks,
       earned,
       matched,
       matchedKeyword: matchedKeywords[0] ?? null,
@@ -137,6 +148,16 @@ export function evaluateSeqRubric(
     });
   });
 
+  if (statedMaxMarks && statedMaxMarks > 0) {
+    if (scale !== 1) {
+      // Quarter-mark rounding can drift slightly; pin to the stated total.
+      totalMarks = statedMaxMarks;
+      earnedMarks = Math.min(earnedMarks, statedMaxMarks);
+    } else if (totalMarks > statedMaxMarks) {
+      totalMarks = statedMaxMarks;
+      earnedMarks = Math.min(earnedMarks, statedMaxMarks);
+    }
+  }
   const ratio = totalMarks > 0 ? earnedMarks / totalMarks : 0;
   return { earnedMarks, totalMarks, ratio, matchedIds, missedIds, points };
 }

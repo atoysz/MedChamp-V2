@@ -55,6 +55,13 @@ const TABS: Array<{
 export interface RxShellProps {
   /** Synced from MedChamp V2's active Light / Midnight Dark theme. */
   theme?: RxTheme;
+  /** Optional command-palette or Home jump intent to open a specific RxVault tab/drug. */
+  initialDrugIntent?: {
+    drugId?: string;
+    query?: string;
+    tab?: RxTabId;
+    token: number;
+  } | null;
   /** Existing MedChamp V2 deck cards for deduplication when sending weak drugs. */
   existingMedChampCards?: readonly StudyCard[];
   /** Current MedChamp V2 module fallback for Emergency-only drugs. */
@@ -103,6 +110,7 @@ function loadRxSessionState(): { activeTab: RxTabId; targetCaseIndex: number } {
 
 export function RxShell({
   theme = 'light',
+  initialDrugIntent = null,
   existingMedChampCards = [],
   activeModule = 'CVS',
   ownerUid = null,
@@ -117,6 +125,15 @@ export function RxShell({
     initialSession.targetCaseIndex,
   );
   const [counterMountKey, setCounterMountKey] = useState(0);
+
+  useEffect(() => {
+    if (!initialDrugIntent) return;
+    if (initialDrugIntent.tab) {
+      setActiveTab(initialDrugIntent.tab);
+    } else if (initialDrugIntent.drugId || initialDrugIntent.query) {
+      setActiveTab('archive');
+    }
+  }, [initialDrugIntent]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -284,6 +301,7 @@ export function RxShell({
         >
           <DrugArchive
             drugs={allDrugs}
+            initialDrugIntent={initialDrugIntent}
             seedDrugCount={DRUGS.length}
             customDrugCount={progress.customDrugs.length}
             weakDrugIds={weakDrugSet}

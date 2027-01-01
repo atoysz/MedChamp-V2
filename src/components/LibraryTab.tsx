@@ -65,6 +65,7 @@ type LibraryQuickFilter =
 interface LibraryTabProps {
   activeModule: ModuleId;
   initialBrowseIntent?: {
+    module?: ModuleId;
     quickFilter?: LibraryQuickFilter;
     searchQuery?: string;
     token: number;
@@ -208,13 +209,20 @@ export default function LibraryTab({
     setCheatSheetMode(false);
     setVerificationFilter('ALL');
     setFormatFilter('ALL');
+    if (initialBrowseIntent.module) {
+      userPickedModuleRef.current = true;
+      setSelectedModule(initialBrowseIntent.module);
+      const firstLec = lectures.find((l) => l.module === initialBrowseIntent.module);
+      setSelectedLectureId(firstLec?.id ?? '');
+      onRequestModuleLoad?.(initialBrowseIntent.module);
+    }
     if (initialBrowseIntent.quickFilter) {
       setQuickFilter(initialBrowseIntent.quickFilter);
     }
     if (typeof initialBrowseIntent.searchQuery === 'string') {
       setSearchQuery(initialBrowseIntent.searchQuery);
     }
-  }, [initialBrowseIntent]);
+  }, [initialBrowseIntent, lectures, onRequestModuleLoad]);
 
   // Bulk selection & actions
   const [selectedIds, setSelectedIds] = useState<string[]>([]);

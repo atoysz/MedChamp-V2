@@ -257,6 +257,25 @@ export function matchesKeywordFlexibly(answerText: string, keyword: string): boo
   );
 }
 
+/**
+ * Reads the paper total stated in a SEQ prompt, e.g.
+ * "(a) ... (2 M)\n(b) ... (4 M)" => 6. Only top-level parts "(a)", "(b)", ...
+ * are counted (the last "(N M)" on each line). Returns undefined when any
+ * part has no stated mark, so callers fall back to the rubric sum.
+ */
+export function parseSeqStatedMarks(prompt: string | undefined | null): number | undefined {
+  if (!prompt) return undefined;
+  const lines = prompt.split(/\r?\n/).filter((l) => /^\s*\(?[a-z]\)/i.test(l));
+  if (lines.length === 0) return undefined;
+  let total = 0;
+  for (const line of lines) {
+    const ms = [...line.matchAll(/\((\d+(?:\.\d+)?)\s*M\)/gi)];
+    if (ms.length === 0) return undefined;
+    total += Number(ms[ms.length - 1][1]);
+  }
+  return total > 0 ? Math.round(total * 100) / 100 : undefined;
+}
+
 export interface LocalSeqPointGrade {
   index: number;
   hit: boolean;

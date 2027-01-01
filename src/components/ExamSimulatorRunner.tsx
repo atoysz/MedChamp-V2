@@ -30,6 +30,7 @@ import {
   parseClozeSegments,
   type MtfChoice,
 } from '../utils/studyLogic';
+import { parseSeqStatedMarks } from '../utils/seqGrader';
 import OspeDiagram from './OspeDiagram';
 import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
 
@@ -212,7 +213,12 @@ export default function ExamSimulatorRunner({
     if (card.format === 'SEQ') {
       const txt = seqTextByCard[card.id] ?? '';
       const ov = seqOverridesByCard[card.id] ?? {};
-      const res = evaluateSeqRubric(txt, card.rubric, ov);
+      const res = evaluateSeqRubric(
+        txt,
+        card.rubric,
+        ov,
+        parseSeqStatedMarks(card.prompt)
+      );
       return {
         ratio: res.ratio,
         earned: res.earnedMarks,
@@ -675,7 +681,8 @@ export default function ExamSimulatorRunner({
                         {evaluateSeqRubric(
                           seqTextByCard[card.id] ?? '',
                           card.rubric,
-                          seqOverridesByCard[card.id] ?? {}
+                          seqOverridesByCard[card.id] ?? {},
+                          parseSeqStatedMarks(card.prompt)
                         ).points.map((pt) => (
                           <div
                             key={pt.id}

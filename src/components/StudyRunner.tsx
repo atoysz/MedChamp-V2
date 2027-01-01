@@ -42,6 +42,7 @@ import {
   parseClozeSegments,
   type MtfChoice,
 } from '../utils/studyLogic';
+import { parseSeqStatedMarks } from '../utils/seqGrader';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
 import OspeDiagram from './OspeDiagram';
 import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
@@ -277,7 +278,12 @@ export default function StudyRunner({
 
   const seqEval = useMemo(() => {
     if (!currentCard || currentCard.format !== 'SEQ') return null;
-    return evaluateSeqRubric(seqText, currentCard.rubric, seqOverrides);
+    return evaluateSeqRubric(
+      seqText,
+      currentCard.rubric,
+      seqOverrides,
+      parseSeqStatedMarks(currentCard.prompt)
+    );
   }, [currentCard, seqText, seqOverrides]);
 
   const ospeEval = useMemo(() => {

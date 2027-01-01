@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
@@ -47,6 +47,11 @@ function matchesQuery(drug: DrugEntry, normalizedQuery: string): boolean {
 
 export interface DrugArchiveProps {
   drugs?: readonly DrugEntry[];
+  initialDrugIntent?: {
+    drugId?: string;
+    query?: string;
+    token: number;
+  } | null;
   seedDrugCount?: number;
   customDrugCount?: number;
   weakDrugIds?: Set<string>;
@@ -57,6 +62,7 @@ export interface DrugArchiveProps {
 
 export function DrugArchive({
   drugs = DRUGS,
+  initialDrugIntent = null,
   seedDrugCount = DRUGS.length,
   customDrugCount = 0,
   weakDrugIds: controlledWeakIds,
@@ -68,6 +74,22 @@ export function DrugArchive({
   const [activeSystem, setActiveSystem] = useState<SystemFilter>('All');
   const [prototypesOnly, setPrototypesOnly] = useState(false);
   const [selectedDrug, setSelectedDrug] = useState<DrugEntry | null>(null);
+  const lastIntentTokenRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!initialDrugIntent) return;
+    if (lastIntentTokenRef.current === initialDrugIntent.token) return;
+    lastIntentTokenRef.current = initialDrugIntent.token;
+    setActiveSystem('All');
+    setPrototypesOnly(false);
+    if (typeof initialDrugIntent.query === 'string') {
+      setQuery(initialDrugIntent.query);
+    }
+    if (initialDrugIntent.drugId) {
+      const match = drugs.find((d) => d.id === initialDrugIntent.drugId);
+      if (match) setSelectedDrug(match);
+    }
+  }, [initialDrugIntent, drugs]);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importNotice, setImportNotice] = useState<string | null>(null);
   const [localWeakDrugIds, setLocalWeakDrugIds] = useState<Set<string>>(

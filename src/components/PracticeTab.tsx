@@ -31,6 +31,7 @@ import type {
   StudyFormat,
 } from '../types/medchamp';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
+import { ANATOLAB_URL } from '../config/constants';
 import {
   computeNightBeforeHotspots,
   filterStudyCards,
@@ -921,6 +922,22 @@ export default function PracticeTab({
                 </div>
               )}
 
+              {totalBankOspeCount === 0 && (
+                <div className="rounded-2xl mc-pill-peach px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    No OSPE stations are loaded yet. Add some in Create → Slide to OSPE, or practise spotting structures in 3D with AnatoLab&apos;s timed OSPE Spotter.
+                  </span>
+                  <a
+                    href={ANATOLAB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center shrink-0"
+                  >
+                    Open AnatoLab OSPE Spotter ↗
+                  </a>
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
                 <div className="flex flex-wrap items-center gap-3">
                   <button
@@ -962,7 +979,9 @@ export default function PracticeTab({
                 <button
                   type="button"
                   onClick={() => onLaunchOspeSim(ospeConfig)}
-                  className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs"
+                  disabled={totalBankOspeCount === 0}
+                  title={totalBankOspeCount === 0 ? 'No OSPE stations loaded yet' : undefined}
+                  className="min-h-[46px] px-6 py-2.5 rounded-2xl mc-btn-primary text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   Start OSPE Bell Circuit

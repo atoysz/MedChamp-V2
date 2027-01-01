@@ -232,24 +232,24 @@ export function RxMastery({
   return (
     <section aria-label="My Weak Drugs and Mastery" className="space-y-4">
       {/* Header + Send to MedChamp / Export / Reset Actions */}
-      <div className="mc-card flex flex-col gap-3 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between sm:p-5">
+      <div className="mc-card flex flex-col gap-3.5 rounded-[19px] p-4 xl:flex-row xl:items-center xl:justify-between sm:p-5">
         <div className="min-w-0">
-          <h2 className="text-base font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF]">
+          <h2 className="text-base font-bold tracking-[-0.03em] text-[var(--text-primary)]">
             My Weak Drugs &amp; Mastery
           </h2>
-          <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+          <p className="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">
             Track local revision progress, send weak drugs straight to your
             MedChamp deck, or export cloze JSON.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 lg:flex-nowrap lg:shrink-0">
+        <div className="flex flex-wrap items-center gap-2 xl:flex-nowrap xl:shrink-0">
           {onAddMedChampCards && (
             <button
               type="button"
               disabled={weakDrugs.length === 0}
               onClick={handleAddWeakDrugsToMedChamp}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl mc-btn-primary px-3 py-1.5 text-xs font-semibold whitespace-nowrap shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl mc-btn-primary px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Add Weak Drugs to MedChamp
@@ -260,7 +260,7 @@ export function RxMastery({
             type="button"
             disabled={weakDrugs.length === 0}
             onClick={handleExportJson}
-            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl mc-pill-sky px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:brightness-[0.97] disabled:cursor-not-allowed disabled:opacity-45 dark:hover:brightness-110"
+            className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl mc-pill-sky px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:brightness-[0.97] disabled:cursor-not-allowed disabled:opacity-45 dark:hover:brightness-110"
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Export JSON
@@ -270,7 +270,7 @@ export function RxMastery({
             <button
               type="button"
               onClick={() => setConfirmingReset(true)}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#3C587A] transition-colors hover:border-rose-500/40 hover:text-rose-600 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:border-rose-400/40 dark:hover:text-rose-300"
+              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl mc-btn-secondary px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:border-rose-500/40 hover:text-rose-600 dark:hover:border-rose-400/40 dark:hover:text-rose-300"
             >
               <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Reset Progress
@@ -290,7 +290,7 @@ export function RxMastery({
               <button
                 type="button"
                 onClick={() => setConfirmingReset(false)}
-                className="min-h-8 cursor-pointer rounded-lg border border-[#C7DDF6] bg-white px-2.5 py-1 text-xs font-medium text-[#3C587A] hover:bg-[#EAF3FE] dark:border-[#32548A] dark:bg-[#122138] dark:text-[#C2D6F2]"
+                className="min-h-8 cursor-pointer rounded-lg mc-btn-secondary px-2.5 py-1 text-xs font-medium"
               >
                 Cancel
               </button>
@@ -377,83 +377,83 @@ export function RxMastery({
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="mc-card rounded-2xl p-4">
+        <div className="mc-card rounded-[19px] p-4">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Cases Mastered
           </div>
-          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[#13294B] dark:text-[#EDF4FF]">
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">
             {stats.masteredCount}{' '}
-            <span className="text-sm font-medium text-[#4C688C] dark:text-[#96B2D6]">
+            <span className="text-sm font-medium text-[var(--text-secondary)]">
               / {stats.totalCases}
             </span>
           </p>
         </div>
 
-        <div className="mc-card rounded-2xl p-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+        <div className="mc-card rounded-[19px] p-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--accent-strong)]">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             Safe Prescribing Rate
           </div>
-          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[#13294B] dark:text-[#EDF4FF]">
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">
             {stats.safeRate}%
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             {stats.attemptedCount} case{stats.attemptedCount === 1 ? '' : 's'}{' '}
             attempted
           </p>
         </div>
 
-        <div className="mc-card rounded-2xl p-4">
+        <div className="mc-card rounded-[19px] p-4">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300">
             <AlertOctagon className="h-3.5 w-3.5" aria-hidden="true" />
             Dangerous Errors
           </div>
-          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[#13294B] dark:text-[#EDF4FF]">
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">
             {totalDangerousErrors}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             Lifetime traps triggered
           </p>
         </div>
 
-        <div className="mc-card rounded-2xl p-4">
+        <div className="mc-card rounded-[19px] p-4">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Weak Drugs
           </div>
-          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[#13294B] dark:text-[#EDF4FF]">
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">
             {weakDrugs.length}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
             Flagged for revision
           </p>
         </div>
       </div>
 
       {/* Weak Drugs List */}
-      <div className="mc-card rounded-2xl p-4 sm:p-5">
+      <div className="mc-card rounded-[19px] p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <h3 className="text-sm font-bold text-[var(--text-primary)]">
             Weak Drugs List ({weakDrugs.length})
           </h3>
           {weakDrugs.length > 0 && (
-            <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+            <span className="text-[11px] text-[var(--text-secondary)]">
               Click a drug to review full monograph
             </span>
           )}
         </div>
 
         {weakDrugs.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-[#C7DDF6] bg-[#F5FAFF] px-4 py-8 text-center dark:border-[#32548A] dark:bg-[#0E1B30]/70">
+          <div className="mt-4 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-well)]/70 px-4 py-8 text-center">
             <BookmarkCheck
               className="mx-auto h-6 w-6 text-emerald-500"
               aria-hidden="true"
             />
-            <p className="mt-2 text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+            <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
               No weak drugs flagged right now
             </p>
-            <p className="mt-1 text-xs text-[#4C688C] dark:text-[#96B2D6]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Mark tricky drugs from the Archive or complete Pharmacy Counter
               cases — any missed drugs will appear here automatically.
             </p>
@@ -463,7 +463,7 @@ export function RxMastery({
             {weakDrugs.map((drug) => (
               <li
                 key={drug.id}
-                className="flex flex-col gap-3 rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-[#26416B] dark:bg-[#0E1B30]/80"
+                className="flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)]/65 p-3.5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <button
                   type="button"
@@ -471,17 +471,17 @@ export function RxMastery({
                   className="min-w-0 flex-1 cursor-pointer text-left"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[#13294B] transition-colors hover:text-[#1D4ED8] dark:text-[#EDF4FF] dark:hover:text-[#82B8FF]">
+                    <span className="text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-strong)]">
                       {drug.genericName}
                     </span>
                     <span className="inline-flex items-center rounded-full mc-pill-sky px-2 py-0.5 text-[10px] font-semibold">
                       {drug.systems[0]}
                     </span>
-                    <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+                    <span className="text-[11px] text-[var(--text-secondary)]">
                       {drug.class}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-1 text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+                  <p className="mt-1 line-clamp-1 text-xs text-[var(--text-secondary)]">
                     {drug.summary}
                   </p>
                 </button>
@@ -501,8 +501,8 @@ export function RxMastery({
       </div>
 
       {/* Missed / Unsolved Cases */}
-      <div className="mc-card rounded-2xl p-4 sm:p-5">
-        <h3 className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF]">
+      <div className="mc-card rounded-[19px] p-4 sm:p-5">
+        <h3 className="text-sm font-bold text-[var(--text-primary)]">
           Missed / Unsolved Cases ({missedOrUnsolvedCases.length})
         </h3>
 
@@ -521,7 +521,7 @@ export function RxMastery({
             {missedOrUnsolvedCases.map(({ caseData, index, attempt }) => {
               let statusLabel = 'Not Attempted';
               let statusClass =
-                'border-[#C7DDF6] bg-[#EAF3FE] text-[#3C587A] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2]';
+                'border-[var(--border-subtle)] bg-[var(--soft-tint)] text-[var(--text-secondary)]';
 
               if (attempt?.lastVerdict === 'DANGEROUS_ERROR') {
                 statusLabel = 'Dangerous Error';
@@ -536,14 +536,14 @@ export function RxMastery({
               return (
                 <li
                   key={caseData.id}
-                  className="flex flex-col gap-3 rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-[#26416B] dark:bg-[#0E1B30]/80"
+                  className="flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-well)]/65 p-3.5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold tabular-nums text-[#1D4ED8] dark:text-[#82B8FF]">
+                      <span className="text-xs font-semibold tabular-nums text-[var(--accent-strong)]">
                         Case {caseData.caseNumber}
                       </span>
-                      <span className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
                         {caseData.title}
                       </span>
                       <span
@@ -555,7 +555,7 @@ export function RxMastery({
                         {statusLabel}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       {caseData.system} · {caseData.difficulty}
                       {attempt
                         ? ` · Best Score: ${attempt.bestScore}/100 · ${attempt.attemptsCount} attempt${attempt.attemptsCount === 1 ? '' : 's'}`

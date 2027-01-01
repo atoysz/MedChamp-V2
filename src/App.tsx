@@ -4,30 +4,24 @@
  */
 
 import { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import type { User } from 'firebase/auth';
 import {
   BarChart3,
   BookOpen,
   Box,
   Check,
-  Cloud,
-  CloudOff,
   Compass,
   Download,
   ExternalLink,
   Home,
-  LogIn,
-  LogOut,
-  Moon,
+  Minimize2,
   Pill,
   PlusCircle,
-  RotateCcw,
-  Settings,
   Share2,
-  Sun,
 } from 'lucide-react';
 import { ANATOLAB_URL } from './config/constants';
+import { useTheme } from './hooks/useTheme';
 import {
   SEED_COHORT_PACKS,
   SEED_LECTURES,
@@ -132,6 +126,9 @@ import OnboardingModal from './components/OnboardingModal';
 import InstallAppModal from './components/InstallAppModal';
 import HomeTab from './components/HomeTab';
 import RxVaultErrorBoundary from './components/RxVaultErrorBoundary';
+import Sidebar from './components/Sidebar';
+import TopHeader from './components/TopHeader';
+import CommandPalette from './components/CommandPalette';
 
 const loadPracticeTab = () => import('./components/PracticeTab');
 const loadLibraryTab = () => import('./components/LibraryTab');
@@ -229,8 +226,17 @@ const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
 
 export default function App() {
   const initialSettings = useMemo(() => loadInitialSettings(), []);
+  const { theme: activeTheme, isDark, setTheme } = useTheme(initialSettings.theme);
 
   const [settings, setSettings] = useState<AppSettings>(initialSettings);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [rxVaultDrugIntent, setRxVaultDrugIntent] = useState<{
+    drugId?: string;
+    query?: string;
+    tab?: 'archive' | 'counter' | 'weak';
+    token: number;
+  } | null>(null);
   const [idbHydrated, setIdbHydrated] = useState(false);
   const [loadedSeedModules, setLoadedSeedModules] = useState<
     Partial<Record<ModuleId, StudyCard[]>>
@@ -357,6 +363,7 @@ export default function App() {
     'pdf' | 'pyq' | 'manual' | 'topic' | null
   >(() => (initialShortcut.tab === 'create' ? initialShortcut.studio : null));
   const [libraryBrowseIntent, setLibraryBrowseIntent] = useState<{
+    module?: ModuleId;
     quickFilter?: 'ALL' | 'MY_CARDS';
     searchQuery?: string;
     token: number;
@@ -418,7 +425,6 @@ export default function App() {
     isStandalonePwa()
   );
   const [showInstallModal, setShowInstallModal] = useState(false);
-  const [sidebarSettingsOpen, setSidebarSettingsOpen] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<'copied' | 'shared' | null>(
     null
   );
@@ -817,22 +823,38 @@ export default function App() {
     [effectiveModuleCounts]
   );
 
-  // Sync dark OLED class on <html> and browser/PWA status-bar theme-color
+  // Keep legacy settings.theme ('light' | 'dark') synced with the 4-theme Appearance provider
   useEffect(() => {
-    const root = document.documentElement;
-    const isDark = settings.theme === 'dark';
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-      themeMeta.setAttribute('content', isDark ? '#0E1B30' : '#4F86E8');
-    }
-  }, [settings.theme]);
+    const legacyMode = isDark ? 'dark' : 'light';
+    setSettings((prev) =>
+      prev.theme === legacyMode ? prev : { ...prev, theme: legacyMode }
+    );
+  }, [isDark]);
 
-  // Persist to localStorage
+  // Global Cmd+K / Ctrl+K Command Palette & Esc Focus Mode exit
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((open) => !open);
+        return;
+      }
+      if (
+        e.key === 'Escape' &&
+        focusMode &&
+        !commandPaletteOpen &&
+        !activeSession &&
+        !showOnboarding &&
+        !showInstallModal
+      ) {
+        setFocusMode(false);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [focusMode, commandPaletteOpen, activeSession, showOnboarding, showInstallModal]);
+
   // Persist tiny preferences in localStorage (stays < 500 bytes)
   useEffect(() => {
     savePrefsToLocalStorage(settings);
@@ -870,13 +892,6 @@ export default function App() {
     flaggedCardIds,
     savedMnemonics,
   ]);
-
-  const toggleTheme = () => {
-    setSettings((s) => ({
-      ...s,
-      theme: s.theme === 'dark' ? 'light' : 'dark',
-    }));
-  };
 
   // Scoped metrics for Home
   const homeScopeModule = settings.scopeAllModules ? 'ALL' : settings.activeModule;
@@ -1028,48 +1043,71 @@ export default function App() {
   };
 
   // Launch handlers
-  const handleStartPrimaryStudy = async () => {
-    if (settings.scopeAllModules) {
-      const all = buildSessionPool(await ensureAllModulesLoaded(), 'ALL');
-      const duePool = rankDueCardsByFsrsUrgency(
-        all.filter((c) => c.due),
-        reviewStates
-      );
-      const chosen = duePool.length > 0 ? duePool : all.slice(0, 5);
-      if (chosen.length === 0) {
-        navigateToTab('create');
-        return;
-      }
-      openSession({
-        title: duePool.length > 0 ? 'All Modules Due Queue' : '5-Min Quick Sprint',
-        mode: 'drill',
-        cards: chosen,
-        mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
-      });
-      return;
-    }
+  const handleStartStudySession = async (options?: {
+    title?: string;
+    limit?: number;
+    highYieldPriority?: boolean;
+    disableNegativeMarking?: boolean;
+  }) => {
+    const rawPool = settings.scopeAllModules
+      ? buildSessionPool(await ensureAllModulesLoaded(), 'ALL')
+      : buildSessionPool(
+          await ensureModuleLoaded(settings.activeModule),
+          settings.activeModule
+        );
 
-    const modSeeds = await ensureModuleLoaded(settings.activeModule);
-    const modPool = buildSessionPool(modSeeds, settings.activeModule);
-    const duePool = rankDueCardsByFsrsUrgency(
-      modPool.filter((c) => c.due),
-      reviewStates
-    );
-    const chosen = duePool.length > 0 ? duePool : modPool.slice(0, 5);
-    if (chosen.length === 0) {
+    if (rawPool.length === 0) {
       navigateToTab('create');
       return;
     }
+
+    const duePool = rankDueCardsByFsrsUrgency(
+      rawPool.filter((c) => c.due),
+      reviewStates
+    );
+
+    let orderedPool: StudyCard[];
+    if (options?.highYieldPriority) {
+      const urgentHighYield = rankDueCardsByFsrsUrgency(
+        rawPool.filter((c) => c.highYield || c.weak),
+        reviewStates
+      );
+      const seen = new Set(urgentHighYield.map((c) => c.id));
+      orderedPool = [
+        ...urgentHighYield,
+        ...duePool.filter((c) => !seen.has(c.id)),
+      ];
+      if (orderedPool.length === 0) orderedPool = rawPool;
+    } else {
+      orderedPool = duePool.length > 0 ? duePool : rawPool;
+    }
+
+    const limit = options?.limit;
+    const chosen =
+      typeof limit === 'number' && limit > 0
+        ? orderedPool.slice(0, limit)
+        : duePool.length > 0
+          ? orderedPool
+          : orderedPool.slice(0, 10);
+
+    const defaultTitle =
+      duePool.length > 0
+        ? settings.scopeAllModules
+          ? 'All Modules Due Queue'
+          : `${settings.activeModule} Due Queue`
+        : '5-Min Quick Sprint';
+
     openSession({
-      title:
-        duePool.length > 0
-          ? `${settings.activeModule} Due Queue`
-          : '5-Min Quick Sprint',
+      title: options?.title || defaultTitle,
       mode: 'drill',
       cards: chosen,
-      mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+      mtfNegativeMarking: options?.disableNegativeMarking
+        ? false
+        : practiceFilters.mtfNegativeMarking,
     });
   };
+
+  const handleStartPrimaryStudy = () => handleStartStudySession();
 
   const handleDrillWeakLecture = (lecture: Lecture) => {
     const lecCards = cards.filter((c) => c.lectureId === lecture.id);
@@ -1557,391 +1595,137 @@ export default function App() {
     void ensureModuleLoaded(mod);
   };
 
+  const handleCommandSelectModule = useCallback(
+    (mod: ModuleId) => {
+      setSettings((prev) => ({
+        ...prev,
+        activeModule: mod,
+        scopeAllModules: false,
+        examName: prev.examName.endsWith('End-of-Block')
+          ? `${mod} End-of-Block`
+          : prev.examName,
+      }));
+      setPracticeFilters((prev) => ({ ...prev, module: mod, lectureId: 'ALL' }));
+      void ensureModuleLoaded(mod);
+      setLibraryBrowseIntent({
+        module: mod,
+        quickFilter: 'ALL',
+        searchQuery: '',
+        token: Date.now(),
+      });
+      navigateToTab('library');
+    },
+    [ensureModuleLoaded, navigateToTab]
+  );
+
+  const handleCommandSelectDrug = useCallback(
+    (drugName: string, drugId: string) => {
+      setRxVaultDrugIntent({
+        drugId,
+        query: drugName,
+        tab: 'archive',
+        token: Date.now(),
+      });
+      navigateToTab('rxvault');
+    },
+    [navigateToTab]
+  );
+
+  const handleOpenRxVaultWeakDrugs = useCallback(() => {
+    setRxVaultDrugIntent({
+      tab: 'weak',
+      token: Date.now(),
+    });
+    navigateToTab('rxvault');
+  }, [navigateToTab]);
+
+  const userFirstName = useMemo(() => {
+    const raw = authUser?.displayName?.trim();
+    if (!raw) return null;
+    return raw.split(/\s+/)[0] || null;
+  }, [authUser]);
+
   return (
-    <div className="min-h-screen mc-page-bg text-[#13294B] dark:text-[#EDF4FF] flex flex-col md:flex-row">
-      {/* Desktop / Tablet Left Sidebar Rail */}
-      <aside
-        aria-label="Primary navigation"
-        className="hidden md:flex md:flex-col md:w-60 lg:w-64 shrink-0 mc-nav-surface border-r sticky top-0 h-screen overflow-y-auto justify-between p-4"
-      >
-        <div className="space-y-6">
-          {/* Brand Wordmark */}
-          <div className="flex items-center gap-2.5 px-2 pt-1">
-            <img
-              src="/icon-192.png"
-              alt="MedChamp logo"
-              referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-xl object-cover shadow-xs border border-[#C7DDF6] dark:border-[#32548A]/75 dark:bg-[#172A46] dark:brightness-90 dark:contrast-105 shrink-0"
-            />
-            <div className="min-w-0 leading-tight">
-              <div className="text-lg font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
-                MedChamp
-              </div>
-              <p className="text-xs font-medium text-[#4C688C] dark:text-[#96B2D6] whitespace-nowrap">
-                Drill Smarter. Score Higher
-              </p>
-            </div>
-          </div>
-
-          {/* Top-Level Navigation Tabs */}
-          <nav className="space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={active ? 'page' : undefined}
-                  onMouseEnter={() => preloadTabChunk(item.id)}
-                  onFocus={() => preloadTabChunk(item.id)}
-                  onClick={() => navigateToTab(item.id)}
-                  className={`relative w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer whitespace-nowrap border ${
-                    active
-                      ? 'text-[#1D4ED8] border-transparent dark:text-[#82B8FF]'
-                      : 'border-transparent text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE]/80 dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46]/65'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="desktop-nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                      className="absolute inset-0 rounded-2xl bg-[#DCEBFF] border border-[#BED9F7] dark:bg-[#172A46] dark:border-[#32548A]"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <Icon className="relative z-10 w-4 h-4 shrink-0" />
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              );
-            })}
-            <a
-              href={ANATOLAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="AnatoLab 3D (opens in a new tab)"
-              className="group relative w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer whitespace-nowrap border border-transparent text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE]/80 dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46]/65"
-            >
-              <span className="flex items-center gap-3 min-w-0">
-                <Box className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">AnatoLab 3D</span>
-              </span>
-              <ExternalLink
-                className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 text-[#4C688C] group-hover:text-[#4F86E8] dark:text-[#96B2D6] dark:group-hover:text-[#82B8FF] transition-all"
-                aria-hidden="true"
-              />
-            </a>
-          </nav>
-        </div>
-
-        {/* Bottom Rail Controls: Cloud Sync + Utilities (tucked behind Settings gear once signed in) + Light/Midnight Toggle */}
-        <div className="space-y-2 pt-4 border-t border-[#D2E4F8] dark:border-[#26416B]">
-          <AnimatePresence initial={false}>
-            {(!authUser || sidebarSettingsOpen) && (
-              <motion.div
-                id="sidebar-account-settings"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 6 }}
-                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-2"
-              >
-                <div className="rounded-xl bg-[#F5FAFF] dark:bg-[#172A46]/80 border border-[#C7DDF6] dark:border-[#32548A] p-2.5 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                    <span className="inline-flex items-center gap-1.5 text-[#13294B] dark:text-[#EDF4FF] truncate">
-                      {authUser ? (
-                        <Cloud className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6] shrink-0" />
-                      ) : isFirebaseConfigured ? (
-                        <Cloud className="w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] shrink-0" />
-                      ) : (
-                        <CloudOff className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
-                      )}
-                      <span className="truncate">
-                        {authUser
-                          ? authUser.displayName || authUser.email || 'Cloud Synced'
-                          : isFirebaseConfigured
-                            ? 'Cloud Sync'
-                            : 'Offline Guest'}
-                      </span>
-                    </span>
-                    {isDeckAdmin && (
-                      <span className="px-1.5 py-0.5 rounded mc-pill-peach text-[10px] font-bold shrink-0">
-                        Admin
-                      </span>
-                    )}
-                  </div>
-                  {authUser?.email && (
-                    <p className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] truncate">
-                      {authUser.email}
-                    </p>
-                  )}
-                  {authMessage && (
-                    <p className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] leading-snug">
-                      {authMessage}
-                    </p>
-                  )}
-                  {authUser ? (
-                    <button
-                      type="button"
-                      disabled={authBusy}
-                      onClick={() => {
-                        setSidebarSettingsOpen(false);
-                        void handleSignOut();
-                      }}
-                      className="w-full min-h-[32px] px-2.5 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-                    >
-                      <LogOut className="w-3 h-3" />
-                      {authBusy ? 'Signing out…' : 'Sign out'}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={authBusy}
-                      onClick={() => void handleSignIn()}
-                      className="w-full min-h-[34px] px-2.5 rounded-lg mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-                    >
-                      <LogIn className="w-3 h-3" />
-                      {authBusy ? 'Signing in…' : 'Sign in with Google'}
-                    </button>
-                  )}
-                </div>
-
-                {/* Utility Actions: Install App + Share MedChamp + Replay Onboarding */}
-                <div className="space-y-1">
-                  <button
-                    type="button"
-                    disabled={isInstalledPwa}
-                    onClick={() => void handleInstallApp()}
-                    className="w-full min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] flex items-center gap-2.5 transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-default"
-                  >
-                    {isInstalledPwa ? (
-                      <Check className="w-4 h-4 shrink-0 text-[#266042] dark:text-[#8BE2B6]" />
-                    ) : (
-                      <Download className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
-                    )}
-                    <span>{isInstalledPwa ? 'App Installed' : 'Install App'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleShareMedChamp()}
-                    className={`w-full min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-colors cursor-pointer ${
-                      shareFeedback
-                        ? 'mc-pill-sage'
-                        : 'text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46]'
-                    }`}
-                  >
-                    {shareFeedback ? (
-                      <Check className="w-4 h-4 shrink-0" />
-                    ) : (
-                      <Share2 className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
-                    )}
-                    <span>
-                      {shareFeedback === 'copied'
-                        ? 'Link copied!'
-                        : shareFeedback === 'shared'
-                          ? 'Shared!'
-                          : 'Share MedChamp'}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSidebarSettingsOpen(false);
-                      setShowOnboarding(true);
-                    }}
-                    className="w-full min-h-[38px] px-3 py-2 rounded-xl text-xs font-semibold text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] flex items-center gap-2.5 transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-4 h-4 shrink-0" />
-                    <span>Replay Onboarding</span>
-                  </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                settings.theme === 'dark'
-                  ? 'Switch to Light theme'
-                  : 'Switch to Midnight Dark theme'
-              }
-              className="flex-1 min-w-0 min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] flex items-center justify-between gap-2 transition-colors cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-2 min-w-0">
-                {settings.theme === 'dark' ? (
-                  <Sun className="w-4 h-4 shrink-0 text-[#F8C982]" />
-                ) : (
-                  <Moon className="w-4 h-4 shrink-0 text-[#4F86E8]" />
-                )}
-                <span className="truncate">
-                  {settings.theme === 'dark' ? 'Midnight Dark' : 'Pastel Light'}
-                </span>
-              </span>
-              {!authUser && (
-                <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] shrink-0">
-                  Toggle
-                </span>
-              )}
-            </button>
-
-            {authUser && (
-              <button
-                type="button"
-                aria-expanded={sidebarSettingsOpen}
-                aria-controls="sidebar-account-settings"
-                aria-label={
-                  sidebarSettingsOpen
-                    ? 'Hide account and app settings'
-                    : 'Show account and app settings'
-                }
-                title="Account & Settings"
-                onClick={() => setSidebarSettingsOpen((v) => !v)}
-                className={`min-h-[40px] min-w-[40px] rounded-xl border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                  sidebarSettingsOpen
-                    ? 'bg-[#DCEBFF] border-[#BED9F7] text-[#1D4ED8] dark:bg-[#1E3557] dark:border-[#32548A] dark:text-[#82B8FF]'
-                    : 'bg-[#F5FAFF] hover:bg-[#EAF3FE] border-[#C7DDF6] text-[#3C587A] hover:text-[#13294B] dark:bg-[#172A46] dark:hover:bg-[#1E3557] dark:border-[#32548A] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]'
-                }`}
-              >
-                <Settings
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    sidebarSettingsOpen ? 'rotate-45' : ''
-                  }`}
-                />
-              </button>
-            )}
-          </div>
-        </div>
-      </aside>
-
-      {/* Mobile Clean Top Bar (sticky + standalone safe-area top) */}
-      <header className="md:hidden sticky top-0 z-30 mc-safe-top mc-nav-surface border-b">
-        <div className="h-14 px-3 sm:px-4 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <img
-              src="/apple-touch-icon.png"
-              alt="MedChamp logo"
-              referrerPolicy="no-referrer"
-              className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A]/75 dark:bg-[#172A46] dark:brightness-90 dark:contrast-105 shrink-0"
-            />
-            <div className="min-w-0 leading-tight">
-              <div className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF] whitespace-nowrap">
-                MedChamp
-              </div>
-              <p className="hidden min-[440px]:block text-[11px] font-medium text-[#4C688C] dark:text-[#96B2D6] truncate">
-                Drill Smarter. Score Higher
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => navigateToTab('home')}
-              className="min-h-[40px] px-2 min-[400px]:px-2.5 py-1 rounded-full mc-pill-sky text-xs font-bold whitespace-nowrap cursor-pointer"
-            >
-              {settings.scopeAllModules ? 'All' : settings.activeModule}
-            </button>
-
-            {authUser ? (
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={() => void handleSignOut()}
-                aria-label={`Signed in as ${authUser.displayName || authUser.email || 'user'} — tap to sign out`}
-                title={
-                  isDeckAdmin
-                    ? `${authUser.email || 'Deck Admin'} (Admin) — tap to sign out`
-                    : `${authUser.displayName || authUser.email || 'Cloud Synced'} — tap to sign out`
-                }
-                className={`min-h-[40px] px-2 min-[400px]:px-2.5 rounded-xl inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 ${
-                  isDeckAdmin ? 'mc-pill-peach' : 'mc-pill-sage'
-                }`}
-              >
-                <Cloud className="w-3.5 h-3.5 shrink-0" />
-                <span>{isDeckAdmin ? 'Admin' : 'Synced'}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={() => void handleSignIn()}
-                aria-label="Sign in with Google"
-                title="Sign in with Google"
-                className="min-h-[40px] px-2 min-[400px]:px-2.5 rounded-xl mc-pill-sky inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 disabled:opacity-60"
-              >
-                <LogIn className="w-3.5 h-3.5 shrink-0" />
-                <span>{authBusy ? '…' : 'Sign in'}</span>
-              </button>
-            )}
-
-            {!isInstalledPwa && (
-              <button
-                type="button"
-                onClick={() => void handleInstallApp()}
-                aria-label="Add MedChamp to Home Screen"
-                title="Add MedChamp to Home Screen"
-                className="hidden min-[430px]:inline-flex min-h-[40px] min-w-[40px] px-2.5 rounded-xl bg-[#EEF6FF] hover:bg-[#DCEBFF] dark:bg-[#132847] dark:hover:bg-[#1E3557] border border-[#BED9F7] dark:border-[#2D558A] text-[#1D4ED8] dark:text-[#8CC2FF] items-center justify-center gap-1 text-xs font-semibold cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden min-[470px]:inline">Install</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowOnboarding(true)}
-              aria-label="Replay Onboarding"
-              className="min-h-[40px] min-w-[38px] min-[420px]:min-w-[40px] rounded-xl flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                settings.theme === 'dark'
-                  ? 'Switch to Light theme'
-                  : 'Switch to Midnight Dark theme'
-              }
-              className="min-h-[40px] min-w-[38px] min-[420px]:min-w-[40px] rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#4F86E8] dark:text-[#F8C982] cursor-pointer"
-            >
-              {settings.theme === 'dark' ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {authMessage && (
-        <div
-          role="status"
-          className="md:hidden px-4 py-2 bg-[#EAF3FE] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-between gap-2 text-xs text-[#13294B] dark:text-[#EDF4FF]"
-        >
-          <span className="leading-snug">{authMessage}</span>
-          <button
-            type="button"
-            onClick={() => setAuthMessage(null)}
-            className="text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] shrink-0 cursor-pointer"
-          >
-            Dismiss
-          </button>
-        </div>
+    <div className="min-h-screen mc-page-bg text-[var(--text-primary)] flex flex-col md:flex-row">
+      {/* Collapsible Grouped Desktop Sidebar (hidden in Focus Mode) */}
+      {!focusMode && (
+        <Sidebar
+          activeTab={activeTab}
+          onNavigateTab={navigateToTab}
+          onPreloadTab={preloadTabChunk}
+          isInstalledPwa={isInstalledPwa}
+          shareFeedback={shareFeedback}
+          onInstallApp={() => void handleInstallApp()}
+          onShareMedChamp={() => void handleShareMedChamp()}
+          onReplayOnboarding={() => setShowOnboarding(true)}
+        />
       )}
 
-      {/* Main Content Canvas + Footer */}
+      {/* Floating Exit Focus Mode Pill */}
+      {focusMode && (
+        <button
+          type="button"
+          onClick={() => setFocusMode(false)}
+          aria-label="Exit Focus Mode"
+          className="fixed top-4 right-4 z-40 min-h-[40px] px-3.5 py-2 rounded-full mc-card-elevated text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--soft-tint)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+        >
+          <Minimize2 className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+          <span>Exit Focus</span>
+          <kbd className="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-[var(--bg-well)] border border-[var(--border-subtle)] text-[10px] font-mono text-[var(--text-secondary)]">
+            ESC
+          </kbd>
+        </button>
+      )}
+
+      {/* Main Content Canvas + Sticky Top Header + Footer */}
       <div className="flex-1 flex flex-col min-w-0">
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 pb-24 md:pb-10">
+        {!focusMode && (
+          <TopHeader
+            theme={activeTheme}
+            onSelectTheme={setTheme}
+            onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+            onEnterFocusMode={() => setFocusMode(true)}
+            activeModule={settings.activeModule}
+            scopeAllModules={settings.scopeAllModules}
+            onClickBrandOrScope={() => navigateToTab('home')}
+            authUser={authUser}
+            authBusy={authBusy}
+            isFirebaseConfigured={isFirebaseConfigured}
+            isDeckAdmin={isDeckAdmin}
+            isInstalledPwa={isInstalledPwa}
+            shareFeedback={shareFeedback}
+            onSignIn={() => void handleSignIn()}
+            onSignOut={() => void handleSignOut()}
+            onInstallApp={() => void handleInstallApp()}
+            onShareMedChamp={() => void handleShareMedChamp()}
+            onReplayOnboarding={() => setShowOnboarding(true)}
+          />
+        )}
+
+        {authMessage && !focusMode && (
+          <div
+            role="status"
+            className="px-4 sm:px-6 lg:px-8 py-2 bg-[var(--soft-tint)] border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs text-[var(--text-primary)]"
+          >
+            <span className="leading-snug">{authMessage}</span>
+            <button
+              type="button"
+              onClick={() => setAuthMessage(null)}
+              className="text-[11px] font-semibold text-[var(--accent-strong)] shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        <main
+          className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 ${
+            focusMode ? 'pb-12 pt-14' : 'pb-24 md:pb-10'
+          }`}
+        >
           {activeTab === 'home' && (
             <HomeTab
+              userFirstName={userFirstName}
               activeModule={settings.activeModule}
               scopeAllModules={settings.scopeAllModules}
               examName={settings.examName}
@@ -1952,6 +1736,9 @@ export default function App() {
               cardsReviewedToday={todayEntry?.cardsReviewed ?? 0}
               weakLectures={weakLectures}
               onStartPrimaryStudy={handleStartPrimaryStudy}
+              onStartIntentSession={handleStartStudySession}
+              onOpenRxVault={handleOpenRxVaultWeakDrugs}
+              onOpenAnalytics={() => navigateToTab('analytics')}
               onGoToUploadPdf={() => {
                 void loadCreateTab();
                 startTransition(() => {
@@ -2117,6 +1904,7 @@ export default function App() {
                 <RxVaultTab
                   key={`rxvault-${rxVaultRetryKey}`}
                   theme={settings.theme}
+                  initialDrugIntent={rxVaultDrugIntent}
                   existingMedChampCards={cards}
                   activeModule={settings.activeModule}
                   ownerUid={authUser?.uid ?? null}
@@ -2144,49 +1932,53 @@ export default function App() {
         </main>
 
         {/* Mobile Home-Screen Install & Share Quick Actions + Educational Disclaimer Footer */}
-        <footer className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pb-28 md:pb-8 pt-2">
-          <div className="md:hidden mb-4 flex items-center justify-center gap-2 flex-wrap">
-            <button
-              type="button"
-              disabled={isInstalledPwa}
-              onClick={() => void handleInstallApp()}
-              className="min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-default"
-            >
-              {isInstalledPwa ? (
-                <Check className="w-3.5 h-3.5 shrink-0 text-[#266042] dark:text-[#8BE2B6]" />
-              ) : (
-                <Download className="w-3.5 h-3.5 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
-              )}
-              <span>
-                {isInstalledPwa ? 'Installed on Home Screen' : 'Add to Home Screen'}
-              </span>
-            </button>
+        <footer
+          className={`w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-2 ${
+            focusMode ? 'pb-8' : 'pb-28 md:pb-8'
+          }`}
+        >
+          {!focusMode && (
+            <div className="md:hidden mb-4 flex items-center justify-center gap-2 flex-wrap">
+              <button
+                type="button"
+                disabled={isInstalledPwa}
+                onClick={() => void handleInstallApp()}
+                className="min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold mc-btn-secondary inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-default"
+              >
+                {isInstalledPwa ? (
+                  <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Download className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
+                )}
+                <span>
+                  {isInstalledPwa ? 'Installed on Home Screen' : 'Add to Home Screen'}
+                </span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => void handleShareMedChamp()}
-              className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer ${
-                shareFeedback
-                  ? 'mc-pill-sage'
-                  : 'bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]'
-              }`}
-            >
-              {shareFeedback ? (
-                <Check className="w-3.5 h-3.5 shrink-0" />
-              ) : (
-                <Share2 className="w-3.5 h-3.5 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
-              )}
-              <span>
-                {shareFeedback === 'copied'
-                  ? 'Link copied!'
-                  : shareFeedback === 'shared'
-                    ? 'Shared!'
-                    : 'Share MedChamp'}
-              </span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => void handleShareMedChamp()}
+                className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                  shareFeedback ? 'mc-pill-sage' : 'mc-btn-secondary'
+                }`}
+              >
+                {shareFeedback ? (
+                  <Check className="w-3.5 h-3.5 shrink-0" />
+                ) : (
+                  <Share2 className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
+                )}
+                <span>
+                  {shareFeedback === 'copied'
+                    ? 'Link copied!'
+                    : shareFeedback === 'shared'
+                      ? 'Shared!'
+                      : 'Share MedChamp'}
+                </span>
+              </button>
+            </div>
+          )}
 
-          <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8 text-xs text-[#4C688C] dark:text-[#96B2D6] text-center sm:text-left">
+          <div className="border-t border-[var(--border-subtle)] pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8 text-xs text-[var(--text-secondary)] text-center sm:text-left">
             <p className="italic max-w-2xl">
               Every small move you made, you will never know how big the impact will be or whose life it touches next. - domino block -
             </p>
@@ -2195,66 +1987,79 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Mobile Fixed Bottom Navigation Bar (h-16 + standalone safe-area bottom) */}
-      <nav
-        aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 mc-safe-bottom mc-nav-surface border-t"
-      >
-        <div className="h-16 grid grid-cols-7 items-center px-0.5 sm:px-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={active ? 'page' : undefined}
-                onTouchStart={() => preloadTabChunk(item.id)}
-                onMouseEnter={() => preloadTabChunk(item.id)}
-                onClick={() => navigateToTab(item.id)}
-                className={`relative h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
-                  active
-                    ? 'text-[#1D4ED8] dark:text-[#82B8FF]'
-                    : 'text-[#4C688C] dark:text-[#96B2D6]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="mobile-nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                    className="absolute inset-x-0.5 sm:inset-x-1 inset-y-2 rounded-2xl bg-[#DCEBFF]/85 border border-[#BED9F7]/70 dark:bg-[#172A46] dark:border-[#32548A]"
-                    aria-hidden="true"
-                  />
-                )}
-                <Icon className={`relative z-10 w-[18px] h-[18px] sm:w-5 sm:h-5 ${active ? 'stroke-[2.3]' : ''}`} />
-                <span className="relative z-10 text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-          <a
-            href={ANATOLAB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="AnatoLab 3D (opens in a new tab)"
-            title="AnatoLab 3D"
-            className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[#4C688C] hover:text-[#1D4ED8] dark:text-[#96B2D6] dark:hover:text-[#82B8FF] transition-colors cursor-pointer"
-          >
-            <span className="relative inline-flex items-center justify-center">
-              <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
-              <ExternalLink
-                className="w-2.5 h-2.5 absolute -top-1 -right-2 opacity-75 text-[#4F86E8] dark:text-[#82B8FF]"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
-              <span className="min-[460px]:hidden">AnatoLab</span>
-              <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
-            </span>
-          </a>
-        </div>
-      </nav>
+      {/* Mobile Fixed Bottom Navigation Bar (h-16 + standalone safe-area bottom, hidden in Focus Mode) */}
+      {!focusMode && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-30 mc-safe-bottom mc-nav-surface border-t border-[var(--border-subtle)]"
+        >
+          <div className="h-16 grid grid-cols-7 items-center px-0.5 sm:px-1">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onTouchStart={() => preloadTabChunk(item.id)}
+                  onMouseEnter={() => preloadTabChunk(item.id)}
+                  onClick={() => navigateToTab(item.id)}
+                  className={`relative h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
+                    active
+                      ? 'text-[var(--accent-strong)]'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="mobile-nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
+                      className="absolute inset-x-0.5 sm:inset-x-1 inset-y-2 rounded-2xl bg-[var(--soft-tint)] border border-[var(--soft-tint-border)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon className={`relative z-10 w-[18px] h-[18px] sm:w-5 sm:h-5 ${active ? 'stroke-[2.3]' : ''}`} />
+                  <span className="relative z-10 text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+            <a
+              href={ANATOLAB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="AnatoLab 3D (opens in a new tab)"
+              title="AnatoLab 3D"
+              className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--accent-strong)] transition-colors cursor-pointer"
+            >
+              <span className="relative inline-flex items-center justify-center">
+                <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
+                <ExternalLink
+                  className="w-2.5 h-2.5 absolute -top-1 -right-2 opacity-75 text-[var(--accent)]"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <span className="min-[460px]:hidden">AnatoLab</span>
+                <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      )}
+
+      {/* Global Command Search Palette (Cmd+K / Ctrl+K) */}
+      <CommandPalette
+        open={commandPaletteOpen}
+        activeTab={activeTab}
+        moduleCardCounts={effectiveModuleCounts}
+        onClose={() => setCommandPaletteOpen(false)}
+        onNavigateTab={navigateToTab}
+        onSelectModule={handleCommandSelectModule}
+        onSelectDrug={handleCommandSelectDrug}
+      />
 
       {/* First-Launch / Replay 30-Second Guided Onboarding Modal */}
       {showOnboarding && (

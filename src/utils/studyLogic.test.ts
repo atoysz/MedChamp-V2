@@ -492,3 +492,19 @@ test('mergeUserAndBankCards includes cloud-synced remoteStudyItems, deduplicates
     [remoteSynced.id]
   );
 });
+
+test('SEQ stated paper total reconciles rubric sum (scale up / cap)', async () => {
+  const { parseSeqStatedMarks } = await import('./seqGrader');
+  assert.equal(parseSeqStatedMarks('(a) List four. (2 M)\n(b) Name four. (4 M)'), 6);
+  assert.equal(parseSeqStatedMarks('No marks here'), undefined);
+  const rubric = [
+    { id: 'a', label: 'a', marks: 0.5, keywords: ['alpha'] },
+    { id: 'b', label: 'b', marks: 0.5, keywords: ['beta'] },
+  ];
+  const under = evaluateSeqRubric('alpha beta', rubric, {}, 2);
+  assert.equal(under.totalMarks, 2);
+  assert.equal(under.earnedMarks, 2);
+  const over = evaluateSeqRubric('alpha beta', rubric, {}, 0.5);
+  assert.equal(over.totalMarks, 0.5);
+  assert.equal(over.earnedMarks, 0.5);
+});
