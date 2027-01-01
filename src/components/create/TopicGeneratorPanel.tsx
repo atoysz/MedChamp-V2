@@ -118,17 +118,17 @@ export default function TopicGeneratorPanel({
     <section className="rounded-3xl mc-card p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <h3 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
             Generate from Topic
           </h3>
-          <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="text-xs text-mc-muted dark:text-mc-muted">
             Enter any MBBS topic or learning objective to draft strict UiTM-formatted MTF (A–E), SBAQ (A–D), SEQ, or Flashcards via Gemini.
           </p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="text-xs font-semibold text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-xs font-semibold text-mc-sub hover:text-mc-ink dark:text-mc-sub inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Close panel
@@ -139,7 +139,7 @@ export default function TopicGeneratorPanel({
         <div>
           <label
             htmlFor="topic-input"
-            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+            className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
           >
             Topic or Learning Objective
           </label>
@@ -149,7 +149,7 @@ export default function TopicGeneratorPanel({
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g., Cranial Nerve III palsy, Loop diuretics mechanism & adverse effects, Acute bacterial meningitis CSF"
-            className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+            className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
           />
         </div>
 
@@ -157,7 +157,7 @@ export default function TopicGeneratorPanel({
           <div className="lg:col-span-6 min-w-0">
             <label
               htmlFor="topic-module"
-              className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+              className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
             >
               Block / Module
             </label>
@@ -165,7 +165,7 @@ export default function TopicGeneratorPanel({
               id="topic-module"
               value={moduleId}
               onChange={(e) => setModuleId(e.target.value as ModuleId)}
-              className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
             >
               {MODULES.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -178,7 +178,7 @@ export default function TopicGeneratorPanel({
           <div className="lg:col-span-6 min-w-0">
             <label
               htmlFor="topic-discipline"
-              className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+              className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
             >
               Discipline
             </label>
@@ -186,7 +186,7 @@ export default function TopicGeneratorPanel({
               id="topic-discipline"
               value={discipline}
               onChange={(e) => setDiscipline(e.target.value as DisciplineId)}
-              className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
             >
               {DISCIPLINES.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -199,7 +199,7 @@ export default function TopicGeneratorPanel({
           <div className="lg:col-span-8 min-w-0">
             <label
               htmlFor="topic-lecture"
-              className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+              className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
             >
               Lecture Name (optional)
             </label>
@@ -209,14 +209,14 @@ export default function TopicGeneratorPanel({
               value={lectureTitle}
               onChange={(e) => setLectureTitle(e.target.value)}
               placeholder="Defaults to your topic"
-              className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+              className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
             />
           </div>
 
           <div className="lg:col-span-4 min-w-0">
             <label
               htmlFor="topic-count"
-              className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+              className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
             >
               Card Count
             </label>
@@ -224,7 +224,7 @@ export default function TopicGeneratorPanel({
               id="topic-count"
               value={cardCount}
               onChange={(e) => setCardCount(Number(e.target.value))}
-              className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+              className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
             >
               {[3, 5, 8, 10].map((n) => (
                 <option key={n} value={n}>
@@ -237,7 +237,7 @@ export default function TopicGeneratorPanel({
 
         {/* Format Picker */}
         <div className="space-y-1.5">
-          <span className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2]">
+          <span className="block text-xs font-medium text-mc-sub dark:text-mc-sub">
             Question Formats
           </span>
           <div className="flex flex-wrap gap-2">
@@ -252,11 +252,11 @@ export default function TopicGeneratorPanel({
                   className={`min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                     active
                       ? 'mc-btn-primary border-transparent shadow-xs'
-                      : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:border-[#4F86E8] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:border-[#82B8FF]'
+                      : 'bg-mc-panel text-mc-sub border-mc-line-strong hover:border-mc-accent dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong dark:hover:border-mc-link'
                   }`}
                 >
                   <span>{fmt.label}</span>
-                  <span className={active ? 'text-white/95 font-normal' : 'text-[#4C688C] dark:text-[#96B2D6] font-normal'}>
+                  <span className={active ? 'text-white/95 font-normal' : 'text-mc-muted dark:text-mc-muted font-normal'}>
                     · {fmt.hint}
                   </span>
                 </button>
@@ -266,15 +266,15 @@ export default function TopicGeneratorPanel({
         </div>
 
         {/* Optional BYOK Session Key */}
-        <div className="flex items-center gap-2 rounded-xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
-          <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong px-3 py-1.5">
+          <KeyRound className="w-3.5 h-3.5 text-mc-accent shrink-0" />
           <input
             type="password"
             aria-label="Optional session Gemini API key"
             value={sessionApiKey}
             onChange={(e) => updateSessionKey(e.target.value)}
             placeholder="Optional session Gemini API key (tab memory only — or sign in to use server AI)"
-            className="flex-1 h-8 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6] focus:outline-none"
+            className="flex-1 h-8 text-xs bg-transparent text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted focus:outline-none"
           />
         </div>
 
@@ -314,7 +314,7 @@ export default function TopicGeneratorPanel({
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <span className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <span className="text-xs text-mc-muted dark:text-mc-muted">
             Educational exam-revision drafts only — review before marking Verified.
           </span>
           <button
@@ -331,9 +331,9 @@ export default function TopicGeneratorPanel({
 
       {/* Draft Preview */}
       {draftCards.length > 0 && (
-        <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46]/70 border border-[#C7DDF6] dark:border-[#32548A] p-4 space-y-3">
+        <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel/70 border border-mc-line-strong dark:border-mc-line-strong p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
               Generated Draft Preview ({draftCards.length}{' '}
               {draftCards.length === 1 ? 'card' : 'cards'})
             </span>
@@ -359,13 +359,13 @@ export default function TopicGeneratorPanel({
             {draftCards.map((card) => (
               <div
                 key={card.id}
-                className="rounded-xl bg-white dark:bg-[#122138] border border-[#D7E3F4] dark:border-[#26416B] p-3 flex items-start justify-between gap-3"
+                className="rounded-xl bg-white dark:bg-mc-card border border-mc-line dark:border-mc-line p-3 flex items-start justify-between gap-3"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                  <div className="text-[11px] font-mono font-semibold text-mc-link dark:text-mc-link">
                     {card.format} · {card.module} · {card.discipline} · AI Draft
                   </div>
-                  <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                  <p className="text-xs font-semibold text-mc-ink dark:text-mc-ink">
                     {card.title}
                   </p>
                 </div>

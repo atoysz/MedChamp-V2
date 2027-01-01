@@ -238,14 +238,14 @@ export function RxShell({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF]">
+            <h1 className="text-2xl font-bold tracking-tight text-mc-ink dark:text-mc-ink">
               RxVault
             </h1>
             <span className="rounded-full mc-pill-sky px-2.5 py-0.5 text-xs font-semibold">
               Pharmacology &amp; Counter
             </span>
           </div>
-          <p className="mt-0.5 text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+          <p className="mt-0.5 text-sm text-mc-sub dark:text-mc-sub">
             Explore high-yield drug monographs, practice Pharmacy Counter
             prescribing vignettes, and clear weak drugs.
           </p>
@@ -254,7 +254,7 @@ export function RxShell({
         <div
           role="tablist"
           aria-label="RxVault sections"
-          className="grid w-full grid-cols-3 rounded-2xl border border-[#C7DDF6] bg-[#EAF3FE] p-1 sm:inline-flex sm:w-auto sm:self-start lg:self-auto dark:border-[#26416B] dark:bg-[#0E1B30]"
+          className="grid w-full grid-cols-3 rounded-2xl border border-mc-line-strong bg-mc-well p-1 sm:inline-flex sm:w-auto sm:self-start lg:self-auto dark:border-mc-line dark:bg-mc-well"
         >
           {TABS.map((tab, idx) => {
             const Icon = tab.icon;
@@ -272,8 +272,8 @@ export function RxShell({
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[40px] sm:gap-1.5 sm:px-3.5 sm:text-sm ${
                   isActive
-                    ? 'bg-white text-[#1D4ED8] shadow-xs dark:bg-[#172A46] dark:text-[#82B8FF]'
-                    : 'text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]'
+                    ? 'bg-white text-mc-link shadow-xs dark:bg-mc-panel dark:text-mc-link'
+                    : 'text-mc-sub hover:text-mc-ink dark:text-mc-sub dark:hover:text-mc-ink'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />

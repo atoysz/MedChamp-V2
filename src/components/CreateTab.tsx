@@ -47,10 +47,10 @@ export default function CreateTab({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
+        <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
           Create Studio
         </h1>
-        <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+        <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
           Turn lecture PDFs, scanned slides, past-year banks, or manual notes into active-recall items.
         </p>
       </div>
@@ -82,18 +82,18 @@ export default function CreateTab({
           aria-pressed={studio === 'pdf'}
           className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
             studio === 'pdf'
-              ? 'bg-[#EEF6FF] border border-[#4F86E8] dark:bg-[#132847] dark:border-[#82B8FF] shadow-xs'
-              : 'mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
+              ? 'bg-mc-panel border border-mc-accent dark:bg-[#132847] dark:border-mc-link shadow-xs'
+              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
           }`}
         >
           <span className="w-11 h-11 rounded-2xl mc-pill-sky inline-flex items-center justify-center">
             <FileUp className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Upload Lecture PDF
             </h2>
-            <p className="text-xs sm:text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
               PDF extraction, offline &amp; Vision OCR, strict lecture-only generation, and Slide-to-OSPE pins.
             </p>
           </div>
@@ -110,17 +110,17 @@ export default function CreateTab({
           className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
             studio === 'pyq'
               ? 'bg-[#EEF8F1] border border-[#266042] dark:bg-[#112C24] dark:border-[#8BE2B6] shadow-xs'
-              : 'mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
+              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
           }`}
         >
           <span className="w-11 h-11 rounded-2xl mc-pill-sage inline-flex items-center justify-center">
             <ClipboardPaste className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Paste Past-Year Bank
             </h2>
-            <p className="text-xs sm:text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
               Parse MCQ/MTF, SBAQ, SEQ/SAQ/PBQ with (4M) rubrics and optional AI answer-key solver.
             </p>
           </div>
@@ -137,17 +137,17 @@ export default function CreateTab({
           className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
             studio === 'manual'
               ? 'bg-[#F4F0FF] border border-[#5B3E9E] dark:bg-[#231C3F] dark:border-[#CBB9FF] shadow-xs'
-              : 'mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
+              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
           }`}
         >
           <span className="w-11 h-11 rounded-2xl mc-pill-lavender inline-flex items-center justify-center">
             <PenSquare className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Manual Card Builder
             </h2>
-            <p className="text-xs sm:text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
               Author custom MTF (A–E), SBAQ (A–D), SEQ, OSPE, Clash, or bulk flashcards.
             </p>
           </div>
@@ -168,7 +168,7 @@ export default function CreateTab({
           className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
             studio === 'topic'
               ? 'bg-[#FFF7EB] border border-[#8C521B] dark:bg-[#332512] dark:border-[#F8C982] shadow-xs'
-              : 'mc-card hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
+              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
           }`}
         >
           <div className="flex items-start justify-between gap-2">
@@ -178,10 +178,10 @@ export default function CreateTab({
             {!isPro && <ProBadge size="xs" />}
           </div>
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Generate from Topic
             </h2>
-            <p className="text-xs sm:text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
               Enter any MBBS topic or learning objective to draft UiTM MTF, SBAQ, SEQ, or Flashcards via Gemini.
             </p>
           </div>

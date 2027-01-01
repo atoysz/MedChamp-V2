@@ -261,6 +261,15 @@ MedChamp uses a cool-neutral ink foundation anchored by a single Cobalt action a
 ### Hero Focus Gradient
 - **Daylight Hero Wash** (`linear-gradient(135deg, #E1F0FF 0%, #FCEBF2 52%, #E4F5EB 100%)` with `#D6D9F3` border) and **Midnight Hero Wash** (`linear-gradient(135deg, #162E52 0%, #2B1D36 52%, #122D29 100%)` with `#344A72` border): Reserved strictly for primary focus hero banners (`.mc-hero-card`) such as the Home Primary Focus Card and incoming shared cohort pack callouts.
 
+### Theme-aware colour utilities (`mc-*`)
+To keep all 4 theme presets (`pastel-light` / Signature Batik, `midnight-dark`, `pink-matcha`, `liquid-chrome`) consistent across every screen and question type, `src/index.css` exposes semantic Tailwind v4 `@theme inline` colour utilities mapped to per-theme `--mc-c-*` CSS variables:
+
+- Text & accents: `mc-ink`, `mc-sub`, `mc-muted`, `mc-link`, `mc-accent`, `mc-accent-hover`
+- Borders: `mc-line`, `mc-line-strong`
+- Surfaces: `mc-panel`, `mc-card`, `mc-well`, `mc-raised`
+
+**Rule:** Always use `text-mc-ink`, `bg-mc-panel`, `border-mc-line-strong`, etc. instead of hard-coded arbitrary hex classes (`text-[#13294B]`, `bg-[#F6FAFF]`, `dark:bg-[#172A46]`, etc.) so every theme styles all screens and question formats coherently. Keep intentional fixed surfaces (e.g., `DuitNowPaymentCard.tsx` QR code wrapper and OSPE SVG diagrams) and semantic pastel feedback colours unchanged.
+
 ### Named Rules
 **The Calm Sanctuary Palette Rule.** Never introduce pure `#000000` backgrounds, neon glows, or cold neutral grays (`#808080`); all neutrals remain cool-navy tinted in both Daylight (`#13294B`–`#F9FAFD`) and Midnight (`#091323`–`#EDF4FF`) modes.
 

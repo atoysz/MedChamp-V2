@@ -112,16 +112,16 @@ export default function DeckAdminPackUploader({
             <CloudUpload className="w-4 h-4" />
           </span>
           <div>
-            <span className="text-xs sm:text-sm font-bold text-[#13294B] dark:text-[#EDF4FF] block">
+            <span className="text-xs sm:text-sm font-bold text-mc-ink dark:text-mc-ink block">
               Deck Admin · Upload JSON Pack(s)
             </span>
-            <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+            <span className="text-[11px] text-mc-muted dark:text-mc-muted">
               1 compact Firestore doc per pack (≤50 cards) · {publishedPacks.length}{' '}
               published {publishedPacks.length === 1 ? 'pack' : 'packs'} cached
             </span>
           </div>
           <ChevronDown
-            className={`w-4 h-4 text-[#4C688C] dark:text-[#96B2D6] ml-1 transition-transform ${
+            className={`w-4 h-4 text-mc-muted dark:text-mc-muted ml-1 transition-transform ${
               open ? 'rotate-180' : ''
             }`}
           />
@@ -132,7 +132,7 @@ export default function DeckAdminPackUploader({
             type="button"
             disabled={busy}
             onClick={() => void onRefreshPacks()}
-            className="min-h-[32px] px-2.5 rounded-lg bg-white/80 dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[32px] px-2.5 rounded-lg bg-white/80 dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-[11px] font-semibold text-mc-sub dark:text-mc-sub inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className="w-3 h-3" />
             Sync Packs
@@ -158,14 +158,14 @@ export default function DeckAdminPackUploader({
               />
             </label>
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-mc-ink dark:text-mc-ink cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={autoShuffleSbaq}
                 onChange={(e) => handleToggleShuffle(e.target.checked)}
-                className="w-4 h-4 rounded border-[#C7DDF6] accent-[#4F86E8]"
+                className="w-4 h-4 rounded border-mc-line-strong accent-mc-accent"
               />
-              <Shuffle className="w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF]" />
+              <Shuffle className="w-3.5 h-3.5 text-mc-accent dark:text-mc-link" />
               Auto-shuffle SBAQ A–D options
             </label>
           </div>
@@ -191,9 +191,9 @@ export default function DeckAdminPackUploader({
           )}
 
           {preview && (
-            <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#0E1B30]/70 border border-[#C7DDF6] dark:border-[#26416B] p-3.5 space-y-3">
+            <div className="rounded-2xl bg-mc-panel dark:bg-mc-well/70 border border-mc-line-strong dark:border-mc-line p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                <div className="text-xs font-bold text-mc-ink dark:text-mc-ink">
                   Preview: {preview.packs.length}{' '}
                   {preview.packs.length === 1 ? 'Pack' : 'Packs'} ·{' '}
                   {preview.totalValidCards} valid cards
@@ -213,21 +213,21 @@ export default function DeckAdminPackUploader({
                 </div>
               </div>
 
-              <div className="max-h-[180px] overflow-y-auto divide-y divide-[#E4EFFB] dark:divide-[#26416B]/60">
+              <div className="max-h-[180px] overflow-y-auto divide-y divide-[#E4EFFB] dark:divide-mc-line/60">
                 {preview.packs.map((p) => (
                   <div
                     key={p.packId}
                     className="py-2 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF] block truncate">
+                      <span className="font-semibold text-mc-ink dark:text-mc-ink block truncate">
                         {p.title}
                       </span>
-                      <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+                      <span className="text-[11px] text-mc-muted dark:text-mc-muted">
                         {p.module} · {p.discipline} · doc ID: {p.packId}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] font-bold text-[#1D4ED8] dark:text-[#82B8FF] shrink-0 tabular-nums">
+                    <span className="font-mono text-[11px] font-bold text-mc-link dark:text-mc-link shrink-0 tabular-nums">
                       {p.cardCount} cards
                     </span>
                   </div>
@@ -249,7 +249,7 @@ export default function DeckAdminPackUploader({
                     setRawFiles([]);
                     setPreview(null);
                   }}
-                  className="min-h-[36px] px-3.5 rounded-xl bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold cursor-pointer"
+                  className="min-h-[36px] px-3.5 rounded-xl bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold cursor-pointer"
                 >
                   Clear
                 </button>
@@ -272,20 +272,20 @@ export default function DeckAdminPackUploader({
 
           {publishedPacks.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+              <p className="text-[11px] font-semibold text-mc-muted dark:text-mc-muted">
                 Published Firestore Packs ({publishedPacks.length})
               </p>
-              <div className="max-h-[160px] overflow-y-auto divide-y divide-[#E4EFFB] dark:divide-[#26416B]/60 rounded-xl border border-[#D2E4F8] dark:border-[#26416B] px-3">
+              <div className="max-h-[160px] overflow-y-auto divide-y divide-[#E4EFFB] dark:divide-mc-line/60 rounded-xl border border-mc-line dark:border-mc-line px-3">
                 {publishedPacks.map((pack) => (
                   <div
                     key={pack.packId}
                     className="py-2 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF] block truncate">
+                      <span className="font-semibold text-mc-ink dark:text-mc-ink block truncate">
                         {pack.title}
                       </span>
-                      <span className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+                      <span className="text-[11px] text-mc-muted dark:text-mc-muted">
                         {pack.module} · {pack.discipline} · {pack.cardCount} cards
                       </span>
                     </div>

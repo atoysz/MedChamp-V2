@@ -98,10 +98,10 @@ export default function PastYearPanel({
     <section className="rounded-3xl mc-card p-6 space-y-5">
       <div className="flex flex-wrap items-start sm:items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <h3 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
             Paste Past-Year Bank
           </h3>
-          <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="text-xs text-mc-muted dark:text-mc-muted">
             Supports V1 headers (LEC N, MCQ/MTF, SBAQ, SEQ/SAQ/PBQ), (4M) mark splits, source tags, and Q:/A: blocks.
           </p>
         </div>
@@ -109,14 +109,14 @@ export default function PastYearPanel({
           <button
             type="button"
             onClick={() => setPyqText(SAMPLE_PAST_YEAR_SNIPPET)}
-            className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline whitespace-nowrap cursor-pointer"
+            className="text-xs font-semibold text-mc-link dark:text-mc-link hover:underline whitespace-nowrap cursor-pointer"
           >
             Load sample PYQ text
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-semibold text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-xs font-semibold text-mc-sub hover:text-mc-ink dark:text-mc-sub inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Close panel
@@ -130,7 +130,7 @@ export default function PastYearPanel({
             <div className="sm:col-span-3">
               <label
                 htmlFor="pyq-module"
-                className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
               >
                 Module
               </label>
@@ -138,7 +138,7 @@ export default function PastYearPanel({
                 id="pyq-module"
                 value={pyqModule}
                 onChange={(e) => setPyqModule(e.target.value as ModuleId)}
-                className="w-full h-10 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-2.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               >
                 {MODULES.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -150,7 +150,7 @@ export default function PastYearPanel({
             <div className="sm:col-span-3">
               <label
                 htmlFor="pyq-disc"
-                className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
               >
                 Discipline
               </label>
@@ -160,7 +160,7 @@ export default function PastYearPanel({
                 onChange={(e) =>
                   setPyqDiscipline(e.target.value as DisciplineId)
                 }
-                className="w-full h-10 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-2.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -172,7 +172,7 @@ export default function PastYearPanel({
             <div className="sm:col-span-6">
               <label
                 htmlFor="pyq-lecture"
-                className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
               >
                 Default Lecture
               </label>
@@ -181,7 +181,7 @@ export default function PastYearPanel({
                 type="text"
                 value={defaultLecture}
                 onChange={(e) => setDefaultLecture(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               />
             </div>
           </div>
@@ -189,7 +189,7 @@ export default function PastYearPanel({
           <div>
             <label
               htmlFor="pyq-textarea"
-              className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+              className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
             >
               Paste raw past-year stems
             </label>
@@ -199,13 +199,13 @@ export default function PastYearPanel({
               value={pyqText}
               onChange={(e) => setPyqText(e.target.value)}
               placeholder="Paste MCQ/MTF, SBAQ, SEQ/SAQ/PBQ, or Q:/A: blocks..."
-              className="w-full p-3.5 rounded-2xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] font-mono"
+              className="w-full p-3.5 rounded-2xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink font-mono"
             />
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-2 rounded-xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
-              <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+            <div className="flex items-center gap-2 rounded-xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong px-3 py-1.5">
+              <KeyRound className="w-3.5 h-3.5 text-mc-accent shrink-0" />
               <input
                 type="password"
                 aria-label="Optional session Gemini API key"
@@ -213,14 +213,14 @@ export default function PastYearPanel({
                 value={sessionApiKey}
                 onChange={(e) => updateSessionKey(e.target.value)}
                 placeholder="Optional Gemini API key (session only)"
-                className="flex-1 min-w-0 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                className="flex-1 min-w-0 h-7 text-xs bg-transparent text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted focus:outline-none"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setShowRefSlides((v) => !v)}
-              className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer"
             >
               {showRefSlides
                 ? 'Hide Reference Lecture Notes'
@@ -233,17 +233,17 @@ export default function PastYearPanel({
                   value={referenceSlides}
                   onChange={(e) => setReferenceSlides(e.target.value)}
                   placeholder="Paste key lecture text to ground AI Solver rationales..."
-                  className="w-full p-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full p-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
             )}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46]/70 border border-[#C7DDF6] dark:border-[#32548A] p-4 flex flex-col justify-between gap-4">
+        <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel/70 border border-mc-line-strong dark:border-mc-line-strong p-4 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-[#13294B] dark:text-[#EDF4FF]">
+              <span className="text-mc-ink dark:text-mc-ink">
                 Auto-Parse Preview
               </span>
               <span className="font-mono text-[#266042] dark:text-[#8BE2B6] tabular-nums">
@@ -256,22 +256,22 @@ export default function PastYearPanel({
                 {parsedPyq.map((item, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl bg-white dark:bg-[#122138] border border-[#D7E3F4] dark:border-[#26416B] p-3 space-y-1"
+                    className="rounded-xl bg-white dark:bg-mc-card border border-mc-line dark:border-mc-line p-3 space-y-1"
                   >
-                    <div className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                    <div className="text-[11px] font-mono font-semibold text-mc-link dark:text-mc-link">
                       {item.card.format} · {pyqModule} · {item.card.sourceTag}
                     </div>
-                    <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                    <p className="text-xs font-semibold text-mc-ink dark:text-mc-ink">
                       {item.card.title}
                     </p>
-                    <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+                    <p className="text-[11px] text-mc-muted dark:text-mc-muted">
                       {item.summary}
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-[#5C799B] dark:text-[#96B2D6] py-8 text-center">
+              <p className="text-xs text-mc-muted dark:text-mc-muted py-8 text-center">
                 Paste past-year questions on the left (or click “Load sample PYQ text”) to preview structured cards.
               </p>
             )}
@@ -334,7 +334,7 @@ export default function PastYearPanel({
                 }
                 void handleAiSolve();
               }}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-[#EAF3FE] dark:bg-[#122138] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-45"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-mc-well dark:bg-mc-card dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-45"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{aiBusy ? 'Solving...' : 'AI Draft Keys'}</span>

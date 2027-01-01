@@ -172,7 +172,7 @@ export default function AnalyticsTab({
 
   const cellStyle = (pct: number | null) => {
     if (pct === null) {
-      return 'bg-[#F6FAFF] dark:bg-[#0E1B30] text-[#5C799B]/60 dark:text-[#96B2D6]/45 border-[#D7E3F4] dark:border-[#26416B]';
+      return 'bg-mc-panel dark:bg-mc-well text-mc-muted/60 dark:text-mc-muted/45 border-mc-line dark:border-mc-line';
     }
     if (pct < 60) return 'mc-pill-blush';
     if (pct < 80) return 'mc-pill-peach';
@@ -185,10 +185,10 @@ export default function AnalyticsTab({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
+        <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
           Analytics &amp; FSRS Memory
         </h1>
-        <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+        <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
           Adaptive FSRS retention tracking, Module × Discipline heatmap, error habits, and instant weak-spot drills.
         </p>
       </div>
@@ -199,54 +199,54 @@ export default function AnalyticsTab({
         className="grid grid-cols-2 lg:grid-cols-4 gap-3.5"
       >
         <div className="rounded-2xl mc-card p-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+          <div className="flex items-center justify-between text-xs font-semibold text-mc-muted dark:text-mc-muted">
             <span>Avg Retrievability</span>
-            <Brain className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+            <Brain className="w-4 h-4 text-mc-accent dark:text-mc-link" />
           </div>
-          <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+          <div className="text-2xl font-bold font-mono text-mc-ink dark:text-mc-ink tabular-nums">
             {fsrsSummary.trackedCount > 0 ? `${fsrsSummary.avgRetrievabilityPercent}%` : '—'}
           </div>
-          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+          <p className="text-[11px] text-mc-muted dark:text-mc-muted">
             Target retention 90%
           </p>
         </div>
 
         <div className="rounded-2xl mc-card p-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+          <div className="flex items-center justify-between text-xs font-semibold text-mc-muted dark:text-mc-muted">
             <span>Mean Stability</span>
             <Clock className="w-4 h-4 text-[#266042] dark:text-[#8BE2B6]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+          <div className="text-2xl font-bold font-mono text-mc-ink dark:text-mc-ink tabular-nums">
             {fsrsSummary.meanStabilityDays}d
           </div>
-          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6] tabular-nums">
+          <p className="text-[11px] text-mc-muted dark:text-mc-muted tabular-nums">
             {fsrsSummary.trackedCount} tracked ({fsrsSummary.reviewCount} review ·{' '}
             {fsrsSummary.learningCount + fsrsSummary.relearningCount} learning)
           </p>
         </div>
 
         <div className="rounded-2xl mc-card p-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+          <div className="flex items-center justify-between text-xs font-semibold text-mc-muted dark:text-mc-muted">
             <span>FSRS Due Queue</span>
             <Target className="w-4 h-4 text-[#5B3E9E] dark:text-[#CBB9FF]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+          <div className="text-2xl font-bold font-mono text-mc-ink dark:text-mc-ink tabular-nums">
             {fsrsSummary.dueCount}
           </div>
-          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+          <p className="text-[11px] text-mc-muted dark:text-mc-muted">
             Due or &lt;90% recall
           </p>
         </div>
 
         <div className="rounded-2xl mc-card p-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+          <div className="flex items-center justify-between text-xs font-semibold text-mc-muted dark:text-mc-muted">
             <span>Overconfident Misses</span>
             <AlertTriangle className="w-4 h-4 text-[#9C365C] dark:text-[#F9ADC7]" />
           </div>
           <div className="text-2xl font-bold font-mono text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
             {fsrsSummary.overconfidentMissCount}
           </div>
-          <p className="text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+          <p className="text-[11px] text-mc-muted dark:text-mc-muted">
             Rated Solid, scored &lt;70%
           </p>
         </div>
@@ -256,10 +256,10 @@ export default function AnalyticsTab({
       <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Module × Discipline Mastery Heatmap
             </h2>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+            <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
               Tap any active cell to inspect FSRS stability and launch an Instant Drill.
             </p>
           </div>
@@ -275,7 +275,7 @@ export default function AnalyticsTab({
                     : (Number(e.target.value) as SemesterId)
                 )
               }
-              className="h-9 px-3 py-2 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              className="h-9 px-3 py-2 rounded-xl text-xs font-semibold bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
             >
               <option value="ALL">All Semesters</option>
               <option value="1">Semester 1</option>
@@ -292,7 +292,7 @@ export default function AnalyticsTab({
               className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                 hideEmpty
                   ? 'mc-btn-primary border-transparent'
-                  : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                  : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
               }`}
             >
               Hide Empty
@@ -301,7 +301,7 @@ export default function AnalyticsTab({
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-4 text-[11px] font-medium text-[#4C688C] dark:text-[#96B2D6]">
+        <div className="flex flex-wrap items-center gap-4 text-[11px] font-medium text-mc-muted dark:text-mc-muted">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-3 h-3 rounded mc-pill-blush" />
             Needs Focus (&lt;60%)
@@ -317,20 +317,20 @@ export default function AnalyticsTab({
         </div>
 
         {/* Interactive Heatmap Grid */}
-        <p className="sm:hidden text-[11px] text-[#5C799B] dark:text-[#96B2D6]">
+        <p className="sm:hidden text-[11px] text-mc-muted dark:text-mc-muted">
           Swipe table sideways to view all {grid.visibleDisciplines.length} disciplines →
         </p>
         <div className="overflow-x-auto -mx-2 px-2">
           <table className="w-full border-separate border-spacing-1 text-xs">
             <thead>
               <tr>
-                <th className="text-left font-semibold text-[#4C688C] dark:text-[#96B2D6] py-1 px-1.5 min-w-[68px]">
+                <th className="text-left font-semibold text-mc-muted dark:text-mc-muted py-1 px-1.5 min-w-[68px]">
                   Module
                 </th>
                 {grid.visibleDisciplines.map((disc) => (
                   <th
                     key={disc}
-                    className="text-center font-mono font-semibold text-[#3C587A] dark:text-[#C2D6F2] py-1 px-0.5 min-w-[44px]"
+                    className="text-center font-mono font-semibold text-mc-sub dark:text-mc-sub py-1 px-0.5 min-w-[44px]"
                   >
                     {disc}
                   </th>
@@ -340,7 +340,7 @@ export default function AnalyticsTab({
             <tbody>
               {grid.visibleModules.map((mod) => (
                 <tr key={mod.id}>
-                  <td className="font-semibold text-[#13294B] dark:text-[#EDF4FF] py-1 px-1.5 whitespace-nowrap">
+                  <td className="font-semibold text-mc-ink dark:text-mc-ink py-1 px-1.5 whitespace-nowrap">
                     {mod.id}
                   </td>
                   {grid.visibleDisciplines.map((disc) => {
@@ -365,7 +365,7 @@ export default function AnalyticsTab({
                             cell?.masteryPercent ?? null
                           )} ${
                             isSelected
-                              ? 'ring-2 ring-[#4F86E8] dark:ring-[#82B8FF] scale-[1.03]'
+                              ? 'ring-2 ring-mc-accent dark:ring-mc-link scale-[1.03]'
                               : ''
                           }`}
                         >
@@ -382,16 +382,16 @@ export default function AnalyticsTab({
 
         {/* Selected Cell Instant Drill Bar */}
         {selectedCell && selectedCell.cardCount > 0 && (
-          <div className="rounded-2xl bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-2xl bg-mc-well dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF]">
+              <p className="text-sm font-bold text-mc-ink dark:text-mc-ink">
                 {selectedCell.module} · {selectedCell.discipline} (
                 {selectedCell.masteryPercent !== null
                   ? `${selectedCell.masteryPercent}% mastery`
                   : 'Not studied yet'}
                 )
               </p>
-              <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2] tabular-nums">
+              <p className="text-xs text-mc-sub dark:text-mc-sub tabular-nums">
                 {selectedCell.cardCount} active-recall {selectedCell.cardCount === 1 ? 'card' : 'cards'}
                 {selectedCellFsrs ? ` · ${selectedCellFsrs.dueCount} due` : ''}
                 {selectedCellFsrs?.meanStability
@@ -418,11 +418,11 @@ export default function AnalyticsTab({
         <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+              <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink inline-flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-mc-accent dark:text-mc-link" />
                 Instant Weak-Spot Drills
               </h2>
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+              <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
                 Cards with lowest FSRS retrievability, high difficulty, or overconfident misses.
               </p>
             </div>
@@ -443,7 +443,7 @@ export default function AnalyticsTab({
             {fsrsSummary.weakestCards.slice(0, 4).map(({ card, state, retrievabilityPercent }) => (
               <div
                 key={card.id}
-                className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 flex items-center justify-between gap-3"
+                className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-3.5 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
@@ -458,7 +458,7 @@ export default function AnalyticsTab({
                       {state.overconfidentMiss ? 'Overconfident Miss' : `R: ${retrievabilityPercent}%`}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] truncate">
+                  <p className="text-xs sm:text-sm font-semibold text-mc-ink dark:text-mc-ink truncate">
                     {card.title}
                   </p>
                 </div>
@@ -478,7 +478,7 @@ export default function AnalyticsTab({
 
           {weakModuleDisciplines.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+              <span className="text-xs font-semibold text-mc-muted dark:text-mc-muted">
                 Weakest Intersections:
               </span>
               {weakModuleDisciplines.map((wd) => (
@@ -504,10 +504,10 @@ export default function AnalyticsTab({
         {/* Error-Tag Breakdown Bar Chart */}
         <section className="rounded-3xl mc-card p-6 space-y-4">
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Error-Tag Breakdown
             </h2>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+            <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
               Why marks were dropped across recent active-recall sessions. Tap any tag to drill those cards.
             </p>
           </div>
@@ -517,7 +517,7 @@ export default function AnalyticsTab({
               const widthPct = Math.max(6, Math.round((item.count / maxTagCount) * 100));
               const barColors = [
                 'bg-[#D65B84] dark:bg-[#F9ADC7]',
-                'bg-[#4F86E8] dark:bg-[#8CC2FF]',
+                'bg-mc-accent dark:bg-mc-link',
                 'bg-[#7C5CC4] dark:bg-[#CBB9FF]',
                 'bg-[#D98A3C] dark:bg-[#F8C982]',
               ];
@@ -530,14 +530,14 @@ export default function AnalyticsTab({
                   className="w-full text-left space-y-1.5 cursor-pointer disabled:cursor-default group"
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF] group-hover:text-[#1D4ED8] dark:group-hover:text-[#82B8FF] transition-colors">
+                    <span className="font-semibold text-mc-ink dark:text-mc-ink group-hover:text-mc-link dark:group-hover:text-mc-link transition-colors">
                       {item.tag}
                     </span>
-                    <span className="font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+                    <span className="font-mono text-mc-muted dark:text-mc-muted tabular-nums">
                       {item.count} ({item.percent}%)
                     </span>
                   </div>
-                  <div className="h-2.5 w-full rounded-full bg-[#EAF3FE] dark:bg-[#172A46] overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-mc-well dark:bg-mc-panel overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${barColors[idx % barColors.length]}`}
                       style={{ width: `${item.count === 0 ? 0 : widthPct}%` }}
@@ -553,10 +553,10 @@ export default function AnalyticsTab({
         <section className="rounded-3xl mc-card p-6 flex flex-col justify-between gap-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+              <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
                 7-Day Study Streak
               </h2>
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+              <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
                 Consistent short sessions outperform late-night cramming.
               </p>
             </div>
@@ -578,17 +578,17 @@ export default function AnalyticsTab({
                     <div
                       className={`w-full max-w-[32px] rounded-xl transition-all ${
                         day.active
-                          ? 'bg-[#4F86E8]'
-                          : 'bg-[#DCEBFF] dark:bg-[#172A46]'
+                          ? 'bg-mc-accent'
+                          : 'bg-mc-well dark:bg-mc-panel'
                       }`}
                       style={{ height: `${barH}px` }}
                       title={`${day.dayLabel}: ${day.cardsReviewed} cards`}
                     />
                   </div>
-                  <span className="text-[11px] font-mono text-[#5C799B] dark:text-[#96B2D6] tabular-nums">
+                  <span className="text-[11px] font-mono text-mc-muted dark:text-mc-muted tabular-nums">
                     {day.cardsReviewed}
                   </span>
-                  <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                  <span className="text-xs font-semibold text-mc-ink dark:text-mc-ink">
                     {day.dayLabel}
                   </span>
                 </div>
@@ -602,11 +602,11 @@ export default function AnalyticsTab({
       <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink inline-flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-[#9C365C] dark:text-[#F9ADC7]" />
               Recurring Missed Statements &amp; Traps
             </h2>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+            <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
               Exact MTF statements, SEQ rubric points, and OSPE sub-questions where marks were dropped.
             </p>
           </div>
@@ -640,7 +640,7 @@ export default function AnalyticsTab({
               {visibleRecurringMissed.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-3.5 flex flex-col justify-between gap-2.5"
+                  className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-3.5 flex flex-col justify-between gap-2.5"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -658,23 +658,23 @@ export default function AnalyticsTab({
                         </span>
                       )}
                       {item.missCount > 1 && (
-                        <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-mono font-bold text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
+                        <span className="px-2 py-0.5 rounded-md bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-mono font-bold text-[#9C365C] dark:text-[#F9ADC7] tabular-nums">
                           ×{item.missCount}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                    <p className="text-xs sm:text-sm font-semibold text-mc-ink dark:text-mc-ink leading-snug">
                       {item.text}
                     </p>
                     {item.rationale && (
-                      <p className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] leading-relaxed line-clamp-2">
+                      <p className="text-[11px] text-mc-muted dark:text-mc-muted leading-relaxed line-clamp-2">
                         {item.rationale}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
-                    <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6] truncate">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-mc-line dark:border-mc-line/70">
+                    <span className="text-[11px] text-mc-muted dark:text-mc-muted truncate">
                       {item.card.title}
                     </span>
                     {onDrillCards && (
@@ -698,7 +698,7 @@ export default function AnalyticsTab({
                 aria-expanded={showAllMissed}
                 aria-controls="analytics-recurring-missed-list"
                 onClick={() => setShowAllMissed((v) => !v)}
-                className="w-full min-h-[40px] sm:min-h-[38px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="w-full min-h-[40px] sm:min-h-[38px] rounded-xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 {showAllMissed ? (
                   <>
@@ -715,7 +715,7 @@ export default function AnalyticsTab({
             )}
           </>
         ) : (
-          <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#0E1B30]/70 border border-[#D7E3F4] dark:border-[#26416B] p-4 text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <div className="rounded-2xl bg-mc-panel dark:bg-mc-well/70 border border-mc-line dark:border-mc-line p-4 text-xs text-mc-muted dark:text-mc-muted">
             No missed statements or traps logged yet. As you complete MTF, SEQ, and OSPE drills, missed sub-items will appear here automatically for targeted review.
           </div>
         )}
@@ -725,11 +725,11 @@ export default function AnalyticsTab({
       <section className="rounded-3xl mc-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink inline-flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-mc-accent dark:text-mc-link" />
               Per-Lecture Mastery ({lectureMastery.length})
             </h2>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+            <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
               Lowest-mastery lectures appear first. Tap any lecture to launch a focused drill.
             </p>
           </div>
@@ -737,13 +737,13 @@ export default function AnalyticsTab({
 
         <div
           id="analytics-lecture-mastery-list"
-          className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/70 rounded-2xl border border-[#D7E3F4] dark:border-[#26416B] overflow-hidden"
+          className="divide-y divide-mc-well dark:divide-mc-line/70 rounded-2xl border border-mc-line dark:border-mc-line overflow-hidden"
         >
           {visibleLectures.map((entry) => {
             const pct = entry.masteryPercent;
             const barClass =
               pct === null
-                ? 'bg-[#C7DDF6] dark:bg-[#26416B]'
+                ? 'bg-mc-line-strong dark:bg-mc-line'
                 : pct < 60
                   ? 'bg-[#D65B84] dark:bg-[#F9ADC7]'
                   : pct < 80
@@ -752,25 +752,25 @@ export default function AnalyticsTab({
             return (
               <div
                 key={entry.lecture.id}
-                className="px-4 py-3 bg-white/80 dark:bg-[#122138] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="px-4 py-3 bg-white/80 dark:bg-mc-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                    <span className="text-[11px] font-mono font-semibold text-mc-link dark:text-mc-link">
                       {entry.lecture.module} · {entry.lecture.discipline}
                     </span>
-                    <span className="text-xs sm:text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] truncate">
+                    <span className="text-xs sm:text-sm font-semibold text-mc-ink dark:text-mc-ink truncate">
                       {entry.lecture.title}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="h-2 flex-1 max-w-[260px] rounded-full bg-[#EAF3FE] dark:bg-[#172A46] overflow-hidden">
+                    <div className="h-2 flex-1 max-w-[260px] rounded-full bg-mc-well dark:bg-mc-panel overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${barClass}`}
                         style={{ width: `${pct === null ? 0 : Math.max(8, pct)}%` }}
                       />
                     </div>
-                    <span className="text-[11px] font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums whitespace-nowrap">
+                    <span className="text-[11px] font-mono text-mc-muted dark:text-mc-muted tabular-nums whitespace-nowrap">
                       {pct !== null ? `${pct}% mastery` : 'Not studied'} ·{' '}
                       {entry.cardCount} {entry.cardCount === 1 ? 'card' : 'cards'}
                       {entry.dueCount > 0 ? ` · ${entry.dueCount} due` : ''}
@@ -809,7 +809,7 @@ export default function AnalyticsTab({
             aria-expanded={showAllLectures}
             aria-controls="analytics-lecture-mastery-list"
             onClick={() => setShowAllLectures((v) => !v)}
-            className="w-full min-h-[40px] sm:min-h-[38px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full min-h-[40px] sm:min-h-[38px] rounded-xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             {showAllLectures ? (
               <>

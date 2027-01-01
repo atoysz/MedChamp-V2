@@ -480,7 +480,7 @@ export default function LibraryTab({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
+            <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
               Library
             </h1>
             {isDeckAdmin && (
@@ -489,13 +489,13 @@ export default function LibraryTab({
               </span>
             )}
           </div>
-          <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+          <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
             Browse lecture decks, bulk manage cards, read Pre-Exam Cheat Sheets, or clone Cohort Packs.
           </p>
         </div>
 
         <div
-          className="inline-flex p-1 rounded-2xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B] self-start sm:self-auto"
+          className="inline-flex p-1 rounded-2xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line self-start sm:self-auto"
           role="tablist"
           aria-label="Library view"
         >
@@ -510,8 +510,8 @@ export default function LibraryTab({
             onKeyDown={handleSubTabKeyDown}
             className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'folders'
-                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
-                : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                : 'text-mc-sub dark:text-mc-sub'
             }`}
           >
             My Folders
@@ -527,8 +527,8 @@ export default function LibraryTab({
             onKeyDown={handleSubTabKeyDown}
             className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'cohort'
-                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
-                : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                : 'text-mc-sub dark:text-mc-sub'
             }`}
           >
             Cohort Packs &amp; Batch Hub
@@ -544,15 +544,15 @@ export default function LibraryTab({
               <span className="px-2.5 py-0.5 rounded-full mc-pill-sky">
                 Shared Pack Link
               </span>
-              <span className="text-[#4C688C] dark:text-[#96B2D6]">
+              <span className="text-mc-muted dark:text-mc-muted">
                 {incomingSharedPack.module} · {incomingSharedPack.authorBatch}
               </span>
             </div>
-            <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               {incomingSharedPack.title} ({incomingSharedPack.sampleCards.length}{' '}
               {incomingSharedPack.sampleCards.length === 1 ? 'card' : 'cards'})
             </h2>
-            <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+            <p className="text-xs text-mc-sub dark:text-mc-sub">
               {incomingSharedPack.description}
             </p>
           </div>
@@ -580,7 +580,7 @@ export default function LibraryTab({
               type="button"
               onClick={() => onDismissIncomingPack?.()}
               aria-label="Dismiss shared pack banner"
-              className="min-h-[40px] min-w-[40px] rounded-xl bg-white/80 dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center cursor-pointer"
+              className="min-h-[40px] min-w-[40px] rounded-xl bg-white/80 dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -627,7 +627,7 @@ export default function LibraryTab({
           {/* Search + Backup + Filter Toolbar */}
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-mc-muted dark:text-mc-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 aria-label="Search library cards by title, module, or format"
@@ -640,13 +640,13 @@ export default function LibraryTab({
                   }
                 }}
                 placeholder="Search cards, topics..."
-                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               {/* Verification Filter */}
-              <div className="inline-flex p-0.5 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B]">
+              <div className="inline-flex p-0.5 rounded-xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line">
                 {(['ALL', 'Verified', 'AI Draft'] as const).map((status) => (
                   <button
                     key={status}
@@ -654,8 +654,8 @@ export default function LibraryTab({
                     onClick={() => setVerificationFilter(status)}
                     className={`min-h-[38px] sm:min-h-[34px] px-3 sm:px-2.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       verificationFilter === status
-                        ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
-                        : 'text-[#4C688C] dark:text-[#96B2D6]'
+                        ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link'
+                        : 'text-mc-muted dark:text-mc-muted'
                     }`}
                   >
                     {status === 'ALL' ? 'All' : status}
@@ -686,7 +686,7 @@ export default function LibraryTab({
                     }
                   }
                 }}
-                className="h-10 sm:h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
+                className="h-10 sm:h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-mc-ink dark:text-mc-ink"
               >
                 <option value="ALL">All Semesters</option>
                 <option value="1">Sem 1</option>
@@ -701,7 +701,7 @@ export default function LibraryTab({
                 onChange={(e) =>
                   setFormatFilter(e.target.value as 'ALL' | StudyFormat)
                 }
-                className="h-10 sm:h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-[#13294B] dark:text-[#EDF4FF]"
+                className="h-10 sm:h-9 px-2.5 rounded-xl text-xs font-semibold mc-card text-mc-ink dark:text-mc-ink"
               >
                 <option value="ALL">All Formats</option>
                 <option value="MTF">MTF</option>
@@ -715,13 +715,13 @@ export default function LibraryTab({
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="h-10 sm:h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-10 sm:h-9 px-3 rounded-xl mc-card hover:border-mc-accent text-xs font-semibold text-mc-ink dark:text-mc-ink inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-[#4F86E8]" />
+                <Download className="w-3.5 h-3.5 text-mc-accent" />
                 Export JSON
               </button>
 
-              <label className="h-10 sm:h-9 px-3 rounded-xl mc-card hover:border-[#4F86E8] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer">
+              <label className="h-10 sm:h-9 px-3 rounded-xl mc-card hover:border-mc-accent text-xs font-semibold text-mc-ink dark:text-mc-ink inline-flex items-center gap-1.5 cursor-pointer">
                 <Upload className="w-3.5 h-3.5 text-[#266042] dark:text-[#8BE2B6]" />
                 Import JSON
                 <input
@@ -796,7 +796,7 @@ export default function LibraryTab({
                   className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                     active
                       ? 'mc-btn-primary border-transparent shadow-xs'
-                      : 'mc-card text-[#3C587A] dark:text-[#C2D6F2] hover:border-[#4F86E8]'
+                      : 'mc-card text-mc-sub dark:text-mc-sub hover:border-mc-accent'
                   }`}
                 >
                   {pill.label}
@@ -809,10 +809,10 @@ export default function LibraryTab({
           <div className="grid grid-cols-1 lg:grid-cols-[172px_minmax(0,0.85fr)_minmax(0,1.35fr)] gap-4 items-start">
             {/* Column 1: Modules (horizontal chip strip on <lg, vertical list on lg+) */}
             <div className="rounded-2xl mc-card overflow-hidden min-w-0">
-              <div className="px-3.5 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+              <div className="px-3.5 py-3 border-b border-mc-line dark:border-mc-line bg-mc-panel dark:bg-mc-well/70 text-xs font-semibold text-mc-muted dark:text-mc-muted">
                 Modules
               </div>
-              <div className="flex lg:block gap-1.5 lg:gap-0 p-2 lg:p-0 overflow-x-auto lg:overflow-x-visible mc-no-scrollbar lg:divide-y lg:divide-[#EAF3FE] dark:lg:divide-[#26416B]/60 lg:max-h-[540px] lg:overflow-y-auto">
+              <div className="flex lg:block gap-1.5 lg:gap-0 p-2 lg:p-0 overflow-x-auto lg:overflow-x-visible mc-no-scrollbar lg:divide-y lg:divide-mc-well dark:lg:divide-mc-line/60 lg:max-h-[540px] lg:overflow-y-auto">
                 {visibleModules.map((mod) => {
                   const loadedCount = moduleCardCounts.get(mod.id) ?? 0;
                   const modCardCount =
@@ -827,17 +827,17 @@ export default function LibraryTab({
                       onClick={() => handleSelectModule(mod.id)}
                       className={`shrink-0 lg:w-full min-h-[42px] lg:min-h-[44px] px-3 lg:px-3.5 py-2 rounded-xl lg:rounded-none flex items-center justify-between gap-2 text-left transition-colors cursor-pointer border lg:border-0 ${
                         active
-                          ? 'bg-[#DCEBFF]/85 border-[#BED9F7] text-[#1D4ED8] dark:bg-[#172A46] dark:border-[#32548A] dark:text-[#82B8FF]'
-                          : 'border-[#D2E4F8]/80 dark:border-[#26416B]/80 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 text-[#3C587A] dark:text-[#C2D6F2]'
+                          ? 'bg-mc-well/85 border-mc-line text-mc-link dark:bg-mc-panel dark:border-mc-line-strong dark:text-mc-link'
+                          : 'border-mc-line/80 dark:border-mc-line/80 hover:bg-mc-panel dark:hover:bg-mc-panel/60 text-mc-sub dark:text-mc-sub'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2 min-w-0">
-                        <Folder className="w-4 h-4 shrink-0 text-[#4F86E8] dark:text-[#82B8FF]" />
+                        <Folder className="w-4 h-4 shrink-0 text-mc-accent dark:text-mc-link" />
                         <span className="text-xs sm:text-sm font-semibold truncate">
                           {mod.id}
                         </span>
                       </span>
-                      <span className="text-xs font-mono tabular-nums text-[#4C688C] dark:text-[#96B2D6] shrink-0">
+                      <span className="text-xs font-mono tabular-nums text-mc-muted dark:text-mc-muted shrink-0">
                         {modCardCount}
                       </span>
                     </button>
@@ -848,14 +848,14 @@ export default function LibraryTab({
 
             {/* Column 2: Lectures */}
             <div className="rounded-2xl mc-card overflow-hidden min-w-0">
-              <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex items-center justify-between text-xs font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+              <div className="px-4 py-3 border-b border-mc-line dark:border-mc-line bg-mc-panel dark:bg-mc-well/70 flex items-center justify-between text-xs font-semibold text-mc-muted dark:text-mc-muted">
                 <span>{selectedModule} Lectures</span>
                 <span className="font-mono tabular-nums">
                   {moduleLectures.length}
                 </span>
               </div>
               {moduleLectures.length > 0 ? (
-                <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 lg:max-h-[540px] lg:overflow-y-auto">
+                <div className="divide-y divide-mc-well dark:divide-mc-line/60 lg:max-h-[540px] lg:overflow-y-auto">
                   {moduleLectures.map((lec) => {
                     const count = lectureCardCounts.get(lec.id) ?? 0;
                     const active = selectedLecture?.id === lec.id;
@@ -871,19 +871,19 @@ export default function LibraryTab({
                         }}
                         className={`w-full text-left px-4 py-3.5 transition-colors flex items-start justify-between gap-3 cursor-pointer ${
                           active
-                            ? 'bg-[#DCEBFF]/75 dark:bg-[#172A46]'
-                            : 'hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60'
+                            ? 'bg-mc-well/75 dark:bg-mc-panel'
+                            : 'hover:bg-mc-panel dark:hover:bg-mc-panel/60'
                         }`}
                       >
                         <div className="min-w-0 space-y-0.5">
-                          <span className="block text-[11px] font-mono text-[#4C688C] dark:text-[#96B2D6]">
+                          <span className="block text-[11px] font-mono text-mc-muted dark:text-mc-muted">
                             {lec.code} · {lec.discipline} · Sem {lec.semester}
                           </span>
-                          <span className="block text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                          <span className="block text-sm font-semibold text-mc-ink dark:text-mc-ink leading-snug">
                             {lec.title}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 shrink-0 text-xs font-mono text-[#4C688C] dark:text-[#96B2D6] pt-1">
+                        <div className="flex items-center gap-1 shrink-0 text-xs font-mono text-mc-muted dark:text-mc-muted pt-1">
                           <span>{count}</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </div>
@@ -893,10 +893,10 @@ export default function LibraryTab({
                 </div>
               ) : (
                 <div className="p-6 text-center space-y-2">
-                  <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                  <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
                     No lectures in {selectedModule} yet
                   </p>
-                  <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                  <p className="text-xs text-mc-muted dark:text-mc-muted">
                     Upload a lecture PDF in the Create tab or clone a Cohort Pack to populate this block.
                   </p>
                 </div>
@@ -905,9 +905,9 @@ export default function LibraryTab({
 
             {/* Column 3: Cards List OR Pre-Exam Cheat Sheet */}
             <div className="rounded-2xl mc-card overflow-hidden min-w-0">
-              <div className="px-4 py-3 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="px-4 py-3 border-b border-mc-line dark:border-mc-line bg-mc-panel dark:bg-mc-well/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] block line-clamp-2 leading-snug">
+                  <span className="text-xs font-semibold text-mc-ink dark:text-mc-ink block line-clamp-2 leading-snug">
                     {searchQuery.trim()
                       ? `Search Results (${lectureCards.length})`
                       : quickFilter !== 'ALL'
@@ -937,9 +937,9 @@ export default function LibraryTab({
                         type="button"
                         onClick={handleShareLecturePack}
                         title="Share lecture pack link"
-                        className="min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 py-1 rounded-xl text-xs font-semibold bg-white text-[#13294B] border border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A] inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 py-1 rounded-xl text-xs font-semibold bg-white text-mc-ink border border-mc-line-strong hover:bg-mc-well dark:bg-mc-panel dark:text-mc-ink dark:border-mc-line-strong inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Share2 className="w-3.5 h-3.5 text-[#4F86E8]" />
+                        <Share2 className="w-3.5 h-3.5 text-mc-accent" />
                         <span className="hidden sm:inline">Share</span>
                       </button>
                     )}
@@ -952,7 +952,7 @@ export default function LibraryTab({
                       className={`min-h-[40px] sm:min-h-[34px] px-3 py-1 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors whitespace-nowrap cursor-pointer ${
                         cheatSheetMode
                           ? 'mc-btn-primary border-transparent'
-                          : 'bg-white text-[#13294B] border-[#C7DDF6] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
+                          : 'bg-white text-mc-ink border-mc-line-strong hover:bg-mc-well dark:bg-mc-panel dark:text-mc-ink dark:border-mc-line-strong'
                       }`}
                     >
                       <BookOpen className="w-3.5 h-3.5" />
@@ -965,7 +965,7 @@ export default function LibraryTab({
               {cheatSheetMode && selectedLecture && !searchQuery.trim() ? (
                 /* Fast Read-Only Pre-Exam Cheat Sheet View */
                 <div className="p-5 space-y-5">
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#4C688C] dark:text-[#96B2D6]">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-mc-muted dark:text-mc-muted">
                     <span>Read-Only Rapid Pre-Exam Summary</span>
                     <span className="px-2 py-0.5 rounded-full mc-pill-sky">
                       {selectedLecture.code}
@@ -983,7 +983,7 @@ export default function LibraryTab({
                           (pearl, i) => (
                             <li
                               key={i}
-                              className="rounded-xl mc-pill-sage p-3 text-xs sm:text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed"
+                              className="rounded-xl mc-pill-sage p-3 text-xs sm:text-sm text-mc-ink dark:text-mc-ink leading-relaxed"
                             >
                               {pearl}
                             </li>
@@ -991,7 +991,7 @@ export default function LibraryTab({
                         )}
                       </ul>
                     ) : (
-                      <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                      <p className="text-xs text-mc-muted dark:text-mc-muted">
                         No pearls extracted yet.
                       </p>
                     )}
@@ -1012,7 +1012,7 @@ export default function LibraryTab({
                             <span className="font-bold text-[#9C365C] dark:text-[#F9ADC7] block">
                               “{tw.term}”
                             </span>
-                            <span className="text-[#3C587A] dark:text-[#EDF4FF] leading-relaxed block">
+                            <span className="text-mc-sub dark:text-mc-ink leading-relaxed block">
                               {tw.warning}
                             </span>
                           </div>
@@ -1023,34 +1023,34 @@ export default function LibraryTab({
 
                   {selectedLecture.cheatSheet.clashTables.map((table) => (
                     <div key={table.title} className="space-y-2">
-                      <h3 className="text-xs font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+                      <h3 className="text-xs font-bold text-mc-link dark:text-mc-link">
                         Clash Summary · {table.title}
                       </h3>
-                      <div className="rounded-xl border border-[#C7DDF6] dark:border-[#32548A] overflow-x-auto">
+                      <div className="rounded-xl border border-mc-line-strong dark:border-mc-line-strong overflow-x-auto">
                         <table className="w-full text-left text-xs">
                           <thead>
-                            <tr className="bg-[#F5FAFF] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A]">
-                              <th className="px-3 py-2 text-[#4C688C] dark:text-[#96B2D6]">
+                            <tr className="bg-mc-panel dark:bg-mc-panel border-b border-mc-line-strong dark:border-mc-line-strong">
+                              <th className="px-3 py-2 text-mc-muted dark:text-mc-muted">
                                 Feature
                               </th>
-                              <th className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">
+                              <th className="px-3 py-2 text-mc-ink dark:text-mc-ink">
                                 {table.leftHeader}
                               </th>
-                              <th className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">
+                              <th className="px-3 py-2 text-mc-ink dark:text-mc-ink">
                                 {table.rightHeader}
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]">
+                          <tbody className="divide-y divide-mc-well dark:divide-mc-line">
                             {table.rows.map((r) => (
                               <tr key={r.feature}>
-                                <td className="px-3 py-2 font-medium text-[#4C688C] dark:text-[#96B2D6]">
+                                <td className="px-3 py-2 font-medium text-mc-muted dark:text-mc-muted">
                                   {r.feature}
                                 </td>
-                                <td className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">
+                                <td className="px-3 py-2 text-mc-ink dark:text-mc-ink">
                                   {r.left}
                                 </td>
-                                <td className="px-3 py-2 text-[#13294B] dark:text-[#EDF4FF]">
+                                <td className="px-3 py-2 text-mc-ink dark:text-mc-ink">
                                   {r.right}
                                 </td>
                               </tr>
@@ -1067,8 +1067,8 @@ export default function LibraryTab({
                   {lectureCards.length > 0 ? (
                     <>
                       {/* Bulk Select Header */}
-                      <div className="px-4 py-2 border-b border-[#EAF3FE] dark:border-[#26416B] bg-[#F9FCFF] dark:bg-[#0E1B30]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <label className="inline-flex items-center gap-2 font-semibold text-[#3C587A] dark:text-[#C2D6F2] cursor-pointer">
+                      <div className="px-4 py-2 border-b border-mc-well dark:border-mc-line bg-[#F9FCFF] dark:bg-mc-well/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <label className="inline-flex items-center gap-2 font-semibold text-mc-sub dark:text-mc-sub cursor-pointer">
                           <input
                             type="checkbox"
                             checked={
@@ -1078,7 +1078,7 @@ export default function LibraryTab({
                               )
                             }
                             onChange={toggleSelectAllVisible}
-                            className="rounded border-[#C7DDF6]"
+                            className="rounded border-mc-line-strong"
                           />
                           <span>
                             {selectedIds.length > 0
@@ -1169,8 +1169,8 @@ export default function LibraryTab({
 
                       {/* Inline Bulk Move Bar */}
                       {moveOpen && selectedIds.length > 0 && (
-                        <div className="p-3.5 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#EEF6FF] dark:bg-[#132847] space-y-2.5 text-xs">
-                          <div className="font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                        <div className="p-3.5 border-b border-mc-line dark:border-mc-line bg-mc-panel dark:bg-[#132847] space-y-2.5 text-xs">
+                          <div className="font-bold text-mc-ink dark:text-mc-ink">
                             Move {selectedIds.length} selected card(s) to:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1180,7 +1180,7 @@ export default function LibraryTab({
                               onChange={(e) =>
                                 setMoveModule(e.target.value as ModuleId)
                               }
-                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                             >
                               {MODULES.map((m) => (
                                 <option key={m.id} value={m.id}>
@@ -1196,7 +1196,7 @@ export default function LibraryTab({
                                   e.target.value as DisciplineId
                                 )
                               }
-                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                             >
                               {DISCIPLINES.map((d) => (
                                 <option key={d.id} value={d.id}>
@@ -1212,14 +1212,14 @@ export default function LibraryTab({
                                 setMoveLectureTitle(e.target.value)
                               }
                               placeholder="Target lecture title"
-                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+                              className="h-10 sm:h-9 px-2.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
                             />
                           </div>
                           <div className="flex justify-end gap-2">
                             <button
                               type="button"
                               onClick={() => setMoveOpen(false)}
-                              className="min-h-[38px] sm:min-h-[34px] px-3.5 py-1 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] font-semibold cursor-pointer"
+                              className="min-h-[38px] sm:min-h-[34px] px-3.5 py-1 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink font-semibold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1257,7 +1257,7 @@ export default function LibraryTab({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteOpen(false)}
-                              className="min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] font-semibold cursor-pointer"
+                              className="min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink font-semibold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1279,11 +1279,11 @@ export default function LibraryTab({
                         </div>
                       )}
 
-                      <div className="divide-y divide-[#EAF3FE] dark:divide-[#26416B]/60 lg:max-h-[440px] lg:overflow-y-auto">
+                      <div className="divide-y divide-mc-well dark:divide-mc-line/60 lg:max-h-[440px] lg:overflow-y-auto">
                         {lectureCards.slice(0, visibleCardCount).map((card) => (
                           <div
                             key={card.id}
-                            className="p-4 flex flex-col gap-2.5 hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/60 transition-colors"
+                            className="p-4 flex flex-col gap-2.5 hover:bg-mc-panel dark:hover:bg-mc-panel/60 transition-colors"
                           >
                             <div className="flex items-start gap-1.5 min-w-0">
                               <label className="min-h-[36px] min-w-[36px] -ml-2 -mt-1.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0">
@@ -1292,15 +1292,15 @@ export default function LibraryTab({
                                   aria-label={`Select ${card.title}`}
                                   checked={selectedIds.includes(card.id)}
                                   onChange={() => toggleSelectId(card.id)}
-                                  className="w-4 h-4 rounded border-[#C7DDF6]"
+                                  className="w-4 h-4 rounded border-mc-line-strong"
                                 />
                               </label>
                               <div className="flex-1 min-w-0 space-y-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                                  <span className="text-[11px] font-mono font-semibold text-mc-link dark:text-mc-link">
                                     {card.format}
                                   </span>
-                                  <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+                                  <span className="text-[11px] text-mc-muted dark:text-mc-muted">
                                     · {card.module} · {card.discipline}
                                   </span>
                                   <button
@@ -1342,7 +1342,7 @@ export default function LibraryTab({
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                                <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink leading-snug">
                                   {card.title}
                                 </p>
                               </div>
@@ -1399,7 +1399,7 @@ export default function LibraryTab({
                                   type="button"
                                   onClick={() => setEditingCard(card)}
                                   aria-label={`Edit ${card.title}`}
-                                  className="min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] flex items-center justify-center text-[#3C587A] dark:text-[#C2D6F2] cursor-pointer"
+                                  className="min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong flex items-center justify-center text-mc-sub dark:text-mc-sub cursor-pointer"
                                 >
                                   <Pencil className="w-3.5 h-3.5" />
                                 </button>
@@ -1433,19 +1433,19 @@ export default function LibraryTab({
                         ))}
                       </div>
                       {lectureCards.length > visibleCardCount && (
-                        <div className="px-4 py-3 border-t border-[#D2E4F8] dark:border-[#26416B] bg-white/70 dark:bg-[#122138]/70 text-center">
+                        <div className="px-4 py-3 border-t border-mc-line dark:border-mc-line bg-white/70 dark:bg-mc-card/70 text-center">
                           <button
                             type="button"
                             onClick={() =>
                               setVisibleCardCount((n) => n + LIBRARY_CARD_PAGE_SIZE)
                             }
-                            className="min-h-[38px] px-4 py-1.5 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer"
+                            className="min-h-[38px] px-4 py-1.5 rounded-xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-link dark:text-mc-link cursor-pointer"
                           >
                             Load more ({lectureCards.length - visibleCardCount} remaining)
                           </button>
                         </div>
                       )}
-                      <div className="p-4 border-t border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30]/70">
+                      <div className="p-4 border-t border-mc-line dark:border-mc-line bg-mc-panel dark:bg-mc-well/70">
                         {(() => {
                           const drillableCards = isPro
                             ? lectureCards
@@ -1485,7 +1485,7 @@ export default function LibraryTab({
                       </div>
                     </>
                   ) : (
-                    <div className="p-8 text-center text-sm text-[#4C688C] dark:text-[#96B2D6]">
+                    <div className="p-8 text-center text-sm text-mc-muted dark:text-mc-muted">
                       No cards match this filter yet.
                     </div>
                   )}
@@ -1504,14 +1504,14 @@ export default function LibraryTab({
         >
           <div className="flex flex-col gap-3">
             <div className="relative w-full">
-              <Search className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-mc-muted dark:text-mc-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 aria-label="Search batch decks"
                 value={hubSearch}
                 onChange={(e) => setHubSearch(e.target.value)}
                 placeholder="Search batch decks..."
-                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+                className="w-full h-11 pl-11 pr-4 rounded-2xl text-sm mc-card text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
               />
             </div>
 
@@ -1525,7 +1525,7 @@ export default function LibraryTab({
                   className={`min-h-[38px] sm:min-h-[34px] px-3 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     hubModuleFilter === mod
                       ? 'mc-btn-primary border-transparent shadow-xs'
-                      : 'mc-card text-[#3C587A] dark:text-[#C2D6F2] hover:border-[#4F86E8]'
+                      : 'mc-card text-mc-sub dark:text-mc-sub hover:border-mc-accent'
                   }`}
                 >
                   {mod === 'ALL' ? 'All Blocks' : mod}
@@ -1540,12 +1540,12 @@ export default function LibraryTab({
                 <Users className="w-5 h-5" />
               </div>
               <div className="space-y-1 max-w-md mx-auto">
-                <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
                   {hubSearch.trim() || hubModuleFilter !== 'ALL'
                     ? 'No cohort packs match this filter'
                     : 'No cohort packs published yet'}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs sm:text-sm text-mc-muted dark:text-mc-muted">
                   {hubSearch.trim() || hubModuleFilter !== 'ALL'
                     ? 'Try switching back to All Blocks or clearing your search query.'
                     : 'Share any lecture from My Folders using the Share button to publish a peer pack link here, or open a classmate’s ?pack= link.'}
@@ -1589,21 +1589,21 @@ export default function LibraryTab({
                       </span>
                     </div>
 
-                    <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                    <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
                       {pack.title}
                     </h2>
 
-                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
+                    <p className="text-sm text-mc-sub dark:text-mc-sub leading-relaxed">
                       {pack.description}
                     </p>
 
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="text-xs text-mc-muted dark:text-mc-muted flex flex-wrap items-center justify-between gap-2 pt-1">
                       <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
                         <span className="inline-flex items-center gap-1.5 min-w-0">
                           <Users className="w-3.5 h-3.5 shrink-0" />
                           <span>Vetted by {pack.verifiedBy}</span>
                         </span>
-                        <span className="font-mono tabular-nums whitespace-nowrap text-[#3C587A] dark:text-[#C2D6F2]">
+                        <span className="font-mono tabular-nums whitespace-nowrap text-mc-sub dark:text-mc-sub">
                           ({pack.sampleCards.length}{' '}
                           {pack.sampleCards.length === 1 ? 'card' : 'cards'})
                         </span>
@@ -1614,7 +1614,7 @@ export default function LibraryTab({
                         onClick={() =>
                           setExpandedCardsPackId(isCardsOpen ? null : pack.id)
                         }
-                        className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         Preview Cards
                         <ChevronDown
@@ -1626,7 +1626,7 @@ export default function LibraryTab({
                     </div>
 
                     {isCardsOpen && (
-                      <div className="rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-3 space-y-1.5">
+                      <div className="rounded-xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong p-3 space-y-1.5">
                         {pack.sampleCards.map((sc) => (
                           <div
                             key={sc.id}
@@ -1635,7 +1635,7 @@ export default function LibraryTab({
                             <span className="truncate font-medium">
                               {sc.title}
                             </span>
-                            <span className="font-mono text-[11px] text-[#1D4ED8] dark:text-[#82B8FF] shrink-0">
+                            <span className="font-mono text-[11px] text-mc-link dark:text-mc-link shrink-0">
                               {sc.format}
                             </span>
                           </div>
@@ -1645,14 +1645,14 @@ export default function LibraryTab({
                   </div>
 
                   {isPreviewOpen && (
-                    <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-center justify-between gap-2">
-                      <code className="text-xs font-mono text-[#13294B] dark:text-[#EDF4FF] truncate">
+                    <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-center justify-between gap-2">
+                      <code className="text-xs font-mono text-mc-ink dark:text-mc-ink truncate">
                         {shareUrl}
                       </code>
                       <button
                         type="button"
                         onClick={() => handleCopyShareLink(pack)}
-                        className="min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                        className="min-h-[34px] px-3 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-ink dark:text-mc-ink inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         {isCopied ? (
                           <>
@@ -1669,7 +1669,7 @@ export default function LibraryTab({
                     </div>
                   )}
 
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-mc-line dark:border-mc-line">
                     <button
                       type="button"
                       disabled={isPro && isCloned}
@@ -1708,7 +1708,7 @@ export default function LibraryTab({
                           setPreviewPackId(null);
                         }
                       }}
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-ink dark:text-mc-ink inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       {isCopied ? (
                         <>

@@ -70,25 +70,25 @@ export default function OnboardingModal({
     >
       <div className="w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl mc-card-elevated overflow-hidden">
         {/* Progress & close bar */}
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF]/80 dark:bg-[#0E1B30]/80">
+        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-mc-line dark:border-mc-line bg-mc-panel/80 dark:bg-mc-well/80">
           <div className="flex items-center gap-3">
             <img
               src="/icon-192.png"
               alt="MedChamp logo"
-              className="w-7 h-7 rounded-lg object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0"
+              className="w-7 h-7 rounded-lg object-cover border border-mc-line-strong dark:border-mc-line-strong shrink-0"
             />
-            <span className="text-xs font-semibold tracking-wide text-[#4C688C] dark:text-[#96B2D6]">
+            <span className="text-xs font-semibold tracking-wide text-mc-muted dark:text-mc-muted">
               Step {step} of 2
             </span>
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span
                 className={`h-1.5 w-8 rounded-full transition-colors ${
-                  step >= 1 ? 'bg-[#4F86E8]' : 'bg-[#D2E4F8] dark:bg-[#26416B]'
+                  step >= 1 ? 'bg-mc-accent' : 'bg-mc-line dark:bg-mc-line'
                 }`}
               />
               <span
                 className={`h-1.5 w-8 rounded-full transition-colors ${
-                  step === 2 ? 'bg-[#4F86E8]' : 'bg-[#D2E4F8] dark:bg-[#26416B]'
+                  step === 2 ? 'bg-mc-accent' : 'bg-mc-line dark:bg-mc-line'
                 }`}
               />
             </div>
@@ -98,7 +98,7 @@ export default function OnboardingModal({
               type="button"
               onClick={onDismiss}
               aria-label="Close onboarding"
-              className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-xl text-[#4C688C] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#96B2D6] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] transition-colors cursor-pointer"
+              className="min-h-[40px] min-w-[40px] -mr-2 flex items-center justify-center rounded-xl text-mc-muted hover:text-mc-ink hover:bg-mc-well dark:text-mc-muted dark:hover:text-mc-ink dark:hover:bg-mc-panel transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -108,16 +108,16 @@ export default function OnboardingModal({
         {step === 1 ? (
           <div className="p-6 sm:p-7 space-y-6">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+              <p className="text-xs font-semibold text-mc-link dark:text-mc-link">
                 Welcome to MedChamp
               </p>
               <h2
                 id="onboarding-heading"
-                className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight"
+                className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight"
               >
                 Which block are you revising right now?
               </h2>
-              <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+              <p className="text-sm text-mc-sub dark:text-mc-sub">
                 We will focus your Home screen on one block so revision feels calm and clear. You can switch blocks anytime.
               </p>
             </div>
@@ -136,7 +136,7 @@ export default function OnboardingModal({
                     className={`min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap cursor-pointer border ${
                       active
                         ? 'mc-btn-primary border-transparent shadow-xs'
-                        : 'bg-[#F5FAFF] text-[#13294B] hover:bg-[#EAF3FE] border-[#C7DDF6] dark:bg-[#122138] dark:text-[#C2D6F2] dark:hover:bg-[#1E3557] dark:border-[#26416B]'
+                        : 'bg-mc-panel text-mc-ink hover:bg-mc-well border-mc-line-strong dark:bg-mc-card dark:text-mc-sub dark:hover:bg-mc-raised dark:border-mc-line'
                     }`}
                   >
                     {modId}
@@ -146,9 +146,9 @@ export default function OnboardingModal({
             </div>
 
             {selectedInfo && (
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+              <p className="text-xs text-mc-muted dark:text-mc-muted">
                 Selected:{' '}
-                <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                <span className="font-semibold text-mc-ink dark:text-mc-ink">
                   {selectedInfo.name}
                 </span>{' '}
                 · Semester {selectedInfo.semester}
@@ -160,7 +160,7 @@ export default function OnboardingModal({
               <div>
                 <label
                   htmlFor="onboard-exam-name"
-                  className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                 >
                   Exam name (optional)
                 </label>
@@ -170,13 +170,13 @@ export default function OnboardingModal({
                   value={examName}
                   onChange={(e) => setExamName(e.target.value)}
                   placeholder={`${selectedModule} End-of-Block`}
-                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#26416B] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
                 />
               </div>
               <div>
                 <label
                   htmlFor="onboard-exam-date"
-                  className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                  className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                 >
                   Exam date (optional)
                 </label>
@@ -185,7 +185,7 @@ export default function OnboardingModal({
                   type="date"
                   value={examDate}
                   onChange={(e) => setExamDate(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#26416B] text-[#13294B] dark:text-[#EDF4FF] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40 tabular-nums"
+                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line text-mc-ink dark:text-mc-ink focus:outline-none focus:ring-2 focus:ring-mc-accent/40 tabular-nums"
                 />
               </div>
             </div>
@@ -209,11 +209,11 @@ export default function OnboardingModal({
               </p>
               <h2
                 id="onboarding-heading"
-                className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight"
+                className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight"
               >
                 Start with a quick win
               </h2>
-              <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+              <p className="text-sm text-mc-sub dark:text-mc-sub">
                 {selectedModuleHasCards
                   ? `Active recall works best in short bursts. Try 3 curated ${selectedModule} cards right now, or head straight into your calm daily dashboard.`
                   : hasAnyWarmupCards
@@ -262,7 +262,7 @@ export default function OnboardingModal({
                     startWarmup: false,
                   })
                 }
-                className="group text-left p-5 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#122138] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] transition-colors flex flex-col justify-between min-h-[136px] cursor-pointer"
+                className="group text-left p-5 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-card dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink transition-colors flex flex-col justify-between min-h-[136px] cursor-pointer"
               >
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl mc-pill-sky mb-3">
                   <LayoutDashboard className="w-5 h-5" />
@@ -271,7 +271,7 @@ export default function OnboardingModal({
                   <span className="block text-base font-bold leading-snug">
                     Explore My Dashboard
                   </span>
-                  <span className="block text-xs text-[#3C587A] dark:text-[#C2D6F2] mt-1">
+                  <span className="block text-xs text-mc-sub dark:text-mc-sub mt-1">
                     See due queue, weak lectures & formats
                   </span>
                 </div>
@@ -282,12 +282,12 @@ export default function OnboardingModal({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="min-h-[40px] px-3 py-2 rounded-xl text-sm font-medium text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3 py-2 rounded-xl text-sm font-medium text-mc-sub hover:text-mc-ink dark:text-mc-sub dark:hover:text-mc-ink inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to block selection
               </button>
-              <span className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+              <span className="text-xs text-mc-muted dark:text-mc-muted">
                 Educational revision only
               </span>
             </div>

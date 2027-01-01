@@ -636,16 +636,16 @@ export default function StudyRunner({
             type="button"
             onClick={onClose}
             aria-label="Exit Study Runner"
-            className="min-h-[36px] min-w-[36px] sm:min-h-[40px] sm:min-w-[40px] -ml-1 rounded-xl flex items-center justify-center text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] transition-colors cursor-pointer shrink-0"
+            className="min-h-[36px] min-w-[36px] sm:min-h-[40px] sm:min-w-[40px] -ml-1 rounded-xl flex items-center justify-center text-mc-sub hover:text-mc-ink hover:bg-mc-well dark:text-mc-sub dark:hover:text-mc-ink dark:hover:bg-mc-panel transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF] truncate">
+            <p className="text-sm font-bold text-mc-ink dark:text-mc-ink truncate">
               {session.title}
             </p>
             {!completed && currentCard && (
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] truncate tabular-nums">
+              <p className="text-xs text-mc-muted dark:text-mc-muted truncate tabular-nums">
                 <span className="sm:hidden">
                   {index + 1}/{session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
                 </span>
@@ -667,7 +667,7 @@ export default function StudyRunner({
               className={`px-2 sm:px-3 py-1.5 rounded-xl font-mono text-[11px] sm:text-xs font-semibold tabular-nums inline-flex items-center gap-1 sm:gap-1.5 border cursor-pointer ${
                 secondsLeft <= 30
                   ? 'mc-pill-blush'
-                  : 'bg-[#F5FAFF] text-[#13294B] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
+                  : 'bg-mc-panel text-mc-ink border-mc-line-strong dark:bg-mc-panel dark:text-mc-ink dark:border-mc-line-strong'
               }`}
             >
               <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -686,7 +686,7 @@ export default function StudyRunner({
               onClick={() => setEditingOpen(true)}
               aria-label="Edit card inline (E)"
               title="Edit card (E)"
-              className="min-h-[34px] min-w-[34px] sm:min-h-[38px] px-2 sm:px-2.5 rounded-xl flex items-center justify-center gap-1.5 border bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF] text-xs font-semibold transition-colors cursor-pointer"
+              className="min-h-[34px] min-w-[34px] sm:min-h-[38px] px-2 sm:px-2.5 rounded-xl flex items-center justify-center gap-1.5 border bg-mc-panel text-mc-sub border-mc-line-strong hover:text-mc-ink hover:bg-mc-well dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong dark:hover:text-mc-ink text-xs font-semibold transition-colors cursor-pointer"
             >
               <Pencil className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Edit</span>
@@ -702,7 +702,7 @@ export default function StudyRunner({
               className={`min-h-[34px] min-w-[34px] sm:min-h-[38px] sm:min-w-[38px] rounded-xl flex items-center justify-center border transition-colors cursor-pointer ${
                 isFlagged
                   ? 'mc-pill-blush'
-                  : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
+                  : 'bg-mc-panel text-mc-muted border-mc-line-strong hover:text-mc-ink hover:bg-mc-well dark:bg-mc-panel dark:text-mc-muted dark:border-mc-line-strong dark:hover:text-mc-ink'
               }`}
             >
               <Flag className={`w-4 h-4 ${isFlagged ? 'fill-current' : ''}`} />
@@ -712,9 +712,9 @@ export default function StudyRunner({
       </header>
 
       {/* Progress Hairline */}
-      <div className="h-1 w-full bg-[#DCEBFF] dark:bg-[#172A46] shrink-0">
+      <div className="h-1 w-full bg-mc-well dark:bg-mc-panel shrink-0">
         <div
-          className="h-full bg-[#4F86E8] transition-all duration-300"
+          className="h-full bg-mc-accent transition-all duration-300"
           style={{
             width: `${
               completed
@@ -739,34 +739,34 @@ export default function StudyRunner({
               </div>
 
               <div className="space-y-2">
-                <h2 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                <h2 className="text-2xl font-bold text-mc-ink dark:text-mc-ink">
                   Session Complete
                 </h2>
-                <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+                <p className="text-sm text-mc-sub dark:text-mc-sub">
                   You completed {session.cards.length}{' '}
                   {session.cards.length === 1 ? 'item' : 'items'} in {session.title}. Your mastery heatmap and streak have been updated.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto pt-2">
-                <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-4">
-                  <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+                <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-4">
+                  <div className="text-2xl font-bold font-mono text-mc-ink dark:text-mc-ink tabular-nums">
                     {avgSessionPercent}%
                   </div>
-                  <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+                  <div className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
                     Avg Accuracy
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-4">
-                  <div className="text-2xl font-bold font-mono text-[#13294B] dark:text-[#EDF4FF] tabular-nums">
+                <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-4">
+                  <div className="text-2xl font-bold font-mono text-mc-ink dark:text-mc-ink tabular-nums">
                     {session.cards.length}
                   </div>
-                  <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+                  <div className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
                     Cards Logged
                   </div>
                 </div>
                 {session.passMarkPercent !== undefined && (
-                  <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-4 col-span-2 sm:col-span-1">
+                  <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-4 col-span-2 sm:col-span-1">
                     <div
                       className={`text-lg font-bold ${
                         passedSim
@@ -776,7 +776,7 @@ export default function StudyRunner({
                     >
                       {passedSim ? 'Pass' : 'Review'}
                     </div>
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5 tabular-nums">
+                    <div className="text-xs text-mc-muted dark:text-mc-muted mt-0.5 tabular-nums">
                       Pass mark {session.passMarkPercent}%
                     </div>
                   </div>
@@ -798,7 +798,7 @@ export default function StudyRunner({
                     setCompleted(false);
                     setSessionScores([]);
                   }}
-                  className="min-h-[46px] px-5 py-2.5 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3558] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[46px] px-5 py-2.5 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-[#1E3558] border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Replay Session
@@ -826,8 +826,8 @@ export default function StudyRunner({
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 className="mc-card rounded-3xl p-5 sm:p-7 space-y-5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D2E4F8] dark:border-[#26416B]">
-                  <div className="text-xs font-medium text-[#4C688C] dark:text-[#96B2D6] flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-mc-line dark:border-mc-line">
+                  <div className="text-xs font-medium text-mc-muted dark:text-mc-muted flex flex-wrap items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-md border mc-pill-sky font-semibold">
                       {currentCard.format === 'SEQ' && currentCard.kind
                         ? currentCard.kind
@@ -859,7 +859,7 @@ export default function StudyRunner({
                         className={`px-2.5 py-0.5 rounded-md border text-xs font-semibold transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-default ${
                           mtfNegativeMarking
                             ? 'mc-pill-blush'
-                            : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                            : 'bg-mc-panel text-mc-muted border-mc-line-strong dark:bg-mc-panel dark:text-mc-muted dark:border-mc-line-strong'
                         }`}
                       >
                         +1 / −0.5: {mtfNegativeMarking ? 'ON' : 'OFF'}
@@ -888,7 +888,7 @@ export default function StudyRunner({
                         value={mnemonicDraft}
                         onChange={(e) => setMnemonicDraft(e.target.value)}
                         placeholder="Write a personal memory hook..."
-                        className="flex-1 h-9 px-3 rounded-xl text-xs bg-white/90 dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                        className="flex-1 h-9 px-3 rounded-xl text-xs bg-white/90 dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                       />
                       <button
                         type="button"
@@ -901,14 +901,14 @@ export default function StudyRunner({
                   </div>
                 )}
 
-                <h2 className="text-lg sm:text-xl font-bold text-[#13294B] dark:text-[#EDF4FF] leading-snug">
+                <h2 className="text-lg sm:text-xl font-bold text-mc-ink dark:text-mc-ink leading-snug">
                   {currentCard.title}
                 </h2>
 
                 {/* FORMAT 1: MTF (Strictly 5 Statements A-E) */}
                 {currentCard.format === 'MTF' && (
                   <div className="space-y-4">
-                    <p className="text-sm font-medium text-[#3C587A] dark:text-[#C2D6F2]">
+                    <p className="text-sm font-medium text-mc-sub dark:text-mc-sub">
                       {currentCard.stem}
                     </p>
 
@@ -931,15 +931,15 @@ export default function StudyRunner({
                                   ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
                                   : isWrong
                                     ? 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
-                                    : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
+                                    : 'bg-mc-panel border-mc-line dark:bg-mc-panel dark:border-mc-line'
                                 : isFocused
-                                  ? 'bg-[#F6FAFF] border-[#4F86E8] dark:bg-[#172A46] dark:border-[#82B8FF]'
-                                  : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
+                                  ? 'bg-mc-panel border-mc-accent dark:bg-mc-panel dark:border-mc-link'
+                                  : 'bg-mc-panel border-mc-line dark:bg-mc-panel dark:border-mc-line'
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                              <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
-                                <span className="font-mono text-xs text-[#5C799B] dark:text-[#96B2D6] mr-2">
+                              <p className="text-sm text-mc-ink dark:text-mc-ink leading-relaxed">
+                                <span className="font-mono text-xs text-mc-muted dark:text-mc-muted mr-2">
                                   {stmt.label ?? String.fromCharCode(65 + sIdx)}.
                                 </span>
                                 {revealed && stmt.trapWord
@@ -962,7 +962,7 @@ export default function StudyRunner({
 
                               {/* T / F / Abstain Segmented Controls */}
                               <div
-                                className="inline-flex shrink-0 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-0.5 self-start"
+                                className="inline-flex shrink-0 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-0.5 self-start"
                                 role="radiogroup"
                                 aria-label={`Statement ${String.fromCharCode(65 + sIdx)} response`}
                               >
@@ -976,8 +976,8 @@ export default function StudyRunner({
                                     }
                                     className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer disabled:cursor-default ${
                                       choice === opt
-                                        ? 'bg-[#4F86E8] text-white'
-                                        : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
+                                        ? 'bg-mc-accent text-white'
+                                        : 'text-mc-sub dark:text-mc-sub hover:text-mc-ink dark:hover:text-mc-ink'
                                     }`}
                                   >
                                     {opt}
@@ -992,9 +992,9 @@ export default function StudyRunner({
                                 initial={{ opacity: 0, y: 6 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className="mt-3 pt-2.5 border-t border-[#D2E4F8]/80 dark:border-[#26416B] flex flex-wrap items-center justify-between gap-2 text-xs"
+                                className="mt-3 pt-2.5 border-t border-mc-line/80 dark:border-mc-line flex flex-wrap items-center justify-between gap-2 text-xs"
                               >
-                                <p className="text-[#3C587A] dark:text-[#C2D6F2]">
+                                <p className="text-mc-sub dark:text-mc-sub">
                                   <strong className="font-mono mr-1">
                                     [{stmt.isTrue ? 'TRUE' : 'FALSE'}]
                                   </strong>
@@ -1047,10 +1047,10 @@ export default function StudyRunner({
                 {/* FORMAT 2: SBAQ / BAQ (Strictly 4 Choices A-D) */}
                 {currentCard.format === 'SBAQ' && (
                   <div className="space-y-4">
-                    <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
+                    <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-4 text-sm text-mc-ink dark:text-mc-ink leading-relaxed">
                       {currentCard.vignette}
                     </div>
-                    <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                    <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
                       {currentCard.question}
                     </p>
 
@@ -1059,14 +1059,14 @@ export default function StudyRunner({
                         const selected = sbaqPick === opt.letter;
                         const isRight = opt.letter === currentCard.correctLetter;
                         let style =
-                          'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B] hover:border-[#4F86E8] dark:hover:border-[#82B8FF]';
+                          'bg-white/95 dark:bg-mc-card border-mc-line dark:border-mc-line hover:border-mc-accent dark:hover:border-mc-link';
                         let badgeStyle =
-                          'bg-[#EAF3FE] dark:bg-[#172A46] text-[#13294B] dark:text-[#EDF4FF] border-[#C7DDF6] dark:border-[#32548A]';
+                          'bg-mc-well dark:bg-mc-panel text-mc-ink dark:text-mc-ink border-mc-line-strong dark:border-mc-line-strong';
                         if (!revealed && selected) {
                           style =
-                            'bg-[#E4F1FF] dark:bg-[#1B3763] border-[#376ED4] dark:border-[#82B8FF] ring-2 ring-[#4F86E8]/30 dark:ring-[#82B8FF]/45 shadow-xs';
+                            'bg-[#E4F1FF] dark:bg-[#1B3763] border-mc-accent dark:border-mc-link ring-2 ring-mc-accent/30 dark:ring-mc-link/45 shadow-xs';
                           badgeStyle =
-                            'bg-[#376ED4] text-white border-[#376ED4] dark:bg-[#82B8FF] dark:text-[#091323] dark:border-[#82B8FF]';
+                            'bg-mc-accent text-white border-mc-accent dark:bg-mc-link dark:text-[#091323] dark:border-mc-link';
                         } else if (revealed && isRight) {
                           style =
                             'bg-[#EEF8F1] dark:bg-[#112C24] border-[#266042] dark:border-[#8BE2B6]';
@@ -1093,7 +1093,7 @@ export default function StudyRunner({
                                 {opt.letter}
                               </span>
                               <div className="space-y-1.5 flex-1">
-                                <span className="block text-sm font-medium text-[#13294B] dark:text-[#EDF4FF]">
+                                <span className="block text-sm font-medium text-mc-ink dark:text-mc-ink">
                                   {opt.text}
                                 </span>
                                 {revealed && (
@@ -1101,7 +1101,7 @@ export default function StudyRunner({
                                     initial={{ opacity: 0, y: 4 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                    className="block text-xs text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed"
+                                    className="block text-xs text-mc-sub dark:text-mc-sub leading-relaxed"
                                   >
                                     {opt.rationale}
                                   </motion.span>
@@ -1124,7 +1124,7 @@ export default function StudyRunner({
                           <Lightbulb className="w-4 h-4" />
                           Clinical Pearl
                         </div>
-                        <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed">
+                        <p className="text-sm text-mc-ink dark:text-mc-ink leading-relaxed">
                           {currentCard.clinicalPearl}
                         </p>
                       </motion.div>
@@ -1135,14 +1135,14 @@ export default function StudyRunner({
                 {/* FORMAT 3: SEQ / SAQ / PBQ — V1 Keyword-Stemming Mark-by-Mark Rubric */}
                 {currentCard.format === 'SEQ' && seqEval && (
                   <div className="space-y-4">
-                    <p className="text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed whitespace-pre-line">
+                    <p className="text-sm text-mc-ink dark:text-mc-ink leading-relaxed whitespace-pre-line">
                       {currentCard.prompt}
                     </p>
 
                     <div>
                       <label
                         htmlFor="seq-answer-box"
-                        className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                        className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                       >
                         Your structured written response ({seqEval.totalMarks} marks total — medical synonym &amp; stem matching active)
                       </label>
@@ -1152,29 +1152,29 @@ export default function StudyRunner({
                         value={seqText}
                         onChange={(e) => setSeqText(e.target.value)}
                         placeholder="Write bullet points targeting each mark allocation..."
-                        className="w-full p-4 rounded-2xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none focus:ring-2 focus:ring-[#4F86E8]/40"
+                        className="w-full p-4 rounded-2xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted focus:outline-none focus:ring-2 focus:ring-mc-accent/40"
                       />
                     </div>
 
                     {revealed && (
                       <div className="rounded-2xl mc-pill-sky border p-4 space-y-1.5">
                         <div className="text-xs font-bold">Examiner Model Answer</div>
-                        <p className="text-xs sm:text-sm text-[#13294B] dark:text-[#EDF4FF] leading-relaxed whitespace-pre-line">
+                        <p className="text-xs sm:text-sm text-mc-ink dark:text-mc-ink leading-relaxed whitespace-pre-line">
                           {currentCard.modelAnswer}
                         </p>
                       </div>
                     )}
 
                     {/* Mark-by-Mark Examiner Rubric */}
-                    <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 space-y-3">
+                    <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-4 space-y-3">
                       <div
                         className={`flex flex-wrap items-center justify-between gap-2 ${
                           seqRubricExpanded
-                            ? 'pb-2 border-b border-[#D2E4F8] dark:border-[#26416B]'
+                            ? 'pb-2 border-b border-mc-line dark:border-mc-line'
                             : ''
                         }`}
                       >
-                        <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                        <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
                           {revealed ? 'Mark-by-Mark Examiner Breakdown' : 'Live Rubric Point Tracker'}
                         </span>
                         <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold tabular-nums">
@@ -1185,9 +1185,9 @@ export default function StudyRunner({
                                 onClick={() => setShowKeyInput((v) => !v)}
                                 title="Set optional session Gemini API key"
                                 aria-label="Set optional session Gemini API key"
-                                className="min-h-[32px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
+                                className="min-h-[32px] px-2.5 py-1 rounded-lg bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-sans text-xs font-semibold text-mc-sub dark:text-mc-sub inline-flex items-center gap-1 cursor-pointer"
                               >
-                                <KeyRound className="w-3 h-3 text-[#4F86E8]" />
+                                <KeyRound className="w-3 h-3 text-mc-accent" />
                                 <span>{sessionApiKey ? 'Key Set' : 'Key'}</span>
                               </button>
                               <button
@@ -1221,7 +1221,7 @@ export default function StudyRunner({
                             aria-expanded={seqRubricExpanded}
                             aria-controls="seq-live-rubric-list"
                             onClick={() => setSeqRubricExpanded((v) => !v)}
-                            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#EAF3FE] dark:bg-[#122138] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-mc-well dark:bg-mc-card dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong font-sans text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer transition-colors"
                           >
                             <span>
                               {seqRubricExpanded
@@ -1238,15 +1238,15 @@ export default function StudyRunner({
                       </div>
 
                       {showKeyInput && (
-                        <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
-                          <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+                        <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong px-3 py-1.5">
+                          <KeyRound className="w-3.5 h-3.5 text-mc-accent shrink-0" />
                           <input
                             type="password"
                             aria-label="Session Gemini API key"
                             value={sessionApiKey}
                             onChange={(e) => handleUpdateSessionKey(e.target.value)}
                             placeholder="Optional session Gemini API key (tab memory only)"
-                            className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                            className="flex-1 h-7 text-xs bg-transparent text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted focus:outline-none"
                           />
                         </div>
                       )}
@@ -1279,7 +1279,7 @@ export default function StudyRunner({
                                     ? pt.matched
                                       ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
                                       : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
-                                    : 'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B]'
+                                    : 'bg-white/95 dark:bg-mc-card border-mc-line dark:border-mc-line'
                                 }`}
                               >
                                 <div className="flex items-start justify-between gap-3">
@@ -1290,7 +1290,7 @@ export default function StudyRunner({
                                           ? 'bg-[#266042] text-white dark:bg-[#8BE2B6] dark:text-[#091323]'
                                           : revealed
                                             ? 'bg-[#9C365C] text-white dark:bg-[#F9ADC7] dark:text-[#091323]'
-                                            : 'border border-[#BED9F7] dark:border-[#32548A] text-[#4C688C] dark:text-[#96B2D6]'
+                                            : 'border border-mc-line dark:border-mc-line-strong text-mc-muted dark:text-mc-muted'
                                       }`}
                                     >
                                       {pt.matched ? (
@@ -1305,8 +1305,8 @@ export default function StudyRunner({
                                       <span
                                         className={`block text-xs font-medium leading-snug ${
                                           pt.matched || revealed
-                                            ? 'text-[#13294B] dark:text-[#EDF4FF]'
-                                            : 'text-[#4C688C] dark:text-[#96B2D6]'
+                                            ? 'text-mc-ink dark:text-mc-ink'
+                                            : 'text-mc-muted dark:text-mc-muted'
                                         }`}
                                       >
                                         {revealed || pt.matched
@@ -1314,7 +1314,7 @@ export default function StudyRunner({
                                           : `Mark point ${ptIdx + 1} — hidden until keyword hit or reveal`}
                                       </span>
                                       {revealed && (
-                                        <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
+                                        <span className="block text-[11px] text-mc-sub dark:text-mc-sub">
                                           {seqAiFeedback[ptIdx] ? `AI: ${seqAiFeedback[ptIdx]} · ` : ''}
                                           {pt.feedback}
                                         </span>
@@ -1329,7 +1329,7 @@ export default function StudyRunner({
                                           ? 'text-[#266042] dark:text-[#8BE2B6]'
                                           : revealed
                                             ? 'text-[#9C365C] dark:text-[#F9ADC7]'
-                                            : 'text-[#4C688C] dark:text-[#96B2D6]'
+                                            : 'text-mc-muted dark:text-mc-muted'
                                       }`}
                                     >
                                       {revealed
@@ -1347,7 +1347,7 @@ export default function StudyRunner({
                                             [pt.id]: !pt.matched,
                                           }))
                                         }
-                                        className="text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer whitespace-nowrap"
+                                        className="text-[11px] font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer whitespace-nowrap"
                                       >
                                         {pt.matched ? 'Undo mark' : 'Award mark'}
                                       </button>
@@ -1375,7 +1375,7 @@ export default function StudyRunner({
                         )
                           .trim()
                           .toLowerCase() && (
-                        <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
+                        <p className="text-sm text-mc-sub dark:text-mc-sub leading-relaxed">
                           {currentCard.stationPrompt}
                         </p>
                       )}
@@ -1396,30 +1396,30 @@ export default function StudyRunner({
                       />
 
                       {currentCard.labRows.length > 0 && (
-                        <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden">
-                          <div className="px-4 py-2.5 border-b border-[#D2E4F8] dark:border-[#26416B] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                        <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong overflow-hidden">
+                          <div className="px-4 py-2.5 border-b border-mc-line dark:border-mc-line text-xs font-semibold text-mc-ink dark:text-mc-ink">
                             {currentCard.labPanelTitle || 'Station Investigation Panel'}
                           </div>
                           <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
                               <thead>
-                                <tr className="border-b border-[#D2E4F8] dark:border-[#26416B] text-[#4C688C] dark:text-[#96B2D6]">
+                                <tr className="border-b border-mc-line dark:border-mc-line text-mc-muted dark:text-mc-muted">
                                   <th className="px-3.5 py-2 font-medium">Test</th>
                                   <th className="px-3 py-2 font-medium text-right">Result</th>
                                   <th className="px-3 py-2 font-medium">Ref</th>
                                   <th className="px-3.5 py-2 font-medium text-right">Flag</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
+                              <tbody className="divide-y divide-mc-well dark:divide-mc-line">
                                 {currentCard.labRows.map((row) => (
                                   <tr key={row.parameter}>
-                                    <td className="px-3.5 py-2.5 font-medium text-[#13294B] dark:text-[#EDF4FF]">
+                                    <td className="px-3.5 py-2.5 font-medium text-mc-ink dark:text-mc-ink">
                                       {row.parameter}
                                     </td>
-                                    <td className="px-3 py-2.5 font-mono text-right font-semibold text-[#13294B] dark:text-[#EDF4FF] tabular-nums whitespace-nowrap">
+                                    <td className="px-3 py-2.5 font-mono text-right font-semibold text-mc-ink dark:text-mc-ink tabular-nums whitespace-nowrap">
                                       {row.value}
                                     </td>
-                                    <td className="px-3 py-2.5 font-mono text-[#5C799B] dark:text-[#96B2D6] tabular-nums whitespace-nowrap">
+                                    <td className="px-3 py-2.5 font-mono text-mc-muted dark:text-mc-muted tabular-nums whitespace-nowrap">
                                       {row.reference ?? '—'}
                                     </td>
                                     <td className="px-3.5 py-2.5 text-right font-semibold whitespace-nowrap">
@@ -1429,7 +1429,7 @@ export default function StudyRunner({
                                         </span>
                                       )}
                                       {row.flag === 'Low' && (
-                                        <span className="text-[#1D4ED8] dark:text-[#8CC2FF]">
+                                        <span className="text-mc-link dark:text-mc-link">
                                           ▼ Low
                                         </span>
                                       )}
@@ -1454,9 +1454,9 @@ export default function StudyRunner({
                     </div>
 
                     {/* OSPE Sub-Questions Scored Mark-by-Mark */}
-                    <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#D2E4F8] dark:border-[#26416B]">
-                        <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                    <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-mc-line dark:border-mc-line">
+                        <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
                           OSPE Station Questions (Mark-by-Mark)
                         </span>
                         <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold tabular-nums">
@@ -1467,9 +1467,9 @@ export default function StudyRunner({
                                 onClick={() => setShowKeyInput((v) => !v)}
                                 title="Set optional session Gemini API key"
                                 aria-label="Set optional session Gemini API key"
-                                className="px-2 py-1 rounded-lg bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-sans text-[11px] font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 rounded-lg bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-sans text-[11px] font-semibold text-mc-sub dark:text-mc-sub inline-flex items-center gap-1 cursor-pointer"
                               >
-                                <KeyRound className="w-3 h-3 text-[#4F86E8]" />
+                                <KeyRound className="w-3 h-3 text-mc-accent" />
                                 <span>{sessionApiKey ? 'Key Set' : 'Key'}</span>
                               </button>
                               <button
@@ -1502,15 +1502,15 @@ export default function StudyRunner({
                       </div>
 
                       {showKeyInput && (
-                        <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] px-3 py-1.5">
-                          <KeyRound className="w-3.5 h-3.5 text-[#4F86E8] shrink-0" />
+                        <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong px-3 py-1.5">
+                          <KeyRound className="w-3.5 h-3.5 text-mc-accent shrink-0" />
                           <input
                             type="password"
                             aria-label="Session Gemini API key"
                             value={sessionApiKey}
                             onChange={(e) => handleUpdateSessionKey(e.target.value)}
                             placeholder="Optional session Gemini API key (tab memory only)"
-                            className="flex-1 h-7 text-xs bg-transparent text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] focus:outline-none"
+                            className="flex-1 h-7 text-xs bg-transparent text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted focus:outline-none"
                           />
                         </div>
                       )}
@@ -1536,15 +1536,15 @@ export default function StudyRunner({
                                   : item.status === 'partial'
                                     ? 'bg-[#FFF7EB] border-[#F3D4A7] dark:bg-[#332512] dark:border-[#7C5924]'
                                     : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
-                                : 'bg-white/95 dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B]'
+                                : 'bg-white/95 dark:bg-mc-card border-mc-line dark:border-mc-line'
                             }`}
                           >
                             <div className="flex items-start justify-between gap-3">
                               <label
                                 htmlFor={`ospe-q-${item.id}`}
-                                className="text-xs sm:text-sm font-medium text-[#13294B] dark:text-[#EDF4FF] leading-snug"
+                                className="text-xs sm:text-sm font-medium text-mc-ink dark:text-mc-ink leading-snug"
                               >
-                                <span className="font-mono font-bold text-[#1D4ED8] dark:text-[#82B8FF] mr-1.5">
+                                <span className="font-mono font-bold text-mc-link dark:text-mc-link mr-1.5">
                                   {item.label}
                                 </span>{' '}
                                 {item.prompt}
@@ -1557,7 +1557,7 @@ export default function StudyRunner({
                                       : item.status === 'partial'
                                         ? 'text-[#8C521B] dark:text-[#F8C982]'
                                         : 'text-[#9C365C] dark:text-[#F9ADC7]'
-                                    : 'text-[#5C799B] dark:text-[#96B2D6]'
+                                    : 'text-mc-muted dark:text-mc-muted'
                                 }`}
                               >
                                 {revealed
@@ -1582,20 +1582,20 @@ export default function StudyRunner({
                                 }))
                               }
                               placeholder="Type concise station answer..."
-                              className="w-full h-10 px-3 rounded-xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6] disabled:opacity-80"
+                              className="w-full h-10 px-3 rounded-xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted disabled:opacity-80"
                             />
 
                             {revealed && (
                               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                                 <div className="space-y-0.5">
-                                  <span className="block text-[#3C587A] dark:text-[#C2D6F2]">
-                                    <strong className="text-[#13294B] dark:text-[#EDF4FF]">
+                                  <span className="block text-mc-sub dark:text-mc-sub">
+                                    <strong className="text-mc-ink dark:text-mc-ink">
                                       Marking Key:
                                     </strong>{' '}
                                     {item.expectedAnswer}
                                   </span>
                                   {ospeAiFeedback[qIdx] && (
-                                    <span className="block text-[11px] text-[#3C587A] dark:text-[#C2D6F2]">
+                                    <span className="block text-[11px] text-mc-sub dark:text-mc-sub">
                                       AI: {ospeAiFeedback[qIdx]}
                                     </span>
                                   )}
@@ -1608,7 +1608,7 @@ export default function StudyRunner({
                                       [item.id]: !item.matched,
                                     }))
                                   }
-                                  className="text-[11px] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer whitespace-nowrap"
+                                  className="text-[11px] font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer whitespace-nowrap"
                                 >
                                   {item.matched ? 'Undo mark' : 'Award mark'}
                                 </button>
@@ -1626,12 +1626,12 @@ export default function StudyRunner({
                           {currentCard.pins.map((p) => (
                             <div
                               key={p.id}
-                              className="rounded-xl bg-white/85 dark:bg-[#122138]/90 border border-[#BDDDC8]/70 dark:border-[#276650]/70 px-3 py-2 text-xs"
+                              className="rounded-xl bg-white/85 dark:bg-mc-card/90 border border-[#BDDDC8]/70 dark:border-[#276650]/70 px-3 py-2 text-xs"
                             >
-                              <span className="font-mono font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+                              <span className="font-mono font-bold text-mc-link dark:text-mc-link">
                                 Pin {p.id}:
                               </span>{' '}
-                              <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                              <span className="font-semibold text-mc-ink dark:text-mc-ink">
                                 {p.structure}
                               </span>
                             </div>
@@ -1646,18 +1646,18 @@ export default function StudyRunner({
                 {currentCard.format === 'CLASH' && clashEval && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                      <span className="text-xs font-semibold text-mc-sub dark:text-mc-sub">
                         {currentCard.deckTitle} ({currentCard.rows.length} confusables)
                       </span>
                       {!revealed && (
-                        <div className="inline-flex p-0.5 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B]">
+                        <div className="inline-flex p-0.5 rounded-xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line">
                           <button
                             type="button"
                             onClick={() => setClashMode('drill')}
                             className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                               clashMode === 'drill'
-                                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
-                                : 'text-[#4C688C] dark:text-[#96B2D6]'
+                                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link'
+                                : 'text-mc-muted dark:text-mc-muted'
                             }`}
                           >
                             Clue Drill
@@ -1667,8 +1667,8 @@ export default function StudyRunner({
                             onClick={() => setClashMode('matrix')}
                             className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                               clashMode === 'matrix'
-                                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
-                                : 'text-[#4C688C] dark:text-[#96B2D6]'
+                                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link'
+                                : 'text-mc-muted dark:text-mc-muted'
                             }`}
                           >
                             Comparison Matrix
@@ -1681,7 +1681,7 @@ export default function StudyRunner({
                     {(clashMode === 'drill' || revealed) && (
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                          <span className="font-semibold text-mc-sub dark:text-mc-sub">
                             Rapid-Fire Clue Matcher — match each clue to the right entity:
                           </span>
                           {revealed && (
@@ -1706,12 +1706,12 @@ export default function StudyRunner({
                                     ? 'bg-[#EEF8F1] border-[#BDDDC8] dark:bg-[#112C24] dark:border-[#276650]'
                                     : 'bg-[#FFF2F6] border-[#F4C6D7] dark:bg-[#2D1826] dark:border-[#6F3551]'
                                   : isFocused
-                                    ? 'bg-[#F6FAFF] border-[#4F86E8] dark:bg-[#172A46] dark:border-[#82B8FF]'
-                                    : 'bg-[#F6FAFF] border-[#D2E4F8] dark:bg-[#172A46] dark:border-[#26416B]'
+                                    ? 'bg-mc-panel border-mc-accent dark:bg-mc-panel dark:border-mc-link'
+                                    : 'bg-mc-panel border-mc-line dark:bg-mc-panel dark:border-mc-line'
                               }`}
                             >
-                              <p className="text-sm text-[#13294B] dark:text-[#EDF4FF]">
-                                <span className="font-mono text-xs text-[#5C799B] dark:text-[#96B2D6] mr-1.5">
+                              <p className="text-sm text-mc-ink dark:text-mc-ink">
+                                <span className="font-mono text-xs text-mc-muted dark:text-mc-muted mr-1.5">
                                   {cIdx + 1}.
                                 </span>
                                 “{clue.prompt}”
@@ -1722,9 +1722,9 @@ export default function StudyRunner({
                                   const selected = pick === row.entity;
                                   const isKey = row.entity === clue.correctEntity;
                                   let btnClass =
-                                    'bg-white dark:bg-[#122138] text-[#13294B] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]';
+                                    'bg-white dark:bg-mc-card text-mc-ink dark:text-mc-sub border-mc-line-strong dark:border-mc-line-strong';
                                   if (!revealed && selected) {
-                                    btnClass = 'bg-[#4F86E8] text-white border-[#4F86E8]';
+                                    btnClass = 'bg-mc-accent text-white border-mc-accent';
                                   } else if (revealed && isKey) {
                                     btnClass = 'mc-pill-sage font-bold';
                                   } else if (revealed && selected && !isKey) {
@@ -1774,30 +1774,30 @@ export default function StudyRunner({
 
                     {/* Multi-Entity Side-by-Side Comparison Matrix (shown on toggle or after reveal) */}
                     {(clashMode === 'matrix' || revealed) && (
-                      <div className="rounded-2xl border border-[#C7DDF6] dark:border-[#32548A] overflow-x-auto">
+                      <div className="rounded-2xl border border-mc-line-strong dark:border-mc-line-strong overflow-x-auto">
                         <table className="w-full text-left text-xs">
                           <thead>
-                            <tr className="bg-[#EAF3FE] dark:bg-[#172A46] border-b border-[#C7DDF6] dark:border-[#32548A]">
-                              <th className="px-3.5 py-2.5 font-bold text-[#1D4ED8] dark:text-[#8CC2FF]">
+                            <tr className="bg-mc-well dark:bg-mc-panel border-b border-mc-line-strong dark:border-mc-line-strong">
+                              <th className="px-3.5 py-2.5 font-bold text-mc-link dark:text-mc-link">
                                 Entity
                               </th>
                               {currentCard.columns.map((col) => (
                                 <th
                                   key={col}
-                                  className="px-3.5 py-2.5 font-semibold text-[#4C688C] dark:text-[#96B2D6]"
+                                  className="px-3.5 py-2.5 font-semibold text-mc-muted dark:text-mc-muted"
                                 >
                                   {col}
                                 </th>
                               ))}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
+                          <tbody className="divide-y divide-mc-well dark:divide-mc-line">
                             {currentCard.rows.map((row) => (
-                              <tr key={row.entity} className="bg-white/95 dark:bg-[#122138]">
-                                <td className="px-3.5 py-2.5 font-bold text-[#13294B] dark:text-[#EDF4FF] align-top">
+                              <tr key={row.entity} className="bg-white/95 dark:bg-mc-card">
+                                <td className="px-3.5 py-2.5 font-bold text-mc-ink dark:text-mc-ink align-top">
                                   <div>{row.entity}</div>
                                   {row.confusableNote && (
-                                    <div className="text-[11px] font-normal text-[#5C799B] dark:text-[#96B2D6] mt-0.5">
+                                    <div className="text-[11px] font-normal text-mc-muted dark:text-mc-muted mt-0.5">
                                       {row.confusableNote}
                                     </div>
                                   )}
@@ -1805,7 +1805,7 @@ export default function StudyRunner({
                                 {currentCard.columns.map((col) => (
                                   <td
                                     key={col}
-                                    className="px-3.5 py-2.5 text-[#3C587A] dark:text-[#C2D6F2] align-top"
+                                    className="px-3.5 py-2.5 text-mc-sub dark:text-mc-sub align-top"
                                   >
                                     {row.columns[col] ?? '—'}
                                   </td>
@@ -1820,7 +1820,7 @@ export default function StudyRunner({
                     {revealed && currentCard.summaryTip && (
                       <div className="rounded-2xl mc-pill-lavender border px-4 py-3 text-xs">
                         <strong>High-Yield Hook:</strong>{' '}
-                        <span className="text-[#13294B] dark:text-[#EDF4FF]">
+                        <span className="text-mc-ink dark:text-mc-ink">
                           {currentCard.summaryTip}
                         </span>
                       </div>
@@ -1832,7 +1832,7 @@ export default function StudyRunner({
                 {currentCard.format === 'FLASHCARD' && (
                   <div className="space-y-4">
                     {currentCard.cardStyle === 'cloze' && currentCard.clozeTemplate ? (
-                      <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg leading-relaxed text-[#13294B] dark:text-[#EDF4FF]">
+                      <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-6 text-base sm:text-lg leading-relaxed text-mc-ink dark:text-mc-ink">
                         {parseClozeSegments(currentCard.clozeTemplate).map((seg, sIdx) =>
                           seg.type === 'cloze' ? (
                             <button
@@ -1863,7 +1863,7 @@ export default function StudyRunner({
                           animate={{ rotateY: 0, opacity: 1 }}
                           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                           style={{ transformStyle: 'preserve-3d' }}
-                          className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-6 text-base sm:text-lg font-medium leading-relaxed text-[#13294B] dark:text-[#EDF4FF]"
+                          className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-6 text-base sm:text-lg font-medium leading-relaxed text-mc-ink dark:text-mc-ink"
                         >
                           {currentCard.frontPrompt}
                         </motion.div>
@@ -1875,7 +1875,7 @@ export default function StudyRunner({
                         <button
                           type="button"
                           onClick={() => setHintOpen((h) => !h)}
-                          className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1.5 cursor-pointer"
+                          className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <HelpCircle className="w-3.5 h-3.5" />
                           {hintOpen ? 'Hide Hint' : 'Show Hint'}
@@ -1899,7 +1899,7 @@ export default function StudyRunner({
                           <span className="block text-xs font-bold mb-1">
                             Explanation
                           </span>
-                          <span className="text-[#13294B] dark:text-[#EDF4FF] whitespace-pre-line">
+                          <span className="text-mc-ink dark:text-mc-ink whitespace-pre-line">
                             {currentCard.backExplanation}
                           </span>
                         </div>
@@ -1909,7 +1909,7 @@ export default function StudyRunner({
                               <Lightbulb className="w-4 h-4" />
                               Clinical Pearl
                             </span>
-                            <p className="text-[#13294B] dark:text-[#EDF4FF]">
+                            <p className="text-mc-ink dark:text-mc-ink">
                               {currentCard.pearl}
                             </p>
                           </div>
@@ -1927,7 +1927,7 @@ export default function StudyRunner({
                         type="button"
                         onClick={() => setIndex((i) => i - 1)}
                         aria-label="Previous card"
-                        className="min-h-[48px] px-4 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3558] border border-[#C7DDF6] dark:border-[#32548A] text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center justify-center cursor-pointer"
+                        className="min-h-[48px] px-4 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-[#1E3558] border border-mc-line-strong dark:border-mc-line-strong text-mc-sub dark:text-mc-sub inline-flex items-center justify-center cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4" />
                       </button>
@@ -1958,7 +1958,7 @@ export default function StudyRunner({
                 >
                   {/* Confidence Rating */}
                   <div className="space-y-2">
-                    <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                    <span className="block text-xs font-semibold text-mc-sub dark:text-mc-sub">
                       Confidence Rating (keys 1 / 2 / 3)
                     </span>
                     <div className="grid grid-cols-3 gap-2.5">
@@ -1997,7 +1997,7 @@ export default function StudyRunner({
                             className={`min-h-[54px] px-3 py-2 rounded-2xl border text-center transition-colors cursor-pointer ${
                               isChosen
                                 ? btn.active
-                                : 'bg-[#F6FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] hover:border-[#4F86E8]'
+                                : 'bg-mc-panel dark:bg-mc-panel border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink hover:border-mc-accent'
                             }`}
                           >
                             <span className="block text-sm font-bold">
@@ -2015,7 +2015,7 @@ export default function StudyRunner({
 
                   {/* Error Tag Pills */}
                   <div className="space-y-2">
-                    <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                    <span className="block text-xs font-semibold text-mc-sub dark:text-mc-sub">
                       Error Tags (optional — feeds your Analytics breakdown)
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -2029,8 +2029,8 @@ export default function StudyRunner({
                             onClick={() => handleToggleTag(tag)}
                             className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                               active
-                                ? 'bg-[#4F86E8] text-white border-[#4F86E8]'
-                                : 'bg-[#F6FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
+                                ? 'bg-mc-accent text-white border-mc-accent'
+                                : 'bg-mc-panel text-mc-sub border-mc-line-strong hover:text-mc-ink hover:bg-mc-well dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong dark:hover:text-mc-ink'
                             }`}
                           >
                             {tag}
@@ -2041,14 +2041,14 @@ export default function StudyRunner({
                   </div>
 
                   {/* Collapsible Personal Mnemonic Box */}
-                  <div className="border-t border-[#D2E4F8] dark:border-[#26416B] pt-3">
+                  <div className="border-t border-mc-line dark:border-mc-line pt-3">
                     <button
                       type="button"
                       aria-expanded={mnemonicOpen}
                       onClick={() => setMnemonicOpen((o) => !o)}
-                      className="min-h-[38px] text-xs font-semibold text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] inline-flex items-center gap-2 cursor-pointer"
+                      className="min-h-[38px] text-xs font-semibold text-mc-sub hover:text-mc-ink dark:text-mc-sub dark:hover:text-mc-ink inline-flex items-center gap-2 cursor-pointer"
                     >
-                      <StickyNote className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
+                      <StickyNote className="w-4 h-4 text-mc-accent dark:text-mc-link" />
                       Personal Mnemonic Note
                       {savedMnemonics[currentCard.id] ? ' (Saved)' : ''}
                       {mnemonicOpen ? (
@@ -2066,7 +2066,7 @@ export default function StudyRunner({
                           value={mnemonicDraft}
                           onChange={(e) => setMnemonicDraft(e.target.value)}
                           placeholder="e.g. PICA = Don't PICA horse (hoarseness + dysphagia)..."
-                          className="flex-1 h-10 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#5C799B] dark:placeholder:text-[#96B2D6]"
+                          className="flex-1 h-10 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
                         />
                         <button
                           type="button"
@@ -2085,7 +2085,7 @@ export default function StudyRunner({
                       <button
                         type="button"
                         onClick={() => setIndex((i) => i - 1)}
-                        className="min-h-[44px] px-4 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3558] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1.5 cursor-pointer"
+                        className="min-h-[44px] px-4 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-[#1E3558] border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-sub dark:text-mc-sub inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         Prev
@@ -2111,7 +2111,7 @@ export default function StudyRunner({
               )}
 
               {/* Subtle Desktop Keyboard Shortcut Strip */}
-              <p className="hidden md:block text-center text-[11px] font-mono text-[#5C799B] dark:text-[#96B2D6]">
+              <p className="hidden md:block text-center text-[11px] font-mono text-mc-muted dark:text-mc-muted">
                 Shortcuts: Space/Enter reveal or next · ←/→ prev/next · ↑/↓ move row · 1/2/3 grade or pick · E edit · M mnemonic · Esc exit
               </p>
             </div>

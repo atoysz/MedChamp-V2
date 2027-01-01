@@ -59,16 +59,16 @@ export default function InstallAppModal({
             <img
               src="/apple-touch-icon.png"
               alt="MedChamp app icon"
-              className="w-11 h-11 rounded-2xl object-cover border border-[#C7DDF6] dark:border-[#32548A] shrink-0 shadow-xs"
+              className="w-11 h-11 rounded-2xl object-cover border border-mc-line-strong dark:border-mc-line-strong shrink-0 shadow-xs"
             />
             <div>
               <h2
                 id="install-modal-title"
-                className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]"
+                className="text-base font-bold text-mc-ink dark:text-mc-ink"
               >
                 Add MedChamp to Home Screen
               </h2>
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+              <p className="text-xs text-mc-muted dark:text-mc-muted">
                 {subtitle}
               </p>
             </div>
@@ -77,7 +77,7 @@ export default function InstallAppModal({
             type="button"
             onClick={onClose}
             aria-label="Close install instructions"
-            className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center text-[#4C688C] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#96B2D6] dark:hover:text-[#EDF4FF] dark:hover:bg-[#1E3557] cursor-pointer"
+            className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center text-mc-muted hover:text-mc-ink hover:bg-mc-well dark:text-mc-muted dark:hover:text-mc-ink dark:hover:bg-mc-raised cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -109,8 +109,8 @@ export default function InstallAppModal({
         )}
 
         {isIos ? (
-          <ol className="space-y-3 text-sm text-[#13294B] dark:text-[#EDF4FF]">
-            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+          <ol className="space-y-3 text-sm text-mc-ink dark:text-mc-ink">
+            <li className="rounded-2xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-start gap-3">
               <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
                 1
               </span>
@@ -125,7 +125,7 @@ export default function InstallAppModal({
                     button in {platform === 'ios-other' ? 'your browser' : 'Safari'}
                   </span>
                 </p>
-                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs text-mc-muted dark:text-mc-muted">
                   {platform === 'ios-other'
                     ? 'In Chrome on iOS, tap Share at the right side of the top address bar (or open medchamp-study.com in Safari).'
                     : 'Look at the bottom toolbar on iPhone or the top-right address bar on iPad.'}
@@ -133,7 +133,7 @@ export default function InstallAppModal({
               </div>
             </li>
 
-            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+            <li className="rounded-2xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-start gap-3">
               <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
                 2
               </span>
@@ -145,15 +145,15 @@ export default function InstallAppModal({
                     Add to Home Screen
                   </span>
                 </p>
-                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs text-mc-muted dark:text-mc-muted">
                   Then tap <strong>Add</strong> in the top-right corner to launch MedChamp full-screen like a native app.
                 </p>
               </div>
             </li>
           </ol>
         ) : platform === 'android' ? (
-          <ol className="space-y-3 text-sm text-[#13294B] dark:text-[#EDF4FF]">
-            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+          <ol className="space-y-3 text-sm text-mc-ink dark:text-mc-ink">
+            <li className="rounded-2xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-start gap-3">
               <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
                 1
               </span>
@@ -166,13 +166,13 @@ export default function InstallAppModal({
                   </span>
                   <span>in Chrome or Samsung Internet</span>
                 </p>
-                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs text-mc-muted dark:text-mc-muted">
                   Look at the top-right corner of your Android browser toolbar.
                 </p>
               </div>
             </li>
 
-            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+            <li className="rounded-2xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-start gap-3">
               <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
                 2
               </span>
@@ -184,15 +184,15 @@ export default function InstallAppModal({
                     Install app / Add to Home screen
                   </span>
                 </p>
-                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs text-mc-muted dark:text-mc-muted">
                   Confirm <strong>Install</strong> to pin MedChamp to your Home Screen with offline drill &amp; Pre-Exam Cheat Sheet access.
                 </p>
               </div>
             </li>
           </ol>
         ) : (
-          <ol className="space-y-3 text-sm text-[#13294B] dark:text-[#EDF4FF]">
-            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+          <ol className="space-y-3 text-sm text-mc-ink dark:text-mc-ink">
+            <li className="rounded-2xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-start gap-3">
               <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
                 1
               </span>
@@ -200,9 +200,9 @@ export default function InstallAppModal({
                 <p className="font-semibold">
                   Open your browser menu or address bar install icon
                 </p>
-                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs text-mc-muted dark:text-mc-muted">
                   On Chrome/Edge, click the install icon in the address bar or open the{' '}
-                  <span className="inline-flex items-center px-1 py-0.5 rounded bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] align-middle">
+                  <span className="inline-flex items-center px-1 py-0.5 rounded bg-mc-well dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong align-middle">
                     <MoreVertical className="w-3 h-3" aria-hidden="true" />
                     <span className="sr-only">three-dots</span>
                   </span>{' '}
@@ -211,7 +211,7 @@ export default function InstallAppModal({
               </div>
             </li>
 
-            <li className="rounded-2xl bg-[#F5FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-3.5 flex items-start gap-3">
+            <li className="rounded-2xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-3.5 flex items-start gap-3">
               <span className="w-6 h-6 rounded-full mc-btn-primary text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
                 2
               </span>
@@ -219,7 +219,7 @@ export default function InstallAppModal({
                 <p className="font-semibold">
                   Select “Install MedChamp” or “Add to Home Screen”
                 </p>
-                <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="text-xs text-mc-muted dark:text-mc-muted">
                   Works offline for active-recall drills, OSPE timers, and Pre-Exam Cheat Sheets.
                 </p>
               </div>
@@ -230,7 +230,7 @@ export default function InstallAppModal({
         <button
           type="button"
           onClick={onClose}
-          className="w-full min-h-[42px] rounded-2xl bg-[#EEF6FF] hover:bg-[#DCEBFF] dark:bg-[#1E3557] dark:hover:bg-[#27436D] border border-[#BED9F7] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] text-sm font-semibold transition-colors cursor-pointer"
+          className="w-full min-h-[42px] rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-raised dark:hover:bg-[#27436D] border border-mc-line dark:border-mc-line-strong text-mc-ink dark:text-mc-ink text-sm font-semibold transition-colors cursor-pointer"
         >
           Got it
         </button>

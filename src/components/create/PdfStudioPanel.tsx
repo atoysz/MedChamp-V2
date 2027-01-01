@@ -308,17 +308,17 @@ export default function PdfStudioPanel({
     <section className="rounded-3xl mc-card p-6 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <h3 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
             Upload Lecture PDF / Notes
           </h3>
-          <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="text-xs text-mc-muted dark:text-mc-muted">
             Client-side PDF text extraction, offline OCR, Gemini Vision OCR, and Slide-to-OSPE pin builder.
           </p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="text-xs font-semibold text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-xs font-semibold text-mc-sub hover:text-mc-ink dark:text-mc-sub dark:hover:text-mc-ink inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Close panel
@@ -333,11 +333,11 @@ export default function PdfStudioPanel({
           const file = e.dataTransfer.files?.[0];
           if (file) void handleFileSelected(file);
         }}
-        className="rounded-2xl border-2 border-dashed border-[#BED9F7] dark:border-[#32548A] bg-[#F5FAFF] dark:bg-[#172A46]/70 p-6 text-center space-y-3"
+        className="rounded-2xl border-2 border-dashed border-mc-line dark:border-mc-line-strong bg-mc-panel dark:bg-mc-panel/70 p-6 text-center space-y-3"
       >
-        <FileUp className="w-8 h-8 mx-auto text-[#4F86E8] dark:text-[#82B8FF]" />
+        <FileUp className="w-8 h-8 mx-auto text-mc-accent dark:text-mc-link" />
         {extracting ? (
-          <p className="text-sm font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+          <p className="text-sm font-semibold text-mc-link dark:text-mc-link">
             Extracting slides from file...
           </p>
         ) : extracted ? (
@@ -345,7 +345,7 @@ export default function PdfStudioPanel({
             <p className="text-sm font-bold text-[#266042] dark:text-[#8BE2B6]">
               Loaded: {extracted.fileName}
             </p>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+            <p className="text-xs text-mc-muted dark:text-mc-muted tabular-nums">
               {extracted.pageCount} slide(s) · {extracted.fullText.length.toLocaleString()} characters extracted
               {extracted.scannedPageNumbers.length > 0
                 ? ` · ${extracted.scannedPageNumbers.length} image/scanned slide(s) detected`
@@ -354,17 +354,17 @@ export default function PdfStudioPanel({
           </div>
         ) : (
           <div className="space-y-1">
-            <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+            <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
               Drag &amp; drop a lecture PDF, TXT, or Markdown file here
             </p>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+            <p className="text-xs text-mc-muted dark:text-mc-muted">
               Runs 100% in your browser via pdfjs-dist &amp; Tesseract.js
             </p>
           </div>
         )}
 
-        <label className="min-h-[40px] px-4 rounded-xl bg-white hover:bg-[#EAF3FE] dark:bg-[#122138] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2 cursor-pointer">
-          <FileUp className="w-3.5 h-3.5 text-[#4F86E8]" />
+        <label className="min-h-[40px] px-4 rounded-xl bg-white hover:bg-mc-well dark:bg-mc-card dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-ink dark:text-mc-ink inline-flex items-center gap-2 cursor-pointer">
+          <FileUp className="w-3.5 h-3.5 text-mc-accent" />
           <span>{extracted ? 'Choose Another File' : 'Select PDF / Notes File'}</span>
           <input
             type="file"
@@ -407,20 +407,20 @@ export default function PdfStudioPanel({
           {/* Metadata & Slide Range */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
             <div className="sm:col-span-2 lg:col-span-4 min-w-0">
-              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+              <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
                 Lecture Title
               </label>
               <input
                 type="text"
                 value={lectureTitle}
                 onChange={(e) => setLectureTitle(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               />
             </div>
 
             <div className="sm:col-span-2 lg:col-span-2 grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
                   From
                 </label>
                 <input
@@ -429,11 +429,11 @@ export default function PdfStudioPanel({
                   max={extracted.pageCount}
                   value={fromPage}
                   onChange={(e) => setFromPage(Number(e.target.value) || 1)}
-                  className="w-full h-11 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  className="w-full h-11 px-2.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
                   To
                 </label>
                 <input
@@ -444,19 +444,19 @@ export default function PdfStudioPanel({
                   onChange={(e) =>
                     setToPage(Number(e.target.value) || extracted.pageCount)
                   }
-                  className="w-full h-11 px-2.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  className="w-full h-11 px-2.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                 />
               </div>
             </div>
 
             <div className="lg:col-span-3 min-w-0">
-              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+              <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
                 Block / Module
               </label>
               <select
                 value={pdfModule}
                 onChange={(e) => setPdfModule(e.target.value as ModuleId)}
-                className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               >
                 {MODULES.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -467,7 +467,7 @@ export default function PdfStudioPanel({
             </div>
 
             <div className="lg:col-span-3 min-w-0">
-              <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+              <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
                 Discipline
               </label>
               <select
@@ -475,7 +475,7 @@ export default function PdfStudioPanel({
                 onChange={(e) =>
                   setPdfDiscipline(e.target.value as DisciplineId)
                 }
-                className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               >
                 {DISCIPLINES.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -495,7 +495,7 @@ export default function PdfStudioPanel({
                 className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 cursor-pointer ${
                   extracted.scannedPageNumbers.length > 0
                     ? 'mc-pill-peach'
-                    : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                    : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
                 }`}
               >
                 <ScanText className="w-3.5 h-3.5" />
@@ -506,7 +506,7 @@ export default function PdfStudioPanel({
             <button
               type="button"
               onClick={() => setShowTextPreview((v) => !v)}
-              className="min-h-[36px] px-3.5 rounded-xl text-xs font-semibold bg-[#F5FAFF] text-[#3C587A] border border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[36px] px-3.5 rounded-xl text-xs font-semibold bg-mc-panel text-mc-sub border border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               {showTextPreview ? 'Hide Extracted Text' : 'Preview Extracted Text'}
@@ -520,7 +520,7 @@ export default function PdfStudioPanel({
                   <h4 className="text-xs font-bold text-[#8C521B] dark:text-[#F8C982]">
                     Scanned / Image-Only Slide OCR
                   </h4>
-                  <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+                  <p className="text-xs text-mc-sub dark:text-mc-sub">
                     Target slides: {getOcrTargetPageNumbers().join(', ') || 'None'}
                   </p>
                 </div>
@@ -529,7 +529,7 @@ export default function PdfStudioPanel({
                     type="button"
                     disabled={ocrBusy}
                     onClick={() => void handleOfflineOcr()}
-                    className="min-h-[36px] px-3.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="min-h-[36px] px-3.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-ink dark:text-mc-ink inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <WifiOff className="w-3.5 h-3.5" />
                     Offline Browser OCR (Tesseract)
@@ -565,7 +565,7 @@ export default function PdfStudioPanel({
                 </div>
               ) : (
                 ocrProgress && (
-                  <p className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                  <p className="text-xs font-mono font-semibold text-mc-link dark:text-mc-link">
                     {ocrProgress}
                   </p>
                 )
@@ -578,19 +578,19 @@ export default function PdfStudioPanel({
               readOnly
               rows={6}
               value={buildFullLectureText(getSelectedPages())}
-              className="w-full p-3.5 rounded-2xl text-xs font-mono bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              className="w-full p-3.5 rounded-2xl text-xs font-mono bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
             />
           )}
 
           {/* Mode Switch: Question Generation vs Slide-to-OSPE Pin Builder */}
-          <div className="inline-flex p-1 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B]">
+          <div className="inline-flex p-1 rounded-xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line">
             <button
               type="button"
               onClick={() => setSubMode('questions')}
               className={`min-h-[36px] px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
                 subMode === 'questions'
-                  ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
-                  : 'text-[#4C688C] dark:text-[#96B2D6]'
+                  ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                  : 'text-mc-muted dark:text-mc-muted'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -608,8 +608,8 @@ export default function PdfStudioPanel({
                 }}
                 className={`min-h-[36px] px-4 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
                   subMode === 'ospe'
-                    ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
-                    : 'text-[#4C688C] dark:text-[#96B2D6]'
+                    ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                    : 'text-mc-muted dark:text-mc-muted'
                 }`}
               >
                 <MapPin className="w-3.5 h-3.5" />
@@ -650,7 +650,7 @@ export default function PdfStudioPanel({
                         className={`min-h-[34px] px-3 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 cursor-pointer ${
                           active
                             ? 'mc-btn-primary border-transparent'
-                            : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                            : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
                         }`}
                       >
                         <span>{fmt}</span>
@@ -661,12 +661,12 @@ export default function PdfStudioPanel({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-2">
+                  <label className="text-xs font-medium text-mc-sub dark:text-mc-sub inline-flex items-center gap-2">
                     Count
                     <select
                       value={questionCount}
                       onChange={(e) => setQuestionCount(Number(e.target.value))}
-                      className="h-9 px-2.5 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] tabular-nums"
+                      className="h-9 px-2.5 rounded-xl text-xs font-semibold bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong tabular-nums"
                     >
                       {[3, 6, 9, 12].map((n) => (
                         <option key={n} value={n}>
@@ -684,7 +684,7 @@ export default function PdfStudioPanel({
                     className={`min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                       strictLectureOnly
                         ? 'mc-pill-sage'
-                        : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                        : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
                     }`}
                   >
                     Strict Lecture-Only: {strictLectureOnly ? 'ON' : 'OFF'}
@@ -693,9 +693,9 @@ export default function PdfStudioPanel({
               </div>
 
               {/* Optional Session-Only Gemini API Key */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46]/70 border border-[#C7DDF6] dark:border-[#32548A] p-3">
-                <span className="text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] inline-flex items-center gap-1.5 shrink-0">
-                  <KeyRound className="w-3.5 h-3.5 text-[#4F86E8]" />
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 rounded-2xl bg-mc-panel dark:bg-mc-panel/70 border border-mc-line-strong dark:border-mc-line-strong p-3">
+                <span className="text-xs font-semibold text-mc-sub dark:text-mc-sub inline-flex items-center gap-1.5 shrink-0">
+                  <KeyRound className="w-3.5 h-3.5 text-mc-accent" />
                   Optional Gemini Key (session memory only):
                 </span>
                 <input
@@ -703,7 +703,7 @@ export default function PdfStudioPanel({
                   value={sessionApiKey}
                   onChange={(e) => updateSessionKey(e.target.value)}
                   placeholder="Paste key for AI generation / Vision OCR, or use Instant Offline below"
-                  className="flex-1 h-8 px-3 rounded-xl text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="flex-1 h-8 px-3 rounded-xl text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
 
@@ -785,9 +785,9 @@ export default function PdfStudioPanel({
 
           {/* Draft Preview & Commit */}
           {draftCards.length > 0 && (
-            <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46]/70 border border-[#C7DDF6] dark:border-[#32548A] p-4 space-y-3">
+            <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel/70 border border-mc-line-strong dark:border-mc-line-strong p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
                   Generated Drafts ({draftCards.length})
                 </span>
                 <button
@@ -808,13 +808,13 @@ export default function PdfStudioPanel({
                 {draftCards.map((c) => (
                   <div
                     key={c.id}
-                    className="rounded-xl bg-white dark:bg-[#122138] border border-[#D7E3F4] dark:border-[#26416B] p-3 flex items-center justify-between gap-3"
+                    className="rounded-xl bg-white dark:bg-mc-card border border-mc-line dark:border-mc-line p-3 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <span className="text-[11px] font-mono font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                      <span className="text-[11px] font-mono font-semibold text-mc-link dark:text-mc-link">
                         {c.format} · {c.module} · {c.discipline}
                       </span>
-                      <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] truncate">
+                      <p className="text-xs font-semibold text-mc-ink dark:text-mc-ink truncate">
                         {c.title}
                       </p>
                     </div>

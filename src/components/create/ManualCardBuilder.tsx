@@ -295,17 +295,17 @@ export default function ManualCardBuilder({
     <section className="rounded-3xl mc-card p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <h3 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
             Manual Card Builder
           </h3>
-          <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="text-xs text-mc-muted dark:text-mc-muted">
             All 6 MBBS formats supported with strict A–E MTF, A–D SBAQ, and mark-by-mark rubrics.
           </p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="text-xs font-semibold text-[#3C587A] hover:text-[#13294B] dark:text-[#C2D6F2] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-xs font-semibold text-mc-sub hover:text-mc-ink dark:text-mc-sub inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Close panel
@@ -340,7 +340,7 @@ export default function ManualCardBuilder({
                 className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                   format === fmt
                     ? 'mc-btn-primary border-transparent shadow-xs'
-                    : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:border-[#4F86E8] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:border-[#82B8FF]'
+                    : 'bg-mc-panel text-mc-sub border-mc-line-strong hover:border-mc-accent dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong dark:hover:border-mc-link'
                 }`}
               >
                 <span>{fmt}</span>
@@ -359,7 +359,7 @@ export default function ManualCardBuilder({
             className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-xl text-xs font-semibold border cursor-pointer ${
               bulkMode
                 ? 'mc-pill-sage'
-                : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
             }`}
           >
             Bulk Flashcards: {bulkMode ? 'ON' : 'OFF'}
@@ -372,7 +372,7 @@ export default function ManualCardBuilder({
         <div className="min-w-0">
           <label
             htmlFor="manual-module"
-            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+            className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
           >
             Block / Module
           </label>
@@ -390,7 +390,7 @@ export default function ManualCardBuilder({
                 setLectureTitle(nextFirst?.title ?? `${nextMod} Custom Lecture`);
               }
             }}
-            className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+            className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
           >
             {MODULES.map((m) => (
               <option key={m.id} value={m.id}>
@@ -403,7 +403,7 @@ export default function ManualCardBuilder({
         <div className="min-w-0">
           <label
             htmlFor="manual-discipline"
-            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+            className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
           >
             Discipline
           </label>
@@ -411,7 +411,7 @@ export default function ManualCardBuilder({
             id="manual-discipline"
             value={discipline}
             onChange={(e) => setDiscipline(e.target.value as DisciplineId)}
-            className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+            className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
           >
             {DISCIPLINES.map((d) => (
               <option key={d.id} value={d.id}>
@@ -424,7 +424,7 @@ export default function ManualCardBuilder({
         <div className="min-w-0">
           <label
             htmlFor="manual-lecture"
-            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+            className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
           >
             Lecture Folder
           </label>
@@ -434,7 +434,7 @@ export default function ManualCardBuilder({
             value={lectureTitle}
             onChange={(e) => setLectureTitle(e.target.value)}
             placeholder={`e.g. ${module} Lecture 1`}
-            className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+            className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
           />
           <datalist id="manual-lecture-list">
             {moduleLectures.map((l) => (
@@ -446,7 +446,7 @@ export default function ManualCardBuilder({
         <div className="min-w-0">
           <label
             htmlFor="manual-verification"
-            className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+            className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
           >
             Status &amp; High-Yield
           </label>
@@ -457,7 +457,7 @@ export default function ManualCardBuilder({
               onChange={(e) =>
                 setVerification(e.target.value as VerificationStatus)
               }
-              className="flex-1 min-w-0 h-11 px-3 rounded-xl text-sm font-semibold bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+              className="flex-1 min-w-0 h-11 px-3 rounded-xl text-sm font-semibold bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
             >
               <option value="Verified">Verified</option>
               <option value="AI Draft">AI Draft</option>
@@ -470,7 +470,7 @@ export default function ManualCardBuilder({
               className={`h-11 px-3.5 rounded-xl text-xs font-semibold border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 highYield
                   ? 'mc-pill-peach'
-                  : 'bg-[#F6FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                  : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
               }`}
             >
               High-Yield: {highYield ? 'ON' : 'OFF'}
@@ -482,7 +482,7 @@ export default function ManualCardBuilder({
       {format === 'OSPE' ? (
         <Suspense
           fallback={
-            <div className="mc-card rounded-2xl p-6 text-center text-xs text-[#4C688C] dark:text-[#96B2D6]">
+            <div className="mc-card rounded-2xl p-6 text-center text-xs text-mc-muted dark:text-mc-muted">
               Loading OSPE Pin Builder…
             </div>
           }
@@ -503,7 +503,7 @@ export default function ManualCardBuilder({
             <div>
               <label
                 htmlFor="manual-card-title"
-                className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
               >
                 Card Title
               </label>
@@ -513,7 +513,7 @@ export default function ManualCardBuilder({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={`e.g. ${module} High-Yield ${format} Concept`}
-                className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+                className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
               />
             </div>
           )}
@@ -524,7 +524,7 @@ export default function ManualCardBuilder({
               <div>
                 <label
                   htmlFor="manual-mtf-stem"
-                  className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                  className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1"
                 >
                   MTF Stem
                 </label>
@@ -534,17 +534,17 @@ export default function ManualCardBuilder({
                   value={mtfStem}
                   onChange={(e) => setMtfStem(e.target.value)}
                   placeholder="e.g. Regarding the Circle of Willis:"
-                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] placeholder:text-[#4C688C] dark:placeholder:text-[#96B2D6]"
+                  className="w-full h-11 px-3.5 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink placeholder:text-mc-muted dark:placeholder:text-mc-muted"
                 />
               </div>
               <div className="space-y-2">
                 {mtfStatements.map((stmt, idx) => (
                   <div
                     key={stmt.id}
-                    className="rounded-xl p-3 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-2"
+                    className="rounded-xl p-3 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+                      <span className="font-mono text-xs font-bold text-mc-link dark:text-mc-link">
                         Statement {stmt.label}
                       </span>
                       <button
@@ -570,7 +570,7 @@ export default function ManualCardBuilder({
                         setMtfStatements(next);
                       }}
                       placeholder={`Statement ${stmt.label} text`}
-                      className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <input
@@ -585,7 +585,7 @@ export default function ManualCardBuilder({
                           setMtfStatements(next);
                         }}
                         placeholder="Trap word (optional)"
-                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                       <input
                         type="text"
@@ -596,7 +596,7 @@ export default function ManualCardBuilder({
                           setMtfStatements(next);
                         }}
                         placeholder="1-line rationale"
-                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                     </div>
                   </div>
@@ -613,20 +613,20 @@ export default function ManualCardBuilder({
                 value={sbaqVignette}
                 onChange={(e) => setSbaqVignette(e.target.value)}
                 placeholder="Clinical vignette..."
-                className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full p-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
               <input
                 type="text"
                 value={sbaqQuestion}
                 onChange={(e) => setSbaqQuestion(e.target.value)}
                 placeholder="Lead-in question"
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
               <div className="space-y-2">
                 {sbaqOptions.map((opt, idx) => (
                   <div
                     key={opt.letter}
-                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                    className="rounded-xl p-2.5 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line space-y-1.5"
                   >
                     <div className="flex items-center gap-2">
                       <button
@@ -635,7 +635,7 @@ export default function ManualCardBuilder({
                         className={`px-2.5 py-1 rounded-lg font-mono text-xs font-bold border cursor-pointer ${
                           sbaqCorrect === opt.letter
                             ? 'mc-pill-sage'
-                            : 'bg-white text-[#3C587A] dark:bg-[#122138] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
+                            : 'bg-white text-mc-sub dark:bg-mc-card dark:text-mc-sub border-mc-line-strong dark:border-mc-line-strong'
                         }`}
                       >
                         {opt.letter} {sbaqCorrect === opt.letter ? '✓' : ''}
@@ -649,7 +649,7 @@ export default function ManualCardBuilder({
                           setSbaqOptions(next);
                         }}
                         placeholder={`Option ${opt.letter} text`}
-                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                     </div>
                     <input
@@ -661,7 +661,7 @@ export default function ManualCardBuilder({
                         setSbaqOptions(next);
                       }}
                       placeholder={`Rationale for ${opt.letter}`}
-                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                   </div>
                 ))}
@@ -671,7 +671,7 @@ export default function ManualCardBuilder({
                 value={sbaqPearl}
                 onChange={(e) => setSbaqPearl(e.target.value)}
                 placeholder="Clinical Pearl"
-                className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
             </div>
           )}
@@ -688,7 +688,7 @@ export default function ManualCardBuilder({
                     className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                       seqKind === k
                         ? 'mc-pill-lavender'
-                        : 'bg-[#F5FAFF] text-[#3C587A] dark:bg-[#172A46] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
+                        : 'bg-mc-panel text-mc-sub dark:bg-mc-panel dark:text-mc-sub border-mc-line-strong dark:border-mc-line-strong'
                     }`}
                   >
                     {k}
@@ -700,14 +700,14 @@ export default function ManualCardBuilder({
                 value={seqPrompt}
                 onChange={(e) => setSeqPrompt(e.target.value)}
                 placeholder="Question prompt..."
-                className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full p-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
               <textarea
                 rows={2}
                 value={seqModelAnswer}
                 onChange={(e) => setSeqModelAnswer(e.target.value)}
                 placeholder="Model answer..."
-                className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full p-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -727,7 +727,7 @@ export default function ManualCardBuilder({
                         },
                       ])
                     }
-                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Point
                   </button>
@@ -735,7 +735,7 @@ export default function ManualCardBuilder({
                 {seqRubric.map((pt, idx) => (
                   <div
                     key={pt.id}
-                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                    className="rounded-xl p-2.5 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line space-y-1.5"
                   >
                     <div className="flex items-center gap-2">
                       <input
@@ -746,7 +746,7 @@ export default function ManualCardBuilder({
                           next[idx] = { ...pt, label: e.target.value };
                           setSeqRubric(next);
                         }}
-                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                       <input
                         type="number"
@@ -761,7 +761,7 @@ export default function ManualCardBuilder({
                           };
                           setSeqRubric(next);
                         }}
-                        className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                       {seqRubric.length > 1 && (
                         <button
@@ -791,7 +791,7 @@ export default function ManualCardBuilder({
                         setSeqRubric(next);
                       }}
                       placeholder="Keywords (comma-separated)"
-                      className="w-full h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                   </div>
                 ))}
@@ -807,7 +807,7 @@ export default function ManualCardBuilder({
                 value={clashColsText}
                 onChange={(e) => setClashColsText(e.target.value)}
                 placeholder="Comparison columns (comma-separated, e.g. Mechanism, Key Clue)"
-                className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -827,7 +827,7 @@ export default function ManualCardBuilder({
                         },
                       ])
                     }
-                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Entity
                   </button>
@@ -835,7 +835,7 @@ export default function ManualCardBuilder({
                 {clashEntities.map((ent, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 sm:grid-cols-4 gap-2 rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B]"
+                    className="grid grid-cols-1 sm:grid-cols-4 gap-2 rounded-xl p-2.5 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line"
                   >
                     <input
                       type="text"
@@ -846,7 +846,7 @@ export default function ManualCardBuilder({
                         setClashEntities(next);
                       }}
                       placeholder="Entity name"
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                     <input
                       type="text"
@@ -857,7 +857,7 @@ export default function ManualCardBuilder({
                         setClashEntities(next);
                       }}
                       placeholder="Column 1 value"
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                     <input
                       type="text"
@@ -868,7 +868,7 @@ export default function ManualCardBuilder({
                         setClashEntities(next);
                       }}
                       placeholder="Column 2 value"
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                     <input
                       type="text"
@@ -879,7 +879,7 @@ export default function ManualCardBuilder({
                         setClashEntities(next);
                       }}
                       placeholder="Confusable note"
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                   </div>
                 ))}
@@ -895,7 +895,7 @@ export default function ManualCardBuilder({
                         { prompt: '', correctIdx: 0, explanation: '' },
                       ])
                     }
-                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Clue
                   </button>
@@ -903,7 +903,7 @@ export default function ManualCardBuilder({
                 {clashClues.map((cl, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B]"
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl p-2.5 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line"
                   >
                     <input
                       type="text"
@@ -914,7 +914,7 @@ export default function ManualCardBuilder({
                         setClashClues(next);
                       }}
                       placeholder="Clue prompt"
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                     <select
                       value={cl.correctIdx}
@@ -926,7 +926,7 @@ export default function ManualCardBuilder({
                         };
                         setClashClues(next);
                       }}
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     >
                       {clashEntities.map((ent, eIdx) => (
                         <option key={eIdx} value={eIdx}>
@@ -943,7 +943,7 @@ export default function ManualCardBuilder({
                         setClashClues(next);
                       }}
                       placeholder="Explanation"
-                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                     />
                   </div>
                 ))}
@@ -953,7 +953,7 @@ export default function ManualCardBuilder({
                 value={clashTip}
                 onChange={(e) => setClashTip(e.target.value)}
                 placeholder="High-yield summary tip (optional)"
-                className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-full h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
               />
             </div>
           )}
@@ -963,7 +963,7 @@ export default function ManualCardBuilder({
             (bulkMode ? (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#3C587A] dark:text-[#C2D6F2]">
+                  <span className="font-medium text-mc-sub dark:text-mc-sub">
                     One card per line: <code>Front :: Back</code>,{' '}
                     <code>Front | Back</code>, or <code>{'Sentence with {{cloze}}'}</code>
                   </span>
@@ -978,7 +978,7 @@ export default function ManualCardBuilder({
                   placeholder={
                     'Foramen rotundum transmits? :: CN V2 (Maxillary nerve)\nLoop diuretics inhibit {{NKCC2}} in the thick ascending limb.'
                   }
-                  className="w-full p-3.5 rounded-2xl text-sm font-mono bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full p-3.5 rounded-2xl text-sm font-mono bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
             ) : (
@@ -992,7 +992,7 @@ export default function ManualCardBuilder({
                       className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer capitalize ${
                         fcStyle === st
                           ? 'mc-pill-sky'
-                          : 'bg-[#F5FAFF] text-[#3C587A] dark:bg-[#172A46] dark:text-[#C2D6F2] border-[#C7DDF6] dark:border-[#32548A]'
+                          : 'bg-mc-panel text-mc-sub dark:bg-mc-panel dark:text-mc-sub border-mc-line-strong dark:border-mc-line-strong'
                       }`}
                     >
                       {st === 'cloze' ? 'Cloze ({{blank}})' : 'Flip Card'}
@@ -1008,14 +1008,14 @@ export default function ManualCardBuilder({
                       ? 'e.g. CN V2 exits via {{Foramen Rotundum}}.'
                       : 'Front question prompt...'
                   }
-                  className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full p-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                 />
                 <textarea
                   rows={2}
                   value={fcBack}
                   onChange={(e) => setFcBack(e.target.value)}
                   placeholder="Back explanation..."
-                  className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full p-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
@@ -1023,14 +1023,14 @@ export default function ManualCardBuilder({
                     value={fcHint}
                     onChange={(e) => setFcHint(e.target.value)}
                     placeholder="Hint (optional)"
-                    className="h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                    className="h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                   />
                   <input
                     type="text"
                     value={fcPearl}
                     onChange={(e) => setFcPearl(e.target.value)}
                     placeholder="Clinical Pearl (optional)"
-                    className="h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                    className="h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                   />
                 </div>
               </div>

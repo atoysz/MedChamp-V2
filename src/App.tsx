@@ -2378,10 +2378,10 @@ export default function App() {
                         <Pill className="w-5 h-5 animate-pulse" aria-hidden="true" />
                       </div>
                       <div className="space-y-1">
-                        <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                        <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
                           Loading RxVault…
                         </p>
-                        <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                        <p className="text-xs text-mc-muted dark:text-mc-muted">
                           Preparing Pharmacology Archive &amp; Pharmacy Counter
                         </p>
                       </div>

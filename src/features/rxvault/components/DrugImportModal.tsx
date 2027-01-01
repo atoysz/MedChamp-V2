@@ -137,27 +137,27 @@ export function DrugImportModal({
       />
 
       {/* Modal (desktop) / Full-height bottom sheet (mobile) */}
-      <div className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#C7DDF6] bg-[#F9FAFD] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:max-w-2xl sm:rounded-3xl dark:border-[#32548A] dark:bg-[#0E1B30]">
+      <div className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-mc-line-strong bg-mc-panel shadow-2xl sm:h-auto sm:max-h-[88vh] sm:max-w-2xl sm:rounded-3xl dark:border-mc-line-strong dark:bg-mc-well">
         {/* Mobile drag handle */}
         <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
-          <div className="h-1 w-10 rounded-full bg-[#C7DDF6] dark:bg-[#32548A]" />
+          <div className="h-1 w-10 rounded-full bg-mc-line-strong dark:bg-mc-line-strong" />
         </div>
 
         {/* Sticky header */}
-        <div className="border-b border-[#D2E4F8] bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-[#26416B] dark:bg-[#122138]">
+        <div className="border-b border-mc-line bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-mc-line dark:bg-mc-card">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-mc-link uppercase dark:text-mc-link">
                 <FileJson className="h-3.5 w-3.5" aria-hidden="true" />
                 UiTM MBBS Curriculum Pack
               </div>
               <h2
                 id="drug-import-title"
-                className="mt-1 text-lg font-bold tracking-tight text-[#13294B] sm:text-xl dark:text-[#EDF4FF]"
+                className="mt-1 text-lg font-bold tracking-tight text-mc-ink sm:text-xl dark:text-mc-ink"
               >
                 Import Drug Pack (JSON)
               </h2>
-              <p className="mt-0.5 text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+              <p className="mt-0.5 text-xs text-mc-sub dark:text-mc-sub">
                 Upload or paste validated JSON to merge new drugs into your
                 local Archive without duplicates.
               </p>
@@ -168,7 +168,7 @@ export function DrugImportModal({
               type="button"
               onClick={onClose}
               aria-label="Close import modal"
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] transition-colors hover:bg-[#EAF3FE] hover:text-[#13294B] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:bg-[#1E3557] dark:hover:text-[#EDF4FF]"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-mc-line-strong bg-mc-panel text-mc-sub transition-colors hover:bg-mc-well hover:text-mc-ink dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:bg-mc-raised dark:hover:text-mc-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -199,7 +199,7 @@ export function DrugImportModal({
             <button
               type="button"
               onClick={handleDownloadSample}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#C7DDF6] bg-white px-3.5 py-2 text-xs font-semibold text-[#3C587A] transition-colors hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-mc-line-strong bg-white px-3.5 py-2 text-xs font-semibold text-mc-sub transition-colors hover:border-mc-accent/60 hover:text-mc-link dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-mc-ink"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download Sample JSON Schema
@@ -213,11 +213,11 @@ export function DrugImportModal({
           </div>
 
           {/* Paste JSON textarea */}
-          <div className="rounded-xl border border-[#D7E3F4] bg-white/95 p-3.5 dark:border-[#26416B] dark:bg-[#122138]">
+          <div className="rounded-xl border border-mc-line bg-white/95 p-3.5 dark:border-mc-line dark:bg-mc-card">
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="rx-import-json-input"
-                className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]"
+                className="text-xs font-semibold text-mc-ink dark:text-mc-ink"
               >
                 Or paste JSON directly
               </label>
@@ -228,7 +228,7 @@ export function DrugImportModal({
                     setRawJson('');
                     setFileName(null);
                   }}
-                  className="inline-flex min-h-8 cursor-pointer items-center rounded-lg px-2 text-xs font-medium text-[#4C688C] hover:text-rose-600 dark:text-[#96B2D6] dark:hover:text-rose-300"
+                  className="inline-flex min-h-8 cursor-pointer items-center rounded-lg px-2 text-xs font-medium text-mc-muted hover:text-rose-600 dark:text-mc-muted dark:hover:text-rose-300"
                 >
                   Clear
                 </button>
@@ -241,7 +241,7 @@ export function DrugImportModal({
               onChange={(e) => setRawJson(e.target.value)}
               spellCheck={false}
               placeholder='Paste JSON array [...] or { "drugs": [...] } using keys: genericName, drugClass, block, isPrototype, moa, pk, indications, adrs, contraindications, ddis, antidotes, examPearl'
-              className="mt-2 w-full rounded-xl border border-[#C7DDF6] bg-[#F6FAFF] p-3 font-mono text-xs leading-relaxed text-[#13294B] placeholder:text-[#5C799B] focus:border-[#4F86E8] focus:ring-2 focus:ring-[#4F86E8]/25 focus:outline-none dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:placeholder:text-[#96B2D6]/80"
+              className="mt-2 w-full rounded-xl border border-mc-line-strong bg-mc-panel p-3 font-mono text-xs leading-relaxed text-mc-ink placeholder:text-mc-muted focus:border-mc-accent focus:ring-2 focus:ring-mc-accent/25 focus:outline-none dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-ink dark:placeholder:text-mc-muted/80"
             />
           </div>
 
@@ -297,21 +297,21 @@ export function DrugImportModal({
 
                   {/* Preview of new drugs ready to merge */}
                   {preview.newDrugs.length > 0 && (
-                    <div className="rounded-xl border border-[#D7E3F4] bg-white/95 p-3.5 dark:border-[#26416B] dark:bg-[#122138]">
-                      <h3 className="text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
+                    <div className="rounded-xl border border-mc-line bg-white/95 p-3.5 dark:border-mc-line dark:bg-mc-card">
+                      <h3 className="text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
                         Ready to Import ({preview.newDrugs.length})
                       </h3>
                       <ul className="mt-2 max-h-40 space-y-1.5 overflow-y-auto pr-1">
                         {preview.newDrugs.map((drug) => (
                           <li
                             key={drug.id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#D2E4F8] bg-[#F5FAFF] px-3 py-2 text-xs dark:border-[#26416B] dark:bg-[#0E1B30]"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-mc-line bg-mc-panel px-3 py-2 text-xs dark:border-mc-line dark:bg-mc-well"
                           >
                             <div className="min-w-0">
-                              <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                              <span className="font-semibold text-mc-ink dark:text-mc-ink">
                                 {drug.genericName}
                               </span>
-                              <span className="ml-2 text-[#4C688C] dark:text-[#96B2D6]">
+                              <span className="ml-2 text-mc-muted dark:text-mc-muted">
                                 {drug.class}
                               </span>
                             </div>
@@ -356,7 +356,7 @@ export function DrugImportModal({
                         {preview.errors.map((err) => (
                           <li
                             key={`${err.index}-${err.drugLabel}`}
-                            className="rounded-lg border border-rose-500/20 bg-white/80 p-2 dark:bg-[#10203A]/80"
+                            className="rounded-lg border border-rose-500/20 bg-white/80 p-2 dark:bg-mc-well/80"
                           >
                             <span className="font-semibold">
                               Item #{err.index} ({err.drugLabel}):
@@ -373,12 +373,12 @@ export function DrugImportModal({
           )}
 
           {/* Reset to Built-in Seed section */}
-          <div className="flex flex-col gap-2.5 rounded-xl border border-[#D7E3F4] bg-white/95 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-[#26416B] dark:bg-[#122138]">
+          <div className="flex flex-col gap-2.5 rounded-xl border border-mc-line bg-white/95 p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-mc-line dark:bg-mc-card">
             <div>
-              <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+              <p className="text-xs font-semibold text-mc-ink dark:text-mc-ink">
                 Formulary Seed Status
               </p>
-              <p className="mt-0.5 text-[11px] text-[#4C688C] tabular-nums dark:text-[#96B2D6]">
+              <p className="mt-0.5 text-[11px] text-mc-muted tabular-nums dark:text-mc-muted">
                 {seedDrugCount} built-in seed drugs · {customDrugCount} custom
                 imported
               </p>
@@ -389,7 +389,7 @@ export function DrugImportModal({
                 type="button"
                 disabled={customDrugCount === 0}
                 onClick={() => setConfirmingSeedReset(true)}
-                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3 py-1.5 text-xs font-semibold text-[#3C587A] transition-colors hover:border-rose-500/40 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-rose-300"
+                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-mc-line-strong bg-mc-panel px-3 py-1.5 text-xs font-semibold text-mc-sub transition-colors hover:border-rose-500/40 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-45 dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-rose-300"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset to Built-in Seed
@@ -409,7 +409,7 @@ export function DrugImportModal({
                 <button
                   type="button"
                   onClick={() => setConfirmingSeedReset(false)}
-                  className="min-h-8 cursor-pointer rounded-lg border border-[#C7DDF6] bg-white px-2.5 py-1 text-xs font-medium text-[#3C587A] hover:bg-[#EAF3FE] dark:border-[#32548A] dark:bg-[#122138] dark:text-[#C2D6F2]"
+                  className="min-h-8 cursor-pointer rounded-lg border border-mc-line-strong bg-white px-2.5 py-1 text-xs font-medium text-mc-sub hover:bg-mc-well dark:border-mc-line-strong dark:bg-mc-card dark:text-mc-sub"
                 >
                   Cancel
                 </button>
@@ -419,11 +419,11 @@ export function DrugImportModal({
         </div>
 
         {/* Sticky footer */}
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#D2E4F8] bg-white/95 px-4 py-3.5 sm:px-6 dark:border-[#26416B] dark:bg-[#122138]">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-mc-line bg-white/95 px-4 py-3.5 sm:px-6 dark:border-mc-line dark:bg-mc-card">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-4 py-2 text-xs font-semibold text-[#3C587A] transition-colors hover:bg-[#EAF3FE] hover:text-[#13294B] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:bg-[#1E3557] dark:hover:text-[#EDF4FF]"
+            className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-mc-line-strong bg-mc-panel px-4 py-2 text-xs font-semibold text-mc-sub transition-colors hover:bg-mc-well hover:text-mc-ink dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:bg-mc-raised dark:hover:text-mc-ink"
           >
             Cancel
           </button>

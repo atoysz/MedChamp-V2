@@ -186,14 +186,14 @@ export default function SlideToOspeBuilder({
   return (
     <div className="space-y-5">
       {/* Slide or Image Source Controls */}
-      <div className="rounded-2xl bg-[#F5FAFF] dark:bg-[#172A46]/70 border border-[#C7DDF6] dark:border-[#32548A] p-4 space-y-3">
+      <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel/70 border border-mc-line-strong dark:border-mc-line-strong p-4 space-y-3">
         <div className="flex flex-wrap items-end gap-3">
           {pdfFile && pdfPageCount > 0 && (
             <>
               <div>
                 <label
                   htmlFor="ospe-slide-num"
-                  className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                  className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1"
                 >
                   PDF Slide # (1–{pdfPageCount})
                 </label>
@@ -208,7 +208,7 @@ export default function SlideToOspeBuilder({
                       Math.max(1, Math.min(pdfPageCount, Number(e.target.value) || 1))
                     )
                   }
-                  className="w-28 h-10 px-3 rounded-xl text-sm bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                  className="w-28 h-10 px-3 rounded-xl text-sm bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                 />
               </div>
               <button
@@ -226,7 +226,7 @@ export default function SlideToOspeBuilder({
             <div className="min-w-[220px]">
               <label
                 htmlFor="ospe-diagram-select"
-                className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1"
+                className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1"
               >
                 Diagram / Specimen
               </label>
@@ -236,7 +236,7 @@ export default function SlideToOspeBuilder({
                 onChange={(e) =>
                   setDiagramType(e.target.value as OspeDiagramId)
                 }
-                className="w-full h-10 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-3 rounded-xl text-xs font-semibold bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               >
                 {(Object.keys(OSPE_DIAGRAM_TITLES) as OspeDiagramId[]).map(
                   (id) => (
@@ -249,7 +249,7 @@ export default function SlideToOspeBuilder({
             </div>
           )}
 
-          <label className="min-h-[40px] px-4 rounded-xl bg-white hover:bg-[#EAF3FE] dark:bg-[#122138] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-2 cursor-pointer">
+          <label className="min-h-[40px] px-4 rounded-xl bg-white hover:bg-mc-well dark:bg-mc-card dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-2 cursor-pointer">
             <ImagePlus className="w-4 h-4" />
             <span>{imageUrl ? 'Replace Image' : 'Upload Image (WebP)'}</span>
             <input
@@ -265,8 +265,8 @@ export default function SlideToOspeBuilder({
         {(imageUrl || diagramType !== 'custom-image') && (
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#4F86E8]" />
+              <p className="text-xs text-mc-muted dark:text-mc-muted inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-mc-accent" />
                 Click anywhere on the image below to place a new pin.
               </p>
               {imageMeta && (
@@ -289,7 +289,7 @@ export default function SlideToOspeBuilder({
                   ]);
                 }
               }}
-              className="relative w-full max-w-xl aspect-[4/3] mx-auto rounded-2xl bg-white dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden cursor-crosshair select-none flex items-center justify-center p-2"
+              className="relative w-full max-w-xl aspect-[4/3] mx-auto rounded-2xl bg-white dark:bg-mc-well border border-mc-line-strong dark:border-mc-line-strong overflow-hidden cursor-crosshair select-none flex items-center justify-center p-2"
             >
               {diagramType === 'custom-image' && resolvedPreviewUrl ? (
                 <img
@@ -307,7 +307,7 @@ export default function SlideToOspeBuilder({
                 <span
                   key={`${pin.id}-${pin.x}-${pin.y}`}
                   style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#4F86E8] text-white border-2 border-white font-mono text-xs font-bold flex items-center justify-center shadow-md pointer-events-none"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-mc-accent text-white border-2 border-white font-mono text-xs font-bold flex items-center justify-center shadow-md pointer-events-none"
                 >
                   {pin.id}
                 </span>
@@ -320,7 +320,7 @@ export default function SlideToOspeBuilder({
       {/* Station Metadata */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="sm:col-span-2">
-          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+          <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
             OSPE Station Title
           </label>
           <input
@@ -328,11 +328,11 @@ export default function SlideToOspeBuilder({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={`e.g. ${module} Pinned Specimen / Slide Station`}
-            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+            className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+          <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
             Timer (seconds)
           </label>
           <input
@@ -342,27 +342,27 @@ export default function SlideToOspeBuilder({
             step={30}
             value={timeLimitSec}
             onChange={(e) => setTimeLimitSec(Number(e.target.value) || 180)}
-            className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+            className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+        <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
           Station Prompt / Scenario
         </label>
         <textarea
           rows={2}
           value={stationPrompt}
           onChange={(e) => setStationPrompt(e.target.value)}
-          className="w-full p-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+          className="w-full p-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
         />
       </div>
 
       {/* Pins List */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
             Pinned Structures ({pins.length})
           </span>
         </div>
@@ -370,9 +370,9 @@ export default function SlideToOspeBuilder({
           {pins.map((pin, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B]"
+              className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-xl p-2.5 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line"
             >
-              <span className="sm:col-span-1 font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+              <span className="sm:col-span-1 font-mono text-xs font-bold text-mc-link dark:text-mc-link">
                 Pin {pin.id} ({pin.x}%,{pin.y}%)
               </span>
               <input
@@ -384,7 +384,7 @@ export default function SlideToOspeBuilder({
                   setPins(next);
                 }}
                 placeholder="Structure name"
-                className="sm:col-span-5 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="sm:col-span-5 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               />
               <input
                 type="text"
@@ -395,7 +395,7 @@ export default function SlideToOspeBuilder({
                   setPins(next);
                 }}
                 placeholder="Hint / clinical note (optional)"
-                className="sm:col-span-5 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="sm:col-span-5 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               />
               <button
                 type="button"
@@ -413,7 +413,7 @@ export default function SlideToOspeBuilder({
       {/* Optional Lab Panel */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
             Lab / Investigation Panel ({labRows.length} rows)
           </span>
           <button
@@ -424,7 +424,7 @@ export default function SlideToOspeBuilder({
                 { parameter: 'Parameter', value: 'Value', reference: 'Ref', flag: 'High' },
               ])
             }
-            className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" /> Add Lab Row
           </button>
@@ -435,7 +435,7 @@ export default function SlideToOspeBuilder({
             value={labPanelTitle}
             onChange={(e) => setLabPanelTitle(e.target.value)}
             placeholder="Lab Panel Title"
-            className="w-full h-8 px-3 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+            className="w-full h-8 px-3 rounded-lg text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
           />
         )}
         {labRows.map((row, idx) => (
@@ -449,7 +449,7 @@ export default function SlideToOspeBuilder({
                 setLabRows(next);
               }}
               placeholder="Test"
-              className="col-span-4 h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              className="col-span-4 h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
             />
             <input
               type="text"
@@ -460,7 +460,7 @@ export default function SlideToOspeBuilder({
                 setLabRows(next);
               }}
               placeholder="Result"
-              className="col-span-3 h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              className="col-span-3 h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
             />
             <input
               type="text"
@@ -471,7 +471,7 @@ export default function SlideToOspeBuilder({
                 setLabRows(next);
               }}
               placeholder="Ref"
-              className="col-span-2 h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              className="col-span-2 h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
             />
             <select
               value={row.flag}
@@ -483,7 +483,7 @@ export default function SlideToOspeBuilder({
                 };
                 setLabRows(next);
               }}
-              className="col-span-2 h-8 px-1.5 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+              className="col-span-2 h-8 px-1.5 rounded-lg text-xs bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
             >
               <option value="High">High</option>
               <option value="Low">Low</option>
@@ -505,7 +505,7 @@ export default function SlideToOspeBuilder({
       {/* Mark-by-Mark Sub-Questions */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <span className="text-xs font-bold text-mc-ink dark:text-mc-ink">
             Mark-by-Mark Sub-Questions ({subQuestions.reduce((s, q) => s + q.marks, 0)} marks)
           </span>
           <button
@@ -523,7 +523,7 @@ export default function SlideToOspeBuilder({
                 },
               ])
             }
-            className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" /> Add Sub-Question
           </button>
@@ -532,10 +532,10 @@ export default function SlideToOspeBuilder({
         {subQuestions.map((q, idx) => (
           <div
             key={q.id}
-            className="rounded-xl p-3 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-2"
+            className="rounded-xl p-3 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line space-y-2"
           >
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+              <span className="font-mono text-xs font-bold text-mc-link dark:text-mc-link">
                 {q.label}
               </span>
               <input
@@ -547,7 +547,7 @@ export default function SlideToOspeBuilder({
                   setSubQuestions(next);
                 }}
                 placeholder="Sub-question prompt"
-                className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
               />
               <input
                 type="number"
@@ -559,7 +559,7 @@ export default function SlideToOspeBuilder({
                   next[idx] = { ...q, marks: Math.max(1, Number(e.target.value) || 1) };
                   setSubQuestions(next);
                 }}
-                className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
               />
               {subQuestions.length > 1 && (
                 <button
@@ -584,7 +584,7 @@ export default function SlideToOspeBuilder({
                   setSubQuestions(next);
                 }}
                 placeholder="Marking key answer"
-                className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
               />
               <input
                 type="text"
@@ -601,7 +601,7 @@ export default function SlideToOspeBuilder({
                   setSubQuestions(next);
                 }}
                 placeholder="Keywords (comma-separated)"
-                className="h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                className="h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
               />
             </div>
           </div>
@@ -609,7 +609,7 @@ export default function SlideToOspeBuilder({
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+        <label className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1">
           Station Summary / Model Explanation
         </label>
         <input
@@ -617,7 +617,7 @@ export default function SlideToOspeBuilder({
           value={stationAnswer}
           onChange={(e) => setStationAnswer(e.target.value)}
           placeholder="Concise summary shown on reveal"
-          className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+          className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
         />
       </div>
 

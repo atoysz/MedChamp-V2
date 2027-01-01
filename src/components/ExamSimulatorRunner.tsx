@@ -340,16 +340,16 @@ export default function ExamSimulatorRunner({
               else setConfirmExitOpen(true);
             }}
             aria-label="Exit Exam Simulator"
-            className="min-h-[40px] min-w-[40px] -ml-1 rounded-xl flex items-center justify-center text-[#3C587A] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] cursor-pointer"
+            className="min-h-[40px] min-w-[40px] -ml-1 rounded-xl flex items-center justify-center text-mc-sub hover:text-mc-ink hover:bg-mc-well dark:text-mc-sub dark:hover:text-mc-ink dark:hover:bg-mc-panel cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF] truncate">
+            <p className="text-sm font-bold text-mc-ink dark:text-mc-ink truncate">
               {session.title}
             </p>
             {!submitted && currentCard && (
-              <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] truncate tabular-nums">
+              <p className="text-xs text-mc-muted dark:text-mc-muted truncate tabular-nums">
                 {isOspeCircuit ? 'Station' : 'Question'} {index + 1} of{' '}
                 {cards.length} · {currentCard.module} · {currentCard.format} ·{' '}
                 {formatClock(itemSeconds[currentCard.id] ?? 0)} on item
@@ -365,7 +365,7 @@ export default function ExamSimulatorRunner({
                 className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold tabular-nums inline-flex items-center gap-1.5 border ${
                   secondsLeft <= (isOspeCircuit ? 30 : 60)
                     ? 'mc-pill-blush'
-                    : 'bg-[#F5FAFF] text-[#13294B] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:border-[#32548A]'
+                    : 'bg-mc-panel text-mc-ink border-mc-line-strong dark:bg-mc-panel dark:text-mc-ink dark:border-mc-line-strong'
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" />
@@ -379,7 +379,7 @@ export default function ExamSimulatorRunner({
                 className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 cursor-pointer ${
                   paused
                     ? 'mc-pill-peach'
-                    : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A]'
+                    : 'bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong'
                 }`}
               >
                 {paused ? (
@@ -399,7 +399,7 @@ export default function ExamSimulatorRunner({
                 type="button"
                 onClick={() => setAudioEnabled((a) => !a)}
                 aria-label={audioEnabled ? 'Mute exam bell' : 'Unmute exam bell'}
-                className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center border bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] cursor-pointer"
+                className="min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center border bg-mc-panel text-mc-sub border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong cursor-pointer"
               >
                 {audioEnabled ? (
                   <Bell className="w-4 h-4" />
@@ -416,7 +416,7 @@ export default function ExamSimulatorRunner({
                   className={`min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center border cursor-pointer ${
                     flaggedCardIds.includes(currentCard.id)
                       ? 'mc-pill-blush'
-                      : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                      : 'bg-mc-panel text-mc-muted border-mc-line-strong dark:bg-mc-panel dark:text-mc-muted dark:border-mc-line-strong'
                   }`}
                 >
                   <Flag
@@ -466,12 +466,12 @@ export default function ExamSimulatorRunner({
                 </div>
 
                 <div className="space-y-1">
-                  <h2 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                  <h2 className="text-2xl font-bold text-mc-ink dark:text-mc-ink">
                     {isOspeCircuit
                       ? 'OSPE Bell Circuit Complete'
                       : 'Mock Paper Submitted'}
                   </h2>
-                  <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+                  <p className="text-sm text-mc-sub dark:text-mc-sub">
                     Pass Mark: {passMark}% · Outcome:{' '}
                     <strong
                       className={
@@ -486,35 +486,35 @@ export default function ExamSimulatorRunner({
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-                  <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-3.5">
+                  <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-3.5">
                     <div className="text-2xl font-bold font-mono tabular-nums">
                       {avgPercent}%
                     </div>
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                    <div className="text-xs text-mc-muted dark:text-mc-muted">
                       Score ({passed ? 'Pass' : 'Below Pass'})
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-3.5">
+                  <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-3.5">
                     <div className="text-2xl font-bold font-mono tabular-nums">
                       {formatClock(totalElapsedSec)}
                     </div>
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                    <div className="text-xs text-mc-muted dark:text-mc-muted">
                       Total Time
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-3.5">
+                  <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-3.5">
                     <div className="text-2xl font-bold font-mono tabular-nums">
                       {avgSecPerItem}s
                     </div>
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                    <div className="text-xs text-mc-muted dark:text-mc-muted">
                       Avg / Item
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#32548A] p-3.5">
+                  <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line-strong p-3.5">
                     <div className="text-sm font-bold truncate">
                       {slowestEntry ? `${slowestEntry.sec}s` : '—'}
                     </div>
-                    <div className="text-xs text-[#4C688C] dark:text-[#96B2D6] truncate">
+                    <div className="text-xs text-mc-muted dark:text-mc-muted truncate">
                       Slowest: {slowestEntry?.title ?? '—'}
                     </div>
                   </div>
@@ -541,7 +541,7 @@ export default function ExamSimulatorRunner({
                           : totalPaperDurationSec
                       );
                     }}
-                    className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     Retake
@@ -551,10 +551,10 @@ export default function ExamSimulatorRunner({
 
               {/* Review Filter Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                <h3 className="text-base font-bold text-mc-ink dark:text-mc-ink">
                   Full Marking Key &amp; Per-Item Review
                 </h3>
-                <div className="inline-flex p-1 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B]">
+                <div className="inline-flex p-1 rounded-xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line">
                   {(
                     [
                       { id: 'all', label: `All (${cardEvaluations.length})` },
@@ -568,8 +568,8 @@ export default function ExamSimulatorRunner({
                       onClick={() => setReviewFilter(f.id)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                         reviewFilter === f.id
-                          ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF]'
-                          : 'text-[#4C688C] dark:text-[#96B2D6]'
+                          ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link'
+                          : 'text-mc-muted dark:text-mc-muted'
                       }`}
                     >
                       {f.label}
@@ -585,12 +585,12 @@ export default function ExamSimulatorRunner({
                     key={card.id}
                     className="mc-card rounded-2xl p-5 space-y-3"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#D2E4F8] dark:border-[#26416B]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-mc-line dark:border-mc-line">
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="font-mono font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+                        <span className="font-mono font-bold text-mc-link dark:text-mc-link">
                           #{idx + 1} · {card.format}
                         </span>
-                        <span className="text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+                        <span className="text-mc-muted dark:text-mc-muted tabular-nums">
                           {formatClock(itemSeconds[card.id] ?? 0)} spent
                         </span>
                       </div>
@@ -607,7 +607,7 @@ export default function ExamSimulatorRunner({
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                    <h4 className="text-sm font-bold text-mc-ink dark:text-mc-ink">
                       {card.title}
                     </h4>
 
@@ -644,7 +644,7 @@ export default function ExamSimulatorRunner({
 
                     {card.format === 'SBAQ' && (
                       <div className="space-y-1.5 text-xs">
-                        <p className="text-[#3C587A] dark:text-[#C2D6F2]">
+                        <p className="text-mc-sub dark:text-mc-sub">
                           Your pick:{' '}
                           <strong>{sbaqPickByCard[card.id] ?? 'None'}</strong> ·
                           Correct: <strong>{card.correctLetter}</strong>
@@ -657,7 +657,7 @@ export default function ExamSimulatorRunner({
                                 ? 'mc-pill-sage'
                                 : o.letter === sbaqPickByCard[card.id]
                                   ? 'mc-pill-blush'
-                                  : 'bg-[#F6FAFF] dark:bg-[#172A46] border-[#D2E4F8] dark:border-[#26416B]'
+                                  : 'bg-mc-panel dark:bg-mc-panel border-mc-line dark:border-mc-line'
                             }`}
                           >
                             <strong>{o.letter}.</strong> {o.text} — {o.rationale}
@@ -672,7 +672,7 @@ export default function ExamSimulatorRunner({
 
                     {card.format === 'SEQ' && (
                       <div className="space-y-2 text-xs">
-                        <p className="text-[#3C587A] dark:text-[#C2D6F2]">
+                        <p className="text-mc-sub dark:text-mc-sub">
                           Your answer: {seqTextByCard[card.id] || 'No answer entered'}
                         </p>
                         <div className="p-2.5 rounded-xl mc-pill-sky">
@@ -756,11 +756,11 @@ export default function ExamSimulatorRunner({
           ) : paused ? (
             /* Paused Shield */
             <div className="mc-card rounded-3xl p-10 text-center space-y-4 my-10">
-              <Pause className="w-10 h-10 mx-auto text-[#4F86E8]" />
-              <h2 className="text-xl font-bold text-[#13294B] dark:text-[#EDF4FF]">
+              <Pause className="w-10 h-10 mx-auto text-mc-accent" />
+              <h2 className="text-xl font-bold text-mc-ink dark:text-mc-ink">
                 Exam Timer Paused
               </h2>
-              <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+              <p className="text-sm text-mc-sub dark:text-mc-sub">
                 Questions are shielded while paused. Resume when ready to continue.
               </p>
               <button
@@ -825,7 +825,7 @@ export default function ExamSimulatorRunner({
                               ? 'mc-pill-blush'
                               : ev.answered
                                 ? 'mc-pill-sage'
-                                : 'bg-white dark:bg-[#122138] border-[#C7DDF6] dark:border-[#32548A] text-[#3C587A] dark:text-[#C2D6F2]'
+                                : 'bg-white dark:bg-mc-card border-mc-line-strong dark:border-mc-line-strong text-mc-sub dark:text-mc-sub'
                         }`}
                       >
                         {qIdx + 1}
@@ -836,7 +836,7 @@ export default function ExamSimulatorRunner({
               )}
 
               <article className="mc-card rounded-3xl p-5 sm:p-7 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D2E4F8] dark:border-[#26416B]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-mc-line dark:border-mc-line">
                   <span className="px-2.5 py-0.5 rounded-md border mc-pill-sky text-xs font-semibold">
                     {currentCard.format} · {currentCard.module} ·{' '}
                     {currentCard.discipline}
@@ -848,14 +848,14 @@ export default function ExamSimulatorRunner({
                   )}
                 </div>
 
-                <h2 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+                <h2 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
                   {currentCard.title}
                 </h2>
 
                 {/* MTF */}
                 {currentCard.format === 'MTF' && (
                   <div className="space-y-3">
-                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+                    <p className="text-sm text-mc-sub dark:text-mc-sub">
                       {currentCard.stem}
                     </p>
                     {currentCard.statements.map((stmt, sIdx) => {
@@ -865,15 +865,15 @@ export default function ExamSimulatorRunner({
                       return (
                         <div
                           key={stmt.id}
-                          className="rounded-2xl p-3.5 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="rounded-2xl p-3.5 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
-                          <p className="text-sm text-[#13294B] dark:text-[#EDF4FF]">
-                            <span className="font-mono text-xs text-[#5C799B] mr-2">
+                          <p className="text-sm text-mc-ink dark:text-mc-ink">
+                            <span className="font-mono text-xs text-mc-muted mr-2">
                               {stmt.label ?? String.fromCharCode(65 + sIdx)}.
                             </span>
                             {stmt.text}
                           </p>
-                          <div className="inline-flex shrink-0 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] p-0.5">
+                          <div className="inline-flex shrink-0 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong p-0.5">
                             {(['true', 'false', 'abstain'] as const).map(
                               (opt) => (
                                 <button
@@ -890,8 +890,8 @@ export default function ExamSimulatorRunner({
                                   }
                                   className={`min-h-[32px] px-3 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
                                     choice === opt
-                                      ? 'bg-[#4F86E8] text-white'
-                                      : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                                      ? 'bg-mc-accent text-white'
+                                      : 'text-mc-sub dark:text-mc-sub'
                                   }`}
                                 >
                                   {opt}
@@ -908,7 +908,7 @@ export default function ExamSimulatorRunner({
                 {/* SBAQ */}
                 {currentCard.format === 'SBAQ' && (
                   <div className="space-y-3">
-                    <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-4 text-sm">
+                    <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-4 text-sm">
                       {currentCard.vignette}
                     </div>
                     <p className="text-sm font-semibold">{currentCard.question}</p>
@@ -929,15 +929,15 @@ export default function ExamSimulatorRunner({
                             }
                             className={`w-full text-left rounded-2xl p-3.5 border flex items-start gap-3 transition-all cursor-pointer ${
                               selected
-                                ? 'bg-[#E4F1FF] dark:bg-[#1B3763] border-[#376ED4] dark:border-[#82B8FF] ring-2 ring-[#4F86E8]/30 dark:ring-[#82B8FF]/45 shadow-xs'
-                                : 'bg-white dark:bg-[#122138] border-[#D7E3F4] dark:border-[#26416B] hover:border-[#4F86E8] dark:hover:border-[#82B8FF]'
+                                ? 'bg-[#E4F1FF] dark:bg-[#1B3763] border-mc-accent dark:border-mc-link ring-2 ring-mc-accent/30 dark:ring-mc-link/45 shadow-xs'
+                                : 'bg-white dark:bg-mc-card border-mc-line dark:border-mc-line hover:border-mc-accent dark:hover:border-mc-link'
                             }`}
                           >
                             <span
                               className={`font-mono text-xs font-bold w-6 h-6 rounded-lg border inline-flex items-center justify-center shrink-0 transition-colors ${
                                 selected
-                                  ? 'bg-[#376ED4] text-white border-[#376ED4] dark:bg-[#82B8FF] dark:text-[#091323] dark:border-[#82B8FF]'
-                                  : 'bg-[#EAF3FE] dark:bg-[#172A46] text-[#13294B] dark:text-[#EDF4FF] border-[#C7DDF6] dark:border-[#32548A]'
+                                  ? 'bg-mc-accent text-white border-mc-accent dark:bg-mc-link dark:text-[#091323] dark:border-mc-link'
+                                  : 'bg-mc-well dark:bg-mc-panel text-mc-ink dark:text-mc-ink border-mc-line-strong dark:border-mc-line-strong'
                               }`}
                             >
                               {opt.letter}
@@ -966,7 +966,7 @@ export default function ExamSimulatorRunner({
                         }))
                       }
                       placeholder="Write your structured exam response..."
-                      className="w-full p-4 rounded-2xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="w-full p-4 rounded-2xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                     />
                   </div>
                 )}
@@ -983,7 +983,7 @@ export default function ExamSimulatorRunner({
                         )
                           .trim()
                           .toLowerCase() && (
-                        <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2]">
+                        <p className="text-sm text-mc-sub dark:text-mc-sub">
                           {currentCard.stationPrompt}
                         </p>
                       )}
@@ -1012,13 +1012,13 @@ export default function ExamSimulatorRunner({
                       />
 
                       {currentCard.labRows.length > 0 && (
-                        <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] overflow-hidden">
-                          <div className="px-4 py-2.5 border-b border-[#D2E4F8] dark:border-[#26416B] text-xs font-semibold">
+                        <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong overflow-hidden">
+                          <div className="px-4 py-2.5 border-b border-mc-line dark:border-mc-line text-xs font-semibold">
                             {currentCard.labPanelTitle ||
                               'Station Investigation Panel'}
                           </div>
                           <table className="w-full text-left text-xs">
-                            <tbody className="divide-y divide-[#DCEBFF] dark:divide-[#26416B]">
+                            <tbody className="divide-y divide-mc-well dark:divide-mc-line">
                               {currentCard.labRows.map((row) => (
                                 <tr key={row.parameter}>
                                   <td className="px-3 py-2 font-medium">
@@ -1042,16 +1042,16 @@ export default function ExamSimulatorRunner({
                       {(currentCard.subQuestions ?? []).map((q) => (
                         <div
                           key={q.id}
-                          className="rounded-xl p-3 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                          className="rounded-xl p-3 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line space-y-1.5"
                         >
                           <div className="flex justify-between text-xs font-medium">
                             <span>
-                              <strong className="font-mono text-[#1D4ED8] dark:text-[#82B8FF]">
+                              <strong className="font-mono text-mc-link dark:text-mc-link">
                                 {q.label}
                               </strong>{' '}
                               {q.prompt}
                             </span>
-                            <span className="font-mono text-[#5C799B]">
+                            <span className="font-mono text-mc-muted">
                               [{q.marks}M]
                             </span>
                           </div>
@@ -1076,7 +1076,7 @@ export default function ExamSimulatorRunner({
                                 ? 'Station locked after bell'
                                 : 'Type concise answer...'
                             }
-                            className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                            className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                           />
                         </div>
                       ))}
@@ -1094,7 +1094,7 @@ export default function ExamSimulatorRunner({
                       return (
                         <div
                           key={clue.id}
-                          className="rounded-xl p-3 bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] space-y-2"
+                          className="rounded-xl p-3 bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line space-y-2"
                         >
                           <p className="text-xs font-medium">
                             {cIdx + 1}. {clue.prompt}
@@ -1115,8 +1115,8 @@ export default function ExamSimulatorRunner({
                                 }
                                 className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                                   pick === r.entity
-                                    ? 'bg-[#4F86E8] text-white border-[#4F86E8]'
-                                    : 'bg-white dark:bg-[#122138] border-[#C7DDF6] dark:border-[#32548A]'
+                                    ? 'bg-mc-accent text-white border-mc-accent'
+                                    : 'bg-white dark:bg-mc-card border-mc-line-strong dark:border-mc-line-strong'
                                 }`}
                               >
                                 {r.entity}
@@ -1132,7 +1132,7 @@ export default function ExamSimulatorRunner({
                 {/* FLASHCARD */}
                 {currentCard.format === 'FLASHCARD' && (
                   <div className="space-y-3">
-                    <div className="rounded-2xl bg-[#F6FAFF] dark:bg-[#172A46] border border-[#D2E4F8] dark:border-[#26416B] p-5 text-sm">
+                    <div className="rounded-2xl bg-mc-panel dark:bg-mc-panel border border-mc-line dark:border-mc-line p-5 text-sm">
                       {currentCard.cardStyle === 'cloze' &&
                       currentCard.clozeTemplate
                         ? parseClozeSegments(currentCard.clozeTemplate).map(
@@ -1161,7 +1161,7 @@ export default function ExamSimulatorRunner({
                       className={`px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
                         flashAckByCard[currentCard.id]
                           ? 'mc-pill-sage'
-                          : 'bg-[#F5FAFF] dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A]'
+                          : 'bg-mc-panel dark:bg-mc-panel border-mc-line-strong dark:border-mc-line-strong'
                       }`}
                     >
                       {flashAckByCard[currentCard.id]
@@ -1172,12 +1172,12 @@ export default function ExamSimulatorRunner({
                 )}
 
                 {/* Navigation Footer */}
-                <div className="pt-3 border-t border-[#D2E4F8] dark:border-[#26416B] flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-mc-line dark:border-mc-line flex items-center justify-between gap-3">
                   <button
                     type="button"
                     disabled={index === 0 || isOspeCircuit}
                     onClick={() => setIndex((i) => Math.max(0, i - 1))}
-                    className="min-h-[42px] px-4 rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    className="min-h-[42px] px-4 rounded-xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Previous
@@ -1222,10 +1222,10 @@ export default function ExamSimulatorRunner({
           aria-label="Confirm Paper Submission"
         >
           <div className="w-full max-w-md rounded-3xl mc-card-elevated p-6 space-y-4">
-            <h3 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h3 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
               Submit Mock Paper?
             </h3>
-            <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+            <p className="text-xs text-mc-sub dark:text-mc-sub">
               You still have <strong>{formatClock(secondsLeft)}</strong>{' '}
               remaining. Review your completion summary before submitting:
             </p>
@@ -1249,7 +1249,7 @@ export default function ExamSimulatorRunner({
               <button
                 type="button"
                 onClick={() => setConfirmSubmitOpen(false)}
-                className="min-h-[40px] px-4 rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold cursor-pointer"
+                className="min-h-[40px] px-4 rounded-xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold cursor-pointer"
               >
                 Return to Paper
               </button>
@@ -1277,17 +1277,17 @@ export default function ExamSimulatorRunner({
           aria-label="Confirm Exit"
         >
           <div className="w-full max-w-sm rounded-3xl mc-card-elevated p-6 space-y-4">
-            <h3 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h3 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Leave Exam Simulator?
             </h3>
-            <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+            <p className="text-xs text-mc-sub dark:text-mc-sub">
               Your current timed attempt has not been submitted yet.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmExitOpen(false)}
-                className="min-h-[38px] px-4 rounded-xl bg-[#F5FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold cursor-pointer"
+                className="min-h-[38px] px-4 rounded-xl bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold cursor-pointer"
               >
                 Stay
               </button>

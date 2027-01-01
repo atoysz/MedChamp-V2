@@ -380,17 +380,17 @@ export function PharmacyCounter({
       <div className="mc-card rounded-2xl p-4 sm:p-5 transition-colors">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF]">
+            <span className="text-sm font-bold tracking-tight text-mc-ink dark:text-mc-ink">
               Case {caseIndex + 1} of {totalCases}
             </span>
             <span className="inline-flex items-center rounded-full mc-pill-sky px-2.5 py-0.5 text-[11px] font-semibold">
               {currentCase.system}
             </span>
-            <span className="inline-flex items-center rounded-full border border-[#C7DDF6] bg-[#F5FAFF] px-2.5 py-0.5 text-[11px] font-medium text-[#3C587A] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2]">
+            <span className="inline-flex items-center rounded-full border border-mc-line-strong bg-mc-panel px-2.5 py-0.5 text-[11px] font-medium text-mc-sub dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub">
               {currentCase.difficulty}
             </span>
             {completedCount > 0 && (
-              <span className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+              <span className="text-[11px] text-mc-muted dark:text-mc-muted">
                 · {completedCount}/{totalCases} attempted
               </span>
             )}
@@ -402,7 +402,7 @@ export function PharmacyCounter({
               onClick={() => switchCase(caseIndex - 1)}
               disabled={caseIndex === 0}
               aria-label="Previous case"
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3 py-1.5 text-xs font-semibold text-[#3C587A] transition-colors hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-xl border border-mc-line-strong bg-mc-panel px-3 py-1.5 text-xs font-semibold text-mc-sub transition-colors hover:border-mc-accent/60 hover:text-mc-link disabled:cursor-not-allowed disabled:opacity-45 dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-mc-ink"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Prev
@@ -412,7 +412,7 @@ export function PharmacyCounter({
               onClick={() => switchCase(caseIndex + 1)}
               disabled={caseIndex === totalCases - 1}
               aria-label="Next case"
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3 py-1.5 text-xs font-semibold text-[#3C587A] transition-colors hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-xl border border-mc-line-strong bg-mc-panel px-3 py-1.5 text-xs font-semibold text-mc-sub transition-colors hover:border-mc-accent/60 hover:text-mc-link disabled:cursor-not-allowed disabled:opacity-45 dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-mc-ink"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -423,10 +423,10 @@ export function PharmacyCounter({
         {/* Linear progress bar */}
         <div
           aria-hidden="true"
-          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#EAF3FE] dark:bg-[#0E1B30]"
+          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-mc-well dark:bg-mc-well"
         >
           <div
-            className="h-full rounded-full bg-[#4F86E8] transition-all duration-300"
+            className="h-full rounded-full bg-mc-accent transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -464,15 +464,15 @@ export function PharmacyCounter({
                 }}
                 className={`relative inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border px-2 text-xs font-semibold tabular-nums transition-colors sm:min-h-9 sm:min-w-9 ${
                   isCurrent
-                    ? 'border-[#376ED4] mc-btn-primary'
-                    : 'border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]'
+                    ? 'border-mc-accent mc-btn-primary'
+                    : 'border-mc-line-strong bg-mc-panel text-mc-sub hover:border-mc-accent/60 hover:text-mc-link dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-mc-ink'
                 }`}
               >
                 {c.caseNumber}
                 {statusDot && (
                   <span
                     aria-hidden="true"
-                    className={`absolute top-1 right-1 h-2 w-2 rounded-full ring-2 ring-white dark:ring-[#122138] ${statusDot}`}
+                    className={`absolute top-1 right-1 h-2 w-2 rounded-full ring-2 ring-white dark:ring-mc-card ${statusDot}`}
                   />
                 )}
               </button>
@@ -486,19 +486,19 @@ export function PharmacyCounter({
         {/* PATIENT CHART CARD */}
         <article className="mc-card rounded-2xl p-4 sm:p-5 lg:col-span-7">
           {/* Patient header */}
-          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#D2E4F8] pb-3 dark:border-[#26416B]">
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-mc-line pb-3 dark:border-mc-line">
             <div>
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-mc-link uppercase dark:text-mc-link">
                 <User className="h-3.5 w-3.5" aria-hidden="true" />
                 Patient Chart
               </div>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF]">
+              <h2 className="mt-1 text-lg font-bold tracking-tight text-mc-ink dark:text-mc-ink">
                 {currentCase.title}
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center rounded-full border border-[#C7DDF6] bg-[#F5FAFF] px-2.5 py-1 text-xs font-semibold text-[#13294B] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#EDF4FF]">
+              <span className="inline-flex items-center rounded-full border border-mc-line-strong bg-mc-panel px-2.5 py-1 text-xs font-semibold text-mc-ink dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-ink">
                 {currentCase.patient.age} y/o{' '}
                 {currentCase.patient.sex === 'M' ? 'Male' : 'Female'}
               </span>
@@ -518,24 +518,24 @@ export function PharmacyCounter({
 
           {/* Chief Complaint & Vignette */}
           <div className="mt-3.5 space-y-2.5">
-            <div className="rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] px-3.5 py-2.5 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
-              <span className="text-[10px] font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
+            <div className="rounded-xl border border-mc-line bg-mc-panel px-3.5 py-2.5 dark:border-mc-line dark:bg-mc-well/80">
+              <span className="text-[10px] font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
                 Chief Complaint
               </span>
-              <p className="mt-0.5 text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+              <p className="mt-0.5 text-sm font-semibold text-mc-ink dark:text-mc-ink">
                 {currentCase.chiefComplaint}
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]">
+            <p className="text-sm leading-relaxed text-mc-sub dark:text-mc-sub">
               {currentCase.vignette}
             </p>
           </div>
 
           {/* Vitals */}
           <div className="mt-4">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
-              <HeartPulse className="h-3.5 w-3.5 text-[#4F86E8] dark:text-[#82B8FF]" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
+              <HeartPulse className="h-3.5 w-3.5 text-mc-accent dark:text-mc-link" aria-hidden="true" />
               Vital Signs
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -548,12 +548,12 @@ export function PharmacyCounter({
               ].map((vital) => (
                 <div
                   key={vital.label}
-                  className="rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] px-2.5 py-2 dark:border-[#26416B] dark:bg-[#0E1B30]/80"
+                  className="rounded-xl border border-mc-line bg-mc-panel px-2.5 py-2 dark:border-mc-line dark:bg-mc-well/80"
                 >
-                  <div className="text-[10px] font-semibold text-[#4C688C] uppercase dark:text-[#96B2D6]">
+                  <div className="text-[10px] font-semibold text-mc-muted uppercase dark:text-mc-muted">
                     {vital.label}
                   </div>
-                  <div className="mt-0.5 text-xs font-semibold tabular-nums text-[#13294B] dark:text-[#EDF4FF]">
+                  <div className="mt-0.5 text-xs font-semibold tabular-nums text-mc-ink dark:text-mc-ink">
                     {vital.value}
                   </div>
                 </div>
@@ -567,13 +567,13 @@ export function PharmacyCounter({
                   {Object.entries(currentCase.patient.labs).map(([k, v]) => (
                     <span
                       key={k}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#C7DDF6] bg-[#F5FAFF] px-2.5 py-1 text-[11px] text-[#3C587A] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-mc-line-strong bg-mc-panel px-2.5 py-1 text-[11px] text-mc-sub dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub"
                     >
                       <Activity
-                        className="h-3 w-3 text-[#4F86E8] dark:text-[#82B8FF]"
+                        className="h-3 w-3 text-mc-accent dark:text-mc-link"
                         aria-hidden="true"
                       />
-                      <span className="font-semibold text-[#13294B] dark:text-[#EDF4FF]">{k}:</span> {v}
+                      <span className="font-semibold text-mc-ink dark:text-mc-ink">{k}:</span> {v}
                     </span>
                   ))}
                 </div>
@@ -642,15 +642,15 @@ export function PharmacyCounter({
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] p-3 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
-                <div className="text-[11px] font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
+              <div className="rounded-xl border border-mc-line bg-mc-panel p-3 dark:border-mc-line dark:bg-mc-well/80">
+                <div className="text-[11px] font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
                   Comorbidities / Status
                 </div>
                 <ul className="mt-1.5 space-y-1">
                   {currentCase.patient.comorbidities.map((cond) => (
                     <li
                       key={cond}
-                      className="text-xs font-medium text-[#13294B] dark:text-[#EDF4FF]"
+                      className="text-xs font-medium text-mc-ink dark:text-mc-ink"
                     >
                       • {cond}
                     </li>
@@ -663,13 +663,13 @@ export function PharmacyCounter({
 
         {/* RX PAD */}
         <aside className="mc-card flex flex-col rounded-2xl p-4 sm:p-5 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2 border-b border-[#D2E4F8] pb-3 dark:border-[#26416B]">
+          <div className="flex items-center justify-between gap-2 border-b border-mc-line pb-3 dark:border-mc-line">
             <div>
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-mc-link uppercase dark:text-mc-link">
                 <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
                 Rx Pad
               </div>
-              <p className="mt-0.5 text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+              <p className="mt-0.5 text-xs text-mc-sub dark:text-mc-sub">
                 Add 1 or more drugs and select the exact route.
               </p>
             </div>
@@ -677,7 +677,7 @@ export function PharmacyCounter({
               <button
                 type="button"
                 onClick={handleRetry}
-                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] px-3 text-xs font-semibold text-[#3C587A] transition-colors hover:border-rose-500/40 hover:text-rose-600 dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-rose-300"
+                className="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-xl border border-mc-line-strong bg-mc-panel px-3 text-xs font-semibold text-mc-sub transition-colors hover:border-rose-500/40 hover:text-rose-600 dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-rose-300"
               >
                 Clear pad
               </button>
@@ -687,7 +687,7 @@ export function PharmacyCounter({
           {/* Searchable Drug Picker */}
           <div ref={pickerRef} className="relative mt-3.5">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4C688C] dark:text-[#96B2D6]"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-mc-muted dark:text-mc-muted"
               aria-hidden="true"
             />
             <input
@@ -700,7 +700,7 @@ export function PharmacyCounter({
               }}
               placeholder="Add drug (e.g. Azithromycin, Adrenaline, Lorazepam)..."
               aria-label="Search formulary to add drug to Rx Pad"
-              className="min-h-11 w-full rounded-xl border border-[#C7DDF6] bg-[#F6FAFF] py-2.5 pr-11 pl-9 text-xs text-[#13294B] placeholder:text-[#5C799B] focus:border-[#4F86E8] focus:ring-2 focus:ring-[#4F86E8]/25 focus:outline-none dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:placeholder:text-[#96B2D6]/80"
+              className="min-h-11 w-full rounded-xl border border-mc-line-strong bg-mc-panel py-2.5 pr-11 pl-9 text-xs text-mc-ink placeholder:text-mc-muted focus:border-mc-accent focus:ring-2 focus:ring-mc-accent/25 focus:outline-none dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-ink dark:placeholder:text-mc-muted/80"
             />
             {(drugQuery || isPickerOpen) && (
               <button
@@ -710,7 +710,7 @@ export function PharmacyCounter({
                   setIsPickerOpen(false);
                 }}
                 aria-label="Close drug picker"
-                className="absolute top-1/2 right-1.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#4C688C] hover:bg-[#EAF3FE] hover:text-[#13294B] dark:text-[#96B2D6] dark:hover:bg-[#1E3557] dark:hover:text-[#EDF4FF]"
+                className="absolute top-1/2 right-1.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-mc-muted hover:bg-mc-well hover:text-mc-ink dark:text-mc-muted dark:hover:bg-mc-raised dark:hover:text-mc-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -718,13 +718,13 @@ export function PharmacyCounter({
 
             {/* Dropdown list */}
             {isPickerOpen && (
-              <div className="mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-[#C7DDF6] bg-white shadow-lg dark:border-[#32548A] dark:bg-[#0E1B30]">
+              <div className="mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-mc-line-strong bg-white shadow-lg dark:border-mc-line-strong dark:bg-mc-well">
                 {filteredFormulary.length === 0 ? (
-                  <p className="px-3 py-4 text-center text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                  <p className="px-3 py-4 text-center text-xs text-mc-muted dark:text-mc-muted">
                     No formulary drug matches &ldquo;{drugQuery}&rdquo;.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-[#D2E4F8] dark:divide-[#26416B]">
+                  <ul className="divide-y divide-mc-line dark:divide-mc-line">
                     {filteredFormulary.map((drug) => {
                       const alreadyAdded = selectedItems.some(
                         (item) => item.drugId === drug.id,
@@ -735,13 +735,13 @@ export function PharmacyCounter({
                             type="button"
                             disabled={alreadyAdded}
                             onClick={() => addDrugToPad(drug.id)}
-                            className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-[#EAF3FE] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-[#172A46]"
+                            className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-mc-well disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-mc-panel"
                           >
                             <div className="min-w-0">
-                              <div className="truncate text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                              <div className="truncate text-xs font-semibold text-mc-ink dark:text-mc-ink">
                                 {drug.genericName}
                               </div>
-                              <div className="truncate text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+                              <div className="truncate text-[11px] text-mc-muted dark:text-mc-muted">
                                 {drug.class} · {drug.systems[0]}
                               </div>
                             </div>
@@ -768,15 +768,15 @@ export function PharmacyCounter({
           {/* Selected Rx Items List */}
           <div className="mt-3.5 flex-1 space-y-2.5">
             {selectedItems.length === 0 ? (
-              <div className="flex h-full min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-[#C7DDF6] bg-[#F5FAFF] px-4 py-6 text-center dark:border-[#32548A] dark:bg-[#0E1B30]/70">
+              <div className="flex h-full min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-mc-line-strong bg-mc-panel px-4 py-6 text-center dark:border-mc-line-strong dark:bg-mc-well/70">
                 <Pill
-                  className="h-6 w-6 text-[#4C688C]/60 dark:text-[#96B2D6]/60"
+                  className="h-6 w-6 text-mc-muted/60 dark:text-mc-muted/60"
                   aria-hidden="true"
                 />
-                <p className="mt-2 text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                <p className="mt-2 text-xs font-semibold text-mc-sub dark:text-mc-sub">
                   Your Rx Pad is empty
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="mt-0.5 text-[11px] text-mc-muted dark:text-mc-muted">
                   Search above to add drugs, then choose each administration
                   route.
                 </p>
@@ -787,14 +787,14 @@ export function PharmacyCounter({
                 return (
                   <div
                     key={item.drugId}
-                    className="rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] p-3 dark:border-[#26416B] dark:bg-[#0E1B30]/85"
+                    className="rounded-xl border border-mc-line bg-mc-panel p-3 dark:border-mc-line dark:bg-mc-well/85"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                        <div className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
                           {drug?.genericName ?? item.drugId}
                         </div>
-                        <div className="text-[11px] text-[#4C688C] dark:text-[#96B2D6]">
+                        <div className="text-[11px] text-mc-muted dark:text-mc-muted">
                           {drug?.class}
                         </div>
                       </div>
@@ -802,7 +802,7 @@ export function PharmacyCounter({
                         type="button"
                         onClick={() => removeItem(item.drugId)}
                         aria-label={`Remove ${drug?.genericName ?? item.drugId}`}
-                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#4C688C] transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:text-[#96B2D6] dark:hover:text-rose-300"
+                        className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-mc-muted transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:text-mc-muted dark:hover:text-rose-300"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -810,7 +810,7 @@ export function PharmacyCounter({
 
                     {/* Route Selector Pills */}
                     <div className="mt-2.5">
-                      <span className="text-[10px] font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
+                      <span className="text-[10px] font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
                         Route
                       </span>
                       <div
@@ -828,8 +828,8 @@ export function PharmacyCounter({
                               aria-pressed={isSelected}
                               className={`min-h-9 min-w-[44px] cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                                 isSelected
-                                  ? 'border-[#376ED4] mc-btn-primary'
-                                  : 'border-[#C7DDF6] bg-white text-[#3C587A] hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:text-[#EDF4FF]'
+                                  ? 'border-mc-accent mc-btn-primary'
+                                  : 'border-mc-line-strong bg-white text-mc-sub hover:border-mc-accent/60 hover:text-mc-link dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:text-mc-ink'
                               }`}
                             >
                               {route}
@@ -898,7 +898,7 @@ export function PharmacyCounter({
                   <button
                     type="button"
                     onClick={handleRetry}
-                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-current/25 bg-white/70 px-3.5 py-2 text-xs font-semibold transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-[#4F86E8] focus-visible:outline-none dark:bg-[#10203A]/60 dark:hover:bg-[#10203A]"
+                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-current/25 bg-white/70 px-3.5 py-2 text-xs font-semibold transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-mc-accent focus-visible:outline-none dark:bg-mc-well/60 dark:hover:bg-mc-well"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     Retry
@@ -998,9 +998,9 @@ export function PharmacyCounter({
           )}
 
           {/* Recommended Regimen & Rubric Feedback */}
-          <div className="rounded-xl border border-[#D7E3F4] bg-[#F5FAFF] p-4 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
+          <div className="rounded-xl border border-mc-line bg-mc-panel p-4 dark:border-mc-line dark:bg-mc-well/80">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
+              <h4 className="text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
                 Rubric Feedback
               </h4>
               <span className="inline-flex items-center gap-1.5 rounded-full mc-pill-sage px-3 py-0.5 text-xs font-semibold">
@@ -1011,7 +1011,7 @@ export function PharmacyCounter({
 
             <ul className="mt-3 space-y-2">
               {result.feedbackPoints.map((point, idx) => {
-                let badge = 'text-[#1D4ED8] dark:text-[#82B8FF]';
+                let badge = 'text-mc-link dark:text-mc-link';
                 let prefix = 'Rationale: ';
                 if (point.type === 'correct') {
                   badge = 'text-emerald-600 dark:text-emerald-400';
@@ -1027,7 +1027,7 @@ export function PharmacyCounter({
                 return (
                   <li
                     key={`${point.type}-${idx}`}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-[#3C587A] sm:text-sm dark:text-[#C2D6F2]"
+                    className="flex items-start gap-2 text-xs leading-relaxed text-mc-sub sm:text-sm dark:text-mc-sub"
                   >
                     <span className={`font-semibold ${badge}`}>{prefix}</span>
                     <span>{point.text}</span>
@@ -1043,15 +1043,15 @@ export function PharmacyCounter({
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               MBBS Exam Pearl
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed font-medium text-[#13294B] sm:text-sm dark:text-[#EDF4FF]">
+            <p className="mt-1.5 text-xs leading-relaxed font-medium text-mc-ink sm:text-sm dark:text-mc-ink">
               {currentCase.examPearl}
             </p>
           </div>
 
           {/* Clickable Drug Chips -> Opens DrugDetailModal directly */}
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
-              <BookOpen className="h-3.5 w-3.5 text-[#4F86E8] dark:text-[#82B8FF]" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
+              <BookOpen className="h-3.5 w-3.5 text-mc-accent dark:text-mc-link" aria-hidden="true" />
               Tap any drug to inspect full monograph (PK/PD/ADR/DDI/CI)
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -1065,7 +1065,7 @@ export function PharmacyCounter({
                 const isMatched = result.matchedDrugIds.includes(drugId);
 
                 let chipStyle =
-                  'border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] hover:border-[#4F86E8] hover:text-[#1D4ED8] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:border-[#82B8FF] dark:hover:text-[#EDF4FF]';
+                  'border-mc-line-strong bg-mc-panel text-mc-sub hover:border-mc-accent hover:text-mc-link dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:border-mc-link dark:hover:text-mc-ink';
                 if (isTrap) {
                   chipStyle =
                     'border-rose-500/35 bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:border-rose-400/35 dark:bg-rose-500/15 dark:text-rose-200';

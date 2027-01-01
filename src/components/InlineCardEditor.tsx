@@ -61,12 +61,12 @@ export default function InlineCardEditor({
         onSubmit={handleSave}
         className="w-full sm:max-w-2xl max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl mc-card-elevated overflow-hidden"
       >
-        <div className="px-5 py-4 border-b border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30] flex items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 border-b border-mc-line dark:border-mc-line bg-mc-panel dark:bg-mc-well flex items-center justify-between gap-3 shrink-0">
           <div>
-            <h3 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF]">
+            <h3 className="text-base font-bold text-mc-ink dark:text-mc-ink">
               Edit {draft.format} Card
             </h3>
-            <p className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+            <p className="text-xs text-mc-muted dark:text-mc-muted">
               Changes save immediately to your library and current session.
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function InlineCardEditor({
             type="button"
             onClick={onClose}
             aria-label="Close editor"
-            className="min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center text-[#4C688C] hover:text-[#13294B] hover:bg-[#EAF3FE] dark:text-[#96B2D6] dark:hover:text-[#EDF4FF] dark:hover:bg-[#172A46] cursor-pointer"
+            className="min-h-[38px] min-w-[38px] rounded-xl flex items-center justify-center text-mc-muted hover:text-mc-ink hover:bg-mc-well dark:text-mc-muted dark:hover:text-mc-ink dark:hover:bg-mc-panel cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -84,20 +84,20 @@ export default function InlineCardEditor({
           {/* Common Metadata */}
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+              <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                 Title
               </label>
               <input
                 type="text"
                 value={draft.title}
                 onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                className="w-full h-10 px-3 rounded-xl bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                className="w-full h-10 px-3 rounded-xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Verification Status
                 </label>
                 <select
@@ -108,7 +108,7 @@ export default function InlineCardEditor({
                       verification: e.target.value as VerificationStatus,
                     })
                   }
-                  className="h-9 px-3 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="h-9 px-3 rounded-xl text-xs font-semibold bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 >
                   <option value="Verified">Verified</option>
                   <option value="AI Draft">AI Draft</option>
@@ -123,7 +123,7 @@ export default function InlineCardEditor({
                 className={`mt-5 h-9 px-3.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                   draft.highYield
                     ? 'mc-pill-peach'
-                    : 'bg-[#F6FAFF] dark:bg-[#122138] border-[#C7DDF6] dark:border-[#32548A] text-[#4C688C] dark:text-[#96B2D6]'
+                    : 'bg-mc-panel dark:bg-mc-card border-mc-line-strong dark:border-mc-line-strong text-mc-muted dark:text-mc-muted'
                 }`}
               >
                 High-Yield: {draft.highYield ? 'ON' : 'OFF'}
@@ -133,30 +133,30 @@ export default function InlineCardEditor({
 
           {/* MTF Editor (Strictly 5 Statements A-E) */}
           {draft.format === 'MTF' && (
-            <div className="space-y-3 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+            <div className="space-y-3 pt-2 border-t border-mc-line dark:border-mc-line">
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   MTF Stem
                 </label>
                 <textarea
                   rows={2}
                   value={draft.stem}
                   onChange={(e) => setDraft({ ...draft, stem: e.target.value })}
-                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
 
               <div className="space-y-2.5">
-                <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                <span className="block text-xs font-semibold text-mc-sub dark:text-mc-sub">
                   Statements (Strictly 5: A–E)
                 </span>
                 {draft.statements.map((stmt, idx) => (
                   <div
                     key={stmt.id}
-                    className="rounded-xl p-3 bg-[#F6FAFF] dark:bg-[#122138] border border-[#D2E4F8] dark:border-[#26416B] space-y-2"
+                    className="rounded-xl p-3 bg-mc-panel dark:bg-mc-card border border-mc-line dark:border-mc-line space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#82B8FF]">
+                      <span className="font-mono text-xs font-bold text-mc-link dark:text-mc-link">
                         Statement {String.fromCharCode(65 + idx)}
                       </span>
                       <button
@@ -181,7 +181,7 @@ export default function InlineCardEditor({
                         next[idx] = { ...stmt, text: e.target.value };
                         setDraft({ ...draft, statements: next });
                       }}
-                      className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-9 px-3 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <input
@@ -196,7 +196,7 @@ export default function InlineCardEditor({
                           };
                           setDraft({ ...draft, statements: next });
                         }}
-                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                       />
                       <input
                         type="text"
@@ -207,7 +207,7 @@ export default function InlineCardEditor({
                           next[idx] = { ...stmt, rationale: e.target.value };
                           setDraft({ ...draft, statements: next });
                         }}
-                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                        className="h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                       />
                     </div>
                   </div>
@@ -218,37 +218,37 @@ export default function InlineCardEditor({
 
           {/* SBAQ Editor (Strictly 4 Choices A-D) */}
           {draft.format === 'SBAQ' && (
-            <div className="space-y-3 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+            <div className="space-y-3 pt-2 border-t border-mc-line dark:border-mc-line">
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Clinical Vignette
                 </label>
                 <textarea
                   rows={3}
                   value={draft.vignette}
                   onChange={(e) => setDraft({ ...draft, vignette: e.target.value })}
-                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Question
                 </label>
                 <input
                   type="text"
                   value={draft.question}
                   onChange={(e) => setDraft({ ...draft, question: e.target.value })}
-                  className="w-full h-9 px-3 rounded-xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full h-9 px-3 rounded-xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
               <div className="space-y-2">
-                <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                <span className="block text-xs font-semibold text-mc-sub dark:text-mc-sub">
                   Options (Strictly 4: A–D)
                 </span>
                 {draft.options.map((opt, idx) => (
                   <div
                     key={opt.letter}
-                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#122138] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                    className="rounded-xl p-2.5 bg-mc-panel dark:bg-mc-card border border-mc-line dark:border-mc-line space-y-1.5"
                   >
                     <div className="flex items-center gap-2">
                       <button
@@ -259,7 +259,7 @@ export default function InlineCardEditor({
                         className={`px-2.5 py-1 rounded-lg font-mono text-xs font-bold border cursor-pointer ${
                           draft.correctLetter === opt.letter
                             ? 'mc-pill-sage'
-                            : 'bg-white dark:bg-[#172A46] border-[#C7DDF6] dark:border-[#32548A] text-[#4C688C] dark:text-[#96B2D6]'
+                            : 'bg-white dark:bg-mc-panel border-mc-line-strong dark:border-mc-line-strong text-mc-muted dark:text-mc-muted'
                         }`}
                       >
                         {opt.letter} {draft.correctLetter === opt.letter ? '✓' : ''}
@@ -272,7 +272,7 @@ export default function InlineCardEditor({
                           next[idx] = { ...opt, text: e.target.value };
                           setDraft({ ...draft, options: next });
                         }}
-                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                       />
                     </div>
                     <input
@@ -284,13 +284,13 @@ export default function InlineCardEditor({
                         next[idx] = { ...opt, rationale: e.target.value };
                         setDraft({ ...draft, options: next });
                       }}
-                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     />
                   </div>
                 ))}
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Clinical Pearl
                 </label>
                 <input
@@ -299,7 +299,7 @@ export default function InlineCardEditor({
                   onChange={(e) =>
                     setDraft({ ...draft, clinicalPearl: e.target.value })
                   }
-                  className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
             </div>
@@ -307,20 +307,20 @@ export default function InlineCardEditor({
 
           {/* SEQ / SAQ / PBQ Editor */}
           {draft.format === 'SEQ' && (
-            <div className="space-y-3 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+            <div className="space-y-3 pt-2 border-t border-mc-line dark:border-mc-line">
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Question Prompt
                 </label>
                 <textarea
                   rows={3}
                   value={draft.prompt}
                   onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
-                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Model Answer
                 </label>
                 <textarea
@@ -329,12 +329,12 @@ export default function InlineCardEditor({
                   onChange={(e) =>
                     setDraft({ ...draft, modelAnswer: e.target.value })
                   }
-                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full p-3 rounded-xl text-xs sm:text-sm bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                  <span className="text-xs font-semibold text-mc-sub dark:text-mc-sub">
                     Mark-by-Mark Rubric
                   </span>
                   <button
@@ -353,7 +353,7 @@ export default function InlineCardEditor({
                         ],
                       })
                     }
-                    className="text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Point
                   </button>
@@ -361,7 +361,7 @@ export default function InlineCardEditor({
                 {draft.rubric.map((pt, idx) => (
                   <div
                     key={pt.id}
-                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#122138] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                    className="rounded-xl p-2.5 bg-mc-panel dark:bg-mc-card border border-mc-line dark:border-mc-line space-y-1.5"
                   >
                     <div className="flex items-center gap-2">
                       <input
@@ -372,7 +372,7 @@ export default function InlineCardEditor({
                           next[idx] = { ...pt, label: e.target.value };
                           setDraft({ ...draft, rubric: next });
                         }}
-                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                        className="flex-1 h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                       />
                       <input
                         type="number"
@@ -387,7 +387,7 @@ export default function InlineCardEditor({
                           };
                           setDraft({ ...draft, rubric: next });
                         }}
-                        className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                        className="w-14 h-8 px-2 rounded-lg text-xs font-mono text-center bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                       />
                       {draft.rubric.length > 1 && (
                         <button
@@ -420,7 +420,7 @@ export default function InlineCardEditor({
                         };
                         setDraft({ ...draft, rubric: next });
                       }}
-                      className="w-full h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs font-mono bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     />
                   </div>
                 ))}
@@ -430,10 +430,10 @@ export default function InlineCardEditor({
 
           {/* OSPE Editor */}
           {draft.format === 'OSPE' && (
-            <div className="space-y-3 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+            <div className="space-y-3 pt-2 border-t border-mc-line dark:border-mc-line">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                  <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                     Station Diagram / SVG
                   </label>
                   <select
@@ -444,7 +444,7 @@ export default function InlineCardEditor({
                         diagramType: e.target.value as OspeDiagramId,
                       })
                     }
-                    className="w-full h-9 px-2.5 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    className="w-full h-9 px-2.5 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                   >
                     {(Object.keys(OSPE_DIAGRAM_TITLES) as OspeDiagramId[]).map((id) => (
                       <option key={id} value={id}>
@@ -455,10 +455,10 @@ export default function InlineCardEditor({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                  <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                     Upload Station Image
                   </label>
-                  <label className="h-9 px-3 rounded-xl bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-2 cursor-pointer w-full justify-center">
+                  <label className="h-9 px-3 rounded-xl bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-2 cursor-pointer w-full justify-center">
                     <ImagePlus className="w-4 h-4" />
                     <span>{draft.imageUrl ? 'Replace Image' : 'Choose Image'}</span>
                     <input
@@ -472,7 +472,7 @@ export default function InlineCardEditor({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Station Prompt / Scenario
                 </label>
                 <textarea
@@ -481,13 +481,13 @@ export default function InlineCardEditor({
                   onChange={(e) =>
                     setDraft({ ...draft, stationPrompt: e.target.value })
                   }
-                  className="w-full p-2.5 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                  className="w-full p-2.5 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                 />
               </div>
 
               {draft.labRows.length > 0 && (
                 <div className="space-y-2">
-                  <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                  <span className="block text-xs font-semibold text-mc-sub dark:text-mc-sub">
                     Lab / Culture Rows
                   </span>
                   {draft.labRows.map((row, idx) => (
@@ -500,7 +500,7 @@ export default function InlineCardEditor({
                           next[idx] = { ...row, parameter: e.target.value };
                           setDraft({ ...draft, labRows: next });
                         }}
-                        className="h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                       <input
                         type="text"
@@ -510,7 +510,7 @@ export default function InlineCardEditor({
                           next[idx] = { ...row, value: e.target.value };
                           setDraft({ ...draft, labRows: next });
                         }}
-                        className="h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                       <input
                         type="text"
@@ -520,7 +520,7 @@ export default function InlineCardEditor({
                           next[idx] = { ...row, reference: e.target.value };
                           setDraft({ ...draft, labRows: next });
                         }}
-                        className="h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       />
                       <select
                         value={row.flag}
@@ -532,7 +532,7 @@ export default function InlineCardEditor({
                           };
                           setDraft({ ...draft, labRows: next });
                         }}
-                        className="h-8 px-2 rounded-lg text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                        className="h-8 px-2 rounded-lg text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                       >
                         <option value="High">High</option>
                         <option value="Low">Low</option>
@@ -545,13 +545,13 @@ export default function InlineCardEditor({
               )}
 
               <div className="space-y-2">
-                <span className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2]">
+                <span className="block text-xs font-semibold text-mc-sub dark:text-mc-sub">
                   Sub-Questions
                 </span>
                 {draft.subQuestions.map((q, idx) => (
                   <div
                     key={q.id}
-                    className="rounded-xl p-2.5 bg-[#F6FAFF] dark:bg-[#122138] border border-[#D2E4F8] dark:border-[#26416B] space-y-1.5"
+                    className="rounded-xl p-2.5 bg-mc-panel dark:bg-mc-card border border-mc-line dark:border-mc-line space-y-1.5"
                   >
                     <input
                       type="text"
@@ -561,7 +561,7 @@ export default function InlineCardEditor({
                         next[idx] = { ...q, prompt: e.target.value };
                         setDraft({ ...draft, subQuestions: next });
                       }}
-                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                     />
                     <input
                       type="text"
@@ -571,7 +571,7 @@ export default function InlineCardEditor({
                         next[idx] = { ...q, expectedAnswer: e.target.value };
                         setDraft({ ...draft, subQuestions: next });
                       }}
-                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A]"
+                      className="w-full h-8 px-2.5 rounded-lg text-xs bg-white dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong"
                     />
                   </div>
                 ))}
@@ -581,27 +581,27 @@ export default function InlineCardEditor({
 
           {/* CLASH Editor */}
           {draft.format === 'CLASH' && (
-            <div className="space-y-3 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+            <div className="space-y-3 pt-2 border-t border-mc-line dark:border-mc-line">
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Deck Title
                 </label>
                 <input
                   type="text"
                   value={draft.deckTitle}
                   onChange={(e) => setDraft({ ...draft, deckTitle: e.target.value })}
-                  className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Memory Hook
                 </label>
                 <input
                   type="text"
                   value={draft.summaryTip ?? ''}
                   onChange={(e) => setDraft({ ...draft, summaryTip: e.target.value })}
-                  className="w-full h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
             </div>
@@ -609,9 +609,9 @@ export default function InlineCardEditor({
 
           {/* FLASHCARD Editor */}
           {draft.format === 'FLASHCARD' && (
-            <div className="space-y-3 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B]">
+            <div className="space-y-3 pt-2 border-t border-mc-line dark:border-mc-line">
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Card Style
                 </label>
                 <select
@@ -622,14 +622,14 @@ export default function InlineCardEditor({
                       cardStyle: e.target.value as 'flip' | 'cloze',
                     })
                   }
-                  className="h-9 px-3 rounded-xl text-xs font-semibold bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="h-9 px-3 rounded-xl text-xs font-semibold bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 >
                   <option value="cloze">Cloze Deletion</option>
                   <option value="flip">Flip Card</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   {draft.cardStyle === 'cloze'
                     ? 'Cloze Template (use {{answer}})'
                     : 'Front Prompt'}
@@ -646,11 +646,11 @@ export default function InlineCardEditor({
                       ? setDraft({ ...draft, clozeTemplate: e.target.value })
                       : setDraft({ ...draft, frontPrompt: e.target.value })
                   }
-                  className="w-full p-2.5 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full p-2.5 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] mb-1">
+                <label className="block text-xs font-semibold text-mc-sub dark:text-mc-sub mb-1">
                   Back Explanation
                 </label>
                 <textarea
@@ -659,7 +659,7 @@ export default function InlineCardEditor({
                   onChange={(e) =>
                     setDraft({ ...draft, backExplanation: e.target.value })
                   }
-                  className="w-full p-2.5 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="w-full p-2.5 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -670,7 +670,7 @@ export default function InlineCardEditor({
                   onChange={(e) =>
                     setDraft({ ...draft, hint: e.target.value || undefined })
                   }
-                  className="h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 />
                 <input
                   type="text"
@@ -679,7 +679,7 @@ export default function InlineCardEditor({
                   onChange={(e) =>
                     setDraft({ ...draft, pearl: e.target.value || undefined })
                   }
-                  className="h-9 px-3 rounded-xl text-xs bg-[#F6FAFF] dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A]"
+                  className="h-9 px-3 rounded-xl text-xs bg-mc-panel dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong"
                 />
               </div>
             </div>
@@ -694,11 +694,11 @@ export default function InlineCardEditor({
           )}
         </div>
 
-        <div className="px-5 py-3.5 border-t border-[#D2E4F8] dark:border-[#26416B] bg-[#F6FAFF] dark:bg-[#0E1B30] flex items-center justify-end gap-2 shrink-0">
+        <div className="px-5 py-3.5 border-t border-mc-line dark:border-mc-line bg-mc-panel dark:bg-mc-well flex items-center justify-end gap-2 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-4 rounded-xl text-xs font-semibold text-[#3C587A] dark:text-[#C2D6F2] hover:bg-[#EAF3FE] dark:hover:bg-[#172A46] cursor-pointer"
+            className="min-h-[40px] px-4 rounded-xl text-xs font-semibold text-mc-sub dark:text-mc-sub hover:bg-mc-well dark:hover:bg-mc-panel cursor-pointer"
           >
             Cancel
           </button>

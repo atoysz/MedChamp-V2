@@ -81,14 +81,14 @@ export function DrugDetailModal({
       />
 
       {/* Modal (desktop) / Bottom-sheet drawer (mobile) */}
-      <div className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#C7DDF6] bg-[#F9FAFD] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:max-w-3xl sm:rounded-3xl dark:border-[#32548A] dark:bg-[#0E1B30]">
+      <div className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-mc-line-strong bg-mc-panel shadow-2xl sm:h-auto sm:max-h-[88vh] sm:max-w-3xl sm:rounded-3xl dark:border-mc-line-strong dark:bg-mc-well">
         {/* Mobile drag handle indicator */}
         <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
-          <div className="h-1 w-10 rounded-full bg-[#C7DDF6] dark:bg-[#32548A]" />
+          <div className="h-1 w-10 rounded-full bg-mc-line-strong dark:bg-mc-line-strong" />
         </div>
 
         {/* Sticky header */}
-        <div className="border-b border-[#D2E4F8] bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-[#26416B] dark:bg-[#122138]">
+        <div className="border-b border-mc-line bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-mc-line dark:bg-mc-card">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -100,7 +100,7 @@ export function DrugDetailModal({
                     {sys}
                   </span>
                 ))}
-                <span className="inline-flex items-center rounded-full border border-[#C7DDF6] bg-[#F5FAFF] px-2.5 py-0.5 text-[11px] font-medium text-[#3C587A] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2]">
+                <span className="inline-flex items-center rounded-full border border-mc-line-strong bg-mc-panel px-2.5 py-0.5 text-[11px] font-medium text-mc-sub dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub">
                   {drug.class}
                 </span>
                 {drug.isPrototype && (
@@ -112,13 +112,13 @@ export function DrugDetailModal({
 
               <h2
                 id="drug-detail-title"
-                className="mt-2 text-xl font-bold tracking-tight text-[#13294B] sm:text-2xl dark:text-[#EDF4FF]"
+                className="mt-2 text-xl font-bold tracking-tight text-mc-ink sm:text-2xl dark:text-mc-ink"
               >
                 {drug.genericName}
               </h2>
 
               {drug.brandExamples && drug.brandExamples.length > 0 && (
-                <p className="mt-0.5 text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <p className="mt-0.5 text-xs text-mc-muted dark:text-mc-muted">
                   Common names: {drug.brandExamples.join(' · ')}
                 </p>
               )}
@@ -129,7 +129,7 @@ export function DrugDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Close monograph"
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] transition-colors hover:bg-[#EAF3FE] hover:text-[#13294B] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:bg-[#1E3557] dark:hover:text-[#EDF4FF]"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-mc-line-strong bg-mc-panel text-mc-sub transition-colors hover:bg-mc-well hover:text-mc-ink dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:bg-mc-raised dark:hover:text-mc-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -144,7 +144,7 @@ export function DrugDetailModal({
               className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 isWeak
                   ? 'mc-pill-blush hover:brightness-[0.97] dark:hover:brightness-110'
-                  : 'border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:border-[#82B8FF]/60 dark:hover:text-[#EDF4FF]'
+                  : 'border-mc-line-strong bg-mc-panel text-mc-sub hover:border-mc-accent/60 hover:text-mc-link dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:border-mc-link/60 dark:hover:text-mc-ink'
               }`}
             >
               {isWeak ? (
@@ -161,8 +161,8 @@ export function DrugDetailModal({
             </button>
 
             {drug.pk.halfLife && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#4C688C] dark:text-[#96B2D6]">
-                <Clock className="h-3.5 w-3.5 text-[#4F86E8] dark:text-[#82B8FF]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-mc-muted dark:text-mc-muted">
+                <Clock className="h-3.5 w-3.5 text-mc-accent dark:text-mc-link" aria-hidden="true" />
                 t½: {drug.pk.halfLife}
               </span>
             )}
@@ -172,53 +172,53 @@ export function DrugDetailModal({
         {/* Scrollable monograph sections */}
         <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pt-4 pb-8 sm:px-6 sm:py-5">
           {/* 1. PD / Mechanism of Action */}
-          <section className="rounded-xl border border-[#D7E3F4] bg-white/95 p-4 dark:border-[#26416B] dark:bg-[#122138]">
-            <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
-              <FlaskConical className="h-4 w-4 text-[#4F86E8] dark:text-[#82B8FF]" aria-hidden="true" />
+          <section className="rounded-xl border border-mc-line bg-white/95 p-4 dark:border-mc-line dark:bg-mc-card">
+            <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
+              <FlaskConical className="h-4 w-4 text-mc-accent dark:text-mc-link" aria-hidden="true" />
               Pharmacodynamics &amp; Mechanism of Action
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#13294B] dark:text-[#EDF4FF]">
+            <p className="mt-2 text-sm leading-relaxed text-mc-ink dark:text-mc-ink">
               {drug.moaPD}
             </p>
           </section>
 
           {/* 2. PK (ADME + CYP450) */}
-          <section className="rounded-xl border border-[#D7E3F4] bg-white/95 p-4 dark:border-[#26416B] dark:bg-[#122138]">
-            <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
-              <Activity className="h-4 w-4 text-[#4F86E8] dark:text-[#82B8FF]" aria-hidden="true" />
+          <section className="rounded-xl border border-mc-line bg-white/95 p-4 dark:border-mc-line dark:bg-mc-card">
+            <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
+              <Activity className="h-4 w-4 text-mc-accent dark:text-mc-link" aria-hidden="true" />
               Pharmacokinetics (ADME &amp; CYP450)
             </h3>
 
             <dl className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="rounded-lg border border-[#D2E4F8] bg-[#F5FAFF] p-3 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
-                <dt className="text-[11px] font-semibold tracking-wide text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="rounded-lg border border-mc-line bg-mc-panel p-3 dark:border-mc-line dark:bg-mc-well/80">
+                <dt className="text-[11px] font-semibold tracking-wide text-mc-link uppercase dark:text-mc-link">
                   Absorption
                 </dt>
-                <dd className="mt-1 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]">
+                <dd className="mt-1 text-xs leading-relaxed text-mc-sub dark:text-mc-sub">
                   {drug.pk.absorption}
                 </dd>
               </div>
-              <div className="rounded-lg border border-[#D2E4F8] bg-[#F5FAFF] p-3 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
-                <dt className="text-[11px] font-semibold tracking-wide text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="rounded-lg border border-mc-line bg-mc-panel p-3 dark:border-mc-line dark:bg-mc-well/80">
+                <dt className="text-[11px] font-semibold tracking-wide text-mc-link uppercase dark:text-mc-link">
                   Distribution
                 </dt>
-                <dd className="mt-1 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]">
+                <dd className="mt-1 text-xs leading-relaxed text-mc-sub dark:text-mc-sub">
                   {drug.pk.distribution}
                 </dd>
               </div>
-              <div className="rounded-lg border border-[#D2E4F8] bg-[#F5FAFF] p-3 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
-                <dt className="text-[11px] font-semibold tracking-wide text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="rounded-lg border border-mc-line bg-mc-panel p-3 dark:border-mc-line dark:bg-mc-well/80">
+                <dt className="text-[11px] font-semibold tracking-wide text-mc-link uppercase dark:text-mc-link">
                   Metabolism
                 </dt>
-                <dd className="mt-1 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]">
+                <dd className="mt-1 text-xs leading-relaxed text-mc-sub dark:text-mc-sub">
                   {drug.pk.metabolism}
                 </dd>
               </div>
-              <div className="rounded-lg border border-[#D2E4F8] bg-[#F5FAFF] p-3 dark:border-[#26416B] dark:bg-[#0E1B30]/80">
-                <dt className="text-[11px] font-semibold tracking-wide text-[#1D4ED8] uppercase dark:text-[#82B8FF]">
+              <div className="rounded-lg border border-mc-line bg-mc-panel p-3 dark:border-mc-line dark:bg-mc-well/80">
+                <dt className="text-[11px] font-semibold tracking-wide text-mc-link uppercase dark:text-mc-link">
                   Elimination
                 </dt>
-                <dd className="mt-1 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]">
+                <dd className="mt-1 text-xs leading-relaxed text-mc-sub dark:text-mc-sub">
                   {drug.pk.elimination}
                 </dd>
               </div>
@@ -233,8 +233,8 @@ export function DrugDetailModal({
           </section>
 
           {/* 3. Indications */}
-          <section className="rounded-xl border border-[#D7E3F4] bg-white/95 p-4 dark:border-[#26416B] dark:bg-[#122138]">
-            <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
+          <section className="rounded-xl border border-mc-line bg-white/95 p-4 dark:border-mc-line dark:bg-mc-card">
+            <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               Clinical Indications
             </h3>
@@ -242,7 +242,7 @@ export function DrugDetailModal({
               {drug.indications.map((indication) => (
                 <li
                   key={indication}
-                  className="flex items-start gap-2 text-sm leading-relaxed text-[#13294B] dark:text-[#EDF4FF]"
+                  className="flex items-start gap-2 text-sm leading-relaxed text-mc-ink dark:text-mc-ink"
                 >
                   <span
                     aria-hidden="true"
@@ -257,20 +257,20 @@ export function DrugDetailModal({
           {/* 4. Common vs Red-Flag ADRs */}
           <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {/* Common ADRs */}
-            <div className="rounded-xl border border-[#D7E3F4] bg-white/95 p-4 dark:border-[#26416B] dark:bg-[#122138]">
-              <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#4C688C] uppercase dark:text-[#96B2D6]">
-                <ShieldAlert className="h-4 w-4 text-[#4C688C] dark:text-[#96B2D6]" aria-hidden="true" />
+            <div className="rounded-xl border border-mc-line bg-white/95 p-4 dark:border-mc-line dark:bg-mc-card">
+              <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-mc-muted uppercase dark:text-mc-muted">
+                <ShieldAlert className="h-4 w-4 text-mc-muted dark:text-mc-muted" aria-hidden="true" />
                 Common ADRs
               </h3>
               <ul className="mt-2.5 space-y-1.5">
                 {drug.adrs.common.map((adr) => (
                   <li
                     key={adr}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]"
+                    className="flex items-start gap-2 text-xs leading-relaxed text-mc-sub dark:text-mc-sub"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C688C]/60 dark:bg-[#96B2D6]/60"
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mc-muted/60 dark:bg-mc-muted/60"
                     />
                     <span>{adr}</span>
                   </li>
@@ -311,7 +311,7 @@ export function DrugDetailModal({
               {drug.ddis.map((ddi) => (
                 <div
                   key={ddi.interactingDrug}
-                  className="rounded-lg border border-amber-500/25 bg-white/85 p-3 dark:border-amber-400/20 dark:bg-[#10203A]/85"
+                  className="rounded-lg border border-amber-500/25 bg-white/85 p-3 dark:border-amber-400/20 dark:bg-mc-well/85"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -335,7 +335,7 @@ export function DrugDetailModal({
           </section>
 
           {/* 6. Contraindications */}
-          <section className="rounded-xl border border-rose-500/25 bg-white/95 p-4 dark:border-rose-400/25 dark:bg-[#122138]">
+          <section className="rounded-xl border border-rose-500/25 bg-white/95 p-4 dark:border-rose-400/25 dark:bg-mc-card">
             <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-rose-700 uppercase dark:text-rose-300">
               <Ban className="h-4 w-4 text-rose-600 dark:text-rose-400" aria-hidden="true" />
               Contraindications
@@ -344,7 +344,7 @@ export function DrugDetailModal({
               {drug.contraindications.map((ci) => (
                 <li
                   key={ci}
-                  className="flex items-start gap-2 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]"
+                  className="flex items-start gap-2 text-xs leading-relaxed text-mc-sub dark:text-mc-sub"
                 >
                   <span
                     aria-hidden="true"
@@ -373,7 +373,7 @@ export function DrugDetailModal({
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               MBBS Exam Pearl
             </h3>
-            <p className="mt-2 text-xs leading-relaxed font-medium text-[#13294B] sm:text-sm dark:text-[#EDF4FF]">
+            <p className="mt-2 text-xs leading-relaxed font-medium text-mc-ink sm:text-sm dark:text-mc-ink">
               {drug.examPearl}
             </p>
           </section>

@@ -13,14 +13,14 @@ export function WeakDrugsPlaceholder() {
         <h2 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           No weak drugs tracked yet
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-[#A9BDD8]">
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-mc-muted">
           Once you start practicing cases in Pharmacy Counter or bookmarking
           tricky monographs in the Archive, drugs that need extra revision will
           be collected here automatically on this device.
         </p>
 
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#F9FAFD] px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-400/20 dark:bg-[#10203A]/70 dark:text-[#A9BDD8]">
-          <BookmarkCheck className="h-3.5 w-3.5 text-[#4F86E8]" aria-hidden="true" />
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-mc-panel px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-400/20 dark:bg-mc-well/70 dark:text-mc-muted">
+          <BookmarkCheck className="h-3.5 w-3.5 text-mc-accent" aria-hidden="true" />
           Stored locally only (`rxvault_state_v1`)
         </div>
 

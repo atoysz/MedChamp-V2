@@ -7,6 +7,21 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+@theme inline {
+  --color-mc-ink: var(--mc-c-ink);
+  --color-mc-sub: var(--mc-c-sub);
+  --color-mc-muted: var(--mc-c-muted);
+  --color-mc-link: var(--mc-c-link);
+  --color-mc-accent: var(--mc-c-accent);
+  --color-mc-accent-hover: var(--mc-c-accent-hover);
+  --color-mc-line: var(--mc-c-line);
+  --color-mc-line-strong: var(--mc-c-line-strong);
+  --color-mc-panel: var(--mc-c-panel);
+  --color-mc-card: var(--mc-c-card);
+  --color-mc-well: var(--mc-c-well);
+  --color-mc-raised: var(--mc-c-raised);
+}
+
 /* ============================================================================
    MedChamp V2 Multi-Theme Appearance Tokens & Bespoke Local Artwork
    4 Themes:
@@ -89,6 +104,20 @@
   --mc-border-hairline: var(--border-subtle);
   --mc-border-control: var(--border-strong);
   --mc-focus-ring: #174ea6;
+
+  /* Tailwind mc-* semantic utility tokens */
+  --mc-c-ink: #0B1F3A;
+  --mc-c-sub: #3D5170;
+  --mc-c-muted: #55677F;
+  --mc-c-link: #174EA6;
+  --mc-c-accent: #174EA6;
+  --mc-c-accent-hover: #2563EB;
+  --mc-c-line: #DFE6F1;
+  --mc-c-line-strong: #C5D4EA;
+  --mc-c-panel: #F7F9FD;
+  --mc-c-card: #FFFFFF;
+  --mc-c-well: #EEF3FB;
+  --mc-c-raised: #E6EEFA;
 }
 
 /* ----------------------------------------------------------------------------
@@ -149,6 +178,20 @@
   --mc-border-hairline: var(--border-subtle);
   --mc-border-control: var(--border-strong);
   --mc-focus-ring: #7BA8FF;
+
+  /* Tailwind mc-* semantic utility tokens */
+  --mc-c-ink: #EDF4FF;
+  --mc-c-sub: #C2D6F2;
+  --mc-c-muted: #96B2D6;
+  --mc-c-link: #82B8FF;
+  --mc-c-accent: #4F86E8;
+  --mc-c-accent-hover: #376ED4;
+  --mc-c-line: #26416B;
+  --mc-c-line-strong: #32548A;
+  --mc-c-panel: #172A46;
+  --mc-c-card: #122138;
+  --mc-c-well: #0E1B30;
+  --mc-c-raised: #1E3557;
 }
 
 /* ----------------------------------------------------------------------------
@@ -209,6 +252,20 @@
   --mc-border-hairline: var(--border-subtle);
   --mc-border-control: var(--border-strong);
   --mc-focus-ring: #42623c;
+
+  /* Tailwind mc-* semantic utility tokens */
+  --mc-c-ink: #2A3B31;
+  --mc-c-sub: #4F5A4F;
+  --mc-c-muted: #676B60;
+  --mc-c-link: #3B5A34;
+  --mc-c-accent: #486342;
+  --mc-c-accent-hover: #3B5336;
+  --mc-c-line: #E8DEDA;
+  --mc-c-line-strong: #D9CBC6;
+  --mc-c-panel: #FFFAF8;
+  --mc-c-card: #FFFEFD;
+  --mc-c-well: #F3EDE6;
+  --mc-c-raised: #ECE5DC;
 }
 
 /* ----------------------------------------------------------------------------
@@ -269,6 +326,20 @@
   --mc-border-hairline: var(--border-subtle);
   --mc-border-control: var(--border-strong);
   --mc-focus-ring: #89eaff;
+
+  /* Tailwind mc-* semantic utility tokens */
+  --mc-c-ink: #F7F8FF;
+  --mc-c-sub: #C9D0EE;
+  --mc-c-muted: #A6B0D8;
+  --mc-c-link: #89EAFF;
+  --mc-c-accent: #5B5FE0;
+  --mc-c-accent-hover: #6D70F0;
+  --mc-c-line: #2C3052;
+  --mc-c-line-strong: #4E5485;
+  --mc-c-panel: #1A1E38;
+  --mc-c-card: #14172B;
+  --mc-c-well: #101222;
+  --mc-c-raised: #242850;
 }
 
 @layer base {

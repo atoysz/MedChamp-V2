@@ -357,7 +357,7 @@ export function RxMastery({
               <button
                 type="button"
                 onClick={onOpenLibrary}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-current/20 bg-white/75 px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-white dark:bg-[#0E1B30]/60 dark:hover:bg-[#0E1B30]"
+                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-current/20 bg-white/75 px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-white dark:bg-mc-well/60 dark:hover:bg-mc-well"
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 Open Library

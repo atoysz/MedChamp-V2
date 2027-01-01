@@ -172,10 +172,10 @@ export function DrugArchive({
       <div className="mc-card rounded-2xl p-4 sm:p-5 transition-colors">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h2 className="text-base font-bold tracking-tight text-[#13294B] dark:text-[#EDF4FF]">
+            <h2 className="text-base font-bold tracking-tight text-mc-ink dark:text-mc-ink">
               Pharmacology Archive
             </h2>
-            <p className="text-xs text-[#3C587A] dark:text-[#C2D6F2]">
+            <p className="text-xs text-mc-sub dark:text-mc-sub">
               Search by generic name, class, indication, or ADR — click any drug
               for full monograph.
             </p>
@@ -187,7 +187,7 @@ export function DrugArchive({
                 {weakDrugIds.size} weak
               </span>
             )}
-            <span className="inline-flex items-center rounded-full border border-[#C7DDF6] bg-[#F5FAFF] px-2.5 py-1 text-[11px] font-medium tabular-nums text-[#3C587A] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2]">
+            <span className="inline-flex items-center rounded-full border border-mc-line-strong bg-mc-panel px-2.5 py-1 text-[11px] font-medium tabular-nums text-mc-sub dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub">
               {filteredDrugs.length} of {drugs.length} drugs
             </span>
             {onImportDrugs && (
@@ -199,7 +199,7 @@ export function DrugArchive({
                 <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Import Drug Pack</span>
                 {customDrugCount > 0 && (
-                  <span className="rounded-full bg-[#4F86E8]/20 px-1.5 py-0.25 text-[10px] font-bold tabular-nums">
+                  <span className="rounded-full bg-mc-accent/20 px-1.5 py-0.25 text-[10px] font-bold tabular-nums">
                     +{customDrugCount}
                   </span>
                 )}
@@ -235,7 +235,7 @@ export function DrugArchive({
         {/* Instant search bar */}
         <div className="relative mt-3.5">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4C688C] dark:text-[#96B2D6]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-mc-muted dark:text-mc-muted"
             aria-hidden="true"
           />
           <input
@@ -245,14 +245,14 @@ export function DrugArchive({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search e.g. Warfarin, CYP2C9, anaphylaxis, hyperkalemia, cough..."
             aria-label="Search drugs by name, class, indication, or ADR"
-            className="min-h-11 w-full rounded-xl border border-[#C7DDF6] bg-[#F6FAFF] py-2.5 pr-11 pl-10 text-sm text-[#13294B] placeholder:text-[#5C799B] focus:border-[#4F86E8] focus:ring-2 focus:ring-[#4F86E8]/25 focus:outline-none dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#EDF4FF] dark:placeholder:text-[#96B2D6]/80"
+            className="min-h-11 w-full rounded-xl border border-mc-line-strong bg-mc-panel py-2.5 pr-11 pl-10 text-sm text-mc-ink placeholder:text-mc-muted focus:border-mc-accent focus:ring-2 focus:ring-mc-accent/25 focus:outline-none dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-ink dark:placeholder:text-mc-muted/80"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute top-1/2 right-1.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[#4C688C] hover:bg-[#EAF3FE] hover:text-[#13294B] dark:text-[#96B2D6] dark:hover:bg-[#1E3557] dark:hover:text-[#EDF4FF]"
+              className="absolute top-1/2 right-1.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-mc-muted hover:bg-mc-well hover:text-mc-ink dark:text-mc-muted dark:hover:bg-mc-raised dark:hover:text-mc-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -275,8 +275,8 @@ export function DrugArchive({
                 aria-pressed={isActive}
                 className={`inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'border-[#376ED4] mc-btn-primary shadow-xs'
-                    : 'border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] hover:border-[#4F86E8]/60 hover:text-[#1D4ED8] dark:border-[#32548A] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:hover:border-[#82B8FF]/60 dark:hover:text-[#EDF4FF]'
+                    ? 'border-mc-accent mc-btn-primary shadow-xs'
+                    : 'border-mc-line-strong bg-mc-panel text-mc-sub hover:border-mc-accent/60 hover:text-mc-link dark:border-mc-line-strong dark:bg-mc-panel dark:text-mc-sub dark:hover:border-mc-link/60 dark:hover:text-mc-ink'
                 }`}
               >
                 <span>{system}</span>
@@ -284,7 +284,7 @@ export function DrugArchive({
                   className={`rounded-full px-1.5 py-0.25 text-[10px] font-semibold tabular-nums ${
                     isActive
                       ? 'bg-white/20 text-white'
-                      : 'bg-[#EAF3FE] text-[#4C688C] dark:bg-[#0E1B30] dark:text-[#96B2D6]'
+                      : 'bg-mc-well text-mc-muted dark:bg-mc-well dark:text-mc-muted'
                   }`}
                 >
                   {systemCounts[system]}
@@ -323,11 +323,11 @@ export function DrugArchive({
       {/* Drug Cards Grid */}
       {filteredDrugs.length === 0 ? (
         <div className="mc-card rounded-2xl px-6 py-12 text-center">
-          <p className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+          <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
             No drugs match &ldquo;{query}&rdquo;
             {activeSystem !== 'All' ? ` in ${activeSystem}` : ''}
           </p>
-          <p className="mt-1 text-xs text-[#4C688C] dark:text-[#96B2D6]">
+          <p className="mt-1 text-xs text-mc-muted dark:text-mc-muted">
             Try searching a different generic name, indication, or side effect,
             or switch back to All systems.
           </p>
@@ -348,7 +348,7 @@ export function DrugArchive({
                 key={drug.id}
                 type="button"
                 onClick={() => setSelectedDrug(drug)}
-                className="group mc-card flex cursor-pointer flex-col rounded-2xl p-4 text-left transition-all hover:border-[#4F86E8] dark:hover:border-[#82B8FF] dark:hover:bg-[#172A46]"
+                className="group mc-card flex cursor-pointer flex-col rounded-2xl p-4 text-left transition-all hover:border-mc-accent dark:hover:border-mc-link dark:hover:bg-mc-panel"
               >
                 {/* Top row: System tag(s) + Weak flag */}
                 <div className="flex items-start justify-between gap-2">
@@ -359,7 +359,7 @@ export function DrugArchive({
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           idx === 0
                             ? 'mc-pill-sky'
-                            : 'border border-[#C7DDF6] bg-[#F5FAFF] text-[#3C587A] dark:border-[#32548A] dark:bg-[#0E1B30] dark:text-[#C2D6F2]'
+                            : 'border border-mc-line-strong bg-mc-panel text-mc-sub dark:border-mc-line-strong dark:bg-mc-well dark:text-mc-sub'
                         }`}
                       >
                         {sys}
@@ -388,20 +388,20 @@ export function DrugArchive({
                 </div>
 
                 {/* Drug generic name & class badge */}
-                <h3 className="mt-2.5 text-base font-bold tracking-tight text-[#13294B] transition-colors group-hover:text-[#1D4ED8] dark:text-[#EDF4FF] dark:group-hover:text-[#82B8FF]">
+                <h3 className="mt-2.5 text-base font-bold tracking-tight text-mc-ink transition-colors group-hover:text-mc-link dark:text-mc-ink dark:group-hover:text-mc-link">
                   {drug.genericName}
                 </h3>
-                <span className="mt-1 inline-flex w-fit items-center rounded-md bg-[#EAF3FE] px-2 py-0.5 text-[11px] font-medium text-[#3C587A] dark:bg-[#0E1B30] dark:text-[#96B2D6]">
+                <span className="mt-1 inline-flex w-fit items-center rounded-md bg-mc-well px-2 py-0.5 text-[11px] font-medium text-mc-sub dark:bg-mc-well dark:text-mc-muted">
                   {drug.class}
                 </span>
 
                 {/* 1-line high-yield summary */}
-                <p className="mt-2.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#3C587A] dark:text-[#C2D6F2]">
+                <p className="mt-2.5 line-clamp-2 flex-1 text-xs leading-relaxed text-mc-sub dark:text-mc-sub">
                   {drug.summary}
                 </p>
 
                 {/* Subtle metadata footer */}
-                <div className="mt-3.5 flex items-center justify-between border-t border-[#D2E4F8] pt-2.5 text-[11px] dark:border-[#26416B]">
+                <div className="mt-3.5 flex items-center justify-between border-t border-mc-line pt-2.5 text-[11px] dark:border-mc-line">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex items-center gap-1 font-medium text-rose-600 dark:text-rose-300">
                       <AlertOctagon className="h-3 w-3" aria-hidden="true" />
@@ -414,7 +414,7 @@ export function DrugArchive({
                     </span>
                   </div>
                   <ChevronRight
-                    className="h-4 w-4 text-[#4C688C] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1D4ED8] dark:text-[#96B2D6] dark:group-hover:text-[#82B8FF]"
+                    className="h-4 w-4 text-mc-muted transition-transform group-hover:translate-x-0.5 group-hover:text-mc-link dark:text-mc-muted dark:group-hover:text-mc-link"
                     aria-hidden="true"
                   />
                 </div>

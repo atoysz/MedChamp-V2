@@ -306,16 +306,16 @@ export default function PracticeTab({
       {/* Header + 2 Sub-Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#13294B] dark:text-[#EDF4FF] tracking-tight">
+          <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
             Practice
           </h1>
-          <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+          <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
             Choose a study format for quick recall or switch to timed exam simulation.
           </p>
         </div>
 
         <div
-          className="inline-flex p-1 rounded-2xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B] self-start sm:self-auto"
+          className="inline-flex p-1 rounded-2xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line self-start sm:self-auto"
           role="tablist"
           aria-label="Practice mode"
         >
@@ -330,8 +330,8 @@ export default function PracticeTab({
             onKeyDown={handleSubTabKeyDown}
             className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'drill'
-                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
-                : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
+                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                : 'text-mc-sub dark:text-mc-sub hover:text-mc-ink dark:hover:text-mc-ink'
             }`}
           >
             Quick Drill
@@ -347,8 +347,8 @@ export default function PracticeTab({
             onKeyDown={handleSubTabKeyDown}
             className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'simulator'
-                ? 'bg-white dark:bg-[#172A46] text-[#1D4ED8] dark:text-[#82B8FF] shadow-xs'
-                : 'text-[#3C587A] dark:text-[#C2D6F2] hover:text-[#13294B] dark:hover:text-[#EDF4FF]'
+                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                : 'text-mc-sub dark:text-mc-sub hover:text-mc-ink dark:hover:text-mc-ink'
             }`}
           >
             Exam Simulator
@@ -369,14 +369,14 @@ export default function PracticeTab({
               type="button"
               aria-expanded={filterDrawerOpen}
               onClick={() => setFilterDrawerOpen((v) => !v)}
-              className="w-full min-h-[52px] px-5 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#F5FAFF] dark:hover:bg-[#172A46]/70 transition-colors cursor-pointer"
+              className="w-full min-h-[52px] px-5 py-3 flex items-center justify-between gap-3 text-left hover:bg-mc-panel dark:hover:bg-mc-panel/70 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <SlidersHorizontal className="w-4 h-4 text-[#4F86E8] dark:text-[#82B8FF]" />
-                <span className="text-sm font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                <SlidersHorizontal className="w-4 h-4 text-mc-accent dark:text-mc-link" />
+                <span className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
                   Customize Filter
                 </span>
-                <span className="text-xs text-[#4C688C] dark:text-[#96B2D6]">
+                <span className="text-xs text-mc-muted dark:text-mc-muted">
                   · {filters.module === 'ALL' ? 'All Modules' : filters.module}
                   {filters.discipline !== 'ALL' ? ` / ${filters.discipline}` : ''}
                   {filters.mtfNegativeMarking ? ' / MTF -0.5 ON' : ''}
@@ -384,20 +384,20 @@ export default function PracticeTab({
                 </span>
               </div>
               {filterDrawerOpen ? (
-                <ChevronUp className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6]" />
+                <ChevronUp className="w-4 h-4 text-mc-muted dark:text-mc-muted" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-[#4C688C] dark:text-[#96B2D6]" />
+                <ChevronDown className="w-4 h-4 text-mc-muted dark:text-mc-muted" />
               )}
             </button>
 
             {filterDrawerOpen && (
-              <div className="px-5 pb-5 pt-2 border-t border-[#D2E4F8] dark:border-[#26416B] space-y-5">
+              <div className="px-5 pb-5 pt-2 border-t border-mc-line dark:border-mc-line space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-end">
                   {/* Semester */}
                   <div>
                     <label
                       htmlFor="filter-semester"
-                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                      className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                     >
                       Semester
                     </label>
@@ -410,7 +410,7 @@ export default function PracticeTab({
                           semester: e.target.value === 'ALL' ? 'ALL' : (Number(e.target.value) as SemesterId),
                         })
                       }
-                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     >
                       <option value="ALL">All Semesters (1–4)</option>
                       <option value="1">Semester 1</option>
@@ -424,7 +424,7 @@ export default function PracticeTab({
                   <div>
                     <label
                       htmlFor="filter-module"
-                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                      className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                     >
                       Module
                     </label>
@@ -441,7 +441,7 @@ export default function PracticeTab({
                           lectureId: 'ALL',
                         });
                       }}
-                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     >
                       <option value="ALL">All Modules</option>
                       {MODULES.map((m) => (
@@ -456,7 +456,7 @@ export default function PracticeTab({
                   <div>
                     <label
                       htmlFor="filter-discipline"
-                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                      className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                     >
                       Discipline
                     </label>
@@ -470,7 +470,7 @@ export default function PracticeTab({
                           lectureId: 'ALL',
                         })
                       }
-                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     >
                       <option value="ALL">All Disciplines</option>
                       {DISCIPLINES.map((d) => (
@@ -485,7 +485,7 @@ export default function PracticeTab({
                   <div>
                     <label
                       htmlFor="filter-lecture"
-                      className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                      className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                     >
                       Lecture
                     </label>
@@ -495,7 +495,7 @@ export default function PracticeTab({
                       onChange={(e) =>
                         onChangeFilters({ ...filters, lectureId: e.target.value })
                       }
-                      className="w-full h-10 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                      className="w-full h-10 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                     >
                       <option value="ALL">All Lectures</option>
                       {matchingLectures.map((lec) => (
@@ -531,7 +531,7 @@ export default function PracticeTab({
                           className={`min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                             active
                               ? 'mc-btn-primary border-transparent'
-                              : 'bg-[#F5FAFF] text-[#3C587A] border-[#C7DDF6] hover:text-[#13294B] dark:bg-[#172A46] dark:text-[#C2D6F2] dark:border-[#32548A] dark:hover:text-[#EDF4FF]'
+                              : 'bg-mc-panel text-mc-sub border-mc-line-strong hover:text-mc-ink dark:bg-mc-panel dark:text-mc-sub dark:border-mc-line-strong dark:hover:text-mc-ink'
                           }`}
                         >
                           {item.label}
@@ -554,7 +554,7 @@ export default function PracticeTab({
                         mtfNegativeMarking: false,
                       })
                     }
-                    className="min-h-[40px] sm:min-h-[36px] text-xs font-semibold text-[#1D4ED8] dark:text-[#82B8FF] hover:underline cursor-pointer px-3 py-1.5 rounded-xl"
+                    className="min-h-[40px] sm:min-h-[36px] text-xs font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer px-3 py-1.5 rounded-xl"
                   >
                     Reset filters
                   </button>
@@ -599,7 +599,7 @@ export default function PracticeTab({
                     </span>
                     <div className="flex items-center gap-1.5">
                       {isLockedPro && <ProBadge size="xs" />}
-                      <span className="text-xs font-mono text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+                      <span className="text-xs font-mono text-mc-muted dark:text-mc-muted tabular-nums">
                         {filteredCount > 0
                           ? `${filteredCount} matching`
                           : `${totalFormatCount} in bank`}
@@ -609,21 +609,21 @@ export default function PracticeTab({
 
                   <div>
                     <h2
-                      className={`text-base font-bold text-[#13294B] dark:text-[#EDF4FF] transition-colors ${
+                      className={`text-base font-bold text-mc-ink dark:text-mc-ink transition-colors ${
                         isDisabled
                           ? ''
-                          : 'group-hover:text-[#1D4ED8] dark:group-hover:text-[#82B8FF]'
+                          : 'group-hover:text-mc-link dark:group-hover:text-mc-link'
                       }`}
                     >
                       {fmt.name}
                     </h2>
-                    <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-1 leading-snug">
+                    <p className="text-sm text-mc-sub dark:text-mc-sub mt-1 leading-snug">
                       {fmt.subtitle}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#E6F0FB] dark:border-[#26416B]/70">
-                    <span className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF]">
+                  <div className="flex items-center justify-between pt-2 border-t border-mc-line dark:border-mc-line/70">
+                    <span className="text-xs font-semibold text-mc-ink dark:text-mc-ink">
                       {isLockedPro
                         ? 'Unlock with Pro'
                         : filteredCount > 0
@@ -633,7 +633,7 @@ export default function PracticeTab({
                             : 'No cards yet'}
                     </span>
                     <Play
-                      className={`w-3.5 h-3.5 text-[#4F86E8] dark:text-[#82B8FF] transition-transform ${
+                      className={`w-3.5 h-3.5 text-mc-accent dark:text-mc-link transition-transform ${
                         isDisabled ? '' : 'group-hover:translate-x-0.5'
                       }`}
                     />
@@ -651,11 +651,11 @@ export default function PracticeTab({
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-bold text-[#13294B] dark:text-[#EDF4FF] inline-flex items-center gap-2">
+                  <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink inline-flex items-center gap-2">
                     <Flame className="w-4 h-4 text-[#8C521B] dark:text-[#F8C982]" />
                     Night-Before Hotspots (Repeated Past-Year)
                   </h2>
-                  <p className="text-xs text-[#4C688C] dark:text-[#96B2D6] mt-0.5">
+                  <p className="text-xs text-mc-muted dark:text-mc-muted mt-0.5">
                     {nightBeforeHotspots.length > 0 && filters.module !== 'ALL'
                       ? `Highest-yield repeated questions in ${filters.module}.`
                       : 'Highest-yield repeated past-year items across the MBBS bank.'}
@@ -712,19 +712,19 @@ export default function PracticeTab({
                           }
                           onDrillCards(`Hotspot · ${card.title}`, [card]);
                         }}
-                        className="text-left rounded-2xl bg-[#F6FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#D2E4F8] dark:border-[#26416B] p-3 flex items-start justify-between gap-2.5 transition-colors cursor-pointer"
+                        className="text-left rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-mc-raised border border-mc-line dark:border-mc-line p-3 flex items-start justify-between gap-2.5 transition-colors cursor-pointer"
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-center gap-1.5 text-[11px] font-mono flex-wrap">
-                            <span className="font-semibold text-[#1D4ED8] dark:text-[#82B8FF]">
+                            <span className="font-semibold text-mc-link dark:text-mc-link">
                               {card.format}
                             </span>
-                            <span className="text-[#4C688C] dark:text-[#96B2D6]">
+                            <span className="text-mc-muted dark:text-mc-muted">
                               · {card.module} · {card.discipline}
                             </span>
                             {lockedCard && <ProBadge size="xs" />}
                           </div>
-                          <p className="text-xs font-semibold text-[#13294B] dark:text-[#EDF4FF] line-clamp-2 leading-snug">
+                          <p className="text-xs font-semibold text-mc-ink dark:text-mc-ink line-clamp-2 leading-snug">
                             {card.title}
                           </p>
                         </div>
@@ -747,18 +747,18 @@ export default function PracticeTab({
           aria-labelledby="practice-tab-simulator"
           className="rounded-3xl mc-card p-6 sm:p-7 space-y-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#D2E4F8] dark:border-[#26416B]">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-mc-line dark:border-mc-line">
             <div>
-              <h2 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+              <h2 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
                 Timed Exam Simulator
               </h2>
-              <p className="text-sm text-[#3C587A] dark:text-[#C2D6F2] mt-0.5">
+              <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
                 Rehearse real exam pacing under timed station bells or full written paper constraints.
               </p>
             </div>
 
             <div
-              className="inline-flex p-1 rounded-xl bg-[#EAF3FE] dark:bg-[#0E1B30] border border-[#C7DDF6] dark:border-[#26416B] self-start"
+              className="inline-flex p-1 rounded-xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line self-start"
               role="group"
               aria-label="Simulator mode"
             >
@@ -769,7 +769,7 @@ export default function PracticeTab({
                 className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
                   simMode === 'ospe'
                     ? 'mc-btn-primary shadow-xs'
-                    : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                    : 'text-mc-sub dark:text-mc-sub'
                 }`}
               >
                 <span>OSPE Bell Circuit</span>
@@ -782,7 +782,7 @@ export default function PracticeTab({
                 className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   simMode === 'mock'
                     ? 'mc-btn-primary shadow-xs'
-                    : 'text-[#3C587A] dark:text-[#C2D6F2]'
+                    : 'text-mc-sub dark:text-mc-sub'
                 }`}
               >
                 Mock Paper
@@ -796,7 +796,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-ospe-stations"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Station Count
                   </label>
@@ -806,7 +806,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setOspeConfig({ ...ospeConfig, stationCount: Number(e.target.value) })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                   >
                     {[2, 4, 6, 8, 10].map((n) => (
                       <option key={n} value={n}>
@@ -819,7 +819,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-ospe-mins"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Minutes per Station
                   </label>
@@ -829,7 +829,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setOspeConfig({ ...ospeConfig, minutesPerStation: Number(e.target.value) })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                   >
                     {[1, 2, 3, 5, 7].map((m) => (
                       <option key={m} value={m}>
@@ -842,7 +842,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-ospe-semester"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Semester
                   </label>
@@ -867,7 +867,7 @@ export default function PracticeTab({
                         module: modStillValid ? ospeConfig.module : 'ALL',
                       });
                     }}
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                   >
                     <option value="ALL">All Semesters</option>
                     <option value="1">Semester 1</option>
@@ -880,7 +880,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-ospe-module"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Module Scope
                   </label>
@@ -894,7 +894,7 @@ export default function PracticeTab({
                         module: e.target.value as ModuleId | 'ALL',
                       });
                     }}
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                   >
                     <option value="ALL">All Modules</option>
                     {ospeModuleChoices.map((m) => (
@@ -908,7 +908,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-ospe-pass"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Pass Mark (%)
                   </label>
@@ -922,7 +922,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setOspeConfig({ ...ospeConfig, passMarkPercent: Number(e.target.value) || 60 })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                   />
                 </div>
               </div>
@@ -942,7 +942,7 @@ export default function PracticeTab({
                         module: 'ALL',
                       }));
                     }}
-                    className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] cursor-pointer shrink-0"
+                    className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-semibold text-mc-link dark:text-mc-link cursor-pointer shrink-0"
                   >
                     Use All Modules ({totalBankOspeCount})
                   </button>
@@ -959,7 +959,7 @@ export default function PracticeTab({
                       href={ANATOLAB_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center shrink-0"
+                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-semibold text-mc-link dark:text-mc-link inline-flex items-center shrink-0"
                     >
                       Open AnatoLab OSPE Spotter ↗
                     </a>
@@ -967,7 +967,7 @@ export default function PracticeTab({
                     <button
                       type="button"
                       onClick={() => openUpgradeModal('AnatoLab 3D')}
-                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#122138] border border-[#C7DDF6] dark:border-[#32548A] font-semibold text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                     >
                       <span>Open AnatoLab OSPE Spotter</span>
                       <ProBadge size="xs" />
@@ -976,7 +976,7 @@ export default function PracticeTab({
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-mc-line dark:border-mc-line">
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
@@ -988,7 +988,7 @@ export default function PracticeTab({
                     className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                       ospeConfig.audioBell
                         ? 'mc-pill-sage'
-                        : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                        : 'bg-mc-panel text-mc-muted border-mc-line-strong dark:bg-mc-panel dark:text-mc-muted dark:border-mc-line-strong'
                     }`}
                   >
                     {ospeConfig.audioBell ? (
@@ -1002,13 +1002,13 @@ export default function PracticeTab({
                   <button
                     type="button"
                     onClick={handleTestAudio}
-                    className="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:bg-[#172A46] dark:hover:bg-[#1E3557] border border-[#C7DDF6] dark:border-[#32548A] text-[#1D4ED8] dark:text-[#82B8FF] inline-flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-mc-raised border border-mc-line-strong dark:border-mc-line-strong text-mc-link dark:text-mc-link inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
                     Test Chime &amp; Bell
                   </button>
 
-                  <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums inline-flex items-center gap-1.5">
+                  <span className="text-xs text-mc-muted dark:text-mc-muted tabular-nums inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
                     Total circuit: {ospeConfig.stationCount * ospeConfig.minutesPerStation} mins · Pass {ospeConfig.passMarkPercent}% · {availableOspeCount} OSPE {availableOspeCount === 1 ? 'station' : 'stations'} loaded
                   </span>
@@ -1039,7 +1039,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-mock-count"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Question Count
                   </label>
@@ -1049,7 +1049,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setMockConfig({ ...mockConfig, questionCount: Number(e.target.value) })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                   >
                     {[5, 10, 15, 25, 40].map((n) => (
                       <option key={n} value={n}>
@@ -1062,7 +1062,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-mock-format"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Paper Format
                   </label>
@@ -1072,7 +1072,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setMockConfig({ ...mockConfig, format: e.target.value as StudyFormat | 'MIXED' })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                   >
                     <option value="MIXED">Mixed Paper</option>
                     <option value="MTF">MTF Only</option>
@@ -1084,7 +1084,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-mock-semester"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Semester
                   </label>
@@ -1108,7 +1108,7 @@ export default function PracticeTab({
                         module: modStillValid ? mockConfig.module : 'ALL',
                       });
                     }}
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                   >
                     <option value="ALL">All Semesters</option>
                     <option value="1">Semester 1</option>
@@ -1121,7 +1121,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-mock-module"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Module
                   </label>
@@ -1131,7 +1131,7 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setMockConfig({ ...mockConfig, module: e.target.value as ModuleId | 'ALL' })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF]"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink"
                   >
                     <option value="ALL">All Modules</option>
                     {mockModuleChoices.map((m) => (
@@ -1145,7 +1145,7 @@ export default function PracticeTab({
                 <div>
                   <label
                     htmlFor="sim-mock-timer"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Total Timer (min)
                   </label>
@@ -1159,14 +1159,14 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setMockConfig({ ...mockConfig, totalMinutes: Number(e.target.value) || 20 })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="sim-mock-pass"
-                    className="block text-xs font-medium text-[#3C587A] dark:text-[#C2D6F2] mb-1.5"
+                    className="block text-xs font-medium text-mc-sub dark:text-mc-sub mb-1.5"
                   >
                     Pass Mark (%)
                   </label>
@@ -1180,12 +1180,12 @@ export default function PracticeTab({
                     onChange={(e) =>
                       setMockConfig({ ...mockConfig, passMarkPercent: Number(e.target.value) || 60 })
                     }
-                    className="w-full h-11 px-3 rounded-xl text-sm bg-[#F6FAFF] dark:bg-[#172A46] border border-[#C7DDF6] dark:border-[#32548A] text-[#13294B] dark:text-[#EDF4FF] tabular-nums"
+                    className="w-full h-11 px-3 rounded-xl text-sm bg-mc-panel dark:bg-mc-panel border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink tabular-nums"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#D2E4F8] dark:border-[#26416B]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-mc-line dark:border-mc-line">
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
@@ -1197,7 +1197,7 @@ export default function PracticeTab({
                     className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                       mockConfig.negativeMarking
                         ? 'mc-pill-blush'
-                        : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                        : 'bg-mc-panel text-mc-muted border-mc-line-strong dark:bg-mc-panel dark:text-mc-muted dark:border-mc-line-strong'
                     }`}
                   >
                     <BookOpenCheck className="w-4 h-4" />
@@ -1217,7 +1217,7 @@ export default function PracticeTab({
                     className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
                       mockConfig.audioBell !== false
                         ? 'mc-pill-sage'
-                        : 'bg-[#F5FAFF] text-[#4C688C] border-[#C7DDF6] dark:bg-[#172A46] dark:text-[#96B2D6] dark:border-[#32548A]'
+                        : 'bg-mc-panel text-mc-muted border-mc-line-strong dark:bg-mc-panel dark:text-mc-muted dark:border-mc-line-strong'
                     }`}
                   >
                     {mockConfig.audioBell !== false ? (
@@ -1228,7 +1228,7 @@ export default function PracticeTab({
                     Bell: {mockConfig.audioBell !== false ? 'ON' : 'Muted'}
                   </button>
 
-                  <span className="text-xs text-[#4C688C] dark:text-[#96B2D6] tabular-nums">
+                  <span className="text-xs text-mc-muted dark:text-mc-muted tabular-nums">
                     {availableMockCount} matching items loaded
                   </span>
                 </div>

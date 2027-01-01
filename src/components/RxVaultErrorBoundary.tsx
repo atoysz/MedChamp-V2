@@ -75,12 +75,12 @@ export default class RxVaultErrorBoundary extends Component<
         </div>
 
         <div className="space-y-1.5 max-w-md">
-          <h2 className="text-lg font-bold text-[#13294B] dark:text-[#EDF4FF]">
+          <h2 className="text-lg font-bold text-mc-ink dark:text-mc-ink">
             {this.state.isChunkError
               ? 'MedChamp was updated — reload to open RxVault'
               : 'RxVault hit an unexpected snag'}
           </h2>
-          <p className="text-xs sm:text-sm text-[#3C587A] dark:text-[#C2D6F2] leading-relaxed">
+          <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub leading-relaxed">
             {this.state.isChunkError
               ? 'A newer version of RxVault is available. Reload to fetch the latest module cleanly—your study decks and progress are safe.'
               : 'Your MedChamp decks and RxVault progress are safe. Try reloading RxVault or return to Home.'}
@@ -108,7 +108,7 @@ export default class RxVaultErrorBoundary extends Component<
                 });
                 this.props.onGoHome?.();
               }}
-              className="min-h-[42px] px-4 py-2 rounded-xl border border-[#C7DDF6] bg-[#F5FAFF] hover:bg-[#EAF3FE] dark:border-[#32548A] dark:bg-[#172A46] dark:hover:bg-[#1E3557] text-[#13294B] dark:text-[#EDF4FF] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[42px] px-4 py-2 rounded-xl border border-mc-line-strong bg-mc-panel hover:bg-mc-well dark:border-mc-line-strong dark:bg-mc-panel dark:hover:bg-mc-raised text-mc-ink dark:text-mc-ink text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Home className="w-4 h-4" aria-hidden="true" />
               Back to Home
