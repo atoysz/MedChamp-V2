@@ -50,6 +50,17 @@ rules_version = '2';
 // 9. Collection aiExplanationCache (ID: {cacheId}) — server.js Firebase Admin SDK only
 // 10. Collection aiUsageLimits (ID: {usageId}) — server.js Firebase Admin SDK writes, owner get-only
 // 11. Collection subscriptions (ID: {uid}) — future DuitNow QR / FPX schema hook, owner get-only
+// 12. Collection leaderboard (ID: {uid}) — public privacy-safe XP & streak leaderboard (no email/PII)
+//     Required fields (exact 16): uid (string 1..128, == doc ID, immutable),
+//     username (string 3..20, pattern ^[A-Za-z0-9_ ]{3,20}$),
+//     yearTag (enum Year 1|Year 2|Year 3|Clinical|HO/MO|Med Student),
+//     avatarColor (string 7, pattern ^#[0-9A-Fa-f]{6}$), isAnonymous (bool),
+//     anonCode (string 4, pattern ^[0-9]{4}$), dayKey (string 10, pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$),
+//     dailyXp (int 0..100000), dailyCards (int 0..10000),
+//     monthKey (string 7, pattern ^[0-9]{4}-[0-9]{2}$), monthlyXp (int 0..1000000),
+//     monthlyCards (int 0..100000), allTimeXp (int 0..100000000, non-decreasing on update),
+//     allTimeCards (int 0..10000000, non-decreasing on update), streakDays (int 0..36500),
+//     updatedAt (int ms).
 //
 // Access Matrix:
 // - studyItems: get/list/create/update/delete -> non-anonymous owner only (ownerId == request.auth.uid)
@@ -67,6 +78,8 @@ rules_version = '2';
 // - aiExplanationCache: read/write -> denied (Admin SDK only)
 // - aiUsageLimits: get -> non-anonymous owner only; list/write -> denied (Admin SDK only)
 // - subscriptions: get -> non-anonymous user where uid == request.auth.uid; list/write -> denied
+// - leaderboard: get/list -> public (signed-out visitors and signed-in students);
+//                create/update/delete -> non-anonymous owner only (request.auth.uid == uid, strict 16-field schema, non-decreasing allTimeXp/allTimeCards)
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -272,6 +285,43 @@ service cloud.firestore {
         && isValidEpochMs(data.updatedAt);
     }
 
+    function isValidLeaderboardEntry(data, uid) {
+      return hasRequiredFields([
+          'uid', 'username', 'yearTag', 'avatarColor', 'isAnonymous', 'anonCode',
+          'dayKey', 'dailyXp', 'dailyCards', 'monthKey', 'monthlyXp', 'monthlyCards',
+          'allTimeXp', 'allTimeCards', 'streakDays', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'uid', 'username', 'yearTag', 'avatarColor', 'isAnonymous', 'anonCode',
+          'dayKey', 'dailyXp', 'dailyCards', 'monthKey', 'monthlyXp', 'monthlyCards',
+          'allTimeXp', 'allTimeCards', 'streakDays', 'updatedAt'
+        ])
+        && uid is string && uid.size() > 0 && uid.size() <= 128
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && data.uid == uid
+        && data.username is string && data.username.size() >= 3 && data.username.size() <= 20
+        && data.username.matches('^[A-Za-z0-9_ ]{3,20}$')
+        && data.yearTag is string
+        && data.yearTag in ['Year 1', 'Year 2', 'Year 3', 'Clinical', 'HO/MO', 'Med Student']
+        && data.avatarColor is string && data.avatarColor.size() == 7
+        && data.avatarColor.matches('^#[0-9A-Fa-f]{6}$')
+        && data.isAnonymous is bool
+        && data.anonCode is string && data.anonCode.size() == 4
+        && data.anonCode.matches('^[0-9]{4}$')
+        && data.dayKey is string && data.dayKey.size() == 10
+        && data.dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.dailyXp is int && data.dailyXp >= 0 && data.dailyXp <= 100000
+        && data.dailyCards is int && data.dailyCards >= 0 && data.dailyCards <= 10000
+        && data.monthKey is string && data.monthKey.size() == 7
+        && data.monthKey.matches('^[0-9]{4}-[0-9]{2}$')
+        && data.monthlyXp is int && data.monthlyXp >= 0 && data.monthlyXp <= 1000000
+        && data.monthlyCards is int && data.monthlyCards >= 0 && data.monthlyCards <= 100000
+        && data.allTimeXp is int && data.allTimeXp >= 0 && data.allTimeXp <= 100000000
+        && data.allTimeCards is int && data.allTimeCards >= 0 && data.allTimeCards <= 10000000
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
+        && isValidEpochMs(data.updatedAt);
+    }
+
     match /studyItems/{itemId} {
       allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
       allow create: if isAuthenticated()
@@ -389,6 +439,20 @@ service cloud.firestore {
     match /subscriptions/{uid} {
       allow get: if isAuthenticated() && request.auth.uid == uid;
       allow list, write: if false;
+    }
+
+    match /leaderboard/{uid} {
+      allow get, list: if true;
+      allow create: if isAuthenticated()
+        && request.auth.uid == uid
+        && isValidLeaderboardEntry(request.resource.data, uid);
+      allow update: if isAuthenticated()
+        && request.auth.uid == uid
+        && isValidLeaderboardEntry(request.resource.data, uid)
+        && areImmutableFieldsUnchanged(['uid'])
+        && request.resource.data.allTimeXp >= resource.data.allTimeXp
+        && request.resource.data.allTimeCards >= resource.data.allTimeCards;
+      allow delete: if isAuthenticated() && request.auth.uid == uid;
     }
 
     match /{document=**} {

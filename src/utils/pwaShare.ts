@@ -72,7 +72,12 @@ export function resolveInitialShortcutRoute(
   studio: 'pdf' | 'pyq' | 'manual' | null;
 } {
   const normalizedPath = pathname.trim().replace(/\/+$/, '').toLowerCase();
-  const pathTab: TabId | null = normalizedPath === '/rxvault' ? 'rxvault' : null;
+  const pathTab: TabId | null =
+    normalizedPath === '/rxvault'
+      ? 'rxvault'
+      : normalizedPath === '/leaderboard'
+        ? 'leaderboard'
+        : null;
 
   if (!search) return { tab: pathTab, studio: null };
   const params = new URLSearchParams(search);
@@ -83,6 +88,7 @@ export function resolveInitialShortcutRoute(
     'library',
     'create',
     'analytics',
+    'leaderboard',
     'rxvault',
   ];
   const tab = validTabs.includes(rawTab as TabId) ? (rawTab as TabId) : pathTab;

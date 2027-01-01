@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Share2,
   Star,
+  Trophy,
 } from 'lucide-react';
 import { ANATOLAB_URL } from '../config/constants';
 import type { TabId } from '../types/medchamp';
@@ -38,6 +39,7 @@ export const SIDEBAR_NAV_ENTRIES: readonly SidebarNavEntry[] = [
   { id: 'library', label: 'Library', icon: BookOpen, group: 'core' },
   { id: 'create', label: 'Create', icon: PlusCircle, group: 'core' },
   { id: 'analytics', label: 'Analytics', icon: BarChart3, group: 'core' },
+  { id: 'leaderboard', label: 'Leaderboard', icon: Trophy, group: 'core' },
   { id: 'rxvault', label: 'RxVault', icon: Pill, group: 'labs' },
   {
     id: 'anatolab',

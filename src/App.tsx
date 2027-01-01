@@ -100,6 +100,7 @@ import type {
 import { resolvePackFromSearch } from './utils/cohortPacks';
 import {
   buildDailyActivityAndStreak,
+  deriveFsrsGrade,
   formatUtcDateKey,
   hydrateReviewStatesFromAttempts,
   isReviewDue,
@@ -107,6 +108,11 @@ import {
   rankDueCardsByFsrsUrgency,
   scheduleNextFsrsReview,
 } from './utils/fsrs';
+import {
+  awardStudyXp,
+  getUserLeaderboardProfile,
+  type LeaderboardProfile,
+} from './services/leaderboardService';
 import {
   computeDaysUntilExam,
   computeWeakLectures,
@@ -124,6 +130,10 @@ import {
 } from './utils/pwaShare';
 import OnboardingModal from './components/OnboardingModal';
 import InstallAppModal from './components/InstallAppModal';
+import UsernameModal, {
+  isUsernameModalDismissedForSession,
+  markUsernameModalDismissedForSession,
+} from './components/UsernameModal';
 import HomeTab from './components/HomeTab';
 import RxVaultErrorBoundary from './components/RxVaultErrorBoundary';
 import Sidebar from './components/Sidebar';
@@ -134,6 +144,7 @@ const loadPracticeTab = () => import('./components/PracticeTab');
 const loadLibraryTab = () => import('./components/LibraryTab');
 const loadCreateTab = () => import('./components/CreateTab');
 const loadAnalyticsTab = () => import('./components/AnalyticsTab');
+const loadLeaderboardPage = () => import('./pages/LeaderboardPage');
 const loadRxVaultTab = () =>
   import('./features/rxvault/RxShell').catch(async () => {
     await new Promise((resolve) => window.setTimeout(resolve, 250));
@@ -146,6 +157,7 @@ const PracticeTab = lazy(loadPracticeTab);
 const LibraryTab = lazy(loadLibraryTab);
 const CreateTab = lazy(loadCreateTab);
 const AnalyticsTab = lazy(loadAnalyticsTab);
+const LeaderboardPage = lazy(loadLeaderboardPage);
 const RxVaultTab = lazy(loadRxVaultTab);
 const StudyRunner = lazy(loadStudyRunner);
 const ExamSimulatorRunner = lazy(loadExamSimulatorRunner);
@@ -155,6 +167,7 @@ function preloadTabChunk(tab: TabId): void {
   else if (tab === 'library') void loadLibraryTab();
   else if (tab === 'create') void loadCreateTab();
   else if (tab === 'analytics') void loadAnalyticsTab();
+  else if (tab === 'leaderboard') void loadLeaderboardPage();
   else if (tab === 'rxvault') void loadRxVaultTab();
 }
 
@@ -271,6 +284,15 @@ export default function App() {
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [authMessage, setAuthMessage] = useState<string | null>(null);
+  const [leaderboardProfile, setLeaderboardProfile] =
+    useState<LeaderboardProfile | null>(null);
+  const [leaderboardProfileLoadedUid, setLeaderboardProfileLoadedUid] =
+    useState<string | null>(null);
+  const [usernameModalState, setUsernameModalState] = useState<{
+    open: boolean;
+    mode: 'onboarding' | 'edit';
+  }>({ open: false, mode: 'onboarding' });
+  const [leaderboardRefreshToken, setLeaderboardRefreshToken] = useState(0);
   const [remoteStudyItems, setRemoteStudyItems] = useState<StudyCard[]>([]);
   const [remoteSharedItems, setRemoteSharedItems] = useState<StudyCard[]>([]);
   const [remotePublicPacks, setRemotePublicPacks] = useState<CohortPack[]>([]);
@@ -388,6 +410,12 @@ export default function App() {
     ) {
       url.pathname = '/rxvault';
       mutated = true;
+    } else if (
+      initialShortcut.tab === 'leaderboard' &&
+      url.pathname.replace(/\/+$/, '').toLowerCase() !== '/leaderboard'
+    ) {
+      url.pathname = '/leaderboard';
+      mutated = true;
     }
     if (mutated) {
       window.history.replaceState({ tab: initialShortcut.tab }, '', url.toString());
@@ -396,6 +424,15 @@ export default function App() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const validTabIds = new Set<TabId>([
+      'home',
+      'practice',
+      'library',
+      'create',
+      'analytics',
+      'leaderboard',
+      'rxvault',
+    ]);
     const handlePopState = (event: PopStateEvent) => {
       const normalizedPath = window.location.pathname
         .replace(/\/+$/, '')
@@ -404,9 +441,11 @@ export default function App() {
       const nextTab: TabId =
         normalizedPath === '/rxvault'
           ? 'rxvault'
-          : stateTab && NAV_ITEMS.some((item) => item.id === stateTab)
-            ? stateTab
-            : 'home';
+          : normalizedPath === '/leaderboard'
+            ? 'leaderboard'
+            : stateTab && validTabIds.has(stateTab)
+              ? stateTab
+              : 'home';
       preloadTabChunk(nextTab);
       startTransition(() => {
         setActiveTab(nextTab);
@@ -441,7 +480,14 @@ export default function App() {
         if (nextTab === 'rxvault' && normalizedPath !== '/rxvault') {
           window.history.replaceState({ tab: activeTab }, '', window.location.href);
           window.history.pushState({ tab: 'rxvault' }, '', '/rxvault');
-        } else if (nextTab !== 'rxvault' && normalizedPath === '/rxvault') {
+        } else if (nextTab === 'leaderboard' && normalizedPath !== '/leaderboard') {
+          window.history.replaceState({ tab: activeTab }, '', window.location.href);
+          window.history.pushState({ tab: 'leaderboard' }, '', '/leaderboard');
+        } else if (
+          nextTab !== 'rxvault' &&
+          nextTab !== 'leaderboard' &&
+          (normalizedPath === '/rxvault' || normalizedPath === '/leaderboard')
+        ) {
           window.history.pushState({ tab: nextTab }, '', '/');
         }
       }
@@ -693,6 +739,35 @@ export default function App() {
     };
   }, [authUser]);
 
+  // Load current user's leaderboard profile on sign-in & reset on sign-out
+  useEffect(() => {
+    if (!authUser) {
+      setLeaderboardProfile(null);
+      setLeaderboardProfileLoadedUid(null);
+      setUsernameModalState((prev) => (prev.open ? { ...prev, open: false } : prev));
+      return;
+    }
+    let active = true;
+    void getUserLeaderboardProfile(authUser.uid).then((profile) => {
+      if (!active) return;
+      setLeaderboardProfile(profile);
+      setLeaderboardProfileLoadedUid(authUser.uid);
+    });
+    return () => {
+      active = false;
+    };
+  }, [authUser]);
+
+  // Auto-prompt UsernameModal for signed-in users without a leaderboard profile
+  useEffect(() => {
+    if (!authUser) return;
+    if (leaderboardProfileLoadedUid !== authUser.uid) return;
+    if (leaderboardProfile) return;
+    if (showOnboarding) return;
+    if (isUsernameModalDismissedForSession(authUser.uid)) return;
+    setUsernameModalState({ open: true, mode: 'onboarding' });
+  }, [authUser, leaderboardProfileLoadedUid, leaderboardProfile, showOnboarding]);
+
   // Merge loaded seed chunks + pack-based sharedPacks + legacy sharedItems + custom/remote items + FSRS due/weak state
   const cards = useMemo<StudyCard[]>(() => {
     const deletedSet = new Set(deletedCardIds);
@@ -846,14 +921,15 @@ export default function App() {
         !commandPaletteOpen &&
         !activeSession &&
         !showOnboarding &&
-        !showInstallModal
+        !showInstallModal &&
+        !usernameModalState.open
       ) {
         setFocusMode(false);
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [focusMode, commandPaletteOpen, activeSession, showOnboarding, showInstallModal]);
+  }, [focusMode, commandPaletteOpen, activeSession, showOnboarding, showInstallModal, usernameModalState.open]);
 
   // Persist tiny preferences in localStorage (stays < 500 bytes)
   useEffect(() => {
@@ -1321,6 +1397,17 @@ export default function App() {
         mtfNetScore: mtfNet,
         existing: existingDaily,
       }).catch(() => {});
+
+      const { grade } = deriveFsrsGrade(payload.confidence, payload.scoreRatio);
+      const xpDelta = grade >= 3 ? 15 : 5;
+      void awardStudyXp(authUser.uid, xpDelta, 1, {
+        streakDays: Math.max(1, streakCount),
+      }).then((updated) => {
+        if (updated) {
+          setLeaderboardProfile(updated);
+          setLeaderboardRefreshToken((t) => t + 1);
+        }
+      });
     }
   };
 
@@ -1685,9 +1772,14 @@ export default function App() {
             onSelectTheme={setTheme}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
             onEnterFocusMode={() => setFocusMode(true)}
+            activeTab={activeTab}
             activeModule={settings.activeModule}
             scopeAllModules={settings.scopeAllModules}
             onClickBrandOrScope={() => navigateToTab('home')}
+            onOpenLeaderboard={() => navigateToTab('leaderboard')}
+            onOpenLeaderboardProfile={() =>
+              setUsernameModalState({ open: true, mode: 'edit' })
+            }
             authUser={authUser}
             authBusy={authBusy}
             isFirebaseConfigured={isFirebaseConfigured}
@@ -1872,6 +1964,19 @@ export default function App() {
                 }
               />
             )}
+
+            {activeTab === 'leaderboard' && (
+              <LeaderboardPage
+                authUser={authUser}
+                authBusy={authBusy}
+                userProfile={leaderboardProfile}
+                refreshToken={leaderboardRefreshToken}
+                onOpenEditProfile={() =>
+                  setUsernameModalState({ open: true, mode: 'edit' })
+                }
+                onSignIn={() => void handleSignIn()}
+              />
+            )}
           </Suspense>
 
           {activeTab === 'rxvault' && (
@@ -1924,6 +2029,17 @@ export default function App() {
                       token: Date.now(),
                     });
                     navigateToTab('library');
+                  }}
+                  onCaseCompleted={() => {
+                    if (!authUser) return;
+                    void awardStudyXp(authUser.uid, 25, 0, {
+                      streakDays: Math.max(1, streakCount),
+                    }).then((updated) => {
+                      if (updated) {
+                        setLeaderboardProfile(updated);
+                        setLeaderboardRefreshToken((t) => t + 1);
+                      }
+                    });
                   }}
                 />
               </Suspense>
@@ -2086,6 +2202,31 @@ export default function App() {
           canNativeInstall={Boolean(deferredInstallPrompt)}
           onTriggerNativeInstall={() => void handleInstallApp()}
           onClose={() => setShowInstallModal(false)}
+        />
+      )}
+
+      {/* MedChamp Leaderboard Nickname / Edit Profile Modal */}
+      {authUser && usernameModalState.open && (
+        <UsernameModal
+          open={usernameModalState.open}
+          mode={usernameModalState.mode}
+          userUid={authUser.uid}
+          userDisplayName={authUser.displayName}
+          existingProfile={leaderboardProfile}
+          streakDays={streakCount}
+          onSaved={(savedProfile) => {
+            setLeaderboardProfile(savedProfile);
+            setLeaderboardProfileLoadedUid(authUser.uid);
+            setLeaderboardRefreshToken((t) => t + 1);
+            setUsernameModalState((prev) => ({ ...prev, open: false }));
+          }}
+          onClose={() =>
+            setUsernameModalState((prev) => ({ ...prev, open: false }))
+          }
+          onMaybeLater={() => {
+            markUsernameModalDismissedForSession(authUser.uid);
+            setUsernameModalState((prev) => ({ ...prev, open: false }));
+          }}
         />
       )}
 

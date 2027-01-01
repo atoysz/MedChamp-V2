@@ -74,6 +74,8 @@ export interface RxShellProps {
   onDrillMedChampCards?: (title: string, cards: StudyCard[]) => void;
   /** Navigates directly to MedChamp V2's Library tab. */
   onOpenLibrary?: () => void;
+  /** Optional hook invoked whenever the user completes/grades a Pharmacy Counter case. */
+  onCaseCompleted?: (result: GradeResult) => void;
 }
 
 const RXVAULT_SESSION_KEY = 'rxvault_session_v1';
@@ -117,6 +119,7 @@ export function RxShell({
   onAddMedChampCards,
   onDrillMedChampCards,
   onOpenLibrary,
+  onCaseCompleted,
 }: RxShellProps = {}) {
   const initialSession = useMemo(() => loadRxSessionState(), []);
   const [progress, setProgress] = useState<RxProgress>(() => loadRxProgress());
@@ -181,6 +184,7 @@ export function RxShell({
   ): string[] => {
     const outcome = recordCaseAttempt(progress, result, autoWeakDrugIds);
     setProgress(outcome.progress);
+    onCaseCompleted?.(result);
     return outcome.autoAddedDrugIds;
   };
 

@@ -214,6 +214,18 @@ test('pwaShare platform detection, WebView detection, shortcut routing, and cano
     tab: 'rxvault',
     studio: null,
   });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/leaderboard'), {
+    tab: 'leaderboard',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/leaderboard/'), {
+    tab: 'leaderboard',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('?tab=leaderboard'), {
+    tab: 'leaderboard',
+    studio: null,
+  });
   assert.deepEqual(resolveInitialShortcutRoute('?tab=unknown&studio=invalid'), {
     tab: null,
     studio: null,

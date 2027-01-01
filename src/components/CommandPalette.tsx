@@ -12,6 +12,7 @@ import {
   Pill,
   PlusCircle,
   Search,
+  Trophy,
   X,
 } from 'lucide-react';
 import { ANATOLAB_URL } from '../config/constants';
@@ -202,6 +203,19 @@ export default function CommandPalette({
         },
       },
       {
+        id: 'nav-leaderboard',
+        category: 'navigation',
+        title: 'Leaderboard',
+        subtitle: 'Daily (MYT), Monthly, and All-Time MedChamp XP rankings',
+        badge: activeTab === 'leaderboard' ? 'Current' : '/leaderboard',
+        keywords: 'leaderboard rank ranking trophy xp podium daily monthly all-time myt nickname profile',
+        icon: Trophy,
+        onSelect: () => {
+          onNavigateTab('leaderboard');
+          onClose();
+        },
+      },
+      {
         id: 'nav-rxvault',
         category: 'navigation',
         title: 'RxVault',
@@ -308,7 +322,7 @@ export default function CommandPalette({
     scored.sort((a, b) => b.score - a.score);
     // Keep categories grouped in deterministic order, capped for instant responsiveness
     const perCategoryCap: Record<PaletteCategory, number> = {
-      navigation: 6,
+      navigation: 8,
       modules: 10,
       drugs: 12,
       tools: 3,

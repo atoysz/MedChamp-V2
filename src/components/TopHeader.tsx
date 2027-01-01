@@ -15,22 +15,26 @@ import {
   Search,
   Share2,
   Sun,
+  Trophy,
 } from 'lucide-react';
 import {
   MEDCHAMP_THEMES,
   THEME_MAP,
   type MedChampThemeId,
 } from '../hooks/useTheme';
-import type { ModuleId } from '../types/medchamp';
+import type { ModuleId, TabId } from '../types/medchamp';
 
 export interface TopHeaderProps {
   theme: MedChampThemeId;
   onSelectTheme: (next: MedChampThemeId) => void;
   onOpenCommandPalette: () => void;
   onEnterFocusMode: () => void;
+  activeTab?: TabId;
   activeModule: ModuleId;
   scopeAllModules: boolean;
   onClickBrandOrScope: () => void;
+  onOpenLeaderboard?: () => void;
+  onOpenLeaderboardProfile?: () => void;
   authUser: User | null;
   authBusy: boolean;
   isFirebaseConfigured: boolean;
@@ -49,9 +53,12 @@ export default function TopHeader({
   onSelectTheme,
   onOpenCommandPalette,
   onEnterFocusMode,
+  activeTab,
   activeModule,
   scopeAllModules,
   onClickBrandOrScope,
+  onOpenLeaderboard,
+  onOpenLeaderboardProfile,
   authUser,
   authBusy,
   isFirebaseConfigured,
@@ -161,6 +168,24 @@ export default function TopHeader({
           >
             {scopeAllModules ? 'All' : activeModule}
           </button>
+
+          {/* Mobile Leaderboard Quick Button (Desktop uses Sidebar) */}
+          {onOpenLeaderboard && (
+            <button
+              type="button"
+              onClick={onOpenLeaderboard}
+              aria-label="Open Leaderboard"
+              aria-current={activeTab === 'leaderboard' ? 'page' : undefined}
+              title="Leaderboard"
+              className={`md:hidden min-h-[38px] min-w-[36px] rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer ${
+                activeTab === 'leaderboard'
+                  ? 'mc-pill-peach'
+                  : 'mc-btn-secondary text-[var(--text-secondary)]'
+              }`}
+            >
+              <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          )}
 
           {/* Focus Mode Toggle */}
           <button
@@ -401,6 +426,20 @@ export default function TopHeader({
                     <span>Replay Onboarding</span>
                   </button>
                 </div>
+
+                {onOpenLeaderboardProfile && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      onOpenLeaderboardProfile();
+                    }}
+                    className="w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--soft-tint)] flex items-center gap-2 cursor-pointer"
+                  >
+                    <Trophy className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                    <span>Leaderboard Profile</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
