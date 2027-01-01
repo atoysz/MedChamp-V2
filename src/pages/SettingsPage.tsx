@@ -5,6 +5,7 @@ import {
   Camera,
   Check,
   Copy,
+  Crown,
   EyeOff,
   LogIn,
   Mail,
@@ -17,6 +18,11 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import {
+  formatMytExpiryDate,
+  getPlanDisplayLabel,
+  type ResolvedSubscription,
+} from '../services/subscriptionService';
 import {
   AVATAR_COLOR_SWATCHES,
   DEFAULT_AVATAR_COLOR,
@@ -46,8 +52,12 @@ export interface SettingsPageProps {
   authBusy: boolean;
   userProfile: LeaderboardProfile | null;
   streakDays: number;
+  subscription: ResolvedSubscription | null;
+  isOwnerAdmin: boolean;
   onSignIn: () => void;
   onProfileSaved: (profile: LeaderboardProfile) => void;
+  onOpenPricing: () => void;
+  onOpenAdmin: () => void;
   onResetStudyProgress: () => Promise<void>;
   onDeleteAccount: () => Promise<void>;
 }
@@ -59,8 +69,12 @@ export default function SettingsPage({
   authBusy,
   userProfile,
   streakDays,
+  subscription,
+  isOwnerAdmin,
   onSignIn,
   onProfileSaved,
+  onOpenPricing,
+  onOpenAdmin,
   onResetStudyProgress,
   onDeleteAccount,
 }: SettingsPageProps) {
@@ -623,7 +637,73 @@ export default function SettingsPage({
         )}
       </section>
 
-      {/* Section 2: Support & Contact Developer */}
+      {/* Section 2: Subscription & Plan */}
+      <section
+        aria-labelledby="settings-subscription-heading"
+        className="mc-card rounded-[19px] p-5 sm:p-6 space-y-4"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2
+                id="settings-subscription-heading"
+                className="text-lg font-bold tracking-tight text-[var(--text-primary)]"
+              >
+                Subscription &amp; Plan
+              </h2>
+              {authUser && subscription && (
+                <span
+                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                    subscription.isFounder
+                      ? 'mc-pill-peach'
+                      : !subscription.isActive
+                        ? 'mc-pill-blush'
+                        : subscription.isTrial
+                          ? 'mc-pill-sky'
+                          : 'mc-pill-sage'
+                  }`}
+                >
+                  {getPlanDisplayLabel(subscription.plan)}
+                </span>
+              )}
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+              {!authUser
+                ? 'View MedChamp pricing or sign in to check your January 2027 30-day free trial status.'
+                : subscription
+                  ? subscription.isFounder
+                    ? 'Permanent unlimited Founder access is active on your account.'
+                    : subscription.isActive
+                      ? `Expires ${formatMytExpiryDate(subscription.expiresAt)} (MYT) · ${subscription.daysRemaining} ${subscription.daysRemaining === 1 ? 'day' : 'days'} remaining.`
+                      : `Expired on ${formatMytExpiryDate(subscription.expiresAt)} (MYT). Your progress is safely saved.`
+                  : 'Checking your current plan status…'}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onClick={onOpenPricing}
+              className="min-h-[40px] px-4 py-2 rounded-xl mc-btn-primary text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Crown className="w-4 h-4" aria-hidden="true" />
+              <span>Manage Plan &amp; Pricing</span>
+            </button>
+            {isOwnerAdmin && (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="min-h-[40px] px-3.5 py-2 rounded-xl mc-btn-secondary text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <span>Admin</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Support & Contact Developer */}
       <section
         aria-labelledby="settings-contact-heading"
         className="mc-card rounded-[19px] p-5 sm:p-6 space-y-4"

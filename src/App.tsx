@@ -119,6 +119,12 @@ import {
   type LeaderboardProfile,
 } from './services/leaderboardService';
 import {
+  ensureUserSubscription,
+  isOwnerEmail,
+  subscribeUserSubscription,
+  type ResolvedSubscription,
+} from './services/subscriptionService';
+import {
   computeDaysUntilExam,
   computeWeakLectures,
   filterStudyCards,
@@ -144,6 +150,7 @@ import RxVaultErrorBoundary from './components/RxVaultErrorBoundary';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
 import CommandPalette from './components/CommandPalette';
+import PaywallGate, { TrialExpiryNoticeBanner } from './components/PaywallGate';
 
 const loadPracticeTab = () => import('./components/PracticeTab');
 const loadLibraryTab = () => import('./components/LibraryTab');
@@ -151,6 +158,8 @@ const loadCreateTab = () => import('./components/CreateTab');
 const loadAnalyticsTab = () => import('./components/AnalyticsTab');
 const loadLeaderboardPage = () => import('./pages/LeaderboardPage');
 const loadSettingsPage = () => import('./pages/SettingsPage');
+const loadPricingPage = () => import('./pages/PricingPage');
+const loadAdminPage = () => import('./pages/AdminPage');
 const loadRxVaultTab = () =>
   import('./features/rxvault/RxShell').catch(async () => {
     await new Promise((resolve) => window.setTimeout(resolve, 250));
@@ -165,6 +174,8 @@ const CreateTab = lazy(loadCreateTab);
 const AnalyticsTab = lazy(loadAnalyticsTab);
 const LeaderboardPage = lazy(loadLeaderboardPage);
 const SettingsPage = lazy(loadSettingsPage);
+const PricingPage = lazy(loadPricingPage);
+const AdminPage = lazy(loadAdminPage);
 const RxVaultTab = lazy(loadRxVaultTab);
 const StudyRunner = lazy(loadStudyRunner);
 const ExamSimulatorRunner = lazy(loadExamSimulatorRunner);
@@ -176,6 +187,8 @@ function preloadTabChunk(tab: TabId): void {
   else if (tab === 'analytics') void loadAnalyticsTab();
   else if (tab === 'leaderboard') void loadLeaderboardPage();
   else if (tab === 'settings') void loadSettingsPage();
+  else if (tab === 'pricing') void loadPricingPage();
+  else if (tab === 'admin') void loadAdminPage();
   else if (tab === 'rxvault') void loadRxVaultTab();
 }
 
@@ -290,8 +303,14 @@ export default function App() {
     EMPTY_HEAVY_WORKSPACE.streak
   );
   const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authResolved, setAuthResolved] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [authMessage, setAuthMessage] = useState<string | null>(null);
+  const [subscription, setSubscription] = useState<ResolvedSubscription | null>(
+    null
+  );
+  const [subscriptionLoading, setSubscriptionLoading] = useState(false);
+  const [expiryNoticeDismissed, setExpiryNoticeDismissed] = useState(false);
   const [leaderboardProfile, setLeaderboardProfile] =
     useState<LeaderboardProfile | null>(null);
   const [leaderboardProfileLoadedUid, setLeaderboardProfileLoadedUid] =
@@ -430,6 +449,18 @@ export default function App() {
     ) {
       url.pathname = '/settings';
       mutated = true;
+    } else if (
+      initialShortcut.tab === 'pricing' &&
+      url.pathname.replace(/\/+$/, '').toLowerCase() !== '/pricing'
+    ) {
+      url.pathname = '/pricing';
+      mutated = true;
+    } else if (
+      initialShortcut.tab === 'admin' &&
+      url.pathname.replace(/\/+$/, '').toLowerCase() !== '/admin'
+    ) {
+      url.pathname = '/admin';
+      mutated = true;
     }
     if (mutated) {
       window.history.replaceState({ tab: initialShortcut.tab }, '', url.toString());
@@ -447,6 +478,8 @@ export default function App() {
       'leaderboard',
       'rxvault',
       'settings',
+      'pricing',
+      'admin',
     ]);
     const handlePopState = (event: PopStateEvent) => {
       const normalizedPath = window.location.pathname
@@ -460,9 +493,13 @@ export default function App() {
             ? 'leaderboard'
             : normalizedPath === '/settings'
               ? 'settings'
-              : stateTab && validTabIds.has(stateTab)
-                ? stateTab
-                : 'home';
+              : normalizedPath === '/pricing'
+                ? 'pricing'
+                : normalizedPath === '/admin'
+                  ? 'admin'
+                  : stateTab && validTabIds.has(stateTab)
+                    ? stateTab
+                    : 'home';
       preloadTabChunk(nextTab);
       startTransition(() => {
         setActiveTab(nextTab);
@@ -503,13 +540,23 @@ export default function App() {
         } else if (nextTab === 'settings' && normalizedPath !== '/settings') {
           window.history.replaceState({ tab: activeTab }, '', window.location.href);
           window.history.pushState({ tab: 'settings' }, '', '/settings');
+        } else if (nextTab === 'pricing' && normalizedPath !== '/pricing') {
+          window.history.replaceState({ tab: activeTab }, '', window.location.href);
+          window.history.pushState({ tab: 'pricing' }, '', '/pricing');
+        } else if (nextTab === 'admin' && normalizedPath !== '/admin') {
+          window.history.replaceState({ tab: activeTab }, '', window.location.href);
+          window.history.pushState({ tab: 'admin' }, '', '/admin');
         } else if (
           nextTab !== 'rxvault' &&
           nextTab !== 'leaderboard' &&
           nextTab !== 'settings' &&
+          nextTab !== 'pricing' &&
+          nextTab !== 'admin' &&
           (normalizedPath === '/rxvault' ||
             normalizedPath === '/leaderboard' ||
-            normalizedPath === '/settings')
+            normalizedPath === '/settings' ||
+            normalizedPath === '/pricing' ||
+            normalizedPath === '/admin')
         ) {
           window.history.pushState({ tab: nextTab }, '', '/');
         }
@@ -679,6 +726,7 @@ export default function App() {
   useEffect(() => {
     const unsub = subscribeAuthState((user) => {
       setAuthUser(user);
+      setAuthResolved(true);
       if (user) {
         setAuthMessage(null);
         setAuthBusy(false);
@@ -686,6 +734,9 @@ export default function App() {
         setRemoteStudyItems([]);
         setRemoteSharedItems([]);
         setRemotePublicPacks([]);
+        setSubscription(null);
+        setSubscriptionLoading(false);
+        setExpiryNoticeDismissed(false);
       }
     });
     void completeRedirectSignIn().then((res) => {
@@ -1039,6 +1090,101 @@ export default function App() {
     );
   const todayEntry = { cardsReviewed: todayReviewed };
   const isDeckAdmin = useMemo(() => isDeckAdminUser(authUser), [authUser]);
+  const isOwnerAdmin = useMemo(() => isOwnerEmail(authUser?.email), [authUser?.email]);
+
+  const refreshSubscription = useCallback(async () => {
+    if (!authUser) {
+      setSubscription(null);
+      setSubscriptionLoading(false);
+      return;
+    }
+    setSubscriptionLoading(true);
+    try {
+      const resolved = await ensureUserSubscription(authUser, {
+        username: leaderboardProfile?.username,
+      });
+      setSubscription(resolved);
+    } finally {
+      setSubscriptionLoading(false);
+    }
+  }, [authUser, leaderboardProfile?.username]);
+
+  // Ensure & subscribe to the user's subscription doc (instant Founder bypass for owner)
+  useEffect(() => {
+    if (!authUser) return;
+    let active = true;
+    setSubscriptionLoading(true);
+    setExpiryNoticeDismissed(false);
+    void ensureUserSubscription(authUser, {
+      username: leaderboardProfile?.username,
+    })
+      .then((resolved) => {
+        if (active) setSubscription(resolved);
+      })
+      .finally(() => {
+        if (active) setSubscriptionLoading(false);
+      });
+
+    const unsub = subscribeUserSubscription(
+      authUser.uid,
+      authUser.email,
+      (updated) => {
+        if (active) {
+          setSubscription(updated);
+          setSubscriptionLoading(false);
+        }
+      }
+    );
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, [authUser?.uid, authUser?.email]);
+
+  // Strict /admin route guard for non-owner users
+  useEffect(() => {
+    if (!authResolved) return;
+    if (activeTab === 'admin' && !isOwnerAdmin) {
+      if (typeof window !== 'undefined') {
+        window.history.replaceState({ tab: 'home' }, '', '/');
+      }
+      startTransition(() => {
+        setActiveTab('home');
+      });
+    }
+  }, [authResolved, activeTab, isOwnerAdmin]);
+
+  const isPaywalled = Boolean(
+    authUser &&
+      !isOwnerAdmin &&
+      !subscriptionLoading &&
+      subscription &&
+      !subscription.isActive
+  );
+
+  // Close active study session if subscription expires
+  useEffect(() => {
+    if (isPaywalled && activeSession) {
+      setActiveSession(null);
+    }
+  }, [isPaywalled, activeSession]);
+
+  const isStudyTabBlocked =
+    isPaywalled &&
+    activeTab !== 'settings' &&
+    activeTab !== 'pricing' &&
+    activeTab !== 'admin';
+
+  const showExpiryBanner = Boolean(
+    !focusMode &&
+      !expiryNoticeDismissed &&
+      authUser &&
+      !isOwnerAdmin &&
+      subscription &&
+      subscription.isActive &&
+      !subscription.isFounder &&
+      subscription.daysRemaining <= 5
+  );
 
   const buildSessionPool = useCallback(
     (bankCards: StudyCard[], moduleFilter: ModuleId | 'ALL' = 'ALL') =>
@@ -1854,6 +2000,7 @@ export default function App() {
               setUsernameModalState({ open: true, mode: 'edit' })
             }
             onOpenSettings={() => navigateToTab('settings')}
+            onOpenPricing={() => navigateToTab('pricing')}
             leaderboardProfile={leaderboardProfile}
             authUser={authUser}
             authBusy={authBusy}
@@ -1885,11 +2032,30 @@ export default function App() {
           </div>
         )}
 
+        {showExpiryBanner && subscription && (
+          <TrialExpiryNoticeBanner
+            subscription={subscription}
+            onViewPlans={() => navigateToTab('pricing')}
+            onDismiss={() => setExpiryNoticeDismissed(true)}
+          />
+        )}
+
         <main
           className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 ${
             focusMode ? 'pb-12 pt-14' : 'pb-24 md:pb-10'
           }`}
         >
+          {isStudyTabBlocked && authUser && subscription ? (
+            <PaywallGate
+              authUser={authUser}
+              subscription={subscription}
+              streakDays={streakCount}
+              totalAttempts={attempts.length}
+              onOpenPricing={() => navigateToTab('pricing')}
+              onOpenSettings={() => navigateToTab('settings')}
+            />
+          ) : (
+            <>
           {activeTab === 'home' && (
             <HomeTab
               userFirstName={userFirstName}
@@ -2059,14 +2225,36 @@ export default function App() {
                 authBusy={authBusy}
                 userProfile={leaderboardProfile}
                 streakDays={streakCount}
+                subscription={subscription}
+                isOwnerAdmin={isOwnerAdmin}
                 onSignIn={() => void handleSignIn()}
                 onProfileSaved={(savedProfile) => {
                   setLeaderboardProfile(savedProfile);
                   if (authUser) setLeaderboardProfileLoadedUid(authUser.uid);
                   setLeaderboardRefreshToken((t) => t + 1);
                 }}
+                onOpenPricing={() => navigateToTab('pricing')}
+                onOpenAdmin={() => navigateToTab('admin')}
                 onResetStudyProgress={handleResetStudyProgress}
                 onDeleteAccount={handleDeleteAccount}
+              />
+            )}
+
+            {activeTab === 'pricing' && (
+              <PricingPage
+                authUser={authUser}
+                authBusy={authBusy}
+                subscription={subscription}
+                subscriptionLoading={subscriptionLoading}
+                onSignIn={() => void handleSignIn()}
+                onRefreshSubscription={refreshSubscription}
+              />
+            )}
+
+            {activeTab === 'admin' && authResolved && (
+              <AdminPage
+                authUser={authUser}
+                onRedirectHome={() => navigateToTab('home')}
               />
             )}
           </Suspense>
@@ -2136,6 +2324,8 @@ export default function App() {
                 />
               </Suspense>
             </RxVaultErrorBoundary>
+          )}
+            </>
           )}
         </main>
 
@@ -2262,6 +2452,7 @@ export default function App() {
       <CommandPalette
         open={commandPaletteOpen}
         activeTab={activeTab}
+        isOwnerAdmin={isOwnerAdmin}
         moduleCardCounts={effectiveModuleCounts}
         onClose={() => setCommandPaletteOpen(false)}
         onNavigateTab={navigateToTab}

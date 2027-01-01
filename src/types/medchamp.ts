@@ -18,7 +18,17 @@ export type ModuleScope = 'ALL' | `SEM:${SemesterId}` | ModuleId;
 
 export type StudyFormat = 'MTF' | 'SBAQ' | 'SEQ' | 'OSPE' | 'CLASH' | 'FLASHCARD';
 
-export type TabId = 'home' | 'practice' | 'library' | 'create' | 'analytics' | 'leaderboard' | 'rxvault' | 'settings';
+export type TabId =
+  | 'home'
+  | 'practice'
+  | 'library'
+  | 'create'
+  | 'analytics'
+  | 'leaderboard'
+  | 'rxvault'
+  | 'settings'
+  | 'pricing'
+  | 'admin';
 
 export type VerificationStatus = 'Verified' | 'AI Draft';
 

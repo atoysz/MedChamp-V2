@@ -49,7 +49,11 @@ rules_version = '2';
 //    height (int 1..4096), isPublic (bool), createdAt (int ms, immutable).
 // 9. Collection aiExplanationCache (ID: {cacheId}) — server.js Firebase Admin SDK only
 // 10. Collection aiUsageLimits (ID: {usageId}) — server.js Firebase Admin SDK writes, owner get-only
-// 11. Collection subscriptions (ID: {uid}) — future DuitNow QR / FPX schema hook, owner get-only
+// 11. Collection subscriptions (ID: {uid}) — January 2027 30-day free trial & owner-only Admin Activator
+//     Required fields: uid (string 1..128, == doc ID, immutable), email (string <=254),
+//     plan (enum jan_trial|monthly|semester|yearly|founder|expired), status (enum active|expired),
+//     startedAt (string 10..40, ISO), expiresAt (string 10..40, ISO), updatedAt (timestamp).
+//     Optional fields: username (string <=80).
 // 12. Collection leaderboard (ID: {uid}) — public privacy-safe XP & streak leaderboard (no email/PII)
 //     Required fields (exact 16): uid (string 1..128, == doc ID, immutable),
 //     username (string 3..20, pattern ^[A-Za-z0-9_ ]{3,20}$),
@@ -78,7 +82,13 @@ rules_version = '2';
 //              list/create/update/delete -> non-anonymous owner only
 // - aiExplanationCache: read/write -> denied (Admin SDK only)
 // - aiUsageLimits: get -> non-anonymous owner only; list/write -> denied (Admin SDK only)
-// - subscriptions: get -> non-anonymous user where uid == request.auth.uid; list/write -> denied
+// - subscriptions: get -> non-anonymous owner (uid == request.auth.uid) OR verified Deck Admin (isDeckAdmin());
+//                  list -> verified Deck Admin only (isDeckAdmin());
+//                  create -> isDeckAdmin() OR non-anonymous owner (uid == request.auth.uid) creating either
+//                            an active 'jan_trial' strictly inside Jan 2027 MYT (2027-01-01 00:00..2027-01-31 23:59:59 MYT)
+//                            or an 'expired' doc (plan == 'expired' && status == 'expired');
+//                  update -> verified Deck Admin only (isDeckAdmin(), immutable uid);
+//                  delete -> verified Deck Admin only (isDeckAdmin())
 // - leaderboard: get/list -> public (signed-out visitors and signed-in students);
 //                create/update/delete -> non-anonymous owner only (request.auth.uid == uid, strict 16 required + optional photoDataUrl schema, non-decreasing allTimeXp/allTimeCards or explicit full zero-reset)
 
@@ -324,6 +334,25 @@ service cloud.firestore {
         && (!('photoDataUrl' in data) || (data.photoDataUrl is string && (data.photoDataUrl.size() == 0 || (data.photoDataUrl.size() <= 70000 && data.photoDataUrl.matches('^data:image/(webp|jpeg);base64,[A-Za-z0-9+/=]+$')))));
     }
 
+    function isValidSubscriptionDoc(data, uid) {
+      return hasRequiredFields([
+          'uid', 'email', 'plan', 'status', 'startedAt', 'expiresAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'uid', 'email', 'username', 'plan', 'status', 'startedAt', 'expiresAt', 'updatedAt'
+        ])
+        && uid is string && uid.size() > 0 && uid.size() <= 128
+        && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128
+        && data.uid == uid
+        && data.email is string && data.email.size() <= 254
+        && (!('username' in data) || (data.username is string && data.username.size() <= 80))
+        && data.plan in ['jan_trial', 'monthly', 'semester', 'yearly', 'founder', 'expired']
+        && data.status in ['active', 'expired']
+        && data.startedAt is string && data.startedAt.size() >= 10 && data.startedAt.size() <= 40
+        && data.expiresAt is string && data.expiresAt.size() >= 10 && data.expiresAt.size() <= 40
+        && data.updatedAt is timestamp;
+    }
+
     match /studyItems/{itemId} {
       allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
       allow create: if isAuthenticated()
@@ -439,8 +468,24 @@ service cloud.firestore {
     }
 
     match /subscriptions/{uid} {
-      allow get: if isAuthenticated() && request.auth.uid == uid;
-      allow list, write: if false;
+      allow get: if (isAuthenticated() && request.auth.uid == uid) || isDeckAdmin();
+      allow list: if isDeckAdmin();
+      allow create: if (isDeckAdmin() && isValidSubscriptionDoc(request.resource.data, uid))
+        || (isAuthenticated()
+            && request.auth.uid == uid
+            && isValidSubscriptionDoc(request.resource.data, uid)
+            && (
+              (request.resource.data.plan == 'jan_trial'
+               && request.resource.data.status == 'active'
+               && request.time >= timestamp.date(2026, 12, 31) + duration.value(16, 'h')
+               && request.time < timestamp.date(2027, 1, 31) + duration.value(16, 'h'))
+              || (request.resource.data.plan == 'expired'
+                  && request.resource.data.status == 'expired')
+            ));
+      allow update: if isDeckAdmin()
+        && isValidSubscriptionDoc(request.resource.data, uid)
+        && areImmutableFieldsUnchanged(['uid']);
+      allow delete: if isDeckAdmin();
     }
 
     match /leaderboard/{uid} {

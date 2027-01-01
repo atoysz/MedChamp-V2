@@ -238,6 +238,30 @@ test('pwaShare platform detection, WebView detection, shortcut routing, and cano
     tab: 'settings',
     studio: null,
   });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/pricing'), {
+    tab: 'pricing',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/pricing/'), {
+    tab: 'pricing',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('?tab=pricing'), {
+    tab: 'pricing',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/admin'), {
+    tab: 'admin',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/admin/'), {
+    tab: 'admin',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('?tab=admin'), {
+    tab: 'admin',
+    studio: null,
+  });
   assert.deepEqual(resolveInitialShortcutRoute('?tab=unknown&studio=invalid'), {
     tab: null,
     studio: null,

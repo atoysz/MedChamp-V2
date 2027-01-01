@@ -6,6 +6,7 @@ import {
   Box,
   Compass,
   CornerDownLeft,
+  Crown,
   ExternalLink,
   Home,
   Layers,
@@ -13,6 +14,7 @@ import {
   PlusCircle,
   Search,
   Settings,
+  ShieldCheck,
   Trophy,
   X,
 } from 'lucide-react';
@@ -91,6 +93,7 @@ function loadRxVaultDrugsSafely(): Promise<IndexedDrug[]> {
 export interface CommandPaletteProps {
   open: boolean;
   activeTab: TabId;
+  isOwnerAdmin?: boolean;
   moduleCardCounts: Partial<Record<ModuleId, number>>;
   onClose: () => void;
   onNavigateTab: (tab: TabId) => void;
@@ -101,6 +104,7 @@ export interface CommandPaletteProps {
 export default function CommandPalette({
   open,
   activeTab,
+  isOwnerAdmin = false,
   moduleCardCounts,
   onClose,
   onNavigateTab,
@@ -242,6 +246,36 @@ export default function CommandPalette({
           onClose();
         },
       },
+      {
+        id: 'nav-pricing',
+        category: 'navigation',
+        title: 'Pricing & Plans',
+        subtitle: 'January 2027 free trial status, Monthly, Semester & Yearly passes',
+        badge: activeTab === 'pricing' ? 'Current' : '/pricing',
+        keywords: 'pricing plan subscription trial upgrade duitnow whatsapp monthly semester yearly rm3 rm15 rm25',
+        icon: Crown,
+        onSelect: () => {
+          onNavigateTab('pricing');
+          onClose();
+        },
+      },
+      ...(isOwnerAdmin
+        ? [
+            {
+              id: 'nav-admin',
+              category: 'navigation' as const,
+              title: 'Admin Activator',
+              subtitle: 'Owner-only subscription activator and plan extension panel',
+              badge: activeTab === 'admin' ? 'Current' : '/admin',
+              keywords: 'admin owner activator subscriptions founder extend',
+              icon: ShieldCheck,
+              onSelect: () => {
+                onNavigateTab('admin');
+                onClose();
+              },
+            },
+          ]
+        : []),
     ];
 
     const moduleItems: PaletteItem[] = MODULES.map((mod) => {
@@ -301,7 +335,7 @@ export default function CommandPalette({
     }));
 
     return [...navItems, ...moduleItems, ...toolItems, ...drugItems];
-  }, [activeTab, moduleCardCounts, drugs, onClose, onNavigateTab, onSelectModule, onSelectDrug]);
+  }, [activeTab, isOwnerAdmin, moduleCardCounts, drugs, onClose, onNavigateTab, onSelectModule, onSelectDrug]);
 
   const filteredItems = useMemo<PaletteItem[]>(() => {
     const q = query.trim().toLowerCase();

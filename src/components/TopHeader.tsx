@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Cloud,
   CloudOff,
+  Crown,
   Download,
   LogIn,
   LogOut,
@@ -43,6 +44,7 @@ export interface TopHeaderProps {
   onOpenLeaderboard?: () => void;
   onOpenLeaderboardProfile?: () => void;
   onOpenSettings: () => void;
+  onOpenPricing?: () => void;
   leaderboardProfile?: LeaderboardProfile | null;
   authUser: User | null;
   authBusy: boolean;
@@ -69,6 +71,7 @@ export default function TopHeader({
   onOpenLeaderboard,
   onOpenLeaderboardProfile,
   onOpenSettings,
+  onOpenPricing,
   leaderboardProfile,
   authUser,
   authBusy,
@@ -503,6 +506,20 @@ export default function TopHeader({
                   <Settings className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
                   <span>Settings</span>
                 </button>
+
+                {onOpenPricing && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      onOpenPricing();
+                    }}
+                    className="w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--soft-tint)] flex items-center gap-2 cursor-pointer"
+                  >
+                    <Crown className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                    <span>Subscription &amp; Plan</span>
+                  </button>
+                )}
 
                 {onOpenLeaderboardProfile && (
                   <button
