@@ -2506,7 +2506,7 @@ export default function App() {
                   onClick={() => navigateToTab(item.id)}
                   className={`relative h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
                     active
-                      ? 'text-[var(--accent-strong)]'
+                      ? 'mc-nav-active-text'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >
@@ -2514,7 +2514,7 @@ export default function App() {
                     <motion.span
                       layoutId="mobile-nav-active-pill"
                       transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                      className="absolute inset-x-0.5 sm:inset-x-1 inset-y-2 rounded-2xl bg-[var(--soft-tint)] border border-[var(--soft-tint-border)]"
+                      className="absolute inset-x-0.5 sm:inset-x-1 inset-y-2 rounded-2xl mc-nav-active-pill"
                       aria-hidden="true"
                     />
                   )}

@@ -246,11 +246,11 @@ test('Pro format and theme boundaries match Freemium specification', () => {
   // Themes & auto-revert fallback
   assert.equal(isProTheme('pastel-light'), false);
   assert.equal(isProTheme('midnight-dark'), false);
-  assert.equal(isProTheme('matcha-light'), true);
-  assert.equal(isProTheme('slate-focus'), true);
+  assert.equal(isProTheme('pink-matcha'), true);
+  assert.equal(isProTheme('liquid-chrome'), true);
 
-  assert.equal(resolveFallbackFreeTheme('matcha-light'), 'pastel-light');
-  assert.equal(resolveFallbackFreeTheme('slate-focus'), 'midnight-dark');
+  assert.equal(resolveFallbackFreeTheme('pink-matcha'), 'pastel-light');
+  assert.equal(resolveFallbackFreeTheme('liquid-chrome'), 'midnight-dark');
   assert.equal(resolveFallbackFreeTheme('pastel-light'), 'pastel-light');
   assert.equal(resolveFallbackFreeTheme('midnight-dark'), 'midnight-dark');
 });

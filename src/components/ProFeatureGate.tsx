@@ -49,7 +49,7 @@ const PRO_UNLOCK_SUMMARY: readonly string[] = [
   'Curated UiTM Module Packs & Batch Hub',
   'Live AI Generator, SEQ Grader & Explanations',
   'RxVault Pharmacology & AnatoLab 3D',
-  'Matcha Calm & Deep Focus themes',
+  'Pink Matcha & Liquid Chrome themes',
 ] as const;
 
 export interface ProUpgradeModalProps {

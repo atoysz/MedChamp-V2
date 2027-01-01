@@ -90,54 +90,6 @@ function getLocalGreeting(firstName?: string | null): string {
   return firstName ? `${base}, ${firstName}.` : `${base}.`;
 }
 
-/**
- * Subtle botanical / batik line watermark anchored along the right edge of the Greeting Banner.
- */
-function GreetingBatikCorner() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none select-none absolute inset-y-0 right-0 w-64 sm:w-80 overflow-hidden text-[var(--text-primary)] opacity-[0.06] dark:opacity-[0.08]"
-    >
-      <svg
-        viewBox="0 0 320 220"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full object-cover"
-        preserveAspectRatio="xMaxYMid slice"
-      >
-        <g
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {/* Flowing botanical / Nusantara batik curves */}
-          <path d="M320 18 C258 24, 214 66, 206 122 C246 102, 286 98, 320 112" />
-          <path d="M206 122 C194 168, 218 202, 266 220" />
-          <path d="M320 74 C272 90, 240 130, 234 188 C268 170, 296 164, 320 170" />
-          <path d="M286 -8 C236 16, 174 44, 146 98 C184 86, 224 72, 262 42" />
-          <path d="M168 164 C202 140, 246 138, 288 158 C250 182, 214 202, 182 220" />
-          {/* Kawung petal accents */}
-          <ellipse cx="242" cy="72" rx="26" ry="10" transform="rotate(-24 242 72)" />
-          <ellipse cx="272" cy="144" rx="28" ry="11" transform="rotate(20 272 144)" />
-          <ellipse cx="188" cy="126" rx="22" ry="8.5" transform="rotate(-34 188 126)" />
-          <ellipse cx="222" cy="188" rx="24" ry="9" transform="rotate(14 222 188)" />
-          {/* Dotted batik stippling */}
-          <circle cx="242" cy="72" r="2.2" fill="currentColor" stroke="none" />
-          <circle cx="272" cy="144" r="2.2" fill="currentColor" stroke="none" />
-          <circle cx="188" cy="126" r="2" fill="currentColor" stroke="none" />
-          <circle cx="222" cy="188" r="2" fill="currentColor" stroke="none" />
-          <circle cx="294" cy="48" r="1.8" fill="currentColor" stroke="none" />
-          <circle cx="296" cy="196" r="1.8" fill="currentColor" stroke="none" />
-          <path d="M138 206 Q 204 134, 316 86" strokeDasharray="3 6" />
-          <path d="M174 22 Q 238 66, 316 40" strokeDasharray="2.5 5.5" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 export interface HomeIntentSessionOptions {
   title?: string;
   limit?: number;
@@ -222,19 +174,20 @@ export default function HomeTab({
       : 'Your review queue is clear. Upload a lecture PDF, drill RxVault pharmacology, or explore your analytics below.';
 
   const compassCardClass =
-    'group relative w-full text-left rounded-[19px] p-4 bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent)] shadow-[var(--card-shadow)] transition-all flex items-start gap-3.5 cursor-pointer min-h-[84px]';
+    'group relative w-full text-left rounded-[19px] p-4 bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] mc-card-hover flex items-start gap-3.5 cursor-pointer min-h-[84px]';
 
   return (
     <div className="space-y-6">
-      {/* 1. Time-Aware Greeting Banner with Subtle Batik Corner */}
+      {/* 1. Time-Aware Greeting Banner with Theme-Scoped Inline-SVG Textures */}
       <section
         aria-label="Daily greeting and study status"
-        className="relative overflow-hidden rounded-[19px] mc-hero-card border border-[var(--border-subtle)] p-6 sm:p-7"
+        className="mc-greeting-banner p-6 sm:p-7"
       >
-        <GreetingBatikCorner />
+        <div aria-hidden="true" className="mc-greeting-art" />
+        <div aria-hidden="true" className="mc-greeting-pattern" />
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-          <div className="space-y-2.5 max-w-2xl">
+        <div className="relative z-10 flex flex-col gap-5">
+          <div className="mc-greeting-copy space-y-2.5">
             {/* Exam Countdown & Scope Pill */}
             <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full mc-pill-lavender text-xs font-semibold tabular-nums">
               <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -263,7 +216,7 @@ export default function HomeTab({
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-col xl:flex-row xl:flex-nowrap items-stretch sm:items-center gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onStartPrimaryStudy}

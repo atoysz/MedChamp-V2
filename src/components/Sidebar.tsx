@@ -93,51 +93,6 @@ export interface SidebarProps {
   onReplayOnboarding: () => void;
 }
 
-/**
- * Subtle botanical / Nusantara batik-inspired line watermark anchored to the sidebar bottom.
- */
-function SidebarBatikWatermark() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-56 overflow-hidden text-[var(--text-primary)] opacity-[0.04] dark:opacity-[0.05]"
-    >
-      <svg
-        viewBox="0 0 248 220"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full object-cover"
-        preserveAspectRatio="xMidYMax slice"
-      >
-        <g stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
-          {/* Kawung / botanical motif arcs */}
-          <path d="M18 220 C18 164, 62 126, 118 126 C88 158, 72 186, 72 220" />
-          <path d="M118 126 C158 126, 198 156, 214 220" />
-          <path d="M124 220 C124 178, 152 142, 196 130 C176 160, 168 188, 170 220" />
-          <path d="M-8 168 C26 140, 62 136, 94 156 C60 176, 30 194, 4 220" />
-          <path d="M148 92 C178 72, 216 74, 248 96 C214 114, 184 126, 156 150" />
-          {/* Delicate botanical petal loops */}
-          <ellipse cx="78" cy="176" rx="22" ry="9" transform="rotate(-32 78 176)" />
-          <ellipse cx="146" cy="186" rx="24" ry="9.5" transform="rotate(24 146 186)" />
-          <ellipse cx="196" cy="112" rx="20" ry="8" transform="rotate(-18 196 112)" />
-          <ellipse cx="44" cy="134" rx="18" ry="7.5" transform="rotate(26 44 134)" />
-          {/* Fine batik dot accents */}
-          <circle cx="118" cy="126" r="2.2" fill="currentColor" stroke="none" />
-          <circle cx="78" cy="176" r="1.8" fill="currentColor" stroke="none" />
-          <circle cx="146" cy="186" r="1.8" fill="currentColor" stroke="none" />
-          <circle cx="196" cy="112" r="1.8" fill="currentColor" stroke="none" />
-          <circle cx="44" cy="134" r="1.6" fill="currentColor" stroke="none" />
-          <circle cx="112" cy="198" r="1.6" fill="currentColor" stroke="none" />
-          <circle cx="222" cy="166" r="1.8" fill="currentColor" stroke="none" />
-          {/* Secondary flowing vine */}
-          <path d="M6 208 Q 58 172, 114 196 T 236 164" strokeDasharray="3 5" />
-          <path d="M36 220 Q 112 152, 232 136" strokeDasharray="2 6" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 export default function Sidebar({
   activeTab,
   onNavigateTab,
@@ -221,7 +176,11 @@ export default function Sidebar({
     const showProPill = !isPro && (isRxVault || isAnatoLab);
     const isActive = !isExternal && activeTab === entry.id;
     const isStarred = favoriteIds.includes(entry.id);
-    const showActiveMotion = isActive && sectionPrefix !== 'pinned';
+    const inactiveIconColor =
+      entry.group === 'labs'
+        ? 'text-[#b91c3c] dark:text-[#f43f5e]'
+        : 'text-[var(--accent)]';
+    const iconColorClass = isActive ? '' : inactiveIconColor;
 
     const baseRowClass = `group relative flex items-center rounded-xl transition-colors ${
       collapsed ? 'justify-center' : ''
@@ -231,7 +190,7 @@ export default function Sidebar({
       collapsed ? 'justify-center px-0' : 'px-3 pr-8'
     } py-2 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap border ${
       isActive
-        ? 'text-[var(--accent-strong)] border-transparent'
+        ? 'mc-nav-active-text border-transparent'
         : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--soft-tint)]/80'
     }`;
 
@@ -245,7 +204,7 @@ export default function Sidebar({
             onClick={() => openUpgradeModal('AnatoLab 3D')}
             className={linkContentClass}
           >
-            <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+            <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
             {!collapsed && (
               <>
                 <span className="relative z-10 truncate">{entry.label}</span>
@@ -262,7 +221,7 @@ export default function Sidebar({
             aria-label={`${entry.label} (opens in a new tab)`}
             className={linkContentClass}
           >
-            <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+            <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
             {!collapsed && (
               <>
                 <span className="relative z-10 truncate">{entry.label}</span>
@@ -284,21 +243,21 @@ export default function Sidebar({
             onClick={() => onNavigateTab(entry.id as TabId)}
             className={linkContentClass}
           >
-            {showActiveMotion && (
+            {isActive && sectionPrefix !== 'pinned' && (
               <motion.span
                 layoutId="desktop-nav-active-pill"
                 transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                className="absolute inset-0 rounded-xl bg-[var(--soft-tint)] border border-[var(--soft-tint-border)]"
+                className="absolute inset-0 rounded-xl mc-nav-active-pill"
                 aria-hidden="true"
               />
             )}
             {isActive && sectionPrefix === 'pinned' && (
               <span
-                className="absolute inset-0 rounded-xl bg-[var(--soft-tint)] border border-[var(--soft-tint-border)]"
+                className="absolute inset-0 rounded-xl mc-nav-active-pill"
                 aria-hidden="true"
               />
             )}
-            <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+            <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
             {!collapsed && (
               <>
                 <span className="relative z-10 truncate">{entry.label}</span>
@@ -321,8 +280,12 @@ export default function Sidebar({
             title={isStarred ? 'Unpin from Favourites' : 'Pin to Favourites'}
             className={`absolute right-1.5 z-20 p-1.5 rounded-lg transition-all cursor-pointer ${
               isStarred
-                ? 'opacity-100 text-amber-500 dark:text-amber-400 hover:bg-[var(--bg-surface)]/80'
-                : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-[var(--text-secondary)] hover:text-amber-500 dark:hover:text-amber-400 hover:bg-[var(--bg-surface)]/80'
+                ? isActive
+                  ? 'opacity-100 text-amber-300 hover:bg-white/15'
+                  : 'opacity-100 text-amber-500 dark:text-amber-400 hover:bg-[var(--bg-surface)]/80'
+                : isActive
+                  ? 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-[var(--mc-nav-active-fg)]/80 hover:text-[var(--mc-nav-active-fg)] hover:bg-white/15'
+                  : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-[var(--text-secondary)] hover:text-amber-500 dark:hover:text-amber-400 hover:bg-[var(--bg-surface)]/80'
             }`}
           >
             <Star
@@ -339,21 +302,21 @@ export default function Sidebar({
   return (
     <aside
       aria-label="Primary navigation"
-      className={`hidden md:flex md:flex-col shrink-0 mc-nav-surface border-r border-[var(--border-subtle)] sticky top-0 h-screen overflow-hidden relative transition-[width] duration-200 ease-out ${
+      className={`hidden md:flex md:flex-col shrink-0 mc-sidebar-shell mc-nav-surface border-r border-[var(--border-subtle)] sticky top-0 h-screen overflow-hidden transition-[width] duration-200 ease-out ${
         collapsed ? 'w-[72px]' : 'w-[248px]'
       }`}
     >
-      {/* Subtle Batik / Botanical Watermark at Bottom */}
-      <SidebarBatikWatermark />
+      {/* Theme-Aware Batik / Sakura / Geometric Bottom Hem */}
+      <div aria-hidden="true" className="mc-sidebar-hem" />
 
       {/* Brand Header + Collapse Rail Toggle */}
       <div
-        className={`relative z-10 h-16 shrink-0 border-b border-[var(--border-subtle)] flex items-center ${
+        className={`relative z-10 h-16 shrink-0 mc-brand-header flex items-center ${
           collapsed ? 'justify-center px-2' : 'justify-between px-3.5'
         } gap-2`}
       >
         {!collapsed && (
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="relative z-10 flex items-center gap-2.5 min-w-0">
             <img
               src="/icon-192.png"
               alt="MedChamp logo"
@@ -377,7 +340,7 @@ export default function Sidebar({
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed}
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--soft-tint)] transition-colors cursor-pointer"
+          className="relative z-10 w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--soft-tint)] transition-colors cursor-pointer"
         >
           {collapsed ? (
             <PanelLeftOpen className="w-[18px] h-[18px]" aria-hidden="true" />

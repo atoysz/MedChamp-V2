@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 export type MedChampThemeId =
   | 'pastel-light'
   | 'midnight-dark'
-  | 'matcha-light'
-  | 'slate-focus';
+  | 'pink-matcha'
+  | 'liquid-chrome';
 
 export interface ThemeDefinition {
   id: MedChampThemeId;
@@ -23,14 +23,14 @@ export const THEME_STORAGE_KEY = 'medchamp_theme';
 export const MEDCHAMP_THEMES: readonly ThemeDefinition[] = [
   {
     id: 'pastel-light',
-    label: 'Pastel Light',
-    shortLabel: 'Pastel',
-    description: 'MedChamp signature airy canvas',
+    label: 'Signature Batik',
+    shortLabel: 'Batik',
+    description: 'Crisp white & batik indigo',
     isDark: false,
-    swatchBg: '#F9FAFD',
-    swatchSurface: '#FFFFFF',
-    swatchAccent: '#4F86E8',
-    themeColorMeta: '#4F86E8',
+    swatchBg: '#FFFFFF',
+    swatchSurface: '#EDF4FF',
+    swatchAccent: '#174EA6',
+    themeColorMeta: '#174EA6',
   },
   {
     id: 'midnight-dark',
@@ -44,43 +44,49 @@ export const MEDCHAMP_THEMES: readonly ThemeDefinition[] = [
     themeColorMeta: '#091323',
   },
   {
-    id: 'matcha-light',
-    label: 'Matcha Calm',
+    id: 'pink-matcha',
+    label: 'Pink Matcha',
     shortLabel: 'Matcha',
-    description: 'Warm paper & botanical sage',
+    description: 'Soft sakura blush & matcha sage',
     isDark: false,
-    swatchBg: '#F9F7F4',
-    swatchSurface: '#FFFFFF',
+    swatchBg: '#FCF6F6',
+    swatchSurface: '#FFFEFD',
     swatchAccent: '#42623C',
     themeColorMeta: '#42623C',
   },
   {
-    id: 'slate-focus',
-    label: 'Deep Focus',
-    shortLabel: 'Slate',
-    description: 'Deep clinical slate & cyan',
+    id: 'liquid-chrome',
+    label: 'Liquid Chrome',
+    shortLabel: 'Chrome',
+    description: 'Iridescent indigo silk & chrome cyan',
     isDark: true,
-    swatchBg: '#0D1520',
-    swatchSurface: '#152232',
-    swatchAccent: '#38BDF8',
-    themeColorMeta: '#0D1520',
+    swatchBg: '#090B17',
+    swatchSurface: '#14172B',
+    swatchAccent: '#89EAFF',
+    themeColorMeta: '#090B17',
   },
 ] as const;
 
 export const THEME_MAP: Record<MedChampThemeId, ThemeDefinition> = {
   'pastel-light': MEDCHAMP_THEMES[0],
   'midnight-dark': MEDCHAMP_THEMES[1],
-  'matcha-light': MEDCHAMP_THEMES[2],
-  'slate-focus': MEDCHAMP_THEMES[3],
+  'pink-matcha': MEDCHAMP_THEMES[2],
+  'liquid-chrome': MEDCHAMP_THEMES[3],
 };
 
 export function isValidMedChampTheme(value: unknown): value is MedChampThemeId {
   return (
     value === 'pastel-light' ||
     value === 'midnight-dark' ||
-    value === 'matcha-light' ||
-    value === 'slate-focus'
+    value === 'pink-matcha' ||
+    value === 'liquid-chrome'
   );
+}
+
+function migrateLegacyThemeId(value: string | null): string | null {
+  if (value === 'matcha-light') return 'pink-matcha';
+  if (value === 'slate-focus') return 'liquid-chrome';
+  return value;
 }
 
 export function isDarkTheme(theme: MedChampThemeId): boolean {
@@ -92,7 +98,7 @@ export function readStoredTheme(fallbackLegacyMode?: 'light' | 'dark'): MedChamp
     return fallbackLegacyMode === 'dark' ? 'midnight-dark' : 'pastel-light';
   }
   try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const stored = migrateLegacyThemeId(window.localStorage.getItem(THEME_STORAGE_KEY));
     if (isValidMedChampTheme(stored)) {
       return stored;
     }

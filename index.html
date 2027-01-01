@@ -69,12 +69,14 @@
       (function () {
         try {
           var validThemes = {
-            'pastel-light': { dark: false, meta: '#4F86E8' },
+            'pastel-light': { dark: false, meta: '#174EA6' },
             'midnight-dark': { dark: true, meta: '#091323' },
-            'matcha-light': { dark: false, meta: '#42623C' },
-            'slate-focus': { dark: true, meta: '#0D1520' }
+            'pink-matcha': { dark: false, meta: '#42623C' },
+            'liquid-chrome': { dark: true, meta: '#090B17' }
           };
           var activeTheme = window.localStorage.getItem('medchamp_theme');
+          if (activeTheme === 'matcha-light') activeTheme = 'pink-matcha';
+          if (activeTheme === 'slate-focus') activeTheme = 'liquid-chrome';
           if (!activeTheme || !validThemes[activeTheme]) {
             var legacyTheme = null;
             var raw = window.localStorage.getItem('medchamp_v2_prefs_v1');

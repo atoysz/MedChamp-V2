@@ -57,12 +57,12 @@ export function isProStudyFormat(format: StudyFormat): boolean {
 }
 
 export function isProTheme(theme: MedChampThemeId): boolean {
-  return theme === 'matcha-light' || theme === 'slate-focus';
+  return theme === 'pink-matcha' || theme === 'liquid-chrome';
 }
 
 export function resolveFallbackFreeTheme(theme: MedChampThemeId): MedChampThemeId {
-  if (theme === 'matcha-light') return 'pastel-light';
-  if (theme === 'slate-focus') return 'midnight-dark';
+  if (theme === 'pink-matcha') return 'pastel-light';
+  if (theme === 'liquid-chrome') return 'midnight-dark';
   return theme;
 }
 

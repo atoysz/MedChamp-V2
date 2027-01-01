@@ -583,10 +583,10 @@ export default function PracticeTab({
                     }
                     onLaunchFormatDrill(fmt.id);
                   }}
-                  className={`group text-left rounded-2xl mc-card p-5 transition-all flex flex-col justify-between gap-4 min-h-[164px] ${
+                  className={`group text-left rounded-2xl mc-card p-5 flex flex-col justify-between gap-4 min-h-[164px] ${
                     isDisabled
                       ? 'opacity-50 cursor-not-allowed'
-                      : 'hover:border-[#4F86E8] dark:hover:border-[#82B8FF] cursor-pointer'
+                      : 'mc-card-hover cursor-pointer'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">

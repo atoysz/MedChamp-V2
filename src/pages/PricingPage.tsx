@@ -69,7 +69,7 @@ const COMPARISON_ROWS: readonly ComparisonRow[] = [
     pro: true,
   },
   {
-    feature: 'Themes: Pastel Light & Midnight Dark',
+    feature: 'Themes: Signature Batik & Midnight Dark',
     free: true,
     pro: true,
   },
@@ -105,7 +105,7 @@ const COMPARISON_ROWS: readonly ComparisonRow[] = [
     pro: true,
   },
   {
-    feature: 'Extra Themes: Matcha Calm & Deep Focus',
+    feature: 'Extra Themes: Pink Matcha & Liquid Chrome',
     free: false,
     pro: true,
   },
@@ -426,7 +426,7 @@ export default function PricingPage({
           return (
             <div
               key={plan.id}
-              className={`mc-card rounded-[19px] p-5 sm:p-6 flex flex-col relative transition-transform ${
+              className={`mc-card mc-card-hover rounded-[19px] p-5 sm:p-6 flex flex-col relative ${
                 isFeatured
                   ? 'border-2 border-[var(--accent)] shadow-[var(--card-shadow-elevated)]'
                   : ''

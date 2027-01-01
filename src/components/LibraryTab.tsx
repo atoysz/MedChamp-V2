@@ -1576,7 +1576,7 @@ export default function LibraryTab({
               return (
                 <article
                   key={pack.id}
-                  className="rounded-3xl mc-card p-6 flex flex-col justify-between gap-4"
+                  className="rounded-3xl mc-card mc-card-hover p-6 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs">

@@ -139,9 +139,9 @@ export default function TopHeader({
 
   return (
     <header className="sticky top-0 z-30 mc-safe-top mc-header-surface border-b border-[var(--border-subtle)]">
-      <div className="h-16 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="h-16 px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
         {/* Left: Mobile Brand + Global Command Search Pill */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0">
           {/* Mobile Brand Mark (Sidebar handles desktop brand) */}
           <button
             type="button"
@@ -165,14 +165,14 @@ export default function TopHeader({
             type="button"
             onClick={onOpenCommandPalette}
             aria-label="Open global command search (Command K)"
-            className="group flex-1 min-w-0 max-w-md min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--soft-tint)]/75 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer shadow-2xs overflow-hidden"
+            className="group shrink-0 min-[420px]:shrink min-w-[34px] w-[34px] min-[420px]:w-auto min-[420px]:flex-1 max-w-md min-h-[36px] sm:min-h-[40px] px-0 min-[420px]:px-3 sm:px-3.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--soft-tint)]/75 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-center min-[420px]:justify-between gap-2 text-left transition-colors cursor-pointer shadow-2xs overflow-hidden"
           >
-            <span className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+            <span className="flex items-center justify-center min-[420px]:justify-start gap-2 min-w-0 min-[420px]:flex-1 overflow-hidden">
               <Search
                 className="w-4 h-4 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors"
                 aria-hidden="true"
               />
-              <span className="text-xs sm:text-sm text-[var(--text-secondary)] truncate">
+              <span className="hidden min-[420px]:inline text-xs sm:text-sm text-[var(--text-secondary)] truncate">
                 <span className="sm:hidden">Search…</span>
                 <span className="hidden sm:inline">Search decks, drugs, tools…</span>
               </span>
@@ -184,7 +184,7 @@ export default function TopHeader({
         </div>
 
         {/* Right: Focus Mode + Appearance Theme Dropdown + Auth / Sync Indicator */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Active Block Indicator Pill (Tablet compact) */}
           <button
             type="button"
@@ -203,7 +203,7 @@ export default function TopHeader({
               aria-label="Open Leaderboard"
               aria-current={activeTab === 'leaderboard' ? 'page' : undefined}
               title="Leaderboard"
-              className={`md:hidden min-h-[38px] min-w-[36px] rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer ${
+              className={`md:hidden min-h-[36px] sm:min-h-[38px] min-w-[34px] sm:min-w-[36px] rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer ${
                 activeTab === 'leaderboard'
                   ? 'mc-pill-peach'
                   : 'mc-btn-secondary text-[var(--text-secondary)]'
@@ -220,7 +220,7 @@ export default function TopHeader({
             aria-label="Open Settings"
             aria-current={activeTab === 'settings' ? 'page' : undefined}
             title="Settings"
-            className={`md:hidden min-h-[38px] min-w-[36px] rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer ${
+            className={`md:hidden min-h-[36px] sm:min-h-[38px] min-w-[34px] sm:min-w-[36px] rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer ${
               activeTab === 'settings'
                 ? 'mc-pill-sky'
                 : 'mc-btn-secondary text-[var(--text-secondary)]'
@@ -235,7 +235,7 @@ export default function TopHeader({
             onClick={onEnterFocusMode}
             aria-label="Enter Focus Mode"
             title="Focus Mode (hide sidebar & top bar)"
-            className="min-h-[38px] min-w-[36px] sm:min-w-[38px] sm:px-2.5 rounded-xl mc-btn-secondary inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
+            className="min-h-[36px] sm:min-h-[38px] min-w-[34px] sm:min-w-[38px] sm:px-2.5 rounded-xl mc-btn-secondary inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
           >
             <Maximize2 className="w-4 h-4 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
             <span className="hidden lg:inline">Focus</span>
@@ -253,7 +253,7 @@ export default function TopHeader({
               aria-expanded={themeMenuOpen}
               aria-label={`Appearance theme: ${currentTheme.label}`}
               title={`Theme: ${currentTheme.label}`}
-              className="min-h-[38px] px-2 sm:px-2.5 rounded-xl mc-btn-secondary inline-flex items-center gap-1 sm:gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
+              className="min-h-[36px] sm:min-h-[38px] min-w-[34px] px-1.5 sm:px-2.5 rounded-xl mc-btn-secondary inline-flex items-center justify-center gap-1 sm:gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
             >
               {currentTheme.isDark ? (
                 <Moon className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
@@ -261,15 +261,15 @@ export default function TopHeader({
                 <Sun className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
               )}
               <span
-                className="w-2.5 h-2.5 rounded-full border border-black/15 dark:border-white/25 shrink-0"
+                className="hidden sm:inline-block w-2.5 h-2.5 rounded-full border border-black/15 dark:border-white/25 shrink-0"
                 style={{ backgroundColor: currentTheme.swatchAccent }}
                 aria-hidden="true"
               />
-              <span className="hidden sm:inline max-w-[96px] truncate">
+              <span className="hidden sm:inline max-w-[116px] truncate">
                 {currentTheme.label}
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] transition-transform ${
+                className={`hidden sm:inline-block w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] transition-transform ${
                   themeMenuOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden="true"
@@ -429,7 +429,7 @@ export default function TopHeader({
                   disabled={authBusy}
                   onClick={onSignIn}
                   aria-label="Sign in with Google"
-                  className="min-h-[38px] px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 inline-flex items-center gap-1.5 text-xs font-semibold transition-all cursor-pointer disabled:opacity-60"
+                  className="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-3 rounded-xl mc-pill-sky hover:brightness-[0.97] dark:hover:brightness-110 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer disabled:opacity-60"
                 >
                   <LogIn className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{authBusy ? '…' : 'Sign in'}</span>
