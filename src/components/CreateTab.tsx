@@ -46,14 +46,16 @@ export default function CreateTab({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
-          Create Studio
-        </h1>
-        <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
-          Turn lecture PDFs, scanned slides, past-year banks, or manual notes into active-recall items.
-        </p>
-      </div>
+      <section className="mc-page-hero p-5 sm:p-6">
+        <div className="max-w-xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold text-mc-ink dark:text-mc-ink tracking-tight">
+            Create Studio
+          </h1>
+          <p className="text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+            Turn lecture PDFs, scanned slides, past-year banks, or manual notes into active-recall items.
+          </p>
+        </div>
+      </section>
 
       {statusBanner && (
         <div
@@ -65,7 +67,7 @@ export default function CreateTab({
         </div>
       )}
 
-      {/* 4-Card Content Studio Selector */}
+      {/* 4-Card Content Studio Selector with Theme Artwork Portrait Strips */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
           type="button"
@@ -80,22 +82,29 @@ export default function CreateTab({
             });
           }}
           aria-pressed={studio === 'pdf'}
-          className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
+          className={`text-left rounded-[19px] overflow-hidden transition-all cursor-pointer flex flex-col min-h-[196px] mc-card-hover ${
             studio === 'pdf'
-              ? 'bg-mc-panel border border-mc-accent dark:bg-[#132847] dark:border-mc-link shadow-xs'
-              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
+              ? 'bg-mc-panel border-2 border-mc-accent dark:bg-mc-panel dark:border-mc-link shadow-xs'
+              : 'mc-card'
           }`}
         >
-          <span className="w-11 h-11 rounded-2xl mc-pill-sky inline-flex items-center justify-center">
-            <FileUp className="w-5 h-5" />
-          </span>
-          <div>
-            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
-              Upload Lecture PDF
-            </h2>
-            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
-              PDF extraction, offline &amp; Vision OCR, strict lecture-only generation, and Slide-to-OSPE pins.
-            </p>
+          <div className="w-full mc-card-portrait mc-portrait-1">
+            <span className="w-10 h-10 rounded-xl mc-pill-sky inline-flex items-center justify-center shadow-2xs">
+              <FileUp className="w-5 h-5" />
+            </span>
+            <span className="mc-portrait-meta text-[11px] font-semibold text-mc-ink dark:text-mc-ink">
+              PDF &amp; OCR
+            </span>
+          </div>
+          <div className="p-5 pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
+                Upload Lecture PDF
+              </h2>
+              <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+                PDF extraction, offline &amp; Vision OCR, strict lecture-only generation, and Slide-to-OSPE pins.
+              </p>
+            </div>
           </div>
         </button>
 
@@ -107,22 +116,29 @@ export default function CreateTab({
             setStatusBanner(null);
           }}
           aria-pressed={studio === 'pyq'}
-          className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
+          className={`text-left rounded-[19px] overflow-hidden transition-all cursor-pointer flex flex-col min-h-[196px] mc-card-hover ${
             studio === 'pyq'
-              ? 'bg-[#EEF8F1] border border-[#266042] dark:bg-[#112C24] dark:border-[#8BE2B6] shadow-xs'
-              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
+              ? 'bg-[#EEF8F1] border-2 border-[#266042] dark:bg-[#112C24] dark:border-[#8BE2B6] shadow-xs'
+              : 'mc-card'
           }`}
         >
-          <span className="w-11 h-11 rounded-2xl mc-pill-sage inline-flex items-center justify-center">
-            <ClipboardPaste className="w-5 h-5" />
-          </span>
-          <div>
-            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
-              Paste Past-Year Bank
-            </h2>
-            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
-              Parse MCQ/MTF, SBAQ, SEQ/SAQ/PBQ with (4M) rubrics and optional AI answer-key solver.
-            </p>
+          <div className="w-full mc-card-portrait mc-portrait-2">
+            <span className="w-10 h-10 rounded-xl mc-pill-sage inline-flex items-center justify-center shadow-2xs">
+              <ClipboardPaste className="w-5 h-5" />
+            </span>
+            <span className="mc-portrait-meta text-[11px] font-semibold text-mc-ink dark:text-mc-ink">
+              PYQ Parser
+            </span>
+          </div>
+          <div className="p-5 pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
+                Paste Past-Year Bank
+              </h2>
+              <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+                Parse MCQ/MTF, SBAQ, SEQ/SAQ/PBQ with (4M) rubrics and optional AI answer-key solver.
+              </p>
+            </div>
           </div>
         </button>
 
@@ -134,22 +150,29 @@ export default function CreateTab({
             setStatusBanner(null);
           }}
           aria-pressed={studio === 'manual'}
-          className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
+          className={`text-left rounded-[19px] overflow-hidden transition-all cursor-pointer flex flex-col min-h-[196px] mc-card-hover ${
             studio === 'manual'
-              ? 'bg-[#F4F0FF] border border-[#5B3E9E] dark:bg-[#231C3F] dark:border-[#CBB9FF] shadow-xs'
-              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
+              ? 'bg-[#F4F0FF] border-2 border-[#5B3E9E] dark:bg-[#231C3F] dark:border-[#CBB9FF] shadow-xs'
+              : 'mc-card'
           }`}
         >
-          <span className="w-11 h-11 rounded-2xl mc-pill-lavender inline-flex items-center justify-center">
-            <PenSquare className="w-5 h-5" />
-          </span>
-          <div>
-            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
-              Manual Card Builder
-            </h2>
-            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
-              Author custom MTF (A–E), SBAQ (A–D), SEQ, OSPE, Clash, or bulk flashcards.
-            </p>
+          <div className="w-full mc-card-portrait mc-portrait-3">
+            <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shadow-2xs">
+              <PenSquare className="w-5 h-5" />
+            </span>
+            <span className="mc-portrait-meta text-[11px] font-semibold text-mc-ink dark:text-mc-ink">
+              Authoring
+            </span>
+          </div>
+          <div className="p-5 pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
+                Manual Card Builder
+              </h2>
+              <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+                Author custom MTF (A–E), SBAQ (A–D), SEQ, OSPE, Clash, or bulk flashcards.
+              </p>
+            </div>
           </div>
         </button>
 
@@ -165,25 +188,32 @@ export default function CreateTab({
             setStatusBanner(null);
           }}
           aria-pressed={studio === 'topic'}
-          className={`text-left rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between gap-4 min-h-[176px] ${
+          className={`text-left rounded-[19px] overflow-hidden transition-all cursor-pointer flex flex-col min-h-[196px] mc-card-hover ${
             studio === 'topic'
-              ? 'bg-[#FFF7EB] border border-[#8C521B] dark:bg-[#332512] dark:border-[#F8C982] shadow-xs'
-              : 'mc-card hover:border-mc-accent dark:hover:border-mc-link'
+              ? 'bg-[#FFF7EB] border-2 border-[#8C521B] dark:bg-[#332512] dark:border-[#F8C982] shadow-xs'
+              : 'mc-card'
           }`}
         >
-          <div className="flex items-start justify-between gap-2">
-            <span className="w-11 h-11 rounded-2xl mc-pill-peach inline-flex items-center justify-center">
+          <div className="w-full mc-card-portrait mc-portrait-2">
+            <span className="w-10 h-10 rounded-xl mc-pill-peach inline-flex items-center justify-center shadow-2xs">
               <Sparkles className="w-5 h-5" />
             </span>
-            {!isPro && <ProBadge size="xs" />}
+            <div className="flex items-center gap-1.5">
+              {!isPro && <ProBadge size="xs" />}
+              <span className="mc-portrait-meta text-[11px] font-semibold text-mc-ink dark:text-mc-ink">
+                Gemini AI
+              </span>
+            </div>
           </div>
-          <div>
-            <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
-              Generate from Topic
-            </h2>
-            <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
-              Enter any MBBS topic or learning objective to draft UiTM MTF, SBAQ, SEQ, or Flashcards via Gemini.
-            </p>
+          <div className="p-5 pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 className="text-base font-bold text-mc-ink dark:text-mc-ink">
+                Generate from Topic
+              </h2>
+              <p className="text-xs sm:text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+                Enter any MBBS topic or learning objective to draft UiTM MTF, SBAQ, SEQ, or Flashcards via Gemini.
+              </p>
+            </div>
           </div>
         </button>
       </div>

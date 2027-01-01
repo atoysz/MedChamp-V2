@@ -476,65 +476,67 @@ export default function LibraryTab({
 
   return (
     <div className="space-y-6">
-      {/* Header + Sub-Tab Switch */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
-              Library
-            </h1>
-            {isDeckAdmin && (
-              <span className="px-2.5 py-0.5 rounded-full mc-pill-peach text-xs font-bold">
-                Deck Admin Unlocked
-              </span>
-            )}
+      {/* Rich Theme-Artwork Hero Header + Sub-Tab Switch */}
+      <section className="mc-page-hero p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-2xl sm:text-[28px] font-bold text-mc-ink dark:text-mc-ink tracking-tight">
+                Library
+              </h1>
+              {isDeckAdmin && (
+                <span className="px-2.5 py-0.5 rounded-full mc-pill-peach text-xs font-bold">
+                  Deck Admin Unlocked
+                </span>
+              )}
+            </div>
+            <p className="text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+              Browse lecture decks, bulk manage cards, read Pre-Exam Cheat Sheets, or clone Cohort Packs.
+            </p>
           </div>
-          <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
-            Browse lecture decks, bulk manage cards, read Pre-Exam Cheat Sheets, or clone Cohort Packs.
-          </p>
-        </div>
 
-        <div
-          className="inline-flex p-1 rounded-2xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line self-start sm:self-auto"
-          role="tablist"
-          aria-label="Library view"
-        >
-          <button
-            id="library-tab-folders"
-            type="button"
-            role="tab"
-            aria-selected={subTab === 'folders'}
-            aria-controls="library-panel-folders"
-            tabIndex={subTab === 'folders' ? 0 : -1}
-            onClick={() => setSubTab('folders')}
-            onKeyDown={handleSubTabKeyDown}
-            className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-              subTab === 'folders'
-                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
-                : 'text-mc-sub dark:text-mc-sub'
-            }`}
+          <div
+            className="inline-flex p-1 rounded-2xl bg-mc-well dark:bg-mc-well border border-mc-line-strong dark:border-mc-line self-start sm:self-auto"
+            role="tablist"
+            aria-label="Library view"
           >
-            My Folders
-          </button>
-          <button
-            id="library-tab-cohort"
-            type="button"
-            role="tab"
-            aria-selected={subTab === 'cohort'}
-            aria-controls="library-panel-cohort"
-            tabIndex={subTab === 'cohort' ? 0 : -1}
-            onClick={() => setSubTab('cohort')}
-            onKeyDown={handleSubTabKeyDown}
-            className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-              subTab === 'cohort'
-                ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
-                : 'text-mc-sub dark:text-mc-sub'
-            }`}
-          >
-            Cohort Packs &amp; Batch Hub
-          </button>
+            <button
+              id="library-tab-folders"
+              type="button"
+              role="tab"
+              aria-selected={subTab === 'folders'}
+              aria-controls="library-panel-folders"
+              tabIndex={subTab === 'folders' ? 0 : -1}
+              onClick={() => setSubTab('folders')}
+              onKeyDown={handleSubTabKeyDown}
+              className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                subTab === 'folders'
+                  ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                  : 'text-mc-sub dark:text-mc-sub'
+              }`}
+            >
+              My Folders
+            </button>
+            <button
+              id="library-tab-cohort"
+              type="button"
+              role="tab"
+              aria-selected={subTab === 'cohort'}
+              aria-controls="library-panel-cohort"
+              tabIndex={subTab === 'cohort' ? 0 : -1}
+              onClick={() => setSubTab('cohort')}
+              onKeyDown={handleSubTabKeyDown}
+              className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                subTab === 'cohort'
+                  ? 'bg-white dark:bg-mc-panel text-mc-link dark:text-mc-link shadow-xs'
+                  : 'text-mc-sub dark:text-mc-sub'
+              }`}
+            >
+              Cohort Packs &amp; Batch Hub
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Incoming Shared Cohort Pack Banner */}
       {incomingSharedPack && (

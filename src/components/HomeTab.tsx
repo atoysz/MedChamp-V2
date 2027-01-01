@@ -556,22 +556,22 @@ export default function HomeTab({
         </div>
       </section>
 
-      {/* 5. Unified KPI / Focus Summary Tiles */}
+      {/* 5. Unified KPI / Focus Summary Tiles with Artwork Portrait Strips */}
       <section
         aria-label="Daily focus summary"
         className="grid grid-cols-1 md:grid-cols-3 gap-4"
       >
         {/* Mini-Card 1: Daily Streak */}
-        <div className="rounded-[19px] mc-card p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
-              Daily Streak
-            </span>
-            <span className="w-8 h-8 rounded-xl mc-pill-peach inline-flex items-center justify-center">
+        <div className="rounded-[19px] mc-card overflow-hidden flex flex-col justify-between">
+          <div className="mc-card-portrait mc-portrait-2">
+            <span className="w-9 h-9 rounded-xl mc-pill-peach inline-flex items-center justify-center shadow-2xs">
               <Flame className="w-4 h-4" aria-hidden="true" />
             </span>
+            <span className="mc-portrait-meta text-xs font-semibold text-[var(--text-primary)]">
+              Daily Streak
+            </span>
           </div>
-          <div>
+          <div className="p-5 pt-4">
             <div className="text-3xl font-bold text-[var(--text-primary)] tabular-nums tracking-[-0.03em]">
               {streakDays}{' '}
               <span className="text-base font-medium text-[var(--text-secondary)]">
@@ -586,16 +586,16 @@ export default function HomeTab({
         </div>
 
         {/* Mini-Card 2: Cards Due Today */}
-        <div className="rounded-[19px] mc-card p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
-              Cards Due Today
-            </span>
-            <span className="w-8 h-8 rounded-xl mc-pill-sky inline-flex items-center justify-center">
+        <div className="rounded-[19px] mc-card overflow-hidden flex flex-col justify-between">
+          <div className="mc-card-portrait mc-portrait-1">
+            <span className="w-9 h-9 rounded-xl mc-pill-sky inline-flex items-center justify-center shadow-2xs">
               <Layers className="w-4 h-4" aria-hidden="true" />
             </span>
+            <span className="mc-portrait-meta text-xs font-semibold text-[var(--text-primary)]">
+              Cards Due Today
+            </span>
           </div>
-          <div>
+          <div className="p-5 pt-4">
             <div className="text-3xl font-bold text-[var(--text-primary)] tabular-nums tracking-[-0.03em]">
               {dueCount}{' '}
               <span className="text-base font-medium text-[var(--text-secondary)]">
@@ -609,48 +609,50 @@ export default function HomeTab({
         </div>
 
         {/* Mini-Card 3: Top 2 Weak Lectures */}
-        <div className="rounded-[19px] mc-card p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
+        <div className="rounded-[19px] mc-card overflow-hidden flex flex-col justify-between">
+          <div className="mc-card-portrait mc-portrait-3">
+            <span className="mc-portrait-meta text-xs font-semibold text-[var(--text-primary)]">
               Top 2 Weak Lectures
             </span>
-            <span className="text-xs text-[#9C365C] dark:text-[#FBC0D5] font-semibold whitespace-nowrap shrink-0">
+            <span className="mc-portrait-meta text-[11px] text-[#9C365C] dark:text-[#FBC0D5] font-semibold whitespace-nowrap shrink-0">
               Tap to drill
             </span>
           </div>
 
-          {weakLectures.length > 0 ? (
-            <div className="space-y-2">
-              {weakLectures.map(({ lecture, masteryPercent }) => (
-                <button
-                  key={lecture.id}
-                  type="button"
-                  onClick={() => onDrillWeakLecture(lecture)}
-                  className="w-full text-left px-3 py-2.5 rounded-xl mc-pill-blush hover:brightness-[0.98] dark:hover:brightness-110 transition-all flex items-center justify-between gap-2.5 cursor-pointer min-h-[44px]"
-                >
-                  <div className="min-w-0">
-                    <span className="block text-xs font-semibold text-[var(--text-primary)] truncate">
-                      {lecture.title}
+          <div className="p-5 pt-4 flex-1 flex flex-col justify-center">
+            {weakLectures.length > 0 ? (
+              <div className="space-y-2">
+                {weakLectures.map(({ lecture, masteryPercent }) => (
+                  <button
+                    key={lecture.id}
+                    type="button"
+                    onClick={() => onDrillWeakLecture(lecture)}
+                    className="w-full text-left px-3 py-2.5 rounded-xl mc-pill-blush hover:brightness-[0.98] dark:hover:brightness-110 transition-all flex items-center justify-between gap-2.5 cursor-pointer min-h-[44px]"
+                  >
+                    <div className="min-w-0">
+                      <span className="block text-xs font-semibold text-[var(--text-primary)] truncate">
+                        {lecture.title}
+                      </span>
+                      <span className="block text-xs text-[var(--text-secondary)]">
+                        {lecture.module} · {lecture.discipline}
+                      </span>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-[#9C365C] dark:text-[#FBC0D5] tabular-nums shrink-0">
+                      {masteryPercent}%
                     </span>
-                    <span className="block text-xs text-[var(--text-secondary)]">
-                      {lecture.module} · {lecture.discipline}
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono font-bold text-[#9C365C] dark:text-[#FBC0D5] tabular-nums shrink-0">
-                    {masteryPercent}%
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs text-[var(--text-secondary)] py-2 leading-relaxed">
-              {totalAttempts === 0
-                ? 'Complete a few recall cards to automatically surface your weakest lectures.'
-                : scopeAllModules
-                  ? 'No weak lectures detected across All Modules yet — keep drilling to track mastery.'
-                  : `No weak lectures detected in ${activeModule} yet. Switch to All Modules to review other blocks.`}
-            </p>
-          )}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-[var(--text-secondary)] py-1 leading-relaxed">
+                {totalAttempts === 0
+                  ? 'Complete a few recall cards to automatically surface your weakest lectures.'
+                  : scopeAllModules
+                    ? 'No weak lectures detected across All Modules yet — keep drilling to track mastery.'
+                    : `No weak lectures detected in ${activeModule} yet. Switch to All Modules to review other blocks.`}
+              </p>
+            )}
+          </div>
         </div>
       </section>
     </div>

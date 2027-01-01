@@ -169,7 +169,7 @@ export default function PricingPage({
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-8">
       {/* Page Header */}
-      <section className="mc-card rounded-[19px] p-5 sm:p-6">
+      <section className="mc-page-hero p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3">
             <span className="w-10 h-10 rounded-xl mc-pill-sky inline-flex items-center justify-center shrink-0">
@@ -418,39 +418,47 @@ export default function PricingPage({
         </section>
       )}
 
-      {/* 3 Pricing Cards */}
+      {/* 3 Pricing Cards with DocGnosis-Style Artwork Portrait Headers */}
       <section aria-label="MedChamp Pro pricing plans" className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
-        {PRICING_PLANS.map((plan) => {
+        {PRICING_PLANS.map((plan, idx) => {
           const isFeatured = Boolean(plan.featured);
           const isCurrentPlan = Boolean(proState.isPro && proState.plan === plan.id);
+          const portraitVariant =
+            idx === 1 ? 'mc-portrait-2' : idx === 2 ? 'mc-portrait-3' : 'mc-portrait-1';
           return (
             <div
               key={plan.id}
-              className={`mc-card mc-card-hover rounded-[19px] p-5 sm:p-6 flex flex-col relative ${
+              className={`mc-card mc-card-hover rounded-[19px] overflow-hidden flex flex-col relative ${
                 isFeatured
                   ? 'border-2 border-[var(--accent)] shadow-[var(--card-shadow-elevated)]'
                   : ''
               }`}
             >
-              <div className="min-h-[26px] mb-3 flex items-center gap-2 flex-wrap">
-                {plan.highlightBadge && (
-                  <span className="px-2.5 py-1 rounded-full mc-pill-sky text-[11px] font-bold inline-flex items-center gap-1">
-                    <Sparkles className="w-3 h-3" aria-hidden="true" />
-                    {plan.highlightBadge}
-                  </span>
-                )}
-                {plan.badge && !plan.highlightBadge && (
-                  <span className="px-2.5 py-1 rounded-full mc-pill-sage text-[11px] font-bold">
-                    {plan.badge}
-                  </span>
-                )}
-                {isCurrentPlan && (
-                  <span className="px-2.5 py-1 rounded-full mc-pill-lavender text-[11px] font-bold">
-                    Current Plan
-                  </span>
-                )}
+              <div className={`w-full mc-card-portrait ${portraitVariant}`}>
+                <span className="w-9 h-9 rounded-xl mc-pill-sky inline-flex items-center justify-center shadow-2xs">
+                  <Crown className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                  {plan.highlightBadge && (
+                    <span className="px-2.5 py-1 rounded-full mc-pill-sky text-[11px] font-bold inline-flex items-center gap-1 shadow-2xs">
+                      <Sparkles className="w-3 h-3" aria-hidden="true" />
+                      {plan.highlightBadge}
+                    </span>
+                  )}
+                  {plan.badge && !plan.highlightBadge && (
+                    <span className="px-2.5 py-1 rounded-full mc-pill-sage text-[11px] font-bold shadow-2xs">
+                      {plan.badge}
+                    </span>
+                  )}
+                  {isCurrentPlan && (
+                    <span className="px-2.5 py-1 rounded-full mc-pill-lavender text-[11px] font-bold shadow-2xs">
+                      Current Plan
+                    </span>
+                  )}
+                </div>
               </div>
 
+              <div className="p-5 sm:p-6 pt-4 flex-1 flex flex-col">
               <h3 className="text-lg font-bold text-[var(--text-primary)]">
                 {plan.name}
               </h3>
@@ -494,6 +502,7 @@ export default function PricingPage({
                   ? `Extend with ${plan.name}`
                   : `Unlock with ${plan.name}`}
               </button>
+              </div>
             </div>
           );
         })}

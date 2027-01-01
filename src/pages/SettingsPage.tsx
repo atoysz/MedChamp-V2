@@ -303,7 +303,7 @@ export default function SettingsPage({
   return (
     <div className="max-w-3xl mx-auto space-y-5 sm:space-y-6 pb-6">
       {/* Page Header */}
-      <section className="mc-card rounded-[19px] p-5 sm:p-6">
+      <section className="mc-page-hero p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="w-10 h-10 rounded-xl mc-pill-sky inline-flex items-center justify-center shrink-0">
             <Settings className="w-5 h-5" aria-hidden="true" />

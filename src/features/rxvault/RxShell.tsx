@@ -234,67 +234,69 @@ export function RxShell({
 
   return (
     <div className="space-y-6" data-rx-theme={theme}>
-      {/* Native MedChamp V2 Header + Inner Tab Switcher */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-mc-ink dark:text-mc-ink">
-              RxVault
-            </h1>
-            <span className="rounded-full mc-pill-sky px-2.5 py-0.5 text-xs font-semibold">
-              Pharmacology &amp; Counter
-            </span>
+      {/* Rich Theme-Artwork Hero Header + Inner Tab Switcher */}
+      <section className="mc-page-hero p-5 sm:p-6">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div className="max-w-lg">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-mc-ink dark:text-mc-ink">
+                RxVault
+              </h1>
+              <span className="rounded-full mc-pill-sky px-2.5 py-0.5 text-xs font-semibold">
+                Pharmacology &amp; Counter
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-mc-sub dark:text-mc-sub leading-relaxed">
+              Explore high-yield drug monographs, practice Pharmacy Counter
+              prescribing vignettes, and clear weak drugs.
+            </p>
           </div>
-          <p className="mt-0.5 text-sm text-mc-sub dark:text-mc-sub">
-            Explore high-yield drug monographs, practice Pharmacy Counter
-            prescribing vignettes, and clear weak drugs.
-          </p>
-        </div>
 
-        <div
-          role="tablist"
-          aria-label="RxVault sections"
-          className="grid w-full grid-cols-3 rounded-2xl border border-mc-line-strong bg-mc-well p-1 sm:inline-flex sm:w-auto sm:self-start lg:self-auto dark:border-mc-line dark:bg-mc-well"
-        >
-          {TABS.map((tab, idx) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                id={`rxvault-tab-${tab.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-controls={`rxvault-panel-${tab.id}`}
-                tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveTab(tab.id)}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[40px] sm:gap-1.5 sm:px-3.5 sm:text-sm ${
-                  isActive
-                    ? 'bg-white text-mc-link shadow-xs dark:bg-mc-panel dark:text-mc-link'
-                    : 'text-mc-sub hover:text-mc-ink dark:text-mc-sub dark:hover:text-mc-ink'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
-                <span className="sm:hidden">{tab.shortLabel}</span>
-                <span className="hidden sm:inline">{tab.label}</span>
-                {tab.id === 'weak' && weakCount > 0 && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums ${
-                      isActive
-                        ? 'mc-pill-blush'
-                        : 'bg-[#FFF2F6] text-[#9C365C] dark:bg-[#2D1826] dark:text-[#F9ADC7]'
-                    }`}
-                  >
-                    {weakCount}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+          <div
+            role="tablist"
+            aria-label="RxVault sections"
+            className="grid w-full max-w-full grid-cols-3 rounded-2xl border border-mc-line-strong bg-mc-well p-1 sm:inline-flex sm:w-auto sm:self-start xl:self-auto dark:border-mc-line dark:bg-mc-well"
+          >
+            {TABS.map((tab, idx) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`rxvault-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`rxvault-panel-${tab.id}`}
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[40px] sm:gap-1.5 sm:px-3 xl:px-3.5 sm:text-sm ${
+                    isActive
+                      ? 'bg-white text-mc-link shadow-xs dark:bg-mc-panel dark:text-mc-link'
+                      : 'text-mc-sub hover:text-mc-ink dark:text-mc-sub dark:hover:text-mc-ink'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                  <span className="lg:hidden">{tab.shortLabel}</span>
+                  <span className="hidden lg:inline">{tab.label}</span>
+                  {tab.id === 'weak' && weakCount > 0 && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums ${
+                        isActive
+                          ? 'mc-pill-blush'
+                          : 'bg-[#FFF2F6] text-[#9C365C] dark:bg-[#2D1826] dark:text-[#F9ADC7]'
+                      }`}
+                    >
+                      {weakCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Active Inner Tab Panel */}
       {activeTab === 'archive' && (

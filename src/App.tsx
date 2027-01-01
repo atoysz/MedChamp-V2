@@ -2483,6 +2483,8 @@ export default function App() {
             </p>
             <p className="font-medium shrink-0">made by atoy</p>
           </div>
+
+          <div aria-hidden="true" className="mc-footer-tapestry mt-4" />
         </footer>
       </div>
 

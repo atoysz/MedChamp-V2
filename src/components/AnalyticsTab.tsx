@@ -184,14 +184,16 @@ export default function AnalyticsTab({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-mc-ink dark:text-mc-ink tracking-tight">
-          Analytics &amp; FSRS Memory
-        </h1>
-        <p className="text-sm text-mc-sub dark:text-mc-sub mt-0.5">
-          Adaptive FSRS retention tracking, Module × Discipline heatmap, error habits, and instant weak-spot drills.
-        </p>
-      </div>
+      <section className="mc-page-hero p-5 sm:p-6">
+        <div className="max-w-xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold text-mc-ink dark:text-mc-ink tracking-tight">
+            Analytics &amp; FSRS Memory
+          </h1>
+          <p className="text-sm text-mc-sub dark:text-mc-sub mt-1 leading-relaxed">
+            Adaptive FSRS retention tracking, Module × Discipline heatmap, error habits, and instant weak-spot drills.
+          </p>
+        </div>
+      </section>
 
       {/* FSRS Adaptive Memory Strip */}
       <section
