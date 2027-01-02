@@ -306,9 +306,6 @@ export default function Sidebar({
         collapsed ? 'w-[72px]' : 'w-[248px]'
       }`}
     >
-      {/* Theme-Aware Batik / Sakura / Geometric Bottom Hem */}
-      <div aria-hidden="true" className="mc-sidebar-hem" />
-
       {/* Brand Header + Collapse Rail Toggle */}
       <div
         className={`relative z-10 h-16 shrink-0 mc-brand-header flex items-center ${
@@ -540,6 +537,9 @@ export default function Sidebar({
           {!collapsed && <span className="truncate">Replay Onboarding</span>}
         </button>
       </div>
+
+      {/* Theme-Aware Batik / Sakura / Geometric Bottom Hem */}
+      <div aria-hidden="true" className="mc-sidebar-hem" />
     </aside>
   );
 }

@@ -25,7 +25,7 @@ export const MEDCHAMP_THEMES: readonly ThemeDefinition[] = [
     id: 'pastel-light',
     label: 'Signature Batik',
     shortLabel: 'Batik',
-    description: 'Crisp white & batik indigo',
+    description: 'Crisp white, crimson & cobalt batik',
     isDark: false,
     swatchBg: '#FFFFFF',
     swatchSurface: '#EDF4FF',

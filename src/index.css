@@ -36,7 +36,7 @@
 
 :root {
   /* Local optimized theme artworks (public/themes/*) + inline geometric micro-pattern */
-  --mc-batik: url("/themes/batik-pattern.jpg?v=2");
+  --mc-batik: url("/themes/batik-pattern.jpg?v=3");
   --mc-midnight-batik: url("/themes/midnight-batik.jpg?v=2");
   --mc-sakura: url("/themes/sakura-branch.jpg?v=2");
   --mc-silk: url("/themes/liquid-chrome-silk.jpg?v=2");
@@ -437,7 +437,7 @@
     background-position: 0 0;
   }
   to {
-    background-position: 420px 236px;
+    background-position: 360px 0;
   }
 }
 
@@ -448,8 +448,8 @@
 .mc-page-bg {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 70% 36% at 88% 0%, rgba(23, 78, 166, 0.06), transparent 70%),
-    radial-gradient(ellipse 52% 30% at 12% 6%, rgba(201, 59, 93, 0.045), transparent 68%);
+    radial-gradient(ellipse 70% 36% at 88% 0%, rgba(23, 78, 166, 0.03), transparent 70%),
+    radial-gradient(ellipse 52% 30% at 12% 6%, rgba(201, 59, 93, 0.025), transparent 68%);
 }
 
 [data-theme="midnight-dark"] .mc-page-bg {
@@ -492,8 +492,8 @@
     overflow: hidden;
     isolation: isolate;
     border-radius: 20px;
-    background: linear-gradient(125deg, #f2f7ff 0%, #ffffff 52%, #fff3f7 100%);
-    border: 1px solid #d5e2f5;
+    background: linear-gradient(125deg, #f8fbff 0%, #ffffff 55%, #fff8fa 100%);
+    border: 1px solid #dfe6f1;
     box-shadow: var(--card-shadow);
   }
 
@@ -512,10 +512,10 @@
     background-repeat: repeat;
     background-size: 360px auto;
     background-position: right center;
-    opacity: 0.55;
+    opacity: 0.28;
     mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(90deg, transparent 42%, black 88%);
-    mask-image: linear-gradient(90deg, transparent 42%, black 88%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 45%, black 92%);
+    mask-image: linear-gradient(90deg, transparent 45%, black 92%);
   }
 
   [data-theme="midnight-dark"] .mc-hero-card {
@@ -573,9 +573,9 @@
     overflow: hidden;
     isolation: isolate;
     border-radius: 22px;
-    background: linear-gradient(108deg, #ffffff 36%, #f6faff 70%, #fff5f8 100%);
-    border: 1px solid #d5e2f5;
-    box-shadow: 0 6px 22px rgba(20, 55, 106, 0.055);
+    background: linear-gradient(108deg, #ffffff 48%, #f8fbff 80%, #fff8fa 100%);
+    border: 1px solid #dfe6f1;
+    box-shadow: 0 4px 18px rgba(20, 55, 106, 0.045);
   }
 
   .mc-page-hero > * {
@@ -644,17 +644,12 @@
   [data-theme="pastel-light"] .mc-page-hero::before {
     background-image: var(--mc-batik);
     background-repeat: repeat;
-    background-size: 420px auto;
+    background-size: 360px auto;
     background-position: right center;
-    opacity: 0.88;
+    opacity: 0.36;
     mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(92deg, transparent 46%, rgba(0, 0, 0, 0.36) 64%, black 86%);
-    mask-image: linear-gradient(92deg, transparent 46%, rgba(0, 0, 0, 0.36) 64%, black 86%);
-  }
-
-  :root .mc-greeting-art,
-  [data-theme="pastel-light"] .mc-greeting-art {
-    animation: mc-weave 26s infinite linear;
+    -webkit-mask-image: linear-gradient(90deg, transparent 48%, rgba(0, 0, 0, 0.42) 66%, black 92%);
+    mask-image: linear-gradient(90deg, transparent 48%, rgba(0, 0, 0, 0.42) 66%, black 92%);
   }
 
   @media (max-width: 1023px) {
@@ -662,10 +657,10 @@
     [data-theme="pastel-light"] .mc-greeting-art,
     :root .mc-page-hero::before,
     [data-theme="pastel-light"] .mc-page-hero::before {
-      opacity: 0.74;
-      background-size: 350px auto;
-      -webkit-mask-image: linear-gradient(92deg, transparent 56%, rgba(0, 0, 0, 0.38) 76%, black 96%);
-      mask-image: linear-gradient(92deg, transparent 56%, rgba(0, 0, 0, 0.38) 76%, black 96%);
+      opacity: 0.24;
+      background-size: 310px auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 54%, rgba(0, 0, 0, 0.40) 76%, black 98%);
+      mask-image: linear-gradient(90deg, transparent 54%, rgba(0, 0, 0, 0.40) 76%, black 98%);
     }
   }
 
@@ -830,15 +825,15 @@
     justify-content: space-between;
     gap: 12px;
     border-bottom: 1px solid var(--border-subtle);
-    background: linear-gradient(95deg, #eef5ff 0%, #ffffff 48%, #f2f7ff 100%);
+    background: #ffffff;
   }
 
   .mc-card-portrait.mc-portrait-2 {
-    background: linear-gradient(95deg, #fff0f5 0%, #ffffff 48%, #fff2f6 100%);
+    background: #ffffff;
   }
 
   .mc-card-portrait.mc-portrait-3 {
-    background: linear-gradient(95deg, #f3f0ff 0%, #ffffff 48%, #eef6ff 100%);
+    background: #ffffff;
   }
 
   .mc-card-portrait > * {
@@ -861,22 +856,24 @@
     z-index: 0;
     background-image: var(--mc-batik);
     background-repeat: repeat;
-    background-size: 310px auto;
-    background-position: right center;
-    opacity: 0.86;
+    background-size: 340px auto;
+    background-position: 0 14%;
+    opacity: 0.28;
     mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.65) 38%, black 86%);
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.65) 38%, black 86%);
+    -webkit-mask-image: linear-gradient(90deg, black 0%, rgba(0, 0, 0, 0.08) 36%, rgba(0, 0, 0, 0.08) 64%, black 100%);
+    mask-image: linear-gradient(90deg, black 0%, rgba(0, 0, 0, 0.08) 36%, rgba(0, 0, 0, 0.08) 64%, black 100%);
   }
 
   :root .mc-card-portrait.mc-portrait-2::before,
   [data-theme="pastel-light"] .mc-card-portrait.mc-portrait-2::before {
-    background-position: center 30%;
+    background-position: 50% 48%;
+    transform: scaleX(-1);
   }
 
   :root .mc-card-portrait.mc-portrait-3::before,
   [data-theme="pastel-light"] .mc-card-portrait.mc-portrait-3::before {
-    background-position: left 72%;
+    background-position: right 83%;
+    background-size: 400px auto;
   }
 
   :root .mc-card-portrait::after,
@@ -1075,7 +1072,8 @@
     background-image: var(--mc-batik);
     background-repeat: repeat;
     background-size: 310px auto;
-    opacity: 0.085;
+    background-position: center top;
+    opacity: 0.045;
     mix-blend-mode: multiply;
     pointer-events: none;
     z-index: 0;
@@ -1110,56 +1108,56 @@
   }
 
   .mc-sidebar-hem {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 124px;
+    position: relative;
+    width: 100%;
+    height: 84px;
+    flex-shrink: 0;
     pointer-events: none;
     user-select: none;
-    z-index: 0;
+    z-index: 1;
     background-image: var(--mc-batik);
     background-repeat: repeat;
-    background-size: 280px auto;
-    opacity: 0.36;
+    background-size: 270px auto;
+    background-position: 50% 30%;
+    opacity: 1;
     mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(0deg, black 0%, transparent 92%);
-    mask-image: linear-gradient(0deg, black 0%, transparent 92%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 60%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 60%);
   }
 
   [data-theme="midnight-dark"] .mc-sidebar-hem {
-    height: 124px;
+    height: 84px;
     background-image: var(--mc-midnight-batik);
     background-size: 290px auto;
-    opacity: 0.42;
+    opacity: 0.82;
     mix-blend-mode: normal;
-    -webkit-mask-image: linear-gradient(0deg, black 0%, transparent 92%);
-    mask-image: linear-gradient(0deg, black 0%, transparent 92%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 62%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 62%);
   }
 
   [data-theme="pink-matcha"] .mc-sidebar-hem {
-    height: 128px;
+    height: 84px;
     background-image: var(--mc-sakura);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 255px auto;
-    opacity: 0.50;
+    opacity: 0.85;
     mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(0deg, black 18%, transparent 95%);
-    mask-image: linear-gradient(0deg, black 18%, transparent 95%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 62%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 62%);
   }
 
   [data-theme="liquid-chrome"] .mc-sidebar-hem {
-    height: 124px;
+    height: 84px;
     background-image: var(--mc-silk);
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: cover;
-    opacity: 0.44;
+    opacity: 0.78;
     filter: none;
     mix-blend-mode: normal;
-    -webkit-mask-image: linear-gradient(0deg, black 6%, transparent 95%);
-    mask-image: linear-gradient(0deg, black 6%, transparent 95%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 62%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 62%);
   }
 
   /* --------------------------------------------------------------------------
@@ -1178,27 +1176,19 @@
     inset: 0;
     background-image: var(--mc-batik);
     background-repeat: repeat;
-    background-size: 235px auto;
+    background-size: 260px auto;
     background-position: right center;
-    opacity: 0.52;
+    opacity: 0.24;
     mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(90deg, transparent 42%, rgba(0, 0, 0, 0.45) 70%, black 100%);
-    mask-image: linear-gradient(90deg, transparent 42%, rgba(0, 0, 0, 0.45) 70%, black 100%);
+    -webkit-mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.30) 0%, transparent 46%, black 100%);
+    mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.30) 0%, transparent 46%, black 100%);
     pointer-events: none;
     z-index: 0;
   }
 
   :root .mc-brand-header::after,
   [data-theme="pastel-light"] .mc-brand-header::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background-image: linear-gradient(90deg, #174ea6 0%, #2563eb 36%, #c93b5d 68%, #174ea6 100%);
-    pointer-events: none;
-    z-index: 2;
+    content: none;
   }
 
   [data-theme="midnight-dark"] .mc-brand-header::before {
@@ -1292,10 +1282,10 @@
   .mc-footer-tapestry {
     position: relative;
     overflow: hidden;
-    height: 48px;
-    border-radius: 16px;
-    border: 1px solid var(--border-subtle);
-    background-color: #ffffff;
+    height: 94px;
+    border: none;
+    border-radius: 0 0 18px 18px;
+    background-color: transparent;
   }
 
   .mc-footer-tapestry::before {
@@ -1305,27 +1295,36 @@
     pointer-events: none;
     background-image: var(--mc-batik);
     background-repeat: repeat;
-    background-size: 340px auto;
-    background-position: center;
-    opacity: 0.88;
+    background-size: 360px auto;
+    background-position: 50% 30%;
+    opacity: 1;
     mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 60%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 60%);
   }
 
   [data-theme="midnight-dark"] .mc-footer-tapestry {
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid #2A3E59;
     background-color: #0E1B30;
-    border-color: #2A3E59;
   }
 
   [data-theme="midnight-dark"] .mc-footer-tapestry::before {
     background-image: var(--mc-midnight-batik);
     background-size: 360px auto;
+    background-position: center;
     opacity: 0.84;
     mix-blend-mode: normal;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   [data-theme="pink-matcha"] .mc-footer-tapestry {
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid #dfc9c8;
     background: linear-gradient(95deg, #e4f0dc 0%, #f7f1e4 50%, #ffe3ec 100%);
-    border-color: #dfc9c8;
   }
 
   [data-theme="pink-matcha"] .mc-footer-tapestry::before {
@@ -1335,11 +1334,15 @@
     background-position: right center;
     opacity: 0.92;
     mix-blend-mode: multiply;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   [data-theme="liquid-chrome"] .mc-footer-tapestry {
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid #4e5485;
     background-color: #101222;
-    border-color: #4e5485;
   }
 
   [data-theme="liquid-chrome"] .mc-footer-tapestry::before {
@@ -1349,6 +1352,8 @@
     background-position: center 50%;
     opacity: 0.88;
     mix-blend-mode: normal;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   /* Active Navigation Pill (Sidebar & Mobile Bottom Nav) */
