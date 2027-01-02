@@ -13,15 +13,12 @@ import {
   Check,
   Compass,
   Download,
-  ExternalLink,
   Home,
-  Lock,
   Minimize2,
   Pill,
   PlusCircle,
   Share2,
 } from 'lucide-react';
-import { ANATOLAB_URL } from './config/constants';
 import { useTheme } from './hooks/useTheme';
 import {
   SEED_COHORT_PACKS,
@@ -169,6 +166,7 @@ import UsernameModal, {
 } from './components/UsernameModal';
 import HomeTab from './components/HomeTab';
 import RxVaultErrorBoundary from './components/RxVaultErrorBoundary';
+import AnatoLabErrorBoundary from './features/anatolab/AnatoLabErrorBoundary';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
 import CommandPalette from './components/CommandPalette';
@@ -190,6 +188,11 @@ const loadRxVaultTab = () =>
     await new Promise((resolve) => window.setTimeout(resolve, 250));
     return import('./features/rxvault/RxShell');
   });
+const loadAnatoLabPage = () =>
+  import('./features/anatolab/AnatoLabPage').catch(async () => {
+    await new Promise((resolve) => window.setTimeout(resolve, 250));
+    return import('./features/anatolab/AnatoLabPage');
+  });
 const loadStudyRunner = () => import('./components/StudyRunner');
 const loadExamSimulatorRunner = () => import('./components/ExamSimulatorRunner');
 
@@ -202,6 +205,7 @@ const SettingsPage = lazy(loadSettingsPage);
 const PricingPage = lazy(loadPricingPage);
 const AdminPage = lazy(loadAdminPage);
 const RxVaultTab = lazy(loadRxVaultTab);
+const AnatoLabPage = lazy(loadAnatoLabPage);
 const StudyRunner = lazy(loadStudyRunner);
 const ExamSimulatorRunner = lazy(loadExamSimulatorRunner);
 
@@ -481,6 +485,12 @@ export default function App() {
       url.pathname = '/rxvault';
       mutated = true;
     } else if (
+      initialShortcut.tab === 'anatolab' &&
+      url.pathname.replace(/\/+$/, '').toLowerCase() !== '/anatolab'
+    ) {
+      url.pathname = '/anatolab';
+      mutated = true;
+    } else if (
       initialShortcut.tab === 'leaderboard' &&
       url.pathname.replace(/\/+$/, '').toLowerCase() !== '/leaderboard'
     ) {
@@ -520,6 +530,7 @@ export default function App() {
       'analytics',
       'leaderboard',
       'rxvault',
+      'anatolab',
       'settings',
       'pricing',
       'admin',
@@ -532,20 +543,23 @@ export default function App() {
       const nextTab: TabId =
         normalizedPath === '/rxvault'
           ? 'rxvault'
-          : normalizedPath === '/leaderboard'
-            ? 'leaderboard'
-            : normalizedPath === '/settings'
-              ? 'settings'
-              : normalizedPath === '/pricing'
-                ? 'pricing'
-                : normalizedPath === '/admin'
-                  ? 'admin'
-                  : stateTab && validTabIds.has(stateTab)
-                    ? stateTab
-                    : 'home';
+          : normalizedPath === '/anatolab'
+            ? 'anatolab'
+            : normalizedPath === '/leaderboard'
+              ? 'leaderboard'
+              : normalizedPath === '/settings'
+                ? 'settings'
+                : normalizedPath === '/pricing'
+                  ? 'pricing'
+                  : normalizedPath === '/admin'
+                    ? 'admin'
+                    : stateTab && validTabIds.has(stateTab)
+                      ? stateTab
+                      : 'home';
       preloadTabChunk(nextTab);
       startTransition(() => {
         setActiveTab(nextTab);
+        if (nextTab !== 'anatolab') setAnatolabWebGLLost(false);
         if (nextTab !== 'create') setCreateInitialStudio(null);
       });
     };
@@ -566,6 +580,14 @@ export default function App() {
   );
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
   const [rxVaultRetryKey, setRxVaultRetryKey] = useState(0);
+  const [anatolabRetryKey, setAnatolabRetryKey] = useState(0);
+  const [anatolabWebGLLost, setAnatolabWebGLLost] = useState(false);
+  const [anatolabMounted, setAnatolabMounted] = useState(false);
+  const anatolabIdleTimerRef = useRef<number | null>(null);
+  const [anatolabIntent, setAnatolabIntent] = useState<{
+    mode?: 'explore' | 'ospe';
+    token: number;
+  } | null>(null);
 
   const navigateToTab = useCallback(
     (nextTab: TabId) => {
@@ -577,6 +599,9 @@ export default function App() {
         if (nextTab === 'rxvault' && normalizedPath !== '/rxvault') {
           window.history.replaceState({ tab: activeTab }, '', window.location.href);
           window.history.pushState({ tab: 'rxvault' }, '', '/rxvault');
+        } else if (nextTab === 'anatolab' && normalizedPath !== '/anatolab') {
+          window.history.replaceState({ tab: activeTab }, '', window.location.href);
+          window.history.pushState({ tab: 'anatolab' }, '', '/anatolab');
         } else if (nextTab === 'leaderboard' && normalizedPath !== '/leaderboard') {
           window.history.replaceState({ tab: activeTab }, '', window.location.href);
           window.history.pushState({ tab: 'leaderboard' }, '', '/leaderboard');
@@ -591,11 +616,13 @@ export default function App() {
           window.history.pushState({ tab: 'admin' }, '', '/admin');
         } else if (
           nextTab !== 'rxvault' &&
+          nextTab !== 'anatolab' &&
           nextTab !== 'leaderboard' &&
           nextTab !== 'settings' &&
           nextTab !== 'pricing' &&
           nextTab !== 'admin' &&
           (normalizedPath === '/rxvault' ||
+            normalizedPath === '/anatolab' ||
             normalizedPath === '/leaderboard' ||
             normalizedPath === '/settings' ||
             normalizedPath === '/pricing' ||
@@ -606,6 +633,7 @@ export default function App() {
       }
       startTransition(() => {
         setActiveTab(nextTab);
+        if (nextTab !== 'anatolab') setAnatolabWebGLLost(false);
         if (nextTab !== 'create') setCreateInitialStudio(null);
       });
     },
@@ -1202,6 +1230,57 @@ export default function App() {
     () => deriveProAccessState(subscription, isOwnerAdmin),
     [subscription, isOwnerAdmin]
   );
+
+  // Smart Keep-Alive for AnatoLab 3D:
+  // - Never mounts until user opens /anatolab while Pro (0 KB loaded beforehand).
+  // - When switching away, keeps WebGL stage mounted (0 FPS via frameloop="demand") for 3 min
+  //   so bouncing Home <-> AnatoLab <-> RxVault is instantaneous (0 ms).
+  // - In Lite Mode (low-RAM tablets/phones), unmounts immediately on leave to free VRAM.
+  useEffect(() => {
+    const clearTimer = () => {
+      if (anatolabIdleTimerRef.current !== null && typeof window !== 'undefined') {
+        window.clearTimeout(anatolabIdleTimerRef.current);
+        anatolabIdleTimerRef.current = null;
+      }
+    };
+
+    if (!proAccess.isPro) {
+      clearTimer();
+      setAnatolabMounted(false);
+      return;
+    }
+
+    if (activeTab === 'anatolab') {
+      clearTimer();
+      setAnatolabMounted(true);
+      return;
+    }
+
+    if (!anatolabMounted) return;
+
+    let liteOn = false;
+    if (typeof window !== 'undefined') {
+      try {
+        liteOn = window.localStorage.getItem('anatolab_lite_mode') === 'true';
+      } catch {
+        liteOn = false;
+      }
+    }
+
+    if (liteOn) {
+      clearTimer();
+      setAnatolabMounted(false);
+      return;
+    }
+
+    clearTimer();
+    anatolabIdleTimerRef.current = window.setTimeout(() => {
+      anatolabIdleTimerRef.current = null;
+      setAnatolabMounted(false);
+    }, 180_000);
+
+    return clearTimer;
+  }, [activeTab, proAccess.isPro, anatolabMounted]);
 
   const openUpgradeModal = useCallback((featureName?: string) => {
     setUpgradeModalState({
@@ -2174,9 +2253,15 @@ export default function App() {
     return raw.split(/\s+/)[0] || null;
   }, [authUser]);
 
+  const isAnatoLabStageActive = activeTab === 'anatolab' && proAccess.isPro;
+
   return (
     <ProAccessProvider value={proAccessContextValue}>
-    <div className="min-h-screen mc-page-bg text-[var(--text-primary)] flex flex-col md:flex-row">
+    <div
+      className={`mc-page-bg text-[var(--text-primary)] flex flex-col md:flex-row ${
+        isAnatoLabStageActive ? 'h-dvh overflow-hidden' : 'min-h-screen'
+      }`}
+    >
       {/* Collapsible Grouped Desktop Sidebar (hidden in Focus Mode) */}
       {!focusMode && (
         <Sidebar
@@ -2208,7 +2293,7 @@ export default function App() {
       )}
 
       {/* Main Content Canvas + Sticky Top Header + Footer */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className={`flex-1 flex flex-col min-w-0 ${isAnatoLabStageActive ? 'min-h-0' : ''}`}>
         {!focusMode && (
           <TopHeader
             theme={activeTheme}
@@ -2264,6 +2349,7 @@ export default function App() {
           />
         )}
 
+        {!isAnatoLabStageActive && (
         <main
           className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 ${
             focusMode ? 'pb-12 pt-14' : 'pb-24 md:pb-10'
@@ -2284,6 +2370,7 @@ export default function App() {
               onStartPrimaryStudy={handleStartPrimaryStudy}
               onStartIntentSession={handleStartStudySession}
               onOpenRxVault={handleOpenRxVaultWeakDrugs}
+              onOpenAnatoLab={() => navigateToTab('anatolab')}
               onOpenAnalytics={() => navigateToTab('analytics')}
               onGoToUploadPdf={() => {
                 void loadCreateTab();
@@ -2335,6 +2422,10 @@ export default function App() {
                 }
                 onLaunchOspeSim={(cfg) => void handleLaunchOspeSim(cfg)}
                 onLaunchMockPaper={(cfg) => void handleLaunchMockPaper(cfg)}
+                onOpenAnatoLabOspe={() => {
+                  setAnatolabIntent({ mode: 'ospe', token: Date.now() });
+                  navigateToTab('anatolab');
+                }}
               />
             )}
 
@@ -2560,9 +2651,88 @@ export default function App() {
               </RxVaultErrorBoundary>
             </ProFeatureGate>
           )}
+          {activeTab === 'anatolab' && !proAccess.isPro && (
+            <ProFeatureGate
+              featureName="AnatoLab 3D Atlas"
+              description="Explore 483 interactive Z-Anatomy structures, Guided 3D Tours, AI Anatomy Tutor, cross-section slicing, and the timed 3D OSPE Spotter."
+              highlights={[
+                '483 Z-Anatomy brain & full-body meshes',
+                'Guided 3D Tours & MRI/CT cross-section slicer',
+                'Timed 3D OSPE Spotter with MedChamp export',
+                'Lite Mode + on-demand offline model caching',
+              ]}
+              onOpenPricing={() => navigateToTab('pricing')}
+            >
+              {null}
+            </ProFeatureGate>
+          )}
         </main>
+        )}
+
+        {/* Smart Keep-Alive AnatoLab 3D Stage (isolated z-0 so TopHeader dropdowns always layer above) */}
+        {anatolabMounted && proAccess.isPro && (
+          <div
+            aria-hidden={!isAnatoLabStageActive}
+            className={
+              isAnatoLabStageActive
+                ? `isolate z-0 relative flex-1 min-h-0 w-full overflow-hidden ${
+                    focusMode ? '' : 'mb-16 md:mb-0'
+                  }`
+                : 'hidden'
+            }
+          >
+            <AnatoLabErrorBoundary
+              key={`anatolab-boundary-${anatolabRetryKey}`}
+              webglContextLost={anatolabWebGLLost}
+              onRetry={() => {
+                setAnatolabWebGLLost(false);
+                setAnatolabRetryKey((k) => k + 1);
+              }}
+              onRetryLiteMode={() => {
+                setAnatolabWebGLLost(false);
+                setAnatolabRetryKey((k) => k + 1);
+              }}
+              onGoHome={() => {
+                setAnatolabWebGLLost(false);
+                navigateToTab('home');
+              }}
+            >
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="h-full w-full flex flex-col items-center justify-center gap-3 text-center p-6"
+                  >
+                    <div className="w-12 h-12 rounded-2xl mc-pill-lavender flex items-center justify-center">
+                      <Box className="w-6 h-6 animate-pulse" aria-hidden="true" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-mc-ink dark:text-mc-ink">
+                        Loading AnatoLab 3D…
+                      </p>
+                      <p className="text-xs text-mc-muted dark:text-mc-muted">
+                        Fetching 3D WebGL engine on demand (0 KB preloaded)
+                      </p>
+                    </div>
+                  </div>
+                }
+              >
+                <AnatoLabPage
+                  key={`anatolab-${anatolabRetryKey}`}
+                  isDark={isDark}
+                  isActive={isAnatoLabStageActive}
+                  focusMode={focusMode}
+                  initialIntent={anatolabIntent}
+                  onWebGLContextLost={() => setAnatolabWebGLLost(true)}
+                />
+              </Suspense>
+            </AnatoLabErrorBoundary>
+          </div>
+        )}
 
         {/* Mobile Home-Screen Install & Share Quick Actions + Educational Disclaimer Footer */}
+        {!isAnatoLabStageActive && (
         <footer
           className={`w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-2 ${
             focusMode ? 'pb-8' : 'pb-28 md:pb-8'
@@ -2618,6 +2788,7 @@ export default function App() {
 
           <div aria-hidden="true" className="mc-footer-tapestry mt-4" />
         </footer>
+        )}
       </div>
 
       {/* Mobile Fixed Bottom Navigation Bar (h-16 + standalone safe-area bottom, hidden in Focus Mode) */}
@@ -2659,48 +2830,37 @@ export default function App() {
                 </button>
               );
             })}
-            {proAccess.isPro ? (
-              <a
-                href={ANATOLAB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="AnatoLab 3D (opens in a new tab)"
-                title="AnatoLab 3D"
-                className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--accent-strong)] transition-colors cursor-pointer"
-              >
-                <span className="relative inline-flex items-center justify-center">
-                  <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
-                  <ExternalLink
-                    className="w-2.5 h-2.5 absolute -top-1 -right-2 opacity-75 text-[var(--accent)]"
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
-                  <span className="min-[460px]:hidden">AnatoLab</span>
-                  <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
-                </span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => openUpgradeModal('AnatoLab 3D')}
-                aria-label="AnatoLab 3D (Pro feature)"
-                title="AnatoLab 3D (Pro)"
-                className="relative h-full flex flex-col items-center justify-center gap-0.5 text-[var(--text-secondary)] hover:text-[var(--accent-strong)] transition-colors cursor-pointer"
-              >
-                <span className="relative inline-flex items-center justify-center">
-                  <Box className="w-[18px] h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
-                  <Lock
-                    className="w-2.5 h-2.5 absolute -top-1 -right-2 text-amber-600 dark:text-amber-400"
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
-                  <span className="min-[460px]:hidden">AnatoLab</span>
-                  <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
-                </span>
-              </button>
-            )}
+            <button
+              type="button"
+              aria-current={activeTab === 'anatolab' ? 'page' : undefined}
+              aria-label={proAccess.isPro ? 'AnatoLab 3D' : 'AnatoLab 3D (Pro feature)'}
+              title={proAccess.isPro ? 'AnatoLab 3D' : 'AnatoLab 3D (Pro)'}
+              onClick={() => navigateToTab('anatolab')}
+              className={`relative h-full flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
+                activeTab === 'anatolab'
+                  ? 'mc-nav-active-text'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--accent-strong)]'
+              }`}
+            >
+              {activeTab === 'anatolab' && (
+                <motion.span
+                  layoutId="mobile-nav-active-pill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
+                  className="absolute inset-x-0.5 sm:inset-x-1 inset-y-2 rounded-2xl mc-nav-active-pill"
+                  aria-hidden="true"
+                />
+              )}
+              <Box
+                className={`relative z-10 w-[18px] h-[18px] sm:w-5 sm:h-5 ${
+                  activeTab === 'anatolab' ? 'stroke-[2.3]' : ''
+                }`}
+                aria-hidden="true"
+              />
+              <span className="relative z-10 text-[9.5px] min-[400px]:text-[10px] min-[460px]:text-[11px] font-semibold tracking-tight whitespace-nowrap">
+                <span className="min-[460px]:hidden">AnatoLab</span>
+                <span className="hidden min-[460px]:inline">AnatoLab 3D</span>
+              </span>
+            </button>
           </div>
         </nav>
       )}

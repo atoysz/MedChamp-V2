@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Compass,
   Download,
-  ExternalLink,
   Home,
   PanelLeftClose,
   PanelLeftOpen,
@@ -21,19 +20,17 @@ import {
   Star,
   Trophy,
 } from 'lucide-react';
-import { ANATOLAB_URL } from '../config/constants';
 import { useProAccess } from '../contexts/ProAccessContext';
 import { ProBadge } from './ProFeatureGate';
 import type { TabId } from '../types/medchamp';
 
-export type SidebarNavId = TabId | 'anatolab';
+export type SidebarNavId = TabId;
 
 export interface SidebarNavEntry {
   id: SidebarNavId;
   label: string;
   icon: typeof Home;
   group: 'core' | 'labs' | 'footer';
-  externalUrl?: string;
 }
 
 export const SIDEBAR_NAV_ENTRIES: readonly SidebarNavEntry[] = [
@@ -44,13 +41,7 @@ export const SIDEBAR_NAV_ENTRIES: readonly SidebarNavEntry[] = [
   { id: 'analytics', label: 'Analytics', icon: BarChart3, group: 'core' },
   { id: 'leaderboard', label: 'Leaderboard', icon: Trophy, group: 'core' },
   { id: 'rxvault', label: 'RxVault', icon: Pill, group: 'labs' },
-  {
-    id: 'anatolab',
-    label: 'AnatoLab 3D',
-    icon: Box,
-    group: 'labs',
-    externalUrl: ANATOLAB_URL,
-  },
+  { id: 'anatolab', label: 'AnatoLab 3D', icon: Box, group: 'labs' },
   { id: 'settings', label: 'Settings', icon: Settings, group: 'footer' },
 ] as const;
 
@@ -103,7 +94,7 @@ export default function Sidebar({
   onShareMedChamp,
   onReplayOnboarding,
 }: SidebarProps) {
-  const { isPro, openUpgradeModal } = useProAccess();
+  const { isPro } = useProAccess();
   const [collapsed, setCollapsed] = useState<boolean>(readCollapsedState);
   const [favoriteIds, setFavoriteIds] = useState<SidebarNavId[]>(readFavoriteNavIds);
   const [openGroups, setOpenGroups] = useState<{
@@ -169,12 +160,10 @@ export default function Sidebar({
 
   const renderNavItem = (entry: SidebarNavEntry, sectionPrefix: string) => {
     const Icon = entry.icon;
-    const isExternal = Boolean(entry.externalUrl);
     const isRxVault = entry.id === 'rxvault';
     const isAnatoLab = entry.id === 'anatolab';
-    const isLockedExternal = isExternal && isAnatoLab && !isPro;
     const showProPill = !isPro && (isRxVault || isAnatoLab);
-    const isActive = !isExternal && activeTab === entry.id;
+    const isActive = activeTab === entry.id;
     const isStarred = favoriteIds.includes(entry.id);
     const inactiveIconColor =
       entry.group === 'labs'
@@ -196,76 +185,42 @@ export default function Sidebar({
 
     return (
       <div key={`${sectionPrefix}-${entry.id}`} className={baseRowClass}>
-        {isLockedExternal ? (
-          <button
-            type="button"
-            title={collapsed ? `${entry.label} (PRO)` : undefined}
-            aria-label={`${entry.label} (Pro feature)`}
-            onClick={() => openUpgradeModal('AnatoLab 3D')}
-            className={linkContentClass}
-          >
-            <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
-            {!collapsed && (
-              <>
-                <span className="relative z-10 truncate">{entry.label}</span>
-                <ProBadge size="xs" className="relative z-10 ml-auto" />
-              </>
-            )}
-          </button>
-        ) : isExternal ? (
-          <a
-            href={entry.externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={collapsed ? `${entry.label} (opens in new tab)` : undefined}
-            aria-label={`${entry.label} (opens in a new tab)`}
-            className={linkContentClass}
-          >
-            <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
-            {!collapsed && (
-              <>
-                <span className="relative z-10 truncate">{entry.label}</span>
-                <ExternalLink
-                  className="relative z-10 w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-opacity"
-                  aria-hidden="true"
-                />
-              </>
-            )}
-          </a>
-        ) : (
-          <button
-            type="button"
-            title={collapsed ? entry.label : undefined}
-            aria-label={collapsed ? entry.label : undefined}
-            aria-current={isActive ? 'page' : undefined}
-            onMouseEnter={() => onPreloadTab(entry.id as TabId)}
-            onFocus={() => onPreloadTab(entry.id as TabId)}
-            onClick={() => onNavigateTab(entry.id as TabId)}
-            className={linkContentClass}
-          >
-            {isActive && sectionPrefix !== 'pinned' && (
-              <motion.span
-                layoutId="desktop-nav-active-pill"
-                transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
-                className="absolute inset-0 rounded-xl mc-nav-active-pill"
-                aria-hidden="true"
-              />
-            )}
-            {isActive && sectionPrefix === 'pinned' && (
-              <span
-                className="absolute inset-0 rounded-xl mc-nav-active-pill"
-                aria-hidden="true"
-              />
-            )}
-            <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
-            {!collapsed && (
-              <>
-                <span className="relative z-10 truncate">{entry.label}</span>
-                {showProPill && <ProBadge size="xs" className="relative z-10 ml-auto" />}
-              </>
-            )}
-          </button>
-        )}
+        <button
+          type="button"
+          title={collapsed ? entry.label : undefined}
+          aria-label={collapsed ? entry.label : undefined}
+          aria-current={isActive ? 'page' : undefined}
+          onMouseEnter={() => {
+            if (!isAnatoLab) onPreloadTab(entry.id);
+          }}
+          onFocus={() => {
+            if (!isAnatoLab) onPreloadTab(entry.id);
+          }}
+          onClick={() => onNavigateTab(entry.id)}
+          className={linkContentClass}
+        >
+          {isActive && sectionPrefix !== 'pinned' && (
+            <motion.span
+              layoutId="desktop-nav-active-pill"
+              transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
+              className="absolute inset-0 rounded-xl mc-nav-active-pill"
+              aria-hidden="true"
+            />
+          )}
+          {isActive && sectionPrefix === 'pinned' && (
+            <span
+              className="absolute inset-0 rounded-xl mc-nav-active-pill"
+              aria-hidden="true"
+            />
+          )}
+          <Icon className={`relative z-10 w-[18px] h-[18px] shrink-0 ${iconColorClass}`} aria-hidden="true" />
+          {!collapsed && (
+            <>
+              <span className="relative z-10 truncate">{entry.label}</span>
+              {showProPill && <ProBadge size="xs" className="relative z-10 ml-auto" />}
+            </>
+          )}
+        </button>
 
         {!collapsed && (
           <button

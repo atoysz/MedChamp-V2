@@ -26,6 +26,7 @@ export type TabId =
   | 'analytics'
   | 'leaderboard'
   | 'rxvault'
+  | 'anatolab'
   | 'settings'
   | 'pricing'
   | 'admin';

@@ -7,7 +7,6 @@ import {
   CalendarClock,
   Coffee,
   Compass,
-  ExternalLink,
   Flame,
   Layers,
   Pill,
@@ -16,7 +15,6 @@ import {
   Upload,
   Zap,
 } from 'lucide-react';
-import { ANATOLAB_URL } from '../config/constants';
 import { useProAccess } from '../contexts/ProAccessContext';
 import { MODULES } from '../data/seedData';
 import { ProBadge } from './ProFeatureGate';
@@ -111,6 +109,7 @@ interface HomeTabProps {
   onStartPrimaryStudy: () => void;
   onStartIntentSession: (options?: HomeIntentSessionOptions) => void;
   onOpenRxVault: () => void;
+  onOpenAnatoLab: () => void;
   onOpenAnalytics: () => void;
   onGoToUploadPdf: () => void;
   onToggleScopeAll: (all: boolean) => void;
@@ -132,6 +131,7 @@ export default function HomeTab({
   onStartPrimaryStudy,
   onStartIntentSession,
   onOpenRxVault,
+  onOpenAnatoLab,
   onOpenAnalytics,
   onGoToUploadPdf,
   onToggleScopeAll,
@@ -356,54 +356,26 @@ export default function HomeTab({
           </button>
 
           {/* 5. 3D Anatomy OSPE */}
-          {isPro ? (
-            <a
-              href={ANATOLAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="3D Anatomy OSPE — opens AnatoLab 3D in a new tab"
-              className={compassCardClass}
-            >
-              <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shrink-0">
-                <Box className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
-                    3D Anatomy OSPE
-                  </span>
-                  <ExternalLink
-                    className="w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
-                  Launch AnatoLab 3D interactive models.
-                </p>
+          <button
+            type="button"
+            onClick={onOpenAnatoLab}
+            className={compassCardClass}
+          >
+            <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shrink-0">
+              <Box className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
+                  3D Anatomy OSPE
+                </span>
+                {!isPro && <ProBadge size="xs" />}
               </div>
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => openUpgradeModal('AnatoLab 3D')}
-              className={compassCardClass}
-            >
-              <span className="w-10 h-10 rounded-xl mc-pill-lavender inline-flex items-center justify-center shrink-0">
-                <Box className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-strong)] transition-colors truncate">
-                    3D Anatomy OSPE
-                  </span>
-                  <ProBadge size="xs" />
-                </div>
-                <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
-                  Launch AnatoLab 3D interactive models.
-                </p>
-              </div>
-            </button>
-          )}
+              <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-1">
+                Open AnatoLab 3D interactive atlas &amp; spotter.
+              </p>
+            </div>
+          </button>
 
           {/* 6. Check My Progress */}
           <button

@@ -138,7 +138,7 @@ export default function TopHeader({
       : authUser?.displayName?.split(' ')[0] || 'Synced';
 
   return (
-    <header className="sticky top-0 z-30 mc-safe-top mc-header-surface border-b border-[var(--border-subtle)]">
+    <header className="sticky top-0 z-40 mc-safe-top mc-header-surface border-b border-[var(--border-subtle)]">
       <div className="h-16 px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
         {/* Left: Mobile Brand + Global Command Search Pill */}
         <div className="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0">

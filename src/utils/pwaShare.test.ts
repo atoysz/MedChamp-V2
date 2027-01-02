@@ -214,6 +214,18 @@ test('pwaShare platform detection, WebView detection, shortcut routing, and cano
     tab: 'rxvault',
     studio: null,
   });
+  assert.deepEqual(resolveInitialShortcutRoute('?tab=anatolab'), {
+    tab: 'anatolab',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/anatolab'), {
+    tab: 'anatolab',
+    studio: null,
+  });
+  assert.deepEqual(resolveInitialShortcutRoute('', '/anatolab/'), {
+    tab: 'anatolab',
+    studio: null,
+  });
   assert.deepEqual(resolveInitialShortcutRoute('', '/leaderboard'), {
     tab: 'leaderboard',
     studio: null,

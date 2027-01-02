@@ -75,15 +75,17 @@ export function resolveInitialShortcutRoute(
   const pathTab: TabId | null =
     normalizedPath === '/rxvault'
       ? 'rxvault'
-      : normalizedPath === '/leaderboard'
-        ? 'leaderboard'
-        : normalizedPath === '/settings'
-          ? 'settings'
-          : normalizedPath === '/pricing'
-            ? 'pricing'
-            : normalizedPath === '/admin'
-              ? 'admin'
-              : null;
+      : normalizedPath === '/anatolab'
+        ? 'anatolab'
+        : normalizedPath === '/leaderboard'
+          ? 'leaderboard'
+          : normalizedPath === '/settings'
+            ? 'settings'
+            : normalizedPath === '/pricing'
+              ? 'pricing'
+              : normalizedPath === '/admin'
+                ? 'admin'
+                : null;
 
   if (!search) return { tab: pathTab, studio: null };
   const params = new URLSearchParams(search);
@@ -96,6 +98,7 @@ export function resolveInitialShortcutRoute(
     'analytics',
     'leaderboard',
     'rxvault',
+    'anatolab',
     'settings',
     'pricing',
     'admin',

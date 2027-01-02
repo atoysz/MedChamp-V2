@@ -1,0 +1,2120 @@
+[
+  {
+    "name": "Heart",
+    "aliases": [
+      "Cor",
+      "Myocardium",
+      "Right ventricle",
+      "Left ventricle",
+      "Right atrium",
+      "Left atrium"
+    ],
+    "system": "Cardiovascular",
+    "fields": [
+      {
+        "label": "Role",
+        "value": "Right side pumps blood to lungs; left side pumps to systemic circulation."
+      },
+      {
+        "label": "Relations",
+        "value": "Within pericardium between lungs, posterior to sternum, superior to diaphragm."
+      },
+      {
+        "label": "Supply",
+        "value": "Right and left coronary arteries from ascending aorta."
+      },
+      {
+        "label": "Drainage",
+        "value": "Cardiac veins drain via coronary sinus into right atrium."
+      }
+    ],
+    "clinicalCorrelate": "Left atrium lies immediately anterior to the oesophagus (relevant in dysphagia from LA enlargement & TOE).",
+    "ospePearl": "Anterior surface is formed mainly by the right ventricle; apex is 5th left ICS, midclavicular line.",
+    "regionalRelations": "Sits in the middle mediastinum between both pleural cavities, behind the body of the sternum.",
+    "nearby": [
+      "Coronary Arteries",
+      "Aorta",
+      "Pericardium"
+    ],
+    "lectureSource": "UiTM CVS L1 — Heart"
+  },
+  {
+    "name": "Coronary Arteries",
+    "aliases": [
+      "Coronary artery",
+      "Left coronary artery",
+      "Right coronary artery",
+      "Anterior interventricular branch",
+      "LAD",
+      "Circumflex branch",
+      "Posterior interventricular branch"
+    ],
+    "system": "Cardiovascular",
+    "fields": [
+      {
+        "label": "Role",
+        "value": "Provide oxygenated arterial blood to the myocardium, conducting system, and epicardium (primarily during ventricular diastole)."
+      },
+      {
+        "label": "Origin / Attachments",
+        "value": "Right and left aortic sinuses of the ascending aorta immediately superior to the aortic valve cusps."
+      },
+      {
+        "label": "Relations",
+        "value": "Course subepicardially within the atrioventricular (coronary) and interventricular sulci deep to epicardial fat."
+      },
+      {
+        "label": "Drainage",
+        "value": "Great, middle, and small cardiac veins converge into the coronary sinus in the posterior AV groove, emptying into the right atrium."
+      },
+      {
+        "label": "Valves / Features",
+        "value": "Functional end-arteries with limited anastomoses; LAD supplies anterior 2/3 of the IV septum, RCA typically supplies SA & AV nodes."
+      }
+    ],
+    "clinicalCorrelate": "LAD occlusion ('widow-maker') causes anterior LV & septal STEMI (V1–V4); proximal RCA occlusion causes inferior STEMI (II, III, aVF) and risk of heart block via AV nodal ischaemia.",
+    "ospePearl": "Coronary dominance (~85% right) is determined strictly by which artery gives rise to the posterior descending artery (PDA / posterior interventricular branch).",
+    "regionalRelations": "Emerges from the root of the ascending aorta flanked by the right auricle and pulmonary trunk. The great cardiac vein runs alongside the LAD, while the middle cardiac vein accompanies the PDA.",
+    "nearby": [
+      "Heart",
+      "Aorta",
+      "Vena Cava"
+    ],
+    "lectureSource": "UiTM CVS L2 — Coronary Circulation"
+  },
+  {
+    "name": "Precentral Gyrus (Primary Motor Cortex)",
+    "aliases": ["Brodmann Area 4", "Primary motor area"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Controls voluntary movement of the opposite side of the body, with cortical representation proportional to motor control." },
+      { "label": "Relations", "value": "Located in the frontal lobe immediately anterior to the central sulcus of Rolando and posterior to the premotor cortex (area 6); inferolateral part represents head and neck, superomedial part represents lower limb." },
+      { "label": "Supply", "value": "Middle cerebral artery (motor areas except leg) and anterior cerebral artery (leg/paracentral lobule)." },
+      { "label": "Landmark", "value": "Brodmann area 4; 5th cortical layer contains giant pyramidal (Betz) cells giving rise to the corticospinal tract." }
+    ],
+    "clinicalCorrelate": "Lesions of the primary motor cortex cause paralysis of contralateral extremities.",
+    "ospePearl": "Remember the motor homunculus orientation: head/neck sit inferolaterally, while lower limb sits superomedially.",
+    "regionalRelations": "Forms the posterior-most gyrus of the frontal lobe, directly anterior to the central sulcus and postcentral gyrus and posterior to the premotor cortex.",
+    "nearby": ["Central Sulcus", "Postcentral Gyrus", "Premotor Cortex", "Corona Radiata"],
+    "lectureSource": "CNS - Cerebrum & Cortical Areas"
+  },
+  {
+    "name": "Circle of Willis",
+    "aliases": [
+      "Circulus arteriosus cerebri",
+      "Cerebral arterial circle",
+      "Arteries (circle of Willis)",
+      "Anterior communicating artery",
+      "Posterior communicating artery",
+      "Anterior cerebral artery",
+      "Posterior cerebral artery",
+      "Middle cerebral artery",
+      "Internal carotid artery",
+      "Basilar artery"
+    ],
+    "system": "Nervous",
+    "fields": [
+      {
+        "label": "Role",
+        "value": "Polygonal arterial anastomosis at the base of the brain linking anterior (ICA) and posterior (vertebrobasilar) circulations for collateral perfusion."
+      },
+      {
+        "label": "Relations",
+        "value": "Lies in the interpeduncular cistern encircling the optic chiasm, pituitary infundibulum, tuber cinereum, and mammillary bodies."
+      },
+      {
+        "label": "Supply",
+        "value": "Anastomotic ring formed by ACA, AComA, terminal ICA, PComA, and PCA; central perforators supply hypothalamus, internal capsule, and basal ganglia."
+      },
+      {
+        "label": "Landmark",
+        "value": "Bifurcations and communicating junctions lack internal elastic lamina/tunica media at stress points, predisposing to saccular (berry) aneurysms."
+      }
+    ],
+    "clinicalCorrelate": "Ruptured berry aneurysm causes subarachnoid haemorrhage ('thunderclap' headache). AComA aneurysm compresses the optic chiasm (bitemporal hemianopia); PComA aneurysm compresses CN III ('down-and-out' eye with blown pupil).",
+    "ospePearl": "The middle cerebral artery (MCA) is a direct terminal continuation of the internal carotid artery and is not formally part of the polygonal ring.",
+    "regionalRelations": "Surrounds the optic chiasm anteriorly and the pituitary stalk centrally within the basal subarachnoid cisterns on the ventral surface of the brain. CN III passes directly between the PCA and superior cerebellar artery just posterior to the PComA.",
+    "nearby": [
+      "Anterior Communicating Artery",
+      "Posterior Communicating Artery",
+      "Basilar Artery",
+      "Internal Carotid Artery"
+    ],
+    "lectureSource": "UiTM CNS L7 — Blood Supply of the Brain"
+  },
+  {
+    "name": "Trachea",
+    "aliases": ["Windpipe"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Mobile fibrocartilaginous tube continuing from the larynx that conducts air into the right and left main bronchi." },
+      { "label": "Relations", "value": "Anterior: skin, fascia, sternohyoid, sternothyroid, isthmus of thyroid gland; Posterior: oesophagus, recurrent laryngeal nerve; Lateral: thyroid lobes, carotid sheath." },
+      { "label": "Supply", "value": "Upper 2/3 by inferior thyroid arteries; lower 1/3 by bronchial arteries." },
+      { "label": "Drainage", "value": "Venous via inferior thyroid veins; lymphatic to pretracheal, paratracheal, and deep cervical lymph nodes." },
+      { "label": "Innervation", "value": "Recurrent laryngeal nerves." },
+      { "label": "Landmark", "value": "Divides at the carina at the T4/T5 vertebral level into right and left main bronchi." }
+    ],
+    "clinicalCorrelate": "The right main bronchus is wider, shorter, and more vertical than the left, making it the more common site for aspirated foreign bodies.",
+    "ospePearl": "Look for C-shaped cartilaginous rings anteriorly and the trachealis muscle posteriorly; carina sits at T4/T5.",
+    "regionalRelations": "In the neck, the trachea descends in the midline anterior to the oesophagus and posterior to the thyroid isthmus and infrahyoid muscles. Laterally, it is flanked by the lobes of the thyroid gland and the carotid sheath.",
+    "nearby": ["Larynx", "Oesophagus", "Thyroid Gland", "Recurrent Laryngeal Nerve"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Larynx",
+    "aliases": ["Voice box"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Upper respiratory conducting organ responsible for phonation and airway protection." },
+      { "label": "Supply", "value": "Superior and inferior laryngeal arteries." },
+      { "label": "Drainage", "value": "Superior laryngeal vein; deep cervical lymph nodes." },
+      { "label": "Innervation", "value": "Sensory: internal laryngeal nerve above vocal cords, recurrent laryngeal nerve below vocal cords. Motor: all intrinsic muscles by recurrent laryngeal nerve except cricothyroid (external laryngeal nerve)." }
+    ],
+    "clinicalCorrelate": "Unilateral recurrent laryngeal nerve lesion causes hoarseness; bilateral causes aphonia and stridor. External laryngeal nerve lesion causes mild hoarseness and weak/monotonous voice; internal laryngeal nerve lesion causes loss of laryngeal vestibule sensation and protective reflex.",
+    "ospePearl": "Cricothyroid is the sole intrinsic laryngeal muscle supplied by the external laryngeal nerve.",
+    "regionalRelations": "Continuous inferiorly with the trachea and situated anterior to the laryngopharynx in the anterior neck.",
+    "nearby": ["Trachea", "Laryngopharynx", "Recurrent Laryngeal Nerve", "Thyroid Gland"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Diaphragm",
+    "aliases": ["Thoracic diaphragm"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Principal muscle of respiration that increases the vertical dimension of the thorax during inspiration." },
+      { "label": "Supply", "value": "Superior surface: pericardiophrenic, musculophrenic, and superior phrenic arteries. Inferior surface: inferior phrenic arteries." },
+      { "label": "Drainage", "value": "Venous via corresponding veins to internal thoracic vein, IVC, and left suprarenal vein. Lymphatic: superior surface to diaphragmatic, phrenic, parasternal, and posterior mediastinal LN; inferior surface to superior lumbar LN." },
+      { "label": "Innervation", "value": "Phrenic nerves (C3-C5) for motor and central sensation; intercostal nerves for peripheral part." },
+      { "label": "Attachments", "value": "Sternal, costal, and vertebral (right crus L1-L3, left crus L1-L2, medial/lateral/median arcuate ligaments) origins inserting into the trefoil-shaped central tendon." },
+      { "label": "Landmark", "value": "Major openings: caval opening at T8 (IVC, right phrenic nerve), oesophageal hiatus at T10 (oesophagus, vagus nerves, left gastric branches), aortic hiatus at T12 (aorta, azygos vein, thoracic duct)." }
+    ],
+    "clinicalCorrelate": "Phrenic nerve paralysis presents with difficulty in breathing and an elevated hemidiaphragm on chest X-ray.",
+    "ospePearl": "Memorize the vertebral levels of the three hiatuses: T8 (IVC in central tendon), T10 (oesophagus in right crus), T12 (aorta behind median arcuate ligament).",
+    "regionalRelations": "Forms the musculotendinous partition between the thoracic cavity (heart, lungs, mediastinum) superiorly and the abdominal cavity (liver, stomach, kidneys) inferiorly.",
+    "nearby": ["Heart", "Lungs", "Liver", "Inferior Vena Cava"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Sternum",
+    "aliases": ["Breastbone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Forms the anterior midline component of the thoracic cage protecting thoracic viscera." },
+      { "label": "Attachments", "value": "Manubrium attaches clavicles and 1st-2nd costal cartilages; body attaches 2nd-7th costal cartilages." },
+      { "label": "Landmark", "value": "Manubriosternal joint (sternal angle) lies at the T4/T5 transverse thoracic plane and serves as the surface landmark to count ribs." }
+    ],
+    "clinicalCorrelate": "The sternal angle marks the boundary between the superior and inferior mediastinum and the level of tracheal bifurcation (carina).",
+    "ospePearl": "The 2nd costal cartilage articulates at the sternal angle, making it the key starting point for counting ribs clinically.",
+    "regionalRelations": "Lies anteriorly in the midline of the thoracic wall, directly anterior to the thymus (in children), anterior mediastinum, and heart.",
+    "nearby": ["Costal Cartilages", "Clavicle", "Mediastinum", "Heart"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Cerebellum",
+    "aliases": ["Little brain"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Major motor control centre that coordinates balance, posture, and ipsilateral muscle movement." },
+      { "label": "Relations", "value": "Connected to the brainstem via the superior, middle, and inferior cerebellar peduncles; lies posterior to the pons and medulla in the posterior cranial fossa." }
+    ],
+    "clinicalCorrelate": "Cerebellar lesions cause ipsilateral motor coordination deficits affecting balance and posture.",
+    "ospePearl": "Unlike the cerebral cortex, the cerebellum controls the IPSILATERAL side of the body.",
+    "regionalRelations": "Occupies the posterior cranial fossa behind the fourth ventricle, pons, and medulla oblongata, attached to the brainstem by three paired cerebellar peduncles.",
+    "nearby": ["Brainstem", "Fourth Ventricle", "Pons", "Medulla Oblongata"],
+    "lectureSource": "[CNS] L3 - Cerebellum"
+  },
+  {
+    "name": "Brainstem",
+    "aliases": ["Truncus encephali"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Conduit for ascending and descending tracts, houses cranial nerve nuclei (CN III-XII), and contains vital respiratory, cardiovascular, and consciousness reflex centres." },
+      { "label": "Relations", "value": "Lies in the posterior cranial fossa; connects the brain superiorly to the spinal cord inferiorly, and connects posteriorly to the cerebellum via three cerebellar peduncles." },
+      { "label": "Landmark", "value": "Comprises midbrain (cerebral aqueduct, superior/inferior colliculi, substantia nigra, red nucleus), pons (rostral floor of 4th ventricle), and medulla oblongata (caudal floor of 4th ventricle)." }
+    ],
+    "clinicalCorrelate": "Damage to brainstem reflex centres can impair respiration, cardiovascular control, consciousness, and cranial nerves III through XII.",
+    "ospePearl": "Identify midbrain cross-sections by the substantia nigra lying between the crus cerebri and tegmentum, and periaqueductal grey surrounding the cerebral aqueduct.",
+    "regionalRelations": "Situated in the posterior cranial fossa anterior to the cerebellum and fourth ventricle, extending downward to continue as the spinal cord at the foramen magnum.",
+    "nearby": ["Cerebellum", "Fourth Ventricle", "Spinal Cord", "Cranial Nerves III-XII"],
+    "lectureSource": "[CNS] L5 - Brainstem"
+  },
+  {
+    "name": "Trochlear Nerve",
+    "aliases": ["CN IV"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "General somatic efferent cranial nerve supplying the superior oblique muscle for downward and outward eye movement." },
+      { "label": "Relations", "value": "Arises from motor nucleus at the level of the inferior colliculus, exits posteriorly and decussates, runs in the lateral wall of the cavernous sinus, and enters the orbit via the superior orbital fissure outside the tendinous ring." },
+      { "label": "Innervation", "value": "Superior oblique muscle (SO4)." }
+    ],
+    "clinicalCorrelate": "Fourth nerve palsy paralyzes the superior oblique muscle, causing inward and upward eye deviation and diplopia when looking straight downward or walking downstairs.",
+    "ospePearl": "Only cranial nerve to exit the dorsal (posterior) aspect of the brainstem and decussate; passes through the superior orbital fissure OUTSIDE the common tendinous ring.",
+    "regionalRelations": "Courses forward from the dorsal midbrain into the middle cranial fossa along the lateral wall of the cavernous sinus before entering the orbit.",
+    "nearby": ["Midbrain", "Cavernous Sinus", "Superior Orbital Fissure", "Superior Oblique Muscle"],
+    "lectureSource": "[CNS] L12 - Cranial Nerves II"
+  },
+  {
+    "name": "Vagus Nerve",
+    "aliases": ["CN X"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Mixed cranial nerve providing motor, sensory, taste, and extensive parasympathetic innervation to thoracic and abdominal viscera up to the proximal 2/3 of the transverse colon." },
+      { "label": "Relations", "value": "Descends in the carotid sheath with the CCA and IJV; left vagus passes posterior to the aortic arch; both pass through the oesophageal hiatus with the oesophagus." },
+      { "label": "Innervation", "value": "Motor (VSE) to pharyngeal constrictors and intrinsic laryngeal muscles; general sensory (GSA) to external ear/canal/tympanic membrane; taste (SVA) to most posterior tongue; cardiac, pulmonary, and abdominal autonomic plexuses." }
+    ],
+    "clinicalCorrelate": "Injury to its recurrent laryngeal branch causes hoarseness (unilateral) or aphonia and stridor (bilateral).",
+    "ospePearl": "Passes through the diaphragm at the T10 oesophageal hiatus alongside the oesophagus.",
+    "regionalRelations": "Travels within the carotid sheath in the neck, enters the superior mediastinum, contributes to cardiac and pulmonary plexuses, and follows the oesophagus into the abdomen.",
+    "nearby": ["Common Carotid Artery", "Internal Jugular Vein", "Oesophagus", "Arch of Aorta"],
+    "lectureSource": "[CNS] L13 - Cranial Nerves III"
+  },
+  {
+    "name": "Hypoglossal Nerve",
+    "aliases": ["CN XII"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Pure motor cranial nerve innervating the intrinsic and extrinsic muscles of the tongue." },
+      { "label": "Relations", "value": "Descends in the neck, loops forward lateral to the carotid arteries, passes deep to the digastric and stylohyoid muscles, and joins ansa cervicalis (C1 fibres) for infrahyoid contributions." },
+      { "label": "Innervation", "value": "Intrinsic tongue muscles (superior/inferior longitudinal, transverse, vertical) to alter tongue shape." }
+    ],
+    "clinicalCorrelate": "Lesions impair tongue movement and shape changes.",
+    "ospePearl": "Look for CN XII looping forward lateral to the carotid arteries and passing deep to the posterior belly of digastric within the submandibular triangle.",
+    "regionalRelations": "Courses through the submandibular triangle in close relation to the carotid arteries, digastric muscle, and stylohyoid muscle before terminating in the tongue.",
+    "nearby": ["Submandibular Gland", "Digastric Muscle", "Carotid Arteries", "Tongue"],
+    "lectureSource": "[CNS] L13 - Cranial Nerves III"
+  },
+  {
+    "name": "Carotid Triangle",
+    "aliases": ["Anterior neck carotid triangle"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Major anterior neck triangle housing the carotid sheath, carotid bifurcation, baroreceptors, and chemoreceptors." },
+      { "label": "Relations", "value": "Boundaries: superior—posterior belly of digastric; inferior—superior belly of omohyoid; posterior—anterior border of sternocleidomastoid. Contents: carotid sheath (CCA, IJV, CN X), ansa cervicalis, carotid sinus, carotid body, deep cervical LN." },
+      { "label": "Innervation", "value": "Carotid sinus innervated mainly by CN IX and CN X." },
+      { "label": "Landmark", "value": "Common carotid artery bifurcates into ICA and ECA at the upper border of the thyroid cartilage (C4 level)." }
+    ],
+    "clinicalCorrelate": "The carotid sinus acts as a baroreceptor detecting arterial blood pressure changes, while the carotid body acts as a chemoreceptor detecting blood oxygen levels.",
+    "ospePearl": "Remember C4 / upper border of thyroid cartilage as the exact level of CCA bifurcation.",
+    "regionalRelations": "Located in the anterior triangle of the neck, bordered by the sternocleidomastoid posteriorly and the digastric and omohyoid muscles anteriorly.",
+    "nearby": ["Sternocleidomastoid", "Common Carotid Artery", "Internal Jugular Vein", "Vagus Nerve"],
+    "lectureSource": "ANATOMY OF NECK - Lecture 12"
+  },
+  {
+    "name": "Pharynx",
+    "aliases": ["Throat"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Shared fibromuscular passageway for respiratory and digestive tracts divided into nasopharynx, oropharynx, and laryngopharynx." },
+      { "label": "Relations", "value": "Nasopharynx opens to middle ear via auditory tube (tubal tonsil); oropharynx communicates with mouth via oropharyngeal isthmus and contains palatine tonsils; laryngopharynx lies behind epiglottis and larynx." },
+      { "label": "Supply", "value": "Ascending pharyngeal artery (ECA), ascending palatine and tonsillar arteries (facial), and dorsal lingual artery." },
+      { "label": "Drainage", "value": "Internal jugular vein (via pterygoid plexus/facial vein); deep cervical lymph nodes." },
+      { "label": "Innervation", "value": "Motor: pharyngeal plexus (CN IX, X, sympathetic) for all muscles except stylopharyngeus (CN IX). Sensory: nasopharynx (V2), oropharynx (CN IX), laryngopharynx (internal laryngeal nerve of CN X)." },
+      { "label": "Attachments", "value": "Three fan-shaped constrictors (superior, middle, inferior) meeting at the posterior median raphe; two longitudinal muscles (palatopharyngeus, stylopharyngeus)." }
+    ],
+    "clinicalCorrelate": "Pathological enlargement of the pharyngeal tonsil in the nasopharynx is called an adenoid.",
+    "ospePearl": "Stylopharyngeus is the only pharyngeal muscle supplied directly by CN IX; all others are supplied by the pharyngeal plexus.",
+    "regionalRelations": "Positioned posterior to the nasal cavity, oral cavity, and larynx, with palatine tonsils sitting in the tonsillar fossa between the palatoglossal and palatopharyngeal arches.",
+    "nearby": ["Palatine Tonsil", "Larynx", "Tongue", "Internal Jugular Vein"],
+    "lectureSource": "GIT L1"
+  },
+  {
+    "name": "Stomach",
+    "aliases": ["Gaster"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Dilated J-shaped digestive organ receiving food from the oesophagus and passing chyme to the duodenum." },
+      { "label": "Relations", "value": "Rests posteriorly on the stomach bed when supine; continuous with the oesophagus at the cardiac part and duodenum at the pylorus." },
+      { "label": "Supply", "value": "Gastric arteries, gastro-epiploic arteries, and short gastric arteries (from splenic artery in the gastrosplenic ligament supplying the fundus)." },
+      { "label": "Landmark", "value": "Divided into cardiac part, fundus, body, and pyloric part (pyloric antrum, pyloric canal, and pylorus)." }
+    ],
+    "clinicalCorrelate": "Arterial branches anastomose freely in the submucosa to supply both surfaces of the stomach wall.",
+    "ospePearl": "Short gastric arteries (~6 branches) arise from the splenic artery and travel inside the gastrosplenic ligament to supply the fundus.",
+    "regionalRelations": "Lies in the upper abdomen inferior to the diaphragm and liver, resting posteriorly on the stomach bed and connected laterally to the spleen via the gastrosplenic ligament.",
+    "nearby": ["Oesophagus", "Duodenum", "Spleen", "Liver"],
+    "lectureSource": "[GIT] L2 - Stomach & Duodenum"
+  },
+  {
+    "name": "Sigmoid Colon",
+    "aliases": ["Pelvic colon"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Mobile, <45 cm distal segment of the large intestine connecting the descending colon at the pelvic brim to the rectum at S3." },
+      { "label": "Relations", "value": "Anterior: urinary bladder (male) or posterior uterus and upper vagina (female). Posterior: rectum, sacrum, lower coils of terminal ileum." },
+      { "label": "Supply", "value": "Sigmoid branches of the inferior mesenteric artery (IMA)." },
+      { "label": "Drainage", "value": "Inferior mesenteric vein (IMV); inferior mesenteric lymph nodes." },
+      { "label": "Attachments", "value": "Suspended from the posterior pelvic wall by the inverted V-shaped sigmoid mesocolon." }
+    ],
+    "clinicalCorrelate": "Its mobility on the sigmoid mesocolon predisposes it to hanging into the pelvic cavity.",
+    "ospePearl": "Remember the inverted V-shaped attachment of the sigmoid mesocolon and its transition to the rectum at the S3 vertebral level.",
+    "regionalRelations": "Hangs down into the pelvic cavity posterior to the bladder (males) or uterus (females) and anterior to the sacrum and rectum.",
+    "nearby": ["Descending Colon", "Rectum", "Urinary Bladder", "Left Ureter"],
+    "lectureSource": "GIT - Colon"
+  },
+  {
+    "name": "Anal Canal",
+    "aliases": ["Terminal GIT"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Terminal segment of the gastrointestinal tract guarded by involuntary internal and voluntary external anal sphincters." },
+      { "label": "Supply", "value": "Superior, middle, and inferior rectal arteries (inferior rectal artery from internal pudendal artery)." },
+      { "label": "Drainage", "value": "Inferior rectal vein (to internal pudendal vein); lymphatic drainage below pectinate line to medial group of superficial inguinal nodes." },
+      { "label": "Innervation", "value": "Inferior rectal nerve (somatic) supplies the external anal sphincter." },
+      { "label": "Attachments", "value": "External anal sphincter attaches anteriorly to the perineal body and posteriorly to the anococcygeal body." },
+      { "label": "Landmark", "value": "Anorectal ring at the anorectal junction (internal sphincter, deep external sphincter, and puborectalis muscle) is palpable on rectal examination." }
+    ],
+    "clinicalCorrelate": "Internal piles (haemorrhoids) are saccular dilatations of the rectal venous plexus.",
+    "ospePearl": "The anorectal ring is formed by three components: internal anal sphincter, deep external anal sphincter, and puborectalis.",
+    "regionalRelations": "Continues inferiorly from the rectum at the anorectal junction, surrounded along its length by the three parts of the external anal sphincter.",
+    "nearby": ["Rectum", "Perineal Body", "Puborectalis Muscle", "Internal Pudendal Vessels"],
+    "lectureSource": "GIT - Anal Canal"
+  },
+  {
+    "name": "Ureter",
+    "aliases": ["Ureteric duct"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Muscular tube transporting urine from the renal pelvis to the urinary bladder." },
+      { "label": "Relations", "value": "Posterior: psoas muscles, bifurcation of common iliac artery, genitofemoral nerve. Medial: IVC/aorta. Anterior (right): 2nd part of duodenum, gonadal, right colic, ileocolic vessels, root of mesentery. Anterior (left): sigmoid colon/mesocolon, left colic and gonadal vessels." },
+      { "label": "Supply", "value": "Abdominal: renal, gonadal, abdominal aorta, common iliac arteries. Pelvic: internal iliac branches (superior vesical, inferior vesical in males, uterine/vaginal in females)." }
+    ],
+    "clinicalCorrelate": "Three anatomical constrictions are the most common sites for ureteric stone impaction.",
+    "ospePearl": "Ureters descend directly anterior to the psoas major muscle and cross the bifurcation of the common iliac artery at the pelvic brim.",
+    "regionalRelations": "Descends retroperitoneally on the psoas major muscle lateral to the great vessels, crossing the common iliac bifurcation to enter the pelvis near the ductus deferens or uterine artery.",
+    "nearby": ["Kidney", "Psoas Major", "Common Iliac Artery", "Urinary Bladder"],
+    "lectureSource": "Urinary System - Kidney & Ureter"
+  },
+  {
+    "name": "Humerus",
+    "aliases": ["Arm bone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Long bone of the upper arm articulating superiorly with the glenoid cavity of the scapula (shoulder joint) and inferiorly with the radius and ulna." },
+      { "label": "Relations", "value": "Three major nerves closely contact the bone: axillary nerve at the surgical neck, radial nerve in the spiral/radial groove, and ulnar nerve behind the medial epicondyle." },
+      { "label": "Supply", "value": "Circumflex humeral artery (at surgical neck), profunda brachii artery (in radial groove), superior ulnar collateral vessels (behind medial epicondyle)." },
+      { "label": "Attachments", "value": "Anatomical neck attaches shoulder joint capsule; deltoid tuberosity attaches deltoid; medial shaft attaches coracobrachialis; lesser tubercle attaches subscapularis; greater tubercle attaches teres minor." },
+      { "label": "Landmark", "value": "Distal fossae: radial fossa (above capitulum), coronoid fossa (above trochlea), and olecranon fossa posteriorly." }
+    ],
+    "clinicalCorrelate": "Fractures of the surgical neck, mid-shaft, or medial epicondyle endanger the axillary, radial, and ulnar nerves respectively.",
+    "ospePearl": "Pair the three fracture sites with their nerves and vessels: Surgical neck (axillary n. + circumflex humeral a.), Radial groove (radial n. + profunda brachii a.), Medial epicondyle (ulnar n. + superior ulnar collateral a.).",
+    "regionalRelations": "Forms the skeletal core of the arm, surrounded anteriorly by biceps brachii, coracobrachialis, and brachialis, and posteriorly by triceps brachii.",
+    "nearby": ["Scapula", "Axillary Nerve", "Radial Nerve", "Ulnar Nerve"],
+    "lectureSource": "Upper Limb - Humerus & Arm"
+  },
+  {
+    "name": "Biceps Brachii",
+    "aliases": ["Biceps"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Two-headed anterior arm muscle acting as a flexor and supinator of the forearm." },
+      { "label": "Innervation", "value": "Musculocutaneous nerve." },
+      { "label": "Attachments", "value": "Origin: long head from supraglenoid tubercle (runs in intertubercular groove); short head from tip of coracoid process. Insertion: radial tuberosity (biceps tendon) and deep fascia via bicipital aponeurosis." }
+    ],
+    "clinicalCorrelate": "The bicipital aponeurosis forms part of the roof of the cubital fossa, protecting the underlying brachial artery and median nerve during venepuncture.",
+    "ospePearl": "Its tendon is a key content of the cubital fossa, positioned lateral to the brachial artery and medial to the radial nerve.",
+    "regionalRelations": "Lies superficially in the anterior compartment of the arm overlying the brachialis and coracobrachialis muscles.",
+    "nearby": ["Humerus", "Brachialis", "Coracobrachialis", "Cubital Fossa"],
+    "lectureSource": "Upper Limb - Humerus & Arm"
+  },
+  {
+    "name": "Cubital Fossa",
+    "aliases": ["Antecubital fossa"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Triangular depression anterior to the elbow serving as a major neurovascular conduit from arm to forearm." },
+      { "label": "Relations", "value": "Medial border: pronator teres. Roof: skin, superficial fascia, basilic, cephalic, and median cubital veins, and bicipital aponeurosis. Contents (medial to lateral): median nerve, brachial artery, tendon of biceps, radial nerve." }
+    ],
+    "clinicalCorrelate": "The median cubital vein in the roof is the preferred site for venepuncture.",
+    "ospePearl": "Use 'My Bottom Turn Red' (Median nerve, Brachial artery, Tendon of biceps, Radial nerve) to recall contents from medial to lateral.",
+    "regionalRelations": "Situated on the anterior aspect of the elbow joint, with the brachial artery bifurcating into radial and ulnar arteries at the neck of the radius.",
+    "nearby": ["Biceps Brachii", "Brachial Artery", "Median Nerve", "Median Cubital Vein"],
+    "lectureSource": "Upper Limb - Cubital Fossa"
+  },
+  {
+    "name": "Femur",
+    "aliases": ["Thigh bone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Largest, heaviest, and strongest bone in the body, articulating superiorly with the acetabulum at the hip joint." },
+      { "label": "Attachments", "value": "Fovea capitis: ligamentum teres. Greater trochanter: gluteus medius, gluteus minimus, piriformis. Lesser trochanter: iliopsoas muscle." },
+      { "label": "Landmark", "value": "Intertrochanteric line (anterior) and crest (posterior) connect the trochanters; linea aspera on the posterior shaft splits distally into medial and lateral supracondylar lines." }
+    ],
+    "clinicalCorrelate": "The linea aspera serves as an important landmark in orthopedic surgery.",
+    "ospePearl": "Distinguish anterior from posterior proximal femur: intertrochanteric LINE is anterior, intertrochanteric CREST is posterior.",
+    "regionalRelations": "Articulates medially and superiorly with the hip bone's acetabulum and is surrounded by the gluteal and thigh musculature.",
+    "nearby": ["Acetabulum", "Iliopsoas Muscle", "Gluteus Medius", "Piriformis"],
+    "lectureSource": "Lower Limb - Gluteal Region & Femur"
+  },
+  {
+    "name": "Mediastinum",
+    "aliases": ["Interpleural space"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Central thoracic compartment between the right and left pleural sacs housing the heart, great vessels, trachea, oesophagus, and major nerves." },
+      { "label": "Relations", "value": "Anterior: sternum and costal cartilages; Posterior: thoracic vertebrae; Lateral: pleural cavities and lungs; Superior: root of neck (T1); Inferior: diaphragm." },
+      { "label": "Landmark", "value": "Divided by the transverse thoracic plane (sternal angle to T4/T5) into superior mediastinum (thymus, trachea, oesophagus, aortic arch, SVC, thoracic duct, vagus, phrenic, LRLN) and inferior mediastinum (anterior, middle with heart/pericardium, posterior)." }
+    ],
+    "clinicalCorrelate": "Mediastinal widening is a key radiological sign evaluated on PA and lateral chest X-rays.",
+    "ospePearl": "The transverse thoracic plane (T4/T5 / sternal angle) separates the superior from the inferior mediastinum.",
+    "regionalRelations": "Extends from the superior thoracic aperture to the diaphragm and from the sternum to the vertebral column, flanked laterally by both lungs.",
+    "nearby": ["Heart", "Lungs", "Sternum", "Diaphragm"],
+    "lectureSource": "Cardiovascular Module - Mediastinum"
+  },
+  {
+    "name": "Typical Cervical Vertebrae",
+    "aliases": ["C3-C6 vertebrae"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Mobile neck vertebrae supporting the skull and protecting the cervical spinal cord and vertebral arteries." },
+      { "label": "Relations", "value": "Foramen transversarium transmits the vertebral artery (only C1-C6); grooves between anterior and posterior tubercles transmit cervical spinal nerves." },
+      { "label": "Landmark", "value": "Small rectangular body with raised uncus (uncinate process), large triangular vertebral foramen, short bifid spinous process, and carotid tubercle on the anterior tubercle of C6." }
+    ],
+    "clinicalCorrelate": "The carotid tubercle on the anterior tubercle of C6 is an important landmark against which the common carotid artery can be compressed.",
+    "ospePearl": "Identify a typical cervical vertebra by three hallmarks: foramen transversarium, bifid spinous process, and triangular vertebral foramen.",
+    "regionalRelations": "Form the skeletal axis of the neck posterior to the pharynx, oesophagus, and trachea, with dorsal root ganglia lying in the intervertebral foramina.",
+    "nearby": ["Vertebral Artery", "Spinal Cord", "Common Carotid Artery", "Pharynx"],
+    "lectureSource": "Vertebral Column - Cervical Vertebrae"
+  },
+  {
+    "name": "Facial Artery",
+    "aliases": ["External maxillary artery"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Primary arterial supply to the superficial face arising from the external carotid artery." },
+      { "label": "Relations", "value": "Curves around the inferior border of the mandible anterior to the masseter, ascends tortuously across the face, and terminates at the medial angle of the eye as the angular artery." },
+      { "label": "Supply", "value": "Supplies the face and anastomoses with branches of the ophthalmic artery at the medial canthus." },
+      { "label": "Landmark", "value": "Facial pulse is palpable at the inferior border of the mandible immediately anterior to the masseter muscle." }
+    ],
+    "clinicalCorrelate": "Anastomosis between the angular artery (ECA) and ophthalmic artery (ICA) creates a communication between external and internal carotid systems.",
+    "ospePearl": "Locate the facial artery pulse by palpating the inferior border of the mandible just anterior to the masseter.",
+    "regionalRelations": "Courses superficially across the cheek and lateral nose, accompanying the facial vein and passing near the parotid gland and masseter.",
+    "nearby": ["Masseter", "External Carotid Artery", "Mandible", "Ophthalmic Artery"],
+    "lectureSource": "Anatomy of Face"
+  },
+  {
+    "name": "Aortic Arches (3rd, 4th, 5th & 6th)",
+    "aliases": ["Pharyngeal arch arteries"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Embryonic paired arterial arches that remodel asymmetrically to form the great vessels of the head, neck, and thorax." },
+      { "label": "Relations", "value": "3rd arch forms common carotid (proximal) and internal carotid arteries (distal with dorsal aortae); 4th arch forms part of the aortic arch on the left and proximal right subclavian artery on the right; 5th arch is transient/absent; 6th arch forms proximal left pulmonary artery on the left." },
+      { "label": "Supply", "value": "Derivatives supply the head, brain, meninges, pituitary gland, orbits, middle ears, upper limbs, and lungs." }
+    ],
+    "clinicalCorrelate": "The left subclavian artery is not derived from any pharyngeal arch; it forms entirely from the left 7th intersegmental artery.",
+    "ospePearl": "Remember the 5th aortic arch leaves no vascular derivatives (transient in 50%, never develops in 50%).",
+    "regionalRelations": "Connect the embryonic aortic sac ventrally to the paired dorsal aortae dorsally, remodeling asymmetrically around the developing heart and trachea.",
+    "nearby": ["Arch of Aorta", "Internal Carotid Artery", "Subclavian Artery", "Ductus Arteriosus"],
+    "lectureSource": "Cardiovascular Embryology - Aortic Arches"
+  },
+  {
+    "name": "Duodenum",
+    "aliases": ["First part of small intestine"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "C-shaped first segment of the small intestine divided into four parts that receives gastric chyme, bile, and pancreatic secretions." },
+      { "label": "Relations", "value": "1st part: anteriorly related to gallbladder; 2nd part (7.5 cm, descending, retroperitoneal): ampulla of Vater opens on posteromedial wall midway; 3rd part (10 cm, horizontal, retroperitoneal): crosses L3 vertebra with superior mesenteric vessels descending anterior to it; 4th part (2.5 cm, ascending): joins jejunum at duodenojejunal flexure." },
+      { "label": "Supply", "value": "Supra-ampullary part (foregut): superior pancreaticoduodenal artery (from gastroduodenal artery). Infra-ampullary part (midgut): inferior pancreaticoduodenal artery (from superior mesenteric artery)." },
+      { "label": "Landmark", "value": "The duodenojejunal flexure is held by the ligament of Treitz (attached to the right crus of the diaphragm), marking the boundary between upper and lower GIT." }
+    ],
+    "clinicalCorrelate": "Because the 2nd, 3rd, and 4th parts are retroperitoneal with no mesentery, the duodenum is fixed in position; the ligament of Treitz defines upper versus lower gastrointestinal bleeding.",
+    "ospePearl": "The common bile duct and main pancreatic duct unite to form the ampulla of Vater, opening at the posteromedial wall of the 2nd part of the duodenum.",
+    "regionalRelations": "Curves around the head of the pancreas in the upper abdomen, with the gallbladder anterior to its 1st part and the superior mesenteric vessels crossing anterior to its 3rd part over L3.",
+    "nearby": ["Stomach", "Pancreas", "Gallbladder", "Superior Mesenteric Vessels"],
+    "lectureSource": "GIT L2"
+  },
+  {
+    "name": "Oesophagus",
+    "aliases": ["Esophagus", "Gullet"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Muscular tube conducting food from the pharynx to the stomach, developing from the dorsal portion of the foregut after separation of the tracheoesophageal septum." },
+      { "label": "Relations", "value": "Submucosa contains Meissner's plexus and scattered mucous-secreting oesophageal glands; adventitia/serosa consists of loose areolar connective tissue." },
+      { "label": "Supply", "value": "Foregut derivative supplied primarily via coeliac trunk branches distally." },
+      { "label": "Landmark", "value": "Muscularis externa transitions from skeletal muscle (upper 1/3) to mixed fibres (middle 1/3) to smooth muscle (lower 1/3)." }
+    ],
+    "clinicalCorrelate": "Incomplete separation of the tracheoesophageal septum during embryonic development leads to congenital tracheoesophageal malformations.",
+    "ospePearl": "Histology trap: identify oesophageal level by its muscularis externa-skeletal in upper 1/3, mixed in middle 1/3, and smooth in lower 1/3.",
+    "regionalRelations": "Descends posterior to the trachea in the neck and thorax before passing through the diaphragm to enter the cardiac part of the stomach.",
+    "nearby": ["Trachea", "Pharynx", "Stomach", "Diaphragm"],
+    "lectureSource": "GIT L2 & ANA.GIT 10 & 11"
+  },
+  {
+    "name": "Lesser Omentum",
+    "aliases": ["Gastrohepatic and hepatoduodenal ligaments"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Two-layered fold of peritoneum connecting the stomach and proximal duodenum to the liver." },
+      { "label": "Attachments", "value": "Connects the lesser curvature of the stomach and proximal part of the duodenum to the fissure of ligamentum venosum and porta hepatis on the inferior surface of the liver." }
+    ],
+    "clinicalCorrelate": "Forms part of the anterior boundary of the lesser sac (omental bursa) separating the stomach from the stomach bed.",
+    "ospePearl": "Trace the lesser omentum from the lesser curvature of the stomach up to the fissure of ligamentum venosum and porta hepatis.",
+    "regionalRelations": "Extends between the inferior surface of the liver superiorly and the lesser curvature of the stomach and proximal duodenum inferiorly.",
+    "nearby": ["Stomach", "Liver", "Duodenum", "Porta Hepatis"],
+    "lectureSource": "GIT L2"
+  },
+  {
+    "name": "Inguinal Canal",
+    "aliases": ["Inguinal passage"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Oblique 4 cm passage through the lower anterior abdominal wall directed downwards, forwards, and medially from the deep to the superficial inguinal ring." },
+      { "label": "Relations", "value": "Lies just above the medial half of the inguinal ligament; the deep ring lies immediately lateral to the inferior epigastric artery." },
+      { "label": "Landmark", "value": "Deep inguinal ring: oval opening in fascia transversalis, 1/2 inch above the midpoint of the inguinal ligament. Superficial inguinal ring: triangular gap in external oblique aponeurosis, superolateral to the pubic tubercle." }
+    ],
+    "clinicalCorrelate": "The relationship of the deep inguinal ring lateral to the inferior epigastric artery is the key anatomical landmark distinguishing indirect from direct inguinal hernias.",
+    "ospePearl": "Deep ring = oval opening in fascia transversalis (lateral to inferior epigastric artery); Superficial ring = triangular gap in external oblique aponeurosis (superolateral to pubic tubercle).",
+    "regionalRelations": "Traverses the lower anterior abdominal wall parallel to and just above the medial half of the inguinal ligament.",
+    "nearby": ["Inguinal Ligament", "Inferior Epigastric Artery", "Pubic Tubercle", "External Oblique Aponeurosis"],
+    "lectureSource": "GIT - Anterior Abdominal Wall & Inguinal Canal"
+  },
+  {
+    "name": "Primitive Gut",
+    "aliases": ["Foregut, Midgut & Hindgut"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Embryonic endodermal tube divided into foregut, midgut, and hindgut, each with distinct organ derivatives and arterial origins." },
+      { "label": "Relations", "value": "Foregut extends from buccopharyngeal membrane to liver outgrowth (pharynx, respiratory system, oesophagus, stomach, proximal duodenum, liver, pancreas, gallbladder); Midgut forms distal duodenum to right 2/3 of transverse colon; Hindgut forms left 1/3 of transverse colon to proximal anal canal." },
+      { "label": "Supply", "value": "Foregut: coeliac trunk; Midgut: superior mesenteric artery (SMA); Hindgut: inferior mesenteric artery (IMA)." }
+    ],
+    "clinicalCorrelate": "Arterial transitions in the duodenum (at the ampulla) and transverse colon (junction of right 2/3 and left 1/3) reflect the embryonic boundaries between foregut, midgut, and hindgut.",
+    "ospePearl": "Match the three gut divisions to the three unpaired ventral aortic branches: Foregut = Coeliac, Midgut = SMA, Hindgut = IMA.",
+    "regionalRelations": "Extends longitudinally from the buccopharyngeal membrane cranially to the cloacal membrane caudally in the developing embryo.",
+    "nearby": ["Coeliac Trunk", "Superior Mesenteric Artery", "Inferior Mesenteric Artery", "Duodenum"],
+    "lectureSource": "ANA.GIT 10 & 11"
+  },
+  {
+    "name": "Scapula",
+    "aliases": ["Shoulder blade"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Flat triangular bone of the pectoral girdle forming the skeletal link between the clavicle and humerus." },
+      { "label": "Relations", "value": "Articulates via the acromion process with the lateral end of the clavicle (acromioclavicular joint) and via the glenoid cavity with the humeral head (glenohumeral joint)." },
+      { "label": "Attachments", "value": "Provides extensive muscle and ligament attachment sites for the pectoral girdle and rotator cuff." }
+    ],
+    "clinicalCorrelate": "Scapular fractures are uncommon and usually result from severe high-energy trauma such as a run-over accident.",
+    "ospePearl": "Identify the two key articular surfaces: acromion (AC joint) and glenoid cavity (glenohumeral joint).",
+    "regionalRelations": "Lies on the posterolateral aspect of the thoracic cage, associated anteriorly with the pectoral girdle muscles (pectoralis major, pectoralis minor, subclavius).",
+    "nearby": ["Clavicle", "Humerus", "Pectoralis Minor", "Subclavius"],
+    "lectureSource": "Upper Limb - Pectoral Girdle & Scapula"
+  },
+  {
+    "name": "Lesser Sciatic Foramen",
+    "aliases": ["Foramen ischiadicum minus"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Pelvic-to-perineal gateway transmitting the obturator internus tendon and pudendal neurovascular bundle." },
+      { "label": "Relations", "value": "Structures exiting/passing through: tendon of obturator internus muscle, nerve to obturator internus, pudendal nerve, and internal pudendal artery and vein." }
+    ],
+    "clinicalCorrelate": "The pudendal nerve and internal pudendal vessels exit the pelvis via the greater sciatic foramen and re-enter the perineum via the lesser sciatic foramen.",
+    "ospePearl": "Memorize the 4 structures passing through the lesser sciatic foramen: Obturator internus tendon, Nerve to obturator internus, Pudendal nerve, and Internal pudendal vessels.",
+    "regionalRelations": "Located in the gluteal region inferior to the greater sciatic foramen, providing communication between the gluteal region and the perineum.",
+    "nearby": ["Greater Sciatic Foramen", "Obturator Internus", "Pudendal Nerve", "Internal Pudendal Vessels"],
+    "lectureSource": "Lower Limb - Gluteal Region & Femur"
+  },
+  {
+    "name": "Tibia",
+    "aliases": ["Shinbone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Main weight-bearing medial bone of the leg articulating with the femur proximally and forming the medial malleolus distally." },
+      { "label": "Attachments", "value": "Tibial tuberosity (below the patella) serves as the attachment site for the patellar tendon." },
+      { "label": "Landmark", "value": "Upper end has medial and lateral condyles forming the flat tibial plateau with the intercondylar eminence between them; shaft has 3 surfaces (anterior, posterior, lateral); lower end bears the medial malleolus." }
+    ],
+    "clinicalCorrelate": "The flat tibial plateau bears axial load from the femoral condyles, while the tibial tuberosity transmits quadriceps force via the patellar tendon.",
+    "ospePearl": "Orient the tibia in anatomical position using 3 landmarks: 2 condyles superiorly, tibial tuberosity anteriorly, and medial malleolus inferiorly and medially.",
+    "regionalRelations": "Forms the medial bone of the leg alongside the lateral fibula, situated inferior to the femur and patella.",
+    "nearby": ["Femur", "Patella", "Fibula", "Patellar Tendon"],
+    "lectureSource": "Lower Limb - Leg"
+  },
+  {
+    "name": "Mandible",
+    "aliases": ["Lower jaw"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Movable U-shaped facial bone forming the lower jaw." },
+      { "label": "Relations", "value": "Consists of a horizontal body and two vertical rami; the mental foramen transmits the mental nerve and vessels." },
+      { "label": "Landmark", "value": "Mental foramen on the anterior-lateral aspect of the body." }
+    ],
+    "clinicalCorrelate": "The mental foramen is a key landmark for local anaesthetic nerve blocks of the mental nerve.",
+    "ospePearl": "Classic exam trap: the mandible does NOT form any part of the hard palate (the hard palate is formed by the maxilla and horizontal plate of the palatine bone).",
+    "regionalRelations": "Forms the inferior framework of the face and floor of the oral cavity, bounding the submandibular triangle along its inferior border.",
+    "nearby": ["Facial Artery", "Submandibular Gland", "Digastric Muscle", "Hard Palate"],
+    "lectureSource": "Skull & Cranium"
+  },
+  {
+    "name": "Frontal Bone",
+    "aliases": ["Forehead bone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Unpaired cranial bone forming the forehead and the upper margin of the orbit." },
+      { "label": "Relations", "value": "Forms the upper, upper-lateral, and upper-medial margins of the orbit; articulates laterally with the zygomatic bones." },
+      { "label": "Landmark", "value": "Superciliary arch (ridge) and supraorbital notch/foramen transmitting the supraorbital nerve and vessels." }
+    ],
+    "clinicalCorrelate": "The supraorbital notch/foramen is palpable along the superior orbital margin and marks the exit of the supraorbital neurovascular bundle.",
+    "ospePearl": "Look for the supraorbital notch/foramen along the superior orbital rim transmitting the supraorbital nerve and vessels.",
+    "regionalRelations": "Forms the anterior cranial roof and superior orbital margin, articulating laterally with the zygomatic bones and housing the frontal paranasal sinuses.",
+    "nearby": ["Zygomatic Bone", "Frontal Sinus", "Orbit", "Supraorbital Nerve"],
+    "lectureSource": "Skull & Cranium"
+  },
+  {
+    "name": "Sphenoid Bone & Sella Turcica",
+    "aliases": ["Turkish saddle"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Central cranial base bone forming the floor of the middle cranial fossa and housing the pituitary gland." },
+      { "label": "Relations", "value": "Middle cranial fossa transmits key neurovascular structures through the foramen rotundum, foramen ovale, foramen spinosum, and carotid canal." },
+      { "label": "Landmark", "value": "Sella turcica consists of the tuberculum sellae, hypophyseal fossa (housing the pituitary gland), and dorsum sellae, flanked by clinoid processes and preceded by the chiasmatic sulcus." }
+    ],
+    "clinicalCorrelate": "Pituitary tumours seated in the hypophyseal fossa of the sella turcica are surgically removed via a transsphenoidal approach.",
+    "ospePearl": "Know the 3 parts of the sella turcica (tuberculum sellae, hypophyseal fossa, dorsum sellae) and the 4 key middle cranial fossa openings (rotundum, ovale, spinosum, carotid canal).",
+    "regionalRelations": "Forms the central wedge of the skull base in the middle cranial fossa, lying directly superior to the sphenoidal sinus and nasopharynx.",
+    "nearby": ["Pituitary Gland", "Sphenoidal Sinus", "Nasopharynx", "Carotid Canal"],
+    "lectureSource": "Skull & Cranium"
+  },
+  {
+    "name": "Profunda Brachii Artery",
+    "aliases": ["Deep artery of the arm"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Largest branch of the brachial artery supplying the posterior compartment of the arm." },
+      { "label": "Relations", "value": "Accompanies the radial nerve, passes through the lower triangular space, and runs in the spiral (radial) groove of the humerus." }
+    ],
+    "clinicalCorrelate": "Mid-shaft humeral fractures crossing the spiral groove can injure both the profunda brachii artery and the radial nerve.",
+    "ospePearl": "Identify the profunda brachii artery by its course through the lower triangular space alongside the radial nerve into the spiral groove.",
+    "regionalRelations": "Arises from the brachial artery near the inferior border of teres major and winds posteriorly around the humeral shaft deep to triceps brachii.",
+    "nearby": ["Brachial Artery", "Radial Nerve", "Humerus", "Teres Major"],
+    "lectureSource": "Upper Limb - Humerus & Arm"
+  },
+  {
+    "name": "Veins of Arm and Forearm",
+    "aliases": ["Superficial and deep upper limb veins"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Superficial and deep venous networks draining blood from the dorsal venous plexus of the hand back to the subclavian vein." },
+      { "label": "Drainage", "value": "Superficial: basilic vein (subcutaneous medial vein) continues as the axillary vein, which becomes the subclavian vein; cephalic vein drains the lateral aspect. Deep: radial, ulnar, and brachial veins form paired venae comitantes accompanying their respective arteries." }
+    ],
+    "clinicalCorrelate": "Superficial subcutaneous veins (cephalic, basilic, and dorsal venous plexus) are primary access sites for intravenous cannulation.",
+    "ospePearl": "The axillary vein is the direct continuation of the basilic vein (at the lower border of teres major) and becomes the subclavian vein.",
+    "regionalRelations": "Superficial veins ascend in the subcutaneous tissue from the dorsal venous plexus of the hand, while deep venae comitantes run alongside the radial, ulnar, and brachial arteries.",
+    "nearby": ["Brachial Artery", "Axillary Artery", "Biceps Brachii", "Cubital Fossa"],
+    "lectureSource": "Upper Limb - Humerus & Arm"
+  },
+  {
+    "name": "Nasal Septum",
+    "aliases": ["Medial wall of nasal cavity"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Osteocartilaginous midline partition dividing the nasal cavity into right and left chambers." },
+      { "label": "Relations", "value": "Composed of three main parts: vertical (perpendicular) plate of the ethmoid bone, vomer, and septal cartilage." },
+      { "label": "Innervation", "value": "Anterior ethmoidal nerve (CN V1) and nasopalatine nerve (CN V2)." }
+    ],
+    "clinicalCorrelate": "Sensory innervation of the septum is split between ophthalmic (CN V1) and maxillary (CN V2) trigeminal divisions.",
+    "ospePearl": "List the 3 core components of the nasal septum: vertical plate of ethmoid, vomer, and septal cartilage.",
+    "regionalRelations": "Forms the medial wall of each nasal cavity, extending from the roof (ethmoid and sphenoid body) to the floor (hard palate).",
+    "nearby": ["Ethmoid Bone", "Vomer", "Hard Palate", "Paranasal Sinuses"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Paranasal Sinuses",
+    "aliases": ["Air sinuses"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Air-filled extensions of the nasal cavity into surrounding cranial bones named after the bone they occupy." },
+      { "label": "Relations", "value": "Four paired groups: maxillary (largest), ethmoidal (anterior, middle, posterior), frontal, and sphenoidal sinuses." },
+      { "label": "Supply", "value": "Anterior ethmoidal, posterior ethmoidal, and maxillary arteries." },
+      { "label": "Innervation", "value": "Trigeminal nerve (CN V)." }
+    ],
+    "clinicalCorrelate": "Because the sinuses are continuous with the nasal cavity and innervated by CN V, mucosal inflammation (sinusitis) causes localized facial pain.",
+    "ospePearl": "The maxillary sinus is the biggest paranasal sinus; all paranasal sinuses are innervated by CN V.",
+    "regionalRelations": "Surround the nasal cavity within the maxilla, ethmoid, frontal, and sphenoid bones.",
+    "nearby": ["Nasal Septum", "Frontal Bone", "Sphenoid Bone", "Orbit"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Nasopharynx",
+    "aliases": ["Epipharynx"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Superior purely respiratory portion of the pharynx connecting the nasal cavity (via choanae) to the oropharynx and middle ear." },
+      { "label": "Relations", "value": "Roof and posterior wall: sphenoid bone and basilar part of occipital bone (contains pharyngeal tonsils). Floor: soft palate. Lateral wall: opening of auditory tube, tubal elevation, tubal tonsils, pharyngeal recess, salpingopharyngeal fold." }
+    ],
+    "clinicalCorrelate": "The pharyngeal recess is the common site for nasopharyngeal carcinoma (NPC); enlargement of the pharyngeal tonsil is called an adenoid; infections can spread to the middle ear via the auditory tube.",
+    "ospePearl": "Soft palate elevates during swallowing to seal off the nasopharynx from the oropharynx, and depresses to seal off the oral cavity from the oropharynx.",
+    "regionalRelations": "Located directly posterior to the nasal cavity via the choanae and inferior to the sphenoid and occipital skull base.",
+    "nearby": ["Soft Palate", "Auditory Tube", "Sphenoid Bone", "Oropharynx"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Laryngopharynx",
+    "aliases": ["Hypopharynx"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Lowest portion of the pharynx directing swallowed food around the laryngeal inlet into the oesophagus." },
+      { "label": "Relations", "value": "Extends from the superior border of the epiglottis and pharyngoepiglottic folds down to the inferior border of the cricoid cartilage (C6 level), where it continues as the oesophagus." },
+      { "label": "Landmark", "value": "Piriform fossa: mucosal depression located on each side of the laryngeal inlet." }
+    ],
+    "clinicalCorrelate": "During swallowing, foreign bodies such as fishbones commonly lodge in the piriform fossa.",
+    "ospePearl": "The pharynx ends and the oesophagus begins at the inferior border of the cricoid cartilage at the C6 vertebral level.",
+    "regionalRelations": "Lies directly posterior to the epiglottis and larynx, transitioning into the oesophagus at C6.",
+    "nearby": ["Epiglottis", "Larynx", "Cricoid Cartilage", "Oesophagus"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Bronchi",
+    "aliases": ["Bronchial tree"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Branching conducting airways distributing air from the trachea to lobes and bronchopulmonary segments of the lungs." },
+      { "label": "Relations", "value": "Main bronchi divide into lobar (secondary) bronchi (3 on right, 2 on left), which divide into segmental (tertiary) bronchi supplying bronchopulmonary segments and branching for 20-25 generations." },
+      { "label": "Landmark", "value": "The right superior lobar bronchus originates within the root of the lung." }
+    ],
+    "clinicalCorrelate": "Each segmental (tertiary) bronchus supplies an independent bronchopulmonary segment, allowing targeted surgical resection.",
+    "ospePearl": "Remember 3 lobar bronchi on the right vs 2 on the left, and note that the right superior lobar bronchus arises before entering the lung hilum (within the root).",
+    "regionalRelations": "Extend from the tracheal carina through the pulmonary roots into the substance of the right and left lungs.",
+    "nearby": ["Trachea", "Lungs", "Pulmonary Arteries", "Mediastinum"],
+    "lectureSource": "Respiratory Module - Lecture 1"
+  },
+  {
+    "name": "Pleural Recesses",
+    "aliases": ["Costodiaphragmatic and costomediastinal recesses"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Potential reserve spaces between reflections of parietal pleura that allow lung margins to expand during deep inspiration." },
+      { "label": "Relations", "value": "Costodiaphragmatic recess lies between the costal and diaphragmatic pleurae below the inferior border of the lungs; costomediastinal recess lies anteriorly between costal and mediastinal pleurae." }
+    ],
+    "clinicalCorrelate": "During quiet respiration the costal and diaphragmatic pleurae are in contact, whereas during deep inspiration the lower lung margins descend into the costodiaphragmatic recesses.",
+    "ospePearl": "Distinguish the parietal pleura parts: diaphragmatic covers the thoracic surface of the diaphragm, while mediastinal forms the lateral boundary of the mediastinum.",
+    "regionalRelations": "Situated along the inferior and anterior peripheries of the pleural cavities between the lungs, thoracic wall, diaphragm, and mediastinum.",
+    "nearby": ["Lungs", "Diaphragm", "Mediastinum", "Thoracic Wall"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Thoracic Wall Joints & Vessels",
+    "aliases": ["Intercostal neurovascular system"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Costovertebral and costotransverse joints mobilize the ribs during respiration, supported by intrinsic/extrinsic thoracic muscles and intercostal vessels." },
+      { "label": "Relations", "value": "Costovertebral joint (head of rib + thoracic vertebrae) allows limited gliding; costotransverse joint (tubercle of rib + transverse process) allows rib neck rotation to elevate/depress ribs." },
+      { "label": "Supply", "value": "Posterior intercostal arteries (from thoracic aorta) and anterior intercostal arteries (from internal thoracic artery)." },
+      { "label": "Drainage", "value": "Anterior intercostal veins drain to internal thoracic and musculophrenic veins; right 4th-11th posterior intercostal veins drain to azygos vein; left 4th-8th drain to accessory hemiazygos vein (and lower left to hemiazygos vein)." }
+    ],
+    "clinicalCorrelate": "Rotation of the costal necks along their long axes at the costotransverse joints elevates and depresses the ribs to alter thoracic volume.",
+    "ospePearl": "Know the venous asymmetry: right 4th-11th posterior intercostal veins drain directly into the azygos vein, whereas left 4th-8th drain into the accessory hemiazygos vein.",
+    "regionalRelations": "Form the musculoskeletal and vascular framework of the rib cage surrounding the pleural cavities and mediastinum.",
+    "nearby": ["Sternum", "Diaphragm", "Azygos Vein", "Internal Thoracic Artery"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Submental Triangle",
+    "aliases": ["Suprahyoid midline triangle"],
+    "system": "Lymphatic",
+    "fields": [
+      { "label": "Role", "value": "Unpaired midline suprahyoid neck triangle inferior to the chin containing submental lymph nodes and anterior jugular venous tributaries." },
+      { "label": "Relations", "value": "Boundaries: apex-mandibular symphysis; inferior-body of hyoid bone; lateral-right and left anterior bellies of digastric muscle; floor-mylohyoid muscles. Contents: submental lymph nodes and small veins forming the anterior jugular veins." }
+    ],
+    "clinicalCorrelate": "Enlargement of submental lymph nodes is evaluated clinically when examining drainage from the chin and anterior floor of the mouth.",
+    "ospePearl": "The floor of the submental triangle is formed solely by the mylohyoid muscles.",
+    "regionalRelations": "Lies in the anterior midline of the suprahyoid neck directly below the chin and between the two digastric triangles.",
+    "nearby": ["Mandible", "Hyoid Bone", "Digastric Muscle", "Mylohyoid Muscle"],
+    "lectureSource": "ANATOMY OF NECK - Lecture 12"
+  },
+  {
+    "name": "Digastric Triangle",
+    "aliases": ["Submandibular triangle"],
+    "system": "Lymphatic",
+    "fields": [
+      { "label": "Role", "value": "Paired suprahyoid neck triangle housing the submandibular gland, lymph nodes, facial vessels, and hypoglossal nerve." },
+      { "label": "Relations", "value": "Boundaries: superior-inferior border of mandible; anterior and posterior-anterior and posterior bellies of digastric muscle; floor-mylohyoid, hyoglossus, and middle pharyngeal constrictor muscles. Contents: submandibular gland (nearly fills the triangle), submandibular LN, hypoglossal nerve (CN XII), nerve to mylohyoid, facial artery and vein." }
+    ],
+    "clinicalCorrelate": "Surgical approaches to the submandibular gland must protect the hypoglossal nerve (CN XII), nerve to mylohyoid, and facial artery and vein.",
+    "ospePearl": "List the 3 muscles forming the floor of the digastric triangle from anterior to posterior: mylohyoid, hyoglossus, and middle pharyngeal constrictor.",
+    "regionalRelations": "Bone: mandible; Muscles: digastric, mylohyoid, hyoglossus; Contents: submandibular gland, hypoglossal nerve, facial vessels.",
+    "nearby": ["Mandible", "Submandibular Gland", "Hypoglossal Nerve", "Facial Artery"],
+    "lectureSource": "ANATOMY OF NECK - Lecture 12"
+  },
+  {
+    "name": "Kidney",
+    "aliases": ["Ren"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Paired retroperitoneal organs filtering blood to produce urine, organized into renal lobes (renal pyramid + overlying cortical arch) draining via minor calyces, major calyces, and renal pelvis into the ureter." },
+      { "label": "Relations", "value": "Coverings: fibrous renal capsule (firmly adherent, easily stripped in healthy kidneys) and perirenal fat (cushions/stabilizes kidney and suprarenal gland). Left anterior direct relations: left suprarenal gland, tail of pancreas, splenic flexure, splenic vessels, descending colon; indirect: stomach/lesser sac, spleen/greater sac, jejunum. Medial right: right suprarenal gland, IVC, 2nd part of duodenum. Medial left: left suprarenal gland, abdominal aorta, SMA." },
+      { "label": "Supply", "value": "Paired renal arteries arising from the abdominal aorta at L1-L2; the right renal artery passes posterior to the IVC and is longer than the left." },
+      { "label": "Drainage", "value": "Renal veins; the left renal vein passes between the SMA and abdominal aorta." },
+      { "label": "Landmark", "value": "2-3 minor calyces cup renal papillae and join a major calyx; 2-3 major calyces join the renal pelvis." }
+    ],
+    "clinicalCorrelate": "Severe weight loss depleting perirenal fat can cause nephroptosis (floating kidney). Compression of the left renal vein between the SMA and abdominal aorta causes nutcracker syndrome.",
+    "ospePearl": "Right renal artery is LONGER (passes behind IVC); left renal vein is LONGER (passes between SMA and aorta-nutcracker syndrome).",
+    "regionalRelations": "Lie retroperitoneally on the posterior abdominal wall flanking the IVC and abdominal aorta at L1-L2, capped superiorly by the suprarenal glands.",
+    "nearby": ["Ureter", "Suprarenal Gland", "Inferior Vena Cava", "Abdominal Aorta"],
+    "lectureSource": "Urinary System - Kidney & Ureter"
+  },
+  {
+    "name": "Broca's Area",
+    "aliases": ["Motor speech area", "Brodmann Areas 44 & 45"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Controls the muscles of speech and motor articulation." },
+      { "label": "Relations", "value": "Located in the inferior frontal gyrus of the dominant frontal lobe." },
+      { "label": "Landmark", "value": "Brodmann areas 44 and 45." }
+    ],
+    "clinicalCorrelate": "Lesion on the dominant side causes expressive aphasia, where the patient wants to speak and comprehends language but articulation machinery is broken.",
+    "ospePearl": "Broca's = Broken speech (expressive aphasia, Brodmann 44 & 45 in inferior frontal gyrus).",
+    "regionalRelations": "Situated in the inferior frontal gyrus superior to the lateral (Sylvian) sulcus and anterior to the lower precentral gyrus.",
+    "nearby": ["Inferior Frontal Gyrus", "Lateral Sulcus", "Precentral Gyrus", "Arcuate Fasciculus"],
+    "lectureSource": "CNS - Cerebrum & Cortical Areas"
+  },
+  {
+    "name": "Frontal Eye Field",
+    "aliases": ["Brodmann Areas 6, 8 & 9"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Controls voluntary scanning conjugate eye movements independent of visual stimuli." },
+      { "label": "Relations", "value": "Located in the middle frontal gyrus." },
+      { "label": "Landmark", "value": "Brodmann areas 6, 8, and 9." }
+    ],
+    "clinicalCorrelate": "Unilateral lesion causes the eyes to deviate toward the side of the lesion with inability to turn the eyes to the opposite side.",
+    "ospePearl": "In a unilateral frontal eye field lesion, the patient looks TOWARD the side of the lesion.",
+    "regionalRelations": "Occupies the posterior part of the middle frontal gyrus anterior to the premotor cortex and superior to Broca's area.",
+    "nearby": ["Middle Frontal Gyrus", "Premotor Cortex", "Prefrontal Cortex", "Broca's Area"],
+    "lectureSource": "CNS - Cerebrum & Cortical Areas"
+  },
+  {
+    "name": "Prefrontal Cortex",
+    "aliases": ["Brodmann Areas 9, 10, 11 & 12"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Governs higher executive functions: lateral part mediates intellectual activity, while medial part regulates behaviour." },
+      { "label": "Relations", "value": "Occupies the anterior part of the frontal lobe near the frontal pole." },
+      { "label": "Landmark", "value": "Brodmann areas 9, 10, 11, and 12." }
+    ],
+    "clinicalCorrelate": "Damage alters intellectual activity (lateral prefrontal) or social behaviour and personality (medial prefrontal).",
+    "ospePearl": "Distinguish lateral (intellectual activity) vs medial (behaviour) prefrontal functions across Brodmann areas 9-12.",
+    "regionalRelations": "Forms the anterior pole of the frontal lobe rostral to the frontal eye field and premotor cortex.",
+    "nearby": ["Frontal Pole", "Frontal Eye Field", "Premotor Cortex", "Corpus Callosum"],
+    "lectureSource": "CNS - Cerebrum & Cortical Areas"
+  },
+  {
+    "name": "Postcentral Gyrus (Primary Somatosensory Cortex)",
+    "aliases": ["Brodmann Areas 1, 2 & 3", "Primary somatic sensory cortex"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Receives conscious general somatic sensation from the opposite side of the body; its lower end (area 43) mediates taste." },
+      { "label": "Relations", "value": "Located in the parietal lobe immediately posterior to the central sulcus of Rolando and anterior to the superior parietal lobule (areas 5, 7) and inferior parietal lobule (areas 39, 40)." },
+      { "label": "Innervation", "value": "Receives 3rd-order sensory neurons from the VPL nucleus of the thalamus (including anterior spinothalamic tract)." },
+      { "label": "Landmark", "value": "Brodmann areas 3, 1, 2 (general sensation) and area 43 (taste at lower end)." }
+    ],
+    "clinicalCorrelate": "Lesions produce contralateral sensory disturbance.",
+    "ospePearl": "The lower end of the postcentral gyrus is Brodmann area 43 for TASTE; superior parietal lobule (5, 7) provides conscious awareness of the opposite side, and inferior parietal lobule (39, 40) interprets what is seen and heard.",
+    "regionalRelations": "Forms the anterior-most gyrus of the parietal lobe between the central sulcus anteriorly and the sensory association areas posteriorly.",
+    "nearby": ["Central Sulcus", "Precentral Gyrus", "Superior Parietal Lobule", "Inferior Parietal Lobule"],
+    "lectureSource": "CNS - Cerebrum & Cortical Areas"
+  },
+  {
+    "name": "Wernicke's Area",
+    "aliases": ["Sensory speech area"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Mediates language comprehension and meaningful speech formulation." },
+      { "label": "Supply", "value": "Middle cerebral artery (MCA)." }
+    ],
+    "clinicalCorrelate": "Lesion on the dominant side causes receptive aphasia: the patient has good articulation and fluent speech, but says nonsensical words and cannot comprehend language.",
+    "ospePearl": "Wernicke's = Word salad / nonsensical speech with intact articulation (receptive aphasia).",
+    "regionalRelations": "Lies in the posterior temporoparietal region of the dominant hemisphere near the primary auditory area and connected to Broca's area via the arcuate fasciculus.",
+    "nearby": ["Primary Auditory Area", "Inferior Parietal Lobule", "Arcuate Fasciculus", "Middle Cerebral Artery"],
+    "lectureSource": "CNS - Cerebrum & Cortical Areas"
+  },
+  {
+    "name": "Corpus Callosum",
+    "aliases": ["Great cerebral commissure"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Largest commissural white matter pathway linking corresponding cortical areas of the two cerebral hemispheres." },
+      { "label": "Relations", "value": "Forms the roof of the lateral ventricles and lies superior to the septum pellucidum and fornix; radiates anteriorly as forceps minor, posteriorly as forceps major, and laterally as the tapetum." },
+      { "label": "Landmark", "value": "Four anatomical parts from anterior to posterior: rostrum, genu, trunk (truncus), and splenium." }
+    ],
+    "clinicalCorrelate": "Allows interhemispheric transfer of sensory, motor, and cognitive information between matched cortical regions.",
+    "ospePearl": "Memorize the 4 parts in order: Rostrum, Genu (forceps minor), Trunk/Truncus, and Splenium (forceps major).",
+    "regionalRelations": "Bridges the floor of the longitudinal fissure between both cerebral hemispheres, arching over the septum pellucidum and lateral ventricles.",
+    "nearby": ["Lateral Ventricle", "Septum Pellucidum", "Fornix", "Anterior Commissure"],
+    "lectureSource": "CNS - Cerebrum & White Matter"
+  },
+  {
+    "name": "Internal Capsule & Corona Radiata",
+    "aliases": ["Cerebral projection fibres"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Major projection fibre system carrying afferent and efferent axons between the cerebral cortex and the diencephalon, brainstem, and spinal cord." },
+      { "label": "Relations", "value": "Internal capsule forms a compact white matter band wedged between the caudate nucleus/thalamus medially and the lentiform nucleus laterally; fans out superiorly into the cortex as the corona radiata and continues inferiorly into the crus cerebri." },
+      { "label": "Landmark", "value": "Three parts: anterior limb, genu (head and neck corticonuclear fibres), and posterior limb (corticospinal fibres, with lower limb fibres located far posteriorly)." }
+    ],
+    "clinicalCorrelate": "Small vascular lesions in the posterior limb or genu cause dense contralateral motor deficits because descending pyramidal fibres are tightly packed here.",
+    "ospePearl": "Genu = head & neck (corticonuclear); Posterior limb = limbs/trunk (corticospinal, with lower limb far back).",
+    "regionalRelations": "Passes between the caudate nucleus and thalamus medially and the lentiform nucleus laterally, continuous above with the corona radiata and below with the cerebral peduncle.",
+    "nearby": ["Caudate Nucleus", "Lentiform Nucleus", "Thalamus", "Cerebral Peduncle"],
+    "lectureSource": "CNS - Cerebrum & Descending Tracts"
+  },
+  {
+    "name": "Cerebral Association Fibres",
+    "aliases": ["Intrahemispheric white matter tracts"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Connect different cortical areas within the same cerebral hemisphere via short fibres (adjacent gyri) and long fibres (widely separated gyri)." },
+      { "label": "Relations", "value": "Key long association bundles include the arcuate fasciculus, cingulum, superior longitudinal fasciculus, uncinate fasciculus, and inferior longitudinal fasciculus." }
+    ],
+    "clinicalCorrelate": "Long association tracts such as the arcuate fasciculus integrate distinct functional regions (e.g., speech comprehension and articulation) within one hemisphere.",
+    "ospePearl": "Know the 3 white matter categories: Association (same hemisphere), Commissural (between hemispheres), Projection (cortex to lower CNS).",
+    "regionalRelations": "Course beneath the cerebral cortex within each hemisphere, weaving around the ventricles, corpus callosum, and internal capsule.",
+    "nearby": ["Cerebral Cortex", "Corpus Callosum", "Internal Capsule", "Broca's Area"],
+    "lectureSource": "CNS - Cerebrum & White Matter"
+  },
+  {
+    "name": "Basal Ganglia (Corpus Striatum)",
+    "aliases": ["Basal nuclei"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Subcortical masses of grey matter embedded in the cerebral white matter that coordinate movement via loops with the cortex, thalamus, subthalamic nucleus, and substantia nigra." },
+      { "label": "Relations", "value": "Components: corpus striatum (caudate nucleus + lentiform nucleus [putamen + external/internal globus pallidus]), substantia nigra, subthalamus, claustrum, and amygdala (limbic function). Afferents: corticostriate, thalamostriate, nigrostriate; efferents pass to subthalamus." },
+      { "label": "Supply", "value": "Middle cerebral artery (middle and lateral striate / lenticulostriate arteries) and anterior cerebral artery (central branches)." },
+      { "label": "Landmark", "value": "Functional divisions: Neostriatum/Striatum (caudate + putamen), Paleostriatum (globus pallidus), Archistriatum (amygdala + claustrum)." }
+    ],
+    "clinicalCorrelate": "Degeneration of dopamine-producing neurons in the substantia nigra or nigrostriate pathway causes Parkinson's disease.",
+    "ospePearl": "Striatum (Neostriatum) = Caudate + Putamen; Lentiform nucleus = Putamen + Globus Pallidus.",
+    "regionalRelations": "Embedded deep in the basal white matter of the cerebral hemispheres around the internal capsule, lateral ventricles, and thalamus.",
+    "nearby": ["Internal Capsule", "Thalamus", "Substantia Nigra", "Subthalamus"],
+    "lectureSource": "CNS - Basal Ganglia"
+  },
+  {
+    "name": "Substantia Nigra",
+    "aliases": ["Black substance"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Dopamine-producing midbrain nucleus functionally integrated with the basal ganglia for smooth movement coordination." },
+      { "label": "Relations", "value": "Lies within the cerebral peduncle between the crus cerebri anteriorly and the tegmentum posteriorly; sends nigrostriate fibres to the corpus striatum." },
+      { "label": "Landmark", "value": "Divided into pars compacta and pars reticularis." }
+    ],
+    "clinicalCorrelate": "Degeneration of dopamine-producing cells in the substantia nigra or lesions in the nigrostriate/striatonigral pathway cause Parkinson's disease.",
+    "ospePearl": "Identify substantia nigra in midbrain sections by its dark band separating the crus cerebri from the tegmentum, subdivided into pars compacta and pars reticularis.",
+    "regionalRelations": "Situated transversely across the ventral midbrain between the descending tracts of the crus cerebri and the midbrain tegmentum.",
+    "nearby": ["Crus Cerebri", "Midbrain Tegmentum", "Red Nucleus", "Corpus Striatum"],
+    "lectureSource": "CNS - Brainstem & Basal Ganglia"
+  },
+  {
+    "name": "Posterior Cerebral Artery",
+    "aliases": ["PCA"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Terminal branch of the basilar artery supplying the visual cortex, inferior temporal lobe, thalamus, and midbrain." },
+      { "label": "Relations", "value": "Curves laterally and posteriorly around the midbrain and is joined by the posterior communicating artery from the internal carotid artery." },
+      { "label": "Supply", "value": "Central branches: part of thalamus, midbrain, pineal gland, medial geniculate bodies. Cortical branches: inferolateral and medial surfaces of occipital lobe (primary & secondary visual areas) and temporal lobe (olfactory)." }
+    ],
+    "clinicalCorrelate": "Rupture of the posterior cerebral artery causes subarachnoid haemorrhage.",
+    "ospePearl": "PCA supplies the visual cortex (occipital lobe) plus central branches to the thalamus, midbrain, pineal gland, and medial geniculate bodies.",
+    "regionalRelations": "Winds posteriorly around the cerebral peduncle of the midbrain to reach the medial and inferior surfaces of the temporal and occipital lobes.",
+    "nearby": ["Basilar Artery", "Posterior Communicating Artery", "Midbrain", "Occipital Lobe"],
+    "lectureSource": "CNS - Blood Supply of Brain"
+  },
+  {
+    "name": "Cerebellar Arteries (SCA, AICA & PICA)",
+    "aliases": ["Vertebrobasilar cerebellar supply"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Three paired arteries from the vertebrobasilar system supplying the cerebellum and adjacent brainstem." },
+      { "label": "Supply", "value": "From basilar artery: superior cerebellar artery (SCA, also supplies midbrain) and anterior inferior cerebellar artery (AICA). From vertebral artery: posterior inferior cerebellar artery (PICA)." }
+    ],
+    "clinicalCorrelate": "Occlusion of SCA, AICA, or PICA produces distinct cerebellar and brainstem ischaemic syndromes.",
+    "ospePearl": "Origin check: SCA and AICA arise from the BASILAR artery; PICA arises from the VERTEBRAL artery.",
+    "regionalRelations": "Branch laterally from the vertebral and basilar arteries along the ventral brainstem to wrap around the medulla, pons, and midbrain toward the cerebellum.",
+    "nearby": ["Basilar Artery", "Vertebral Artery", "Cerebellum", "Brainstem"],
+    "lectureSource": "CNS - Blood Supply of Brain"
+  },
+  {
+    "name": "Corticospinal Tract",
+    "aliases": ["Pyramidal tract"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Principal descending pyramidal motor pathway controlling voluntary skilled movements of the contralateral limbs and trunk." },
+      { "label": "Relations", "value": "1st-order Betz cells (5th layer of precentral gyrus) → corona radiata → posterior limb of internal capsule → middle 3/5th of cerebral peduncle → ventral pons (between pontine nuclei) → pyramid of medulla → lower 1/3 medulla: ~85% decussate to lateral corticospinal tract, 15% continue as anterior corticospinal tract (crossing at spinal cord level) → 2nd-order interneuron → 3rd-order ventral horn motor neuron." }
+    ],
+    "clinicalCorrelate": "ALL pyramidal fibres cross to the opposite side (either at the lower medulla for LCS or at spinal cord segments for ACS), explaining contralateral motor deficits after upper motor neuron lesions.",
+    "ospePearl": "In the midbrain cerebral peduncle, corticospinal fibres occupy the MIDDLE 3/5th (medial 1/5th and lateral 1/5th are corticopontine fibres).",
+    "regionalRelations": "Descends continuously from the cerebral cortex through the internal capsule, anterior brainstem, and lateral/ventral white columns of the spinal cord.",
+    "nearby": ["Precentral Gyrus", "Internal Capsule", "Cerebral Peduncle", "Pyramid of Medulla"],
+    "lectureSource": "CNS - Descending Tracts"
+  },
+  {
+    "name": "Anterior Spinothalamic Tract",
+    "aliases": ["Ventral spinothalamic tract"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Ascending sensory pathway carrying light touch and pressure sensations to the cerebral cortex." },
+      { "label": "Relations", "value": "Ascends in the ventral white column of the spinal cord; 2nd-order neurons synapse with 3rd-order neurons in the VPL nucleus of the thalamus, which terminate at the primary somatosensory cortex (areas 3, 1, 2)." }
+    ],
+    "clinicalCorrelate": "Damage affects contralateral light touch and pressure sensation.",
+    "ospePearl": "Anterior spinothalamic tract = light touch & pressure (relays in VPL nucleus of thalamus to Brodmann areas 3, 1, 2).",
+    "regionalRelations": "Runs within the ventral white column of the spinal cord alongside the spino-olivary tract and descending motor tracts.",
+    "nearby": ["Ventral White Column", "Thalamus (VPL Nucleus)", "Postcentral Gyrus", "Lateral Spinothalamic Tract"],
+    "lectureSource": "CNS - Spinal Cord & Ascending Tracts"
+  },
+  {
+    "name": "Extrapyramidal Descending Tracts",
+    "aliases": ["Rubrospinal, Vestibulospinal & Reticulospinal tracts"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Brainstem-originating descending motor pathways regulating muscle tone, posture, and antigravity balance." },
+      { "label": "Relations", "value": "Rubrospinal (red nucleus of midbrain, crosses, lateral column): flexor muscle tone. Vestibulospinal (vestibular nuclei of pons & medulla, ventral column): extensor tone for antigravity/posture. Reticulospinal (brainstem reticular formation): medial from pons descends ipsilaterally (ventral column); lateral from medulla descends contralaterally (lateral column)." }
+    ],
+    "clinicalCorrelate": "Imbalance between rubrospinal (flexor tone) and vestibulospinal (extensor antigravity tone) pathways underlies abnormal posturing in brainstem lesions.",
+    "ospePearl": "Rubrospinal = flexor tone (red nucleus); Vestibulospinal = extensor antigravity tone; Medial reticulospinal = pons (ipsilateral), Lateral reticulospinal = medulla (contralateral).",
+    "regionalRelations": "Originate from nuclei in the midbrain, pons, and medulla and descend through the ventral and lateral white columns to terminate in spinal grey matter.",
+    "nearby": ["Red Nucleus", "Vestibular Nuclei", "Reticular Formation", "Spinal Cord White Columns"],
+    "lectureSource": "CNS - Descending Tracts"
+  },
+  {
+    "name": "Spinal Cord White Columns",
+    "aliases": ["Ventral, lateral, and dorsal funiculi"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Myelinated nerve fibre bundles organizing ascending sensory and descending motor tracts around the central spinal grey matter." },
+      { "label": "Relations", "value": "Ventral column (mainly descending): 2 ascending (anterior spinothalamic, spino-olivary) + 5 descending (anterior corticospinal, tectospinal, olivospinal, vestibulospinal, medial reticulospinal). Lateral column (mixed): 3 ascending (lateral spinothalamic, posterior & lateral spinocerebellar) + 3 descending (lateral corticospinal, rubrospinal, lateral reticulospinal). Dorsal column (only ascending): fasciculus gracilis & fasciculus cuneatus." }
+    ],
+    "clinicalCorrelate": "Localized spinal cord white matter lesions produce predictable tract-specific sensory or motor deficits depending on which funiculus is involved.",
+    "ospePearl": "Remember column composition: Dorsal = ONLY ascending (gracilis & cuneatus); Ventral = MAINLY descending (2 asc + 5 desc); Lateral = MIXED (3 asc + 3 desc).",
+    "regionalRelations": "Surround the H-shaped spinal grey matter, with dorsal roots entering dorsolaterally (sensory/afferent) and ventral roots exiting ventrolaterally (motor/efferent).",
+    "nearby": ["Spinal Grey Matter", "Dorsal Nerve Root", "Ventral Nerve Root", "Medulla Oblongata"],
+    "lectureSource": "CNS - Spinal Cord White Matter"
+  },
+  {
+    "name": "Cerebral Peduncle & Interpeduncular Fossa",
+    "aliases": ["Anterior midbrain"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Paired anterior midbrain columns conducting descending cortical tracts, flanking a midline fossa that transmits perforating vessels and CN III." },
+      { "label": "Relations", "value": "Each cerebral peduncle comprises the crus cerebri (descending tracts continuing from internal capsule), substantia nigra, and tegmentum. The interpeduncular fossa lies in the midline between the crura cerebri and contains the posterior perforated substance; CN III arises at the midbrain-pontine junction." }
+    ],
+    "clinicalCorrelate": "Small perforating arteries passing through the posterior perforated substance supply deep midbrain and thalamic structures.",
+    "ospePearl": "Cerebral peduncle = Crus cerebri + Substantia nigra + Tegmentum (not just the crus cerebri alone!).",
+    "regionalRelations": "Form the anterior aspect of the midbrain superior to the pons (ventral bulge of transverse pontine/pontocerebellar fibres).",
+    "nearby": ["Substantia Nigra", "Oculomotor Nerve (CN III)", "Pons", "Internal Capsule"],
+    "lectureSource": "CNS - Brainstem"
+  },
+  {
+    "name": "Cerebral Meninges & Meningeal Spaces",
+    "aliases": ["Dura mater, arachnoid mater & pia mater"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Protective connective tissue membranes and potential/real spaces enveloping the brain and spinal cord." },
+      { "label": "Relations", "value": "Dura mater is the outermost, toughest fibrous sheet composed of two layers (outer endosteal layer + inner meningeal layer), followed inward by arachnoid mater and pia mater. Spaces: extradural (between skull and dura in brain; called epidural outside dura in spinal cord), subdural (between dura and arachnoid), subarachnoid (between arachnoid and pia), and subpial (between pia and brain)." }
+    ],
+    "clinicalCorrelate": "Rupture of cerebral arteries such as the MCA or PCA bleeds into the subarachnoid space (subarachnoid haemorrhage).",
+    "ospePearl": "Terminology check: outside the dura is called EXTRADURAL in the cranium, and EPIDURAL in the spinal cord.",
+    "regionalRelations": "Interposed between the inner table of the skull and the surface of the cerebral cortex.",
+    "nearby": ["Skull", "Cerebral Cortex", "Middle Cerebral Artery", "Spinal Cord"],
+    "lectureSource": "CNS - Meninges"
+  },
+  {
+    "name": "Glossopharyngeal Nerve",
+    "aliases": ["CN IX"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Mixed cranial nerve providing motor innervation to stylopharyngeus, parasympathetic secretomotor drive to the parotid gland, and taste/general sensation to the posterior tongue and pharynx." },
+      { "label": "Innervation", "value": "Motor (SVE, nucleus ambiguus): stylopharyngeus (elevates pharynx during swallowing). Parasympathetic (GVE, inferior salivatory nucleus): parotid gland. Taste & GSA: posterior 1/3 of tongue, oropharynx, tonsils, medial soft palate, middle ear cavity, Eustachian tube, epiglottic vallecula; visceral sensory from carotid sinus and carotid body." }
+    ],
+    "clinicalCorrelate": "Carries afferent sensory fibres from the oropharynx, tonsils, posterior 1/3 of tongue, and carotid sinus/body baroreceptors and chemoreceptors.",
+    "ospePearl": "Pair CN IX nuclei cleanly: Nucleus ambiguus = stylopharyngeus (SVE); Inferior salivatory nucleus = parotid gland (GVE).",
+    "regionalRelations": "Exits the brainstem laterally from the medulla and courses toward the pharynx, stylopharyngeus, parotid region, and posterior 1/3 of the tongue.",
+    "nearby": ["Medulla Oblongata", "Stylopharyngeus", "Parotid Gland", "Carotid Sinus"],
+    "lectureSource": "CNS - Cranial Nerves"
+  },
+  {
+    "name": "Developing Spinal Cord (Alar & Basal Plates)",
+    "aliases": ["Embryonic neural tube plates"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Embryonic organizational plates of the neural tube that establish the dorsal sensory and ventral motor architecture of the spinal cord." },
+      { "label": "Relations", "value": "Basal plate (ventral thickening) contains motor horn cells whose axons break through the marginal zone to form the ventral motor root; alar plate (dorsal thickening) forms sensory areas. Separated by the longitudinal sulcus limitans. Roof and floor plates contain no neuroblasts." }
+    ],
+    "clinicalCorrelate": "In the diencephalon, both basal and floor plates are absent, leaving alar derivatives (thalamus superiorly, hypothalamus inferiorly) around the third ventricle.",
+    "ospePearl": "Sulcus limitans is the key landmark separating the dorsal sensory ALAR plate from the ventral motor BASAL plate.",
+    "regionalRelations": "Line the lateral walls of the embryonic neural tube, with the telencephalon evaginating bilaterally from the prosencephalon to form the cerebral hemispheres and corpus striatum.",
+    "nearby": ["Sulcus Limitans", "Ventral Motor Root", "Diencephalon", "Telencephalon"],
+    "lectureSource": "CNS Embryology"
+  },
+  {
+    "name": "Atlanto-Axial Joint",
+    "aliases": ["C1-C2 joint"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Synovial articulation between the atlas (C1) and axis (C2) responsible for head rotation ('no' movement)." },
+      { "label": "Relations", "value": "Comprises a median pivot joint (dens of C2 articulating with the anterior arch of C1) and two lateral gliding plane synovial joints (inferior facets of C1 articulating with superior facets of C2)." }
+    ],
+    "clinicalCorrelate": "Allows horizontal rotation of the head ('no' movement), in contrast to the atlanto-occipital joint which mediates nodding flexion/extension.",
+    "ospePearl": "Median C1-C2 = PIVOT joint (dens + anterior arch of C1); Lateral C1-C2 = GLIDING plane synovial joints.",
+    "regionalRelations": "Situated at the craniocervical junction immediately inferior to the atlanto-occipital joint and anterior/posterior atlanto-occipital membranes.",
+    "nearby": ["Atlas (C1)", "Axis (C2)", "Atlanto-Occipital Joint", "Spinal Cord"],
+    "lectureSource": "Vertebral Column - Cervical Vertebrae"
+  },
+  {
+    "name": "Renal Collecting Ducts",
+    "aliases": ["Collecting tubules"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Terminal tubular segments of the renal parenchyma conducting filtrate from cortical medullary rays through the medulla to the renal papilla." },
+      { "label": "Relations", "value": "Composed of two cell types: Principal (P) cells (pale-staining with distinct cell boundaries) and Intercalated (I) cells (fewer in number, darker-staining, at interdigitations)." },
+      { "label": "Landmark", "value": "Epithelium transitions from simple cuboidal (cortical) to simple columnar (medullary and papillary ducts)." }
+    ],
+    "clinicalCorrelate": "Principal and intercalated cells form distinct functional populations recognizable on renal histology.",
+    "ospePearl": "Histology spotter: look for pale Principal cells with crisp, distinct cell boundaries and simple cuboidal (cortical) vs simple columnar (medullary/papillary) epithelium.",
+    "regionalRelations": "Descend within the medullary rays of the renal cortex into the renal pyramids of the medulla beneath the renal capsule.",
+    "nearby": ["Renal Capsule", "Renal Cortex", "Medullary Rays", "Renal Medulla"],
+    "lectureSource": "Urinary System - Histology of Kidney"
+  },
+  {
+    "name": "Trigeminal Nerve (CN V) Cutaneous Divisions",
+    "aliases": ["V1, V2 & V3 facial sensation"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Primary cutaneous sensory nerve of the face (V1, V2, V3) with an additional motor component in the mandibular division (V3)." },
+      { "label": "Innervation", "value": "Ophthalmic nerve (V1, sensory): includes supraorbital, supratrochlear, and infratrochlear cutaneous branches. Maxillary nerve (V2): sensory. Mandibular nerve (V3): sensory + motor." }
+    ],
+    "clinicalCorrelate": "Skin over the angle of the mandible and parotid region is spared in isolated trigeminal nerve lesions because it is supplied by the Great Auricular Nerve (C2, C3).",
+    "ospePearl": "Classic exam trap: the skin over the ANGLE OF THE MANDIBLE and PAROTID REGION is supplied by the Great Auricular Nerve (C2, C3), NOT CN V!",
+    "regionalRelations": "Divides into three dermatomal zones covering the forehead/upper face (V1), midface (V2), and lower jaw/temple (V3), bordered posteroinferiorly by C2-C3 cervical plexus territory.",
+    "nearby": ["Great Auricular Nerve", "Mandible", "Frontal Bone", "Parotid Region"],
+    "lectureSource": "Anatomy of Face"
+  },
+  {
+    "name": "Lungs (Right & Left)",
+    "aliases": ["Pulmones"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Paired primary organs of respiration housed within the pleural cavities where gas exchange occurs between alveoli and blood." },
+      { "label": "Relations", "value": "Apex projects 1 inch above the clavicle into the neck; anterior border is thin and overlaps the heart; posterior border is thick beside the vertebral column; costal surface is convex against the thoracic wall; diaphragmatic surface (base) is concave. Right lung: 3 lobes (upper, middle, lower) separated by oblique and horizontal fissures. Left lung: 2 lobes (upper, lower) separated by oblique fissure, with cardiac notch and lingula on anterior border." },
+      { "label": "Supply", "value": "Functional (pulmonary circulation): pulmonary arteries bring deoxygenated blood to alveoli, pulmonary veins return oxygenated blood to heart. Nutritive (systemic circulation): bronchial arteries supply oxygenated blood to lung parenchyma and visceral pleura." },
+      { "label": "Drainage", "value": "Venous: bronchial veins drain deoxygenated blood from parenchyma and visceral pleura. Lymphatic: superficial and deep plexuses -> pulmonary nodes -> bronchopulmonary (hilar) LN -> superior & inferior tracheobronchial LN -> bronchomediastinal lymph trunk -> inferior deep cervical (supraclavicular) LN." },
+      { "label": "Innervation", "value": "Anterior and posterior pulmonary plexuses: afferents sensitive to stretch; sympathetic efferents are bronchodilators; parasympathetic (vagus) efferents are bronchoconstrictors." },
+      { "label": "Landmark", "value": "Oblique fissure follows the 6th rib to the 6th costochondral junction; horizontal fissure (right lung) runs at the 4th costal cartilage to meet the oblique fissure in the midaxillary line. Surface outline (visceral pleura): sternal line R 2nd-6th rib, L 2nd-4th deviating left to 6th; midclavicular 6th rib; midaxillary 8th rib; scapular 10th rib; vertebral T1-T10." }
+    ],
+    "clinicalCorrelate": "Surface markings of the oblique fissure (6th rib) and horizontal fissure (4th costal cartilage) guide auscultation of individual lung lobes.",
+    "ospePearl": "Distinguish right vs left lung immediately: Right has 3 lobes + horizontal & oblique fissures; Left has 2 lobes + cardiac notch + lingula.",
+    "regionalRelations": "Occupy the right and left pleural cavities flanking the mediastinum and heart, resting inferiorly on the diaphragm and projecting superiorly 1 inch above the clavicle.",
+    "nearby": ["Pleura", "Root of Lung", "Diaphragm", "Mediastinum"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Root of Lung",
+    "aliases": ["Pulmonary root", "Hilum contents"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Short tubular collection of structures entering and leaving the lung that attaches each lung to the mediastinum." },
+      { "label": "Relations", "value": "Arranged at the hilum: Main bronchus (1) posteriorly, Pulmonary artery (1) superiorly, Pulmonary veins (2) inferiorly, along with bronchial vessels, nerves, and lymphatics." },
+      { "label": "Landmark", "value": "On the right lung, the right superior lobar (eparterial) bronchus is located above the pulmonary artery." }
+    ],
+    "clinicalCorrelate": "Parietal and visceral pleurae become continuous with one another around the hilum of the lung.",
+    "ospePearl": "Root arrangement from top/front/back: Pulmonary artery = Superior, Main bronchus = Posterior, Pulmonary veins = Inferior; on the RIGHT, the superior lobar bronchus sits ABOVE the pulmonary artery.",
+    "regionalRelations": "Connects the medial mediastinal surface of each lung to the heart, trachea, and great vessels within the middle mediastinum.",
+    "nearby": ["Lungs", "Bronchi", "Pleura", "Mediastinum"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Pleura (Parietal & Visceral)",
+    "aliases": ["Pleural membranes"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Double-layered serous membrane lining the pleural cavity (parietal) and the lung surface including its fissures (visceral), enclosing the pleural space." },
+      { "label": "Relations", "value": "Parietal pleura has 4 parts: cervical (extends 1 inch above medial 3rd of clavicle, covered by suprapleural membrane), costal (inner ribs, costal cartilages, intercostal spaces, sternum, vertebral sides), diaphragmatic (thoracic surface of diaphragm), and mediastinal (lateral boundary of mediastinum). Continuous with visceral pleura at the lung hilum." },
+      { "label": "Supply", "value": "Parietal pleura: costal by intercostal a/v, mediastinal by bronchial a/v, diaphragmatic by microcirculation of diaphragm. Visceral pleura: bronchial arteries and veins." },
+      { "label": "Innervation", "value": "Parietal pleura (sensitive to pain, temperature, touch, pressure): costal by intercostal nerves, mediastinal by phrenic nerve, diaphragmatic domes by phrenic nerve and periphery by lower 6 intercostal nerves. Visceral pleura: autonomic via pulmonary plexus (stretch only)." }
+    ],
+    "clinicalCorrelate": "Parietal pleura is richly supplied by somatic nerves (intercostal and phrenic) making pleurisy sharply painful, whereas visceral pleura is insensitive to somatic pain.",
+    "ospePearl": "Cervical pleura extends 1 inch above the medial 1/3 of the clavicle and is reinforced by the suprapleural membrane.",
+    "regionalRelations": "Interposed between the lungs internally and the thoracic wall, diaphragm, and mediastinum externally, creating the costodiaphragmatic and costomediastinal recesses.",
+    "nearby": ["Lungs", "Pleural Recesses", "Diaphragm", "Intercostal Space"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Intercostal Space",
+    "aliases": ["ICS"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Muscular and neurovascular space between adjacent ribs named according to the superior rib (space below rib 12 is the subcostal space)." },
+      { "label": "Relations", "value": "Main neurovascular bundle (intercostal vein, artery, nerve) runs in the costal groove of the superior rib, while smaller collateral branches run along the superior border of the inferior rib. Ten layers from superficial to deep: skin, superficial fascia, serratus anterior m., external, internal, and innermost intercostal mm., endothoracic fascia, parietal pleura, visceral pleura, lungs." },
+      { "label": "Supply", "value": "Anterior and posterior intercostal arteries." },
+      { "label": "Drainage", "value": "Anterior and posterior intercostal veins." },
+      { "label": "Innervation", "value": "Intercostal nerves." }
+    ],
+    "clinicalCorrelate": "During chest tube drainage, instruments are inserted just above the superior border of the inferior rib to avoid damaging the main intercostal neurovascular bundle sheltered in the costal groove of the superior rib.",
+    "ospePearl": "Memorize the exact layers traversed during chest tube insertion and keep close to the upper border of the lower rib to avoid the V-A-N bundle in the costal groove.",
+    "regionalRelations": "Spans between adjacent ribs from the vertebral column to the sternum, separating the superficial thoracic wall from the parietal pleura and lungs.",
+    "nearby": ["Ribs", "Pleura", "Lungs", "Sternum"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Ribs (True, False, Floating & Typical)",
+    "aliases": ["Costae"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Curved bones forming the lateral and posterior walls of the thoracic cage that elevate and depress to alter anteroposterior (pump-handle) and lateral (bucket-handle) thoracic dimensions." },
+      { "label": "Relations", "value": "True ribs (1-7) attach directly to the sternum via costal cartilages; false ribs (8-10) attach to each other and the 7th costal cartilage; floating ribs (11-12) have no anterior attachment." },
+      { "label": "Landmark", "value": "Typical ribs (3-9) feature a rounded smooth superior border, sharp thin inferior border with a costal groove, and 2 articular facets on the head (for the numerically corresponding vertebra and the vertebra immediately above)." }
+    ],
+    "clinicalCorrelate": "Rib elevation produces bucket-handle movement (increasing lateral dimension) and pump-handle movement with the sternum (increasing anteroposterior dimension) during inspiration.",
+    "ospePearl": "Typical ribs are ribs 3 to 9; orient a rib by placing its rounded smooth border superiorly and sharp thin costal-groove border inferiorly.",
+    "regionalRelations": "Articulate posteriorly with thoracic vertebrae at costovertebral and costotransverse joints and anteriorly (ribs 1-10) via costal cartilages toward the sternum.",
+    "nearby": ["Sternum", "Intercostal Space", "Thoracic Vertebrae", "Diaphragm"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Accessory Muscles of Respiration",
+    "aliases": ["Extrinsic respiratory muscles"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Recruited during forced or laboured breathing to further expand the thoracic cage during inspiration or compress the abdomen during expiration." },
+      { "label": "Attachments", "value": "Sternocleidomastoid elevates the sternum; scalenes elevate and fix the upper ribs; pectoralis major, pectoralis minor, and serratus anterior elevate the ribs when the pectoral girdle is fixed; abdominal wall muscles compress the abdomen and depress the lower ribs." }
+    ],
+    "clinicalCorrelate": "Visible contraction of sternocleidomastoid and scalene muscles is a clinical sign of respiratory distress and forced inspiration.",
+    "ospePearl": "Pectoralis major, pectoralis minor, and serratus anterior act as accessory inspiratory muscles ONLY when the pectoral girdle is fixed.",
+    "regionalRelations": "Span the neck, pectoral girdle, and anterior abdominal wall surrounding the thoracic cage.",
+    "nearby": ["Sternum", "Ribs", "Diaphragm", "Scapula"],
+    "lectureSource": "[RESPI] L2 - Muscles of Respiration, Lungs & Pleura (v2)"
+  },
+  {
+    "name": "Oral Cavity",
+    "aliases": ["Mouth", "Cavitas oris"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Initial segment of the gastrointestinal tract housing the teeth, gingivae (gums), and tongue, and receiving secretions from the salivary gland ducts." },
+      { "label": "Relations", "value": "Divided into two parts: the oral vestibule and the oral cavity proper; communicates posteriorly with the oropharynx." }
+    ],
+    "clinicalCorrelate": "Salivary gland ducts open directly into the oral cavity to lubricate food and initiate digestion.",
+    "ospePearl": "Always state the 2 anatomical subdivisions of the oral cavity: oral vestibule and oral cavity proper.",
+    "regionalRelations": "Located inferior to the nasal cavity and palate, superior to the floor of the mouth and suprahyoid neck, and anterior to the oropharynx.",
+    "nearby": ["Tongue", "Pharynx", "Mandible", "Palatine Tonsil"],
+    "lectureSource": "[GIT] L1 - Oral Cavity, Pharynx & Oesophagus"
+  },
+  {
+    "name": "Descending Colon",
+    "aliases": ["Left colon"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Hindgut segment of the large intestine extending from the splenic (left colic) flexure down to the sigmoid colon at the pelvic brim." },
+      { "label": "Relations", "value": "Lies in the left upper and lower quadrants. Anterior: coils of small intestine, greater omentum, anterior abdominal wall. Posterior: lateral border of left kidney, quadratus lumborum, iliacus, iliac crest, left psoas." },
+      { "label": "Supply", "value": "Left colic and sigmoid branches of the inferior mesenteric artery (IMA)." },
+      { "label": "Drainage", "value": "Venous via inferior mesenteric vein (IMV); lymphatic to colic and inferior mesenteric lymph nodes." },
+      { "label": "Attachments", "value": "Phrenicocolic ligament (at level of 10th and 11th ribs) suspends the left colic flexure from the diaphragm." }
+    ],
+    "clinicalCorrelate": "Because it is a hindgut derivative, its entire arterial supply, venous drainage, and lymphatic drainage follow the inferior mesenteric system.",
+    "ospePearl": "The phrenicocolic ligament suspends the left colic (splenic) flexure from the diaphragm at the level of the 10th and 11th ribs.",
+    "regionalRelations": "Descends vertically along the left posterior abdominal wall anterior to the left kidney, quadratus lumborum, iliacus, and psoas major.",
+    "nearby": ["Left Kidney", "Sigmoid Colon", "Diaphragm", "Inferior Mesenteric Artery"],
+    "lectureSource": "[GIT] L5 - Large Intestine & Colon"
+  },
+  {
+    "name": "Peritoneum & Peritoneal Cavity",
+    "aliases": ["Greater sac and lesser sac"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Continuous thin transparent serous membrane lining the abdominopelvic wall (parietal peritoneum) and investing abdominal viscera (visceral peritoneum) to reduce friction and form supporting folds." },
+      { "label": "Relations", "value": "The potential space between parietal and visceral layers is the peritoneal cavity, which contains NO organs-only a thin layer of fluid. Subdivided into the greater sac (main peritoneal space surrounding most abdominal organs) and lesser sac/omental bursa (small peritoneal space behind the stomach)." }
+    ],
+    "clinicalCorrelate": "Understanding intraperitoneal versus retroperitoneal organ positioning and the communication between greater and lesser sacs is essential for tracking intra-abdominal fluid or infection spread.",
+    "ospePearl": "Classic exam trap: there are NO organs inside the peritoneal cavity itself-only a thin film of serous fluid.",
+    "regionalRelations": "Lines the inner abdominopelvic cavity and reflects onto abdominal organs to form omenta, mesenteries, and peritoneal ligaments.",
+    "nearby": ["Stomach", "Lesser Omentum", "Duodenum", "Kidney"],
+    "lectureSource": "[GIT] L7 - Hepatobiliary, Pancreas & Peritoneum"
+  },
+  {
+    "name": "Rectus Abdominis & Rectus Sheath",
+    "aliases": ["Anterior abdominal wall sheath"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Paired anterior abdominal strap muscle enclosed within an aponeurotic sheath formed by the lateral abdominal muscles." },
+      { "label": "Relations", "value": "Anterior wall of rectus sheath is complete, variable in composition, and adherent to the tendinous intersections; posterior wall is incomplete and uniform in composition." },
+      { "label": "Supply", "value": "Superior and inferior epigastric vessels run along the posterior surface of the rectus abdominis without encountering any fibrous barrier." },
+      { "label": "Attachments", "value": "Three fibrous tendinous intersections divide the rectus abdominis into four segments ONLY on its anterior surface." }
+    ],
+    "clinicalCorrelate": "Because the tendinous intersections attach only to the anterior wall of the rectus sheath, haematomas or vessels (superior and inferior epigastric) can track freely along the posterior aspect of the muscle.",
+    "ospePearl": "Compare the sheath walls: Anterior = complete, variable composition, adherent to tendinous intersections; Posterior = incomplete, uniform composition.",
+    "regionalRelations": "Forms the central vertical pillar of the anterior abdominal wall medial to the lateral abdominal muscles and superior to the inguinal region.",
+    "nearby": ["Inferior Epigastric Artery", "Inguinal Canal", "External Oblique Aponeurosis", "Peritoneum"],
+    "lectureSource": "[GIT] L7 - Anterior Abdominal Wall & Rectus Sheath"
+  },
+  {
+    "name": "Pancreas (Development)",
+    "aliases": ["Dorsal and ventral pancreatic buds"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Foregut-associated digestive and endocrine gland developing alongside the liver and extrahepatic biliary apparatus." },
+      { "label": "Relations", "value": "Originates from 2 buds (dorsal and ventral pancreatic buds) arising from the endodermal lining of the duodenum; its tail sits directly anterior to the left kidney." }
+    ],
+    "clinicalCorrelate": "Endoderm forms the epithelial lining and parenchyma of the gut-associated glands, whereas splanchnopleuric lateral plate mesoderm forms their fibro-areolar stroma and musculature.",
+    "ospePearl": "Remember the two embryonic germ layers of the gut: Endoderm = mucous lining & gland parenchyma; Splanchnopleuric mesoderm = musculature, stroma & serosa.",
+    "regionalRelations": "Develops in close association with the duodenum and extrahepatic biliary tree, later extending retroperitoneally toward the left kidney and spleen.",
+    "nearby": ["Duodenum", "Left Kidney", "Spleen", "Liver"],
+    "lectureSource": "[GIT] L10 & L11 - GIT Development & Malformation"
+  },
+  {
+    "name": "Vertebral Column",
+    "aliases": ["Spine", "Backbone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Segmented axial skeleton of 33 vertebrae across 5 regions (cervical, thoracic, lumbar, sacrum, coccyx) supporting body weight, enabling movement, and protecting the spinal cord." },
+      { "label": "Relations", "value": "Adjacent superior and inferior vertebral notches of the pedicles form the intervertebral foramen, which transmits the posterior (dorsal) root ganglia and spinal nerves." },
+      { "label": "Attachments", "value": "Stabilized by intervertebral discs, joints, ligaments, and extrinsic (superficial, intermediate) and intrinsic (superficial, intermediate, deep) back muscles." }
+    ],
+    "clinicalCorrelate": "Intervertebral discs play a critical role in weight-bearing and shock absorption; disc herniation can compress dorsal root ganglia or spinal nerve roots within the intervertebral foramen.",
+    "ospePearl": "An intervertebral foramen is bounded by the pedicles (superior and inferior vertebral notches) of adjacent vertebrae and houses the dorsal root ganglion.",
+    "regionalRelations": "Forms the posterior midline axis of the neck, thorax, abdomen, and pelvis, enclosing the spinal cord and giving origin to ribs in the thoracic region.",
+    "nearby": ["Spinal Cord", "Typical Cervical Vertebrae", "Ribs", "Dorsal Root Ganglion"],
+    "lectureSource": "Vertebral Column & Back Muscles - Lecture 10"
+  },
+  {
+    "name": "Subthalamus",
+    "aliases": ["Subthalamic nucleus"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Small extrapyramidal grey matter nucleus functionally integrated into the basal ganglia circuit." },
+      { "label": "Relations", "value": "Located caudal to the lateral half of the thalamus and inferomedial to the globus pallidus; receives efferent fibres from the corpus striatum/basal ganglia via multiple fibre bundles." }
+    ],
+    "clinicalCorrelate": "Forms a key relay in the basal ganglia extrapyramidal motor control loop.",
+    "ospePearl": "Pinpoint its exact position: CAUDAL to the lateral half of the thalamus and INFEROMEDIAL to the globus pallidus.",
+    "regionalRelations": "Situated at the diencephalic-midbrain junction immediately below the thalamus, inferomedial to the globus pallidus, and superior to the substantia nigra.",
+    "nearby": ["Thalamus", "Globus Pallidus", "Substantia Nigra", "Corpus Striatum"],
+    "lectureSource": "CNS - Basal Ganglia"
+  },
+  {
+    "name": "Globus Pallidus",
+    "aliases": ["Paleostriatum"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Primary efferent output nucleus of the corpus striatum within the basal ganglia extrapyramidal system." },
+      { "label": "Relations", "value": "Forms the medial component of the lentiform nucleus (alongside the putamen) and sits superolateral to the subthalamus; gives rise to MOST efferent fibres of the basal ganglia, whereas putamen and caudate receive MOST afferent fibres." }
+    ],
+    "clinicalCorrelate": "Serves as the principal outflow hub regulating extrapyramidal motor tone and voluntary movement initiation.",
+    "ospePearl": "Input vs Output rule: Putamen & Caudate = MOST afferents; Globus Pallidus (Paleostriatum) = MOST efferents.",
+    "regionalRelations": "Lies medial to the putamen, lateral to the internal capsule, and superolateral to the subthalamus.",
+    "nearby": ["Putamen", "Subthalamus", "Internal Capsule", "Caudate Nucleus"],
+    "lectureSource": "CNS - Basal Ganglia"
+  },
+  {
+    "name": "Spinal Cord (Gross & Embryological Layers)",
+    "aliases": ["Medulla spinalis"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Elongated caudal continuation of the central nervous system beginning at C1 (atlas) that conducts ascending/descending tracts and gives rise to spinal nerves." },
+      { "label": "Relations", "value": "Upper level begins at C1 (atlas); during foetal life it occupies the entire length of the vertebral canal. Embryologically develops 3 concentric layers: neuroepithelial (pseudostratified epithelium forming neuroblasts), mantle (neuroblasts forming grey matter), and marginal (nerve fibres forming white matter)." },
+      { "label": "Landmark", "value": "In the 4-week embryo, the cervical flexure marks the junction between the hindbrain (rhombencephalon) and spinal cord, while the cephalic flexure lies in the midbrain region." }
+    ],
+    "clinicalCorrelate": "Differential growth of the vertebral column relative to the spinal cord after foetal life leaves the adult cord ending well above the sacral canal.",
+    "ospePearl": "Match the 3 embryonic spinal cord layers to adult structures: Mantle layer = Grey matter; Marginal layer = White matter; Neuroepithelial layer = gives rise to neuroblasts.",
+    "regionalRelations": "Housed within the vertebral canal inferior to the medulla oblongata (starting at C1) and surrounded by the spinal meninges and epidural space.",
+    "nearby": ["Vertebral Column", "Medulla Oblongata", "Spinal Cord White Columns", "Atlas (C1)"],
+    "lectureSource": "CNS - Spinal Cord & Spinal Nerves"
+  },
+  {
+    "name": "Diencephalon (Embryology)",
+    "aliases": ["Thalamus and hypothalamus precursor"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Caudal prosencephalic vesicle that differentiates into the thalamus (upper part) and hypothalamus (lower part) surrounding the main cavity of the third ventricle." },
+      { "label": "Relations", "value": "Basal plate and floor plate are both ABSENT; later covered laterally by the expanding cerebral hemispheres (telencephalon)." }
+    ],
+    "clinicalCorrelate": "Because the basal and floor plates are absent in the diencephalon, its walls are derived from the alar plates.",
+    "ospePearl": "Embryology trap: in the diencephalon, BOTH the basal plate AND floor plate are absent, and its cavity forms the main part of the third ventricle.",
+    "regionalRelations": "Lies between the telencephalon (cerebral hemispheres) rostrally/laterally and the mesencephalon (midbrain) caudally.",
+    "nearby": ["Third Ventricle", "Thalamus", "Telencephalon", "Midbrain"],
+    "lectureSource": "CNS Embryology"
+  },
+  {
+    "name": "Palatine Tonsil",
+    "aliases": ["Faucial tonsil"],
+    "system": "Lymphatic",
+    "fields": [
+      { "label": "Role", "value": "Paired secondary lymphoid organs of the oropharynx that trap pathogens and mount mucosal immune responses." },
+      { "label": "Relations", "value": "Located on the lateral walls of the oropharynx below the level of the soft palate, between the palatoglossal and palatopharyngeal arches." },
+      { "label": "Landmark", "value": "Lined by non-keratinized stratified squamous epithelium with 12-15 deep crypts (epithelial invaginations containing lymphocytes, bacteria, and debris) and bounded by a thick partial capsule of dense connective tissue." }
+    ],
+    "clinicalCorrelate": "Most frequently infected tonsil, presenting clinically as tonsillitis.",
+    "ospePearl": "Histology spotter: 12-15 deep crypts + non-keratinized stratified squamous epithelium + thick PARTIAL dense CT capsule = Palatine tonsil.",
+    "regionalRelations": "Sits in the tonsillar fossa of the lateral oropharyngeal wall beneath the soft palate between the palatoglossal and palatopharyngeal arches.",
+    "nearby": ["Pharynx", "Soft Palate", "Oral Cavity", "Glossopharyngeal Nerve"],
+    "lectureSource": "[HNL] L2 - Lymphatic System (Gross & Histology)"
+  },
+  {
+    "name": "Appendix & Ileum (Lymphoid Tissue)",
+    "aliases": ["Gut-associated lymphoid tissue (GALT)"],
+    "system": "Lymphatic",
+    "fields": [
+      { "label": "Role", "value": "Secondary mucosal lymphoid regions of the lower gastrointestinal tract; the appendix specifically monitors and responds to antigens in the digestive system." },
+      { "label": "Relations", "value": "Midgut derivatives located at the distal small intestine (ileum) and caecal junction (appendix)." }
+    ],
+    "clinicalCorrelate": "Lymphoid organs undergo structural involution and functional changes with aging.",
+    "ospePearl": "Recognize the immunological role of the appendix as an antigen-monitoring secondary lymphoid structure in the digestive system.",
+    "regionalRelations": "Located in the lower right abdominal quadrant where the terminal ileum meets the caecum and appendix.",
+    "nearby": ["Caecum", "Duodenum", "Peritoneum", "Superior Mesenteric Artery"],
+    "lectureSource": "[HNL] L2 - Lymphatic System (Gross & Histology)"
+  },
+  {
+    "name": "Urinary Bladder",
+    "aliases": ["Vesica urinaria"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Hollow muscular organ serving as a temporary reservoir for urine with high distensibility allowing it to expand according to urine volume." },
+      { "label": "Relations", "value": "Receives urine superiorly from the paired ureters and empties inferiorly into the male or female urethra; situated anterior to the sigmoid colon/rectum (in males)." }
+    ],
+    "clinicalCorrelate": "Its high distensibility permits significant volume expansion as urine accumulates before micturition.",
+    "ospePearl": "Define the urinary bladder concisely as a highly distensible hollow muscular temporary reservoir for urine.",
+    "regionalRelations": "Occupies the anterior pelvic cavity inferior to the peritoneum and sigmoid colon, connecting the ureters to the urethra.",
+    "nearby": ["Ureter", "Urethra", "Sigmoid Colon", "Peritoneum"],
+    "lectureSource": "Gross Anatomy of the Lower Urinary Tract - Lecture 2"
+  },
+  {
+    "name": "Renal Vasculature (Intrarenal Arterial & Venous Tree)",
+    "aliases": ["Intrarenal vessels"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Hierarchical arterial and venous network perfusing the renal cortex and medulla and draining blood back into the inferior vena cava." },
+      { "label": "Supply", "value": "Renal artery -> segmental artery -> interlobar artery (in renal column) -> arcuate artery (at corticomedullary junction) -> cortical radiate (interlobular) artery (in renal cortex)." },
+      { "label": "Drainage", "value": "Cortical radiate (interlobular) vein -> arcuate vein -> interlobar vein -> renal vein -> IVC. Left renal vein also receives the left suprarenal vein and left gonadal vein." },
+      { "label": "Landmark", "value": "Left renal hilum lies ABOVE the transpyloric plane (L1), while the right renal hilum lies BELOW the transpyloric plane; right kidney relates to 12th rib only, left kidney relates to 11th and 12th ribs." }
+    ],
+    "clinicalCorrelate": "Because the left gonadal vein drains into the left renal vein (unlike the right gonadal vein draining directly into the IVC), left renal vein compression affects left gonadal venous outflow.",
+    "ospePearl": "Trace the venous return in exact order: Cortical radiate (interlobular) -> Arcuate (CM junction) -> Interlobar (renal column) -> Renal vein (hilum) -> IVC.",
+    "regionalRelations": "Branches inside the renal sinus, columns, and corticomedullary junction before emerging at the hilum (L1-L2) to join the abdominal aorta and IVC.",
+    "nearby": ["Kidney", "Inferior Vena Cava", "Abdominal Aorta", "Left Gonadal Vein"],
+    "lectureSource": "Gross Anatomy of the Kidney and Ureter - Lecture 1"
+  },
+  {
+    "name": "Ulna",
+    "aliases": ["Medial forearm bone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Medial stabilizing bone of the forearm forming the main hinge articulation with the humerus at the elbow." },
+      { "label": "Relations", "value": "Upper end: olecranon process fits the olecranon fossa of humerus; coronoid process fits the coronoid fossa of humerus; trochlear notch articulates with the trochlea of humerus; radial notch articulates with the radial head (superior radio-ulnar joint). Lower end: head of ulna sits BELOW (distally) with the ulnar styloid process." },
+      { "label": "Attachments", "value": "Ulnar tuberosity provides the insertion attachment for the brachialis muscle." },
+      { "label": "Landmark", "value": "Head of ulna is located inferiorly (distally), opposite to the radius whose head is located superiorly (proximally)." }
+    ],
+    "clinicalCorrelate": "The deep trochlear notch interlocking with the humeral trochlea provides bony stability to the elbow joint.",
+    "ospePearl": "Classic spotter check: Ulna HEAD is at the BOTTOM (distal); Ulnar tuberosity = Brachialis insertion.",
+    "regionalRelations": "Lies medial to the radius in the forearm, articulating proximally with the humeral trochlea and radial head.",
+    "nearby": ["Humerus", "Radius", "Brachialis", "Annular Ligament"],
+    "lectureSource": "Upper Limb - Forearm Bones"
+  },
+  {
+    "name": "Radius",
+    "aliases": ["Lateral forearm bone"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Lateral bone of the forearm that pivots around the ulna during pronation and supination." },
+      { "label": "Relations", "value": "Upper end bears the disc-shaped radial head held against the radial notch of the ulna by the annular ligament (forming the superior radio-ulnar joint); distal end expands laterally into the radial styloid process." },
+      { "label": "Attachments", "value": "Radial tuberosity serves as the insertion site for the biceps brachii tendon." },
+      { "label": "Landmark", "value": "Radial head is located superiorly (proximally), and the styloid process sits distally." }
+    ],
+    "clinicalCorrelate": "The annular ligament encircles the radial head to maintain stability of the superior radio-ulnar joint during forearm rotation.",
+    "ospePearl": "Pair the two proximal forearm tuberosities: Radial tuberosity = Biceps brachii; Ulnar tuberosity = Brachialis.",
+    "regionalRelations": "Lies lateral to the ulna in the forearm, articulating superiorly with the capitulum of the humerus and radial notch of the ulna.",
+    "nearby": ["Ulna", "Humerus", "Biceps Brachii", "Annular Ligament"],
+    "lectureSource": "Upper Limb - Forearm Bones"
+  },
+  {
+    "name": "Pretracheal Layer of Deep Cervical Fascia",
+    "aliases": ["Pretracheal fascia"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Thin anterior deep cervical fascial layer compartmentalizing the infrahyoid muscles and anterior neck viscera." },
+      { "label": "Relations", "value": "Confined to the anterior neck only, extending from the hyoid bone superiorly to the fibrous pericardium in the thorax inferiorly. Muscular part encloses the infrahyoid muscles (sternohyoid, sternothyroid, thyrohyoid, omohyoid); visceral part encloses the thyroid gland, trachea, and oesophagus. Continuous posteriorly with the buccopharyngeal fascia and laterally with the carotid sheath." }
+    ],
+    "clinicalCorrelate": "Deep cervical fascial planes prevent neck infections from spreading outward to the skin, forcing them downward along paths of least resistance into the thorax.",
+    "ospePearl": "Remember its 2 components: Muscular part (4 infrahyoid muscles) and Visceral part (thyroid, trachea, oesophagus), extending from hyoid bone to fibrous pericardium.",
+    "regionalRelations": "Lies in the anterior neck deep to the sternocleidomastoid and investing layer, blending laterally with the carotid sheath and posteriorly with the buccopharyngeal fascia.",
+    "nearby": ["Carotid Sheath", "Thyroid Gland", "Trachea", "Oesophagus"],
+    "lectureSource": "ANATOMY OF NECK - Deep Cervical Fascia"
+  },
+  {
+    "name": "Prevertebral Layer of Deep Cervical Fascia",
+    "aliases": ["Prevertebral fascia"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Thick deep cervical fascial sheet forming a tubular sheath around the vertebral column and prevertebral muscles." },
+      { "label": "Relations", "value": "Lies behind the pharynx and oesophagus; forms the fascial floor of the posterior triangle of the neck and continues laterally as the axillary sheath." },
+      { "label": "Attachments", "value": "Superiorly attaches to the cranial base; inferiorly attaches to the anterior longitudinal ligament and endothoracic fascia." }
+    ],
+    "clinicalCorrelate": "Because it continues laterally as the axillary sheath and inferiorly to the endothoracic fascia, infections behind this plane can track along fascial pathways.",
+    "ospePearl": "Prevertebral fascia forms the fascial FLOOR of the posterior triangle and extends laterally as the AXILLARY SHEATH.",
+    "regionalRelations": "Positioned posterior to the pharynx, oesophagus, and carotid sheath, wrapping around the prevertebral muscles and cervical vertebrae.",
+    "nearby": ["Carotid Sheath", "Pharynx", "Oesophagus", "Vertebral Column"],
+    "lectureSource": "ANATOMY OF NECK - Deep Cervical Fascia"
+  },
+  {
+    "name": "Carotid Sheath",
+    "aliases": ["Neurovascular sheath of neck"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Tubular fascial condensation enclosing the main neurovascular bundle of the neck." },
+      { "label": "Relations", "value": "Formed by contributions from the investing, pretracheal, and prevertebral layers of deep cervical fascia. Contents: common and internal carotid arteries, internal jugular vein (IJV), vagus nerve (CN X), deep cervical lymph nodes, and sympathetic fibres." }
+    ],
+    "clinicalCorrelate": "Communicates with the cranial cavity superiorly and the mediastinum inferiorly, serving as a direct pathway for the spread of infection or blood.",
+    "ospePearl": "All THREE deep cervical fascial layers (investing, pretracheal, prevertebral) contribute to the carotid sheath.",
+    "regionalRelations": "Descends vertically through the carotid triangle lateral to the thyroid gland, trachea, and oesophagus, and anterior to the prevertebral fascia.",
+    "nearby": ["Pretracheal Layer of Deep Cervical Fascia", "Prevertebral Layer of Deep Cervical Fascia", "Vagus Nerve", "Carotid Triangle"],
+    "lectureSource": "ANATOMY OF NECK - Deep Cervical Fascia"
+  },
+  {
+    "name": "Anterior Triangle of Neck",
+    "aliases": ["Anterior cervical region"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Major anatomical region of the anterior neck housing the visceral structures and four clinically distinct sub-triangles." },
+      { "label": "Relations", "value": "Boundaries: superior—body of mandible; posterior—sternocleidomastoid (SCM); anterior—midline of neck. Roof: subcutaneous tissue containing platysma. Floor: pharynx, larynx, and thyroid gland. Subdivisions: carotid, digastric (submandibular), submental, and muscular triangles." }
+    ],
+    "clinicalCorrelate": "Provides the anatomical framework for localizing anterior neck masses across the submental, submandibular, carotid, and muscular triangles.",
+    "ospePearl": "Know the 4 subdivisions of the anterior triangle: Carotid, Digastric (submandibular), Submental, and Muscular.",
+    "regionalRelations": "Lies anterior to the sternocleidomastoid muscle and inferior to the mandibular body, overlying the pharynx, larynx, and thyroid gland.",
+    "nearby": ["Carotid Triangle", "Digastric Triangle", "Submental Triangle", "Mandible"],
+    "lectureSource": "ANATOMY OF NECK - Triangles of Neck"
+  },
+  {
+    "name": "Middle Ear (Tympanic Cavity — Medial & Anterior Walls)",
+    "aliases": ["Tympanic cavity walls"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Air-filled petrous temporal cavity bordered medially by the inner ear labyrinth and anteriorly by the auditory tube and internal carotid artery." },
+      { "label": "Relations", "value": "Medial wall features: cochlea promontory with tympanic plexus, oval window, round window, facial nerve canal prominence, and lateral semicircular canal prominence. Anterior wall features: openings for the auditory (Eustachian) tube and the tensor tympani canal, with the internal carotid artery lying directly beyond the bony wall." }
+    ],
+    "clinicalCorrelate": "Thin bony separation between the anterior wall and the internal carotid artery, and between the medial wall and the facial nerve canal, puts these structures at risk in middle ear pathology or surgery.",
+    "ospePearl": "Anterior wall = 2 openings (auditory tube + tensor tympani canal) + internal carotid artery beyond the wall; Medial wall = promontory, oval/round windows, facial canal & lateral semicircular canal prominences.",
+    "regionalRelations": "Housed inside the temporal bone between the inner ear medially, the nasopharynx (via auditory tube) and carotid canal anteriorly, and the stylomastoid foramen inferiorly.",
+    "nearby": ["Nasopharynx", "Internal Carotid Artery", "Facial Nerve", "Sphenoid Bone & Sella Turcica"],
+    "lectureSource": "Head & Neck - Middle Ear"
+  },
+  {
+    "name": "Apex of Heart",
+    "aliases": ["Cardiac apex"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Rounded anteroinferior extremity of the heart formed by the left ventricle." },
+      { "label": "Landmark", "value": "Points downward, forward, and to the left; located in the left 5th intercostal space at the midclavicular line." }
+    ],
+    "clinicalCorrelate": "The apex beat is palpated clinically at the left 5th intercostal space in the midclavicular line to assess left ventricular position and enlargement.",
+    "ospePearl": "Exact surface landmark: Left 5th intercostal space at the midclavicular line, formed exclusively by the LEFT ventricle.",
+    "regionalRelations": "Projects anteroinferiorly and to the left within the middle mediastinum toward the left anterior thoracic wall.",
+    "nearby": ["Left Ventricle", "Intercostal Space", "Diaphragm", "Lungs"],
+    "lectureSource": "Cardiovascular Module - Heart"
+  },
+  {
+    "name": "Left Ventricle",
+    "aliases": ["LV"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Thick-walled systemic pumping chamber of the heart forming the cardiac apex and ejecting blood into the aorta." },
+      { "label": "Relations", "value": "Long conical shape (oval-shaped in cross-section) with thicker walls compared to the right ventricle. Internal contents: trabeculae carneae, 2 papillary muscles (anterior and inferior—no septal papillary muscle), and the smooth-walled aortic vestibule." }
+    ],
+    "clinicalCorrelate": "Its markedly thicker muscular wall reflects the high pressure required to pump blood into the systemic circulation.",
+    "ospePearl": "LV vs RV trap: LV is OVAL in cross-section and has ONLY 2 papillary muscles (anterior & inferior—NO septal papillary muscle).",
+    "regionalRelations": "Forms the apex and much of the left and diaphragmatic aspects of the heart, opening superiorly through the smooth-walled aortic vestibule into the ascending aorta.",
+    "nearby": ["Apex of Heart", "Aortic Arches", "Diaphragm", "Mediastinum"],
+    "lectureSource": "Cardiovascular Module - Heart"
+  },
+  {
+    "name": "Diaphragmatic Crura & Arcuate Ligaments",
+    "aliases": ["Vertebral attachments of diaphragm"],
+    "system": "Respiratory",
+    "fields": [
+      { "label": "Role", "value": "Musculotendinous posterior vertebral origins of the diaphragm arching over the aorta, psoas major, and quadratus lumborum." },
+      { "label": "Attachments", "value": "Right crus: sides of L1-L3 vertebral bodies. Left crus: sides of L1-L2 vertebral bodies. Median arcuate ligament: union of medial borders of both crura (forms aortic hiatus at T12). Medial arcuate ligament: side of L1 body to tip of L1 transverse process (arches over psoas major). Lateral arcuate ligament: L1 transverse process to tip of 12th rib (arches over quadratus lumborum)." }
+    ],
+    "clinicalCorrelate": "The muscular sling of the right crus forms the oesophageal hiatus at T10, while both crura and the median arcuate ligament form the aortic hiatus anterior to T12.",
+    "ospePearl": "Pair the arcuate ligaments with the muscles beneath them: Medial arcuate = Psoas major (L1 body to L1 TP); Lateral arcuate = Quadratus lumborum (L1 TP to 12th rib).",
+    "regionalRelations": "Anchor the posterior diaphragm to the upper lumbar vertebrae and 12th rib directly over the abdominal aorta, psoas major, and quadratus lumborum.",
+    "nearby": ["Diaphragm", "Psoas Major", "Quadratus Lumborum", "Abdominal Aorta"],
+    "lectureSource": "Respiratory Module - Diaphragm"
+  },
+  {
+    "name": "Thoracic Wall Muscles (Intrinsic & Extrinsic)",
+    "aliases": ["Muscles of thoracic cage"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Layered muscular framework of the chest wall supporting rib cage mechanics and upper limb movement." },
+      { "label": "Relations", "value": "Intrinsic muscles: intercostals, subcostal, transverse thoracic, serratus posterior, and levatores costarum. Extrinsic muscles: pectoral muscles (pectoralis major, pectoralis minor, subclavius), serratus anterior, and latissimus dorsi." }
+    ],
+    "clinicalCorrelate": "Both intrinsic intercostal layers and selected extrinsic pectoral/serratus muscles contribute to thoracic cage expansion during respiration.",
+    "ospePearl": "Classify cleanly: Intrinsic = intercostals, subcostal, transverse thoracic, serratus posterior, levatores costarum; Extrinsic = pectoralis major/minor, subclavius, serratus anterior, latissimus.",
+    "regionalRelations": "Span the intercostal spaces and superficial aspect of the ribs, sternum, and thoracic vertebrae.",
+    "nearby": ["Intercostal Space", "Ribs", "Sternum", "Scapula"],
+    "lectureSource": "Respiratory Module - Thoracic Wall"
+  },
+  {
+    "name": "Liver",
+    "aliases": ["Hepar"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Largest intraperitoneal gland of the upper abdomen positioned beneath the diaphragm and rib cage." },
+      { "label": "Relations", "value": "Anterior: diaphragm, ribs, anterior abdominal wall (between the 2 costal margins). Superior/lateral: diaphragm, costodiaphragmatic recess, ribs. Posterior surface: oesophagus, fundus of stomach, gallbladder, duodenum, right kidney, right adrenal gland, IVC, and hepatic flexure of colon." }
+    ],
+    "clinicalCorrelate": "The liver is completely intraperitoneal EXCEPT for the bare area, which lies in direct contact with the diaphragm.",
+    "ospePearl": "Remember the 6 posterior relations groups: oesophagus/stomach fundus, gallbladder, duodenum, right kidney & right adrenal gland, IVC, and hepatic flexure of colon.",
+    "regionalRelations": "Occupies the upper right abdomen directly under the diaphragm and costal margin, overhanging the stomach, duodenum, gallbladder, right kidney, and hepatic flexure.",
+    "nearby": ["Diaphragm", "Stomach", "Duodenum", "Porta Hepatis"],
+    "lectureSource": "GIT - Liver & Peritoneal Coverings"
+  },
+  {
+    "name": "Bare Area of Liver & Hepatic Peritoneal Ligaments",
+    "aliases": ["Falciform, coronary & triangular ligaments"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Peritoneal reflections anchoring the liver to the diaphragm and anterior abdominal wall, framing a posterior non-peritonealized bare area." },
+      { "label": "Relations", "value": "Falciform ligament connects liver to diaphragm and anterior abdominal wall; its free margin encloses the ligamentum teres (remnant of left umbilical vein, connected to umbilicus). Falciform splits superiorly into upper right & left coronary ligaments, which continue as right & left triangular ligaments; lower layer of coronary ligament reflects to the diaphragm on the inferior right lobe. Ligamentum venosum (remnant of ductus venosus) attaches to a branch of the portal vein and is invested by lesser omentum." },
+      { "label": "Landmark", "value": "Bare area of liver is devoid of peritoneum, in direct contact with the diaphragm, with the IVC forming its left boundary." }
+    ],
+    "clinicalCorrelate": "Ligamentum teres is the fibrous embryological remnant of the left umbilical vein, whereas ligamentum venosum is the remnant of the ductus venosus.",
+    "ospePearl": "Embryological remnant check: Ligamentum teres = Left umbilical vein; Ligamentum venosum = Ductus venosus. Left boundary of bare area = IVC.",
+    "regionalRelations": "Suspend the liver from the anterior abdominal wall and diaphragm, surrounding the bare area directly against the diaphragm.",
+    "nearby": ["Liver", "Diaphragm", "Lesser Omentum", "Inferior Vena Cava"],
+    "lectureSource": "GIT - Liver & Peritoneal Coverings"
+  },
+  {
+    "name": "Porta Hepatis",
+    "aliases": ["Hilum of the liver"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Deep transverse fissure on the inferior/visceral surface of the liver serving as the gateway for hepatic vessels, ducts, and nerves." },
+      { "label": "Relations", "value": "Boundaries: Posterosuperior—caudate lobe; Anteroinferior—quadrate lobe; Right—fossa for gallbladder; Left—fissure for ligamentum teres." }
+    ],
+    "clinicalCorrelate": "Provides attachment for the lesser omentum connecting the liver to the lesser curvature of the stomach and proximal duodenum.",
+    "ospePearl": "Memorize all 4 boundaries of the porta hepatis: Posterosuperior = Caudate lobe; Anteroinferior = Quadrate lobe; Right = Gallbladder fossa; Left = Fissure for ligamentum teres.",
+    "regionalRelations": "Situated centrally on the visceral surface of the liver between the caudate and quadrate lobes and continuous with the lesser omentum.",
+    "nearby": ["Liver", "Lesser Omentum", "Bare Area of Liver & Hepatic Peritoneal Ligaments", "Duodenum"],
+    "lectureSource": "GIT - Liver & Peritoneal Coverings"
+  },
+  {
+    "name": "Internal Anal Sphincter",
+    "aliases": ["Involuntary anal sphincter"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Involuntary smooth muscle sphincter maintaining resting tone at the upper part of the anal canal." },
+      { "label": "Relations", "value": "Formed by thickened circular smooth muscle at the upper part of the anal canal, surrounded externally by the voluntary external anal sphincter." }
+    ],
+    "clinicalCorrelate": "Works together with the deep external anal sphincter and puborectalis to form the palpable anorectal ring critical for faecal continence.",
+    "ospePearl": "Internal anal sphincter = INVOLUNTARY thickened circular smooth muscle (upper anal canal); External anal sphincter = VOLUNTARY skeletal muscle.",
+    "regionalRelations": "Surrounds the upper mucosa of the anal canal deep to the external anal sphincter.",
+    "nearby": ["Anal Canal", "Rectum", "Puborectalis Muscle", "Perineal Body"],
+    "lectureSource": "GIT - Anal Canal"
+  },
+  {
+    "name": "Splenius Muscles (Splenius Capitis & Splenius Cervicis)",
+    "aliases": ["Superficial intrinsic back muscles"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Thick, flat superficial intrinsic muscles of the posterior neck that extend and rotate the head and neck." },
+      { "label": "Attachments", "value": "Originate from the spinous processes and ligamentum nuchae, running upward and laterally to insert onto the head (splenius capitis) and cervical vertebrae (splenius cervicis)." }
+    ],
+    "clinicalCorrelate": "Unilateral contraction rotates the head and neck, while bilateral contraction extends the head and neck.",
+    "ospePearl": "Superficial layer of the DEEP (intrinsic) back group = Splenius capitis & Splenius cervicis (origin: spinous processes + ligamentum nuchae; direction: upward & laterally).",
+    "regionalRelations": "Lie in the posterior neck superficial to the erector spinae group and deep to extrinsic back muscles.",
+    "nearby": ["Erector Spinae Muscles", "Typical Cervical Vertebrae", "Vertebral Column", "Sternocleidomastoid"],
+    "lectureSource": "Vertebral Column & Back Muscles"
+  },
+  {
+    "name": "Erector Spinae Muscles",
+    "aliases": ["Intermediate intrinsic back muscles"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Primary extensors of the vertebral column forming the intermediate layer of the deep (intrinsic) back muscles." },
+      { "label": "Relations", "value": "Lie posterolateral to the vertebral column in the groove between the spinous processes and the angles of the ribs; organized into 3 longitudinal columns with iliocostalis positioned laterally." }
+    ],
+    "clinicalCorrelate": "Essential for maintaining upright posture and controlling flexion/extension of the vertebral column.",
+    "ospePearl": "Remember its exact anatomical groove: posterolateral to the vertebral column between the spinous processes and the angle of the ribs (iliocostalis = lateral column).",
+    "regionalRelations": "Extend longitudinally along the posterior aspect of the vertebral column and rib angles deep to the splenius muscles in the neck.",
+    "nearby": ["Vertebral Column", "Ribs", "Splenius Muscles", "Thoracic Wall Muscles"],
+    "lectureSource": "Vertebral Column & Back Muscles"
+  },
+  {
+    "name": "Pectoral Girdle Muscles (Pectoralis Major, Pectoralis Minor & Subclavius)",
+    "aliases": ["Anterior axioappendicular muscles"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Anterior pectoral girdle muscles stabilizing the clavicle and scapula and mobilizing the shoulder and rib cage." },
+      { "label": "Relations", "value": "Comprise pectoralis major, pectoralis minor, and subclavius (a small muscle positioned directly under the clavicle)." }
+    ],
+    "clinicalCorrelate": "Pectoralis major and pectoralis minor also function as accessory muscles of inspiration when the pectoral girdle is fixed.",
+    "ospePearl": "Identify subclavius as the small muscle situated directly underneath the clavicle.",
+    "regionalRelations": "Span the anterior thoracic wall, clavicle, scapula, and proximal humerus.",
+    "nearby": ["Scapula", "Clavicle", "Humerus", "Thoracic Wall Muscles"],
+    "lectureSource": "Upper Limb - Pectoral Girdle & Scapula"
+  },
+  {
+    "name": "Greater Sciatic Foramen",
+    "aliases": ["Foramen ischiadicum majus"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Major neurovascular gateway between the pelvic cavity and the gluteal region." },
+      { "label": "Relations", "value": "Key exiting neurovascular structures include the nerves to obturator internus and quadratus femoris, pudendal nerve, superior and inferior gluteal arteries and veins, and internal pudendal artery and vein." }
+    ],
+    "clinicalCorrelate": "The pudendal nerve, nerve to obturator internus, and internal pudendal vessels exit the pelvis via the greater sciatic foramen before immediately re-entering the perineum via the lesser sciatic foramen.",
+    "ospePearl": "Distinguish structures shared by both foramina (pudendal n., nerve to obturator internus, internal pudendal vessels) from gluteal vessels and nerve to quadratus femoris (greater sciatic foramen only).",
+    "regionalRelations": "Located in the deep gluteal region superior to the lesser sciatic foramen and posterior to the hip joint.",
+    "nearby": ["Lesser Sciatic Foramen", "Femur", "Pudendal Nerve", "Internal Pudendal Vessels"],
+    "lectureSource": "Lower Limb - Gluteal Region & Femur"
+  },
+  {
+    "name": "Brachial Artery",
+    "aliases": ["Main artery of the arm"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Continuation of the axillary artery serving as the primary arterial trunk of the arm." },
+      { "label": "Relations", "value": "In the mid-arm, the median nerve crosses medially over it; in the lower arm, the brachial artery lies lateral to the median nerve. Accompanied by paired brachial veins (venae comitantes) and gives off its largest branch, the profunda brachii artery, before continuing to the cubital fossa to divide into radial and ulnar arteries." }
+    ],
+    "clinicalCorrelate": "Its predictable crossing relationship with the median nerve in the arm and its position medial to the biceps tendon in the cubital fossa are key landmarks for blood pressure measurement and surgical access.",
+    "ospePearl": "Track the median nerve crossing: Mid-arm = median nerve crosses medially; Lower arm = brachial artery lies LATERAL to the median nerve.",
+    "regionalRelations": "Descends along the medial aspect of the anterior arm alongside coracobrachialis, biceps brachii, brachialis, and paired brachial veins.",
+    "nearby": ["Profunda Brachii Artery", "Median Nerve", "Biceps Brachii", "Cubital Fossa"],
+    "lectureSource": "Upper Limb - Humerus & Arm"
+  },
+  {
+    "name": "Intermuscular Spaces of Scapular Region (Quadrangular, Upper & Lower Triangular Spaces)",
+    "aliases": ["Axillary/posterior scapular spaces"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "Three anatomical intermuscular openings around the proximal humerus and scapular muscles transmitting major neurovascular bundles." },
+      { "label": "Relations", "value": "Bounded by teres minor, teres major, the long head of triceps, and the surgical neck of the humerus. The profunda brachii artery and radial nerve pass through the lower triangular space to enter the spiral groove of the humerus." }
+    ],
+    "clinicalCorrelate": "Compression or trauma near the surgical neck of the humerus and lower triangular space threatens neurovascular bundles traversing the quadrangular and lower triangular spaces.",
+    "ospePearl": "Lower triangular space transmits the PROFUNDA BRACHII ARTERY and RADIAL NERVE into the spiral groove.",
+    "regionalRelations": "Located at the posterior wall of the axilla between teres minor, teres major, the long head of triceps brachii, and the surgical neck of the humerus.",
+    "nearby": ["Humerus", "Profunda Brachii Artery", "Radial Nerve", "Scapula"],
+    "lectureSource": "Upper Limb - Humerus & Arm"
+  },
+  {
+    "name": "Urethra (Development — Urogenital Sinus)",
+    "aliases": ["Pelvic and phallic urogenital sinus derivatives"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Embryological derivation of the male and female urethra from the urogenital sinus and surrounding germ layers." },
+      { "label": "Relations", "value": "Pelvic part of urogenital sinus forms the prostatic and membranous urethra in males and the entire urethra in females; phallic part forms the primordium of the penis in males and clitoris in females. Epithelial lining derives from endoderm of the urogenital sinus (except the distal end of the male urethra, which derives from surface ectoderm); connective tissue and smooth muscle derive from splanchnic mesoderm." }
+    ],
+    "clinicalCorrelate": "Dual germ-layer origin explains why the distal-most male urethra is lined by surface ectoderm while the rest of the urethra is endodermal.",
+    "ospePearl": "Embryology trap: Entire female urethra + prostatic/membranous male urethra = PELVIC part of urogenital sinus; distal end of male urethra = SURFACE ECTODERM.",
+    "regionalRelations": "Develops inferior to the urinary bladder from the pelvic and phallic subdivisions of the embryonic urogenital sinus.",
+    "nearby": ["Urinary Bladder", "Ureter", "Kidney"],
+    "lectureSource": "Urinary System Embryology - Lecture 5"
+  },
+  {
+    "name": "Urothelium (Transitional Epithelium)",
+    "aliases": ["Transitional epithelium"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Specialized stratified urinary tract lining that changes epithelial features between empty and distended states to allow organs to stretch and store urine." },
+      { "label": "Relations", "value": "Lines the ureter (3-5 cell layers), urinary bladder (up to 6 cell layers), and proximal urethra (4-5 cell layers)." },
+      { "label": "Landmark", "value": "Intermediate between stratified squamous and stratified columnar epithelium, characterized by 2-6 variable cell layers, irregular thickness and nuclear positions, and 3 main cell types." }
+    ],
+    "clinicalCorrelate": "Its ability to stretch and distend enables the urinary bladder to act as a temporary reservoir for variable urine volumes.",
+    "ospePearl": "Remember cell-layer counts across the urinary tract: Ureter = 3-5 layers, Urinary bladder = up to 6 layers, Urethra = 4-5 layers.",
+    "regionalRelations": "Forms the luminal mucosal lining along the conducting and storage segments of the urinary tract from renal pelvis to proximal urethra.",
+    "nearby": ["Ureter", "Urinary Bladder", "Male Urethra (Histological Subdivisions)", "Kidney"],
+    "lectureSource": "[URS] L3 - Histology of Urinary System"
+  },
+  {
+    "name": "Distal Tubule & Macula Densa",
+    "aliases": ["Straight and convoluted distal tubule", "DCT"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Nephron segment continuing from the thin ascending limb of the loop of Henle into the cortex, containing the modified macula densa at the glomerular hilum." },
+      { "label": "Relations", "value": "Comprises the straight distal tubule (thick ascending limb of Henle projecting into the cortex) and the distal convoluted tubule (shorter and less convoluted than PCT, with macula densa attached at the glomerular hilum)." },
+      { "label": "Landmark", "value": "Lined by simple cuboidal epithelium with short/sparse/no microvilli (NO brush border) and a round/oval lumen." }
+    ],
+    "clinicalCorrelate": "The macula densa is a specialized region of the DCT positioned at the glomerular hilum as part of the juxtaglomerular apparatus (JGA).",
+    "ospePearl": "PCT vs DCT spotter: DCT is shorter, less convoluted, has a clean round/oval lumen, and has NO brush border (short/sparse/no microvilli).",
+    "regionalRelations": "Ascends from the boundary between inner and outer medulla into the renal cortex, looping back to contact its own renal corpuscle at the glomerular hilum before joining the collecting tubule.",
+    "nearby": ["Renal Collecting Ducts", "Kidney", "Loop of Henle", "Juxtaglomerular Apparatus"],
+    "lectureSource": "[URS] L3 - Histology of Urinary System"
+  },
+  {
+    "name": "Male Urethra (Histological Subdivisions)",
+    "aliases": ["Prostatic, membranous & spongy urethra"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Terminal urinary conduit whose epithelial lining transitions progressively along its anatomical segments." },
+      { "label": "Relations", "value": "Prostatic urethra: contains prostatic glands, colliculus seminalis, prostatic utricle, and ejaculatory duct openings. Membranous urethra: no glands, surrounded by the pelvic diaphragm. Spongy (penile) urethra terminates at the navicular fossa and external urethral orifice." },
+      { "label": "Landmark", "value": "Epithelium transitions: Prostatic & Membranous = transitional (transitional columnar) epithelium; Spongy/Penile = pseudostratified columnar epithelium; Navicular fossa & External urethral orifice = stratified squamous non-keratinised epithelium." }
+    ],
+    "clinicalCorrelate": "Each urethral segment is histologically identifiable by its surrounding structures (prostatic glands vs pelvic diaphragm) and epithelial lining.",
+    "ospePearl": "Memorize the 3-step urethral epithelial transition: Prostatic/Membranous = Transitional -> Penile = Pseudostratified columnar -> Navicular fossa/Orifice = Stratified squamous non-keratinised.",
+    "regionalRelations": "Extends from the internal sphincter orifice of the urinary bladder through the prostate, pelvic diaphragm, and corpus spongiosum to the external urethral orifice.",
+    "nearby": ["Urinary Bladder", "Urothelium (Transitional Epithelium)", "Pelvic Diaphragm", "Ejaculatory Duct"],
+    "lectureSource": "[URS] L3 - Histology of Urinary System"
+  },
+  {
+    "name": "Excretory System Development (Metanephric Blastema)",
+    "aliases": ["Nephron embryology"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Embryonic mesenchymal primordium that differentiates into the excretory units (nephrons) of the definitive kidney." },
+      { "label": "Relations", "value": "Ends of collecting tubules induce mesenchymal cells in the metanephric blastema to form metanephric vesicles, which elongate into S-shaped metanephric (renal) tubules. Proximal end is invaginated by glomeruli to form the renal corpuscle; distal end contacts the collecting tubule." }
+    ],
+    "clinicalCorrelate": "Reciprocal induction by the ends of collecting tubules is required for metanephric blastema cells to form functional nephrons (renal corpuscle + renal tubule).",
+    "ospePearl": "Trace nephron embryology: Metanephric blastema -> Metanephric vesicle -> S-shaped metanephric tubule -> Proximal end invaginated by glomeruli (renal corpuscle) + Distal end meets collecting tubule.",
+    "regionalRelations": "Develops in direct contact with the branching tips of the embryonic collecting tubules to establish continuity between the excretory and collecting systems.",
+    "nearby": ["Kidney", "Renal Collecting Ducts", "Ureter"],
+    "lectureSource": "Urinary System Embryology"
+  },
+  {
+    "name": "Urinary Bladder Development & Trigone",
+    "aliases": ["Urogenital sinus bladder derivative"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Embryonic formation of the urinary bladder and its mesoderm-derived posterior trigone from the urogenital sinus and absorbed ductal segments." },
+      { "label": "Relations", "value": "Rapid growth of the posterior wall of the urogenital sinus absorbs the lowest part of the ureter and mesonephric duct into the bladder wall. Kidney ascent shifts ureteric openings cranio-laterally, while mesonephric duct openings migrate caudo-medially into the prostatic urethra as ejaculatory ducts." },
+      { "label": "Landmark", "value": "Germ layers: Urinary bladder lining = endoderm; Trigone = mesoderm; Connective tissue & smooth muscle = splanchnic mesoderm." }
+    ],
+    "clinicalCorrelate": "Absorption of the mesonephric ducts explains the distinct mesodermal origin of the trigone and the caudo-medial termination of the ejaculatory ducts in the prostatic urethra.",
+    "ospePearl": "Germ layer trap: Urinary bladder lining is ENDODERM, EXCEPT the TRIGONE which is MESODERM (and smooth muscle/CT is splanchnic mesoderm).",
+    "regionalRelations": "Develops from the urogenital sinus in relation to the ascending kidneys, ureters, mesonephric (vas deferens), and paramesonephric (uterovaginal) ducts.",
+    "nearby": ["Urinary Bladder", "Ureter", "Urethra (Development - Urogenital Sinus)", "Kidney"],
+    "lectureSource": "Urinary System Embryology"
+  },
+  {
+    "name": "Renal Fascia (Gerota's Fascia)",
+    "aliases": ["Gerota's fascia"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Condensed fibrous connective tissue envelope stabilizing the kidney, perinephric fat, and suprarenal gland on the posterior abdominal wall." },
+      { "label": "Relations", "value": "Consists of anterior and posterior layers enclosing the kidney, perinephric fat, and suprarenal gland." },
+      { "label": "Attachments", "value": "Superiorly continuous with the diaphragmatic fascia; inferiorly loosely fused, allowing some kidney mobility." }
+    ],
+    "clinicalCorrelate": "Because the anterior and posterior layers of renal fascia are loosely fused inferiorly, perinephric pus or blood can track downward into the pelvis.",
+    "ospePearl": "Renal fascia is closed superiorly (continuous with diaphragmatic fascia) but LOOSELY FUSED inferiorly-allowing pus or blood to spread into the pelvis.",
+    "regionalRelations": "Surrounds the perirenal fat, kidney, and suprarenal gland retroperitoneally beneath the diaphragm and posterior to the peritoneum and liver/colon.",
+    "nearby": ["Kidney", "Diaphragm", "Suprarenal Gland", "Peritoneum & Peritoneal Cavity"],
+    "lectureSource": "Gross Anatomy of the Kidney and Ureter"
+  },
+  {
+    "name": "Renal Segments",
+    "aliases": ["Vascular segments of kidney"],
+    "system": "Urinary",
+    "fields": [
+      { "label": "Role", "value": "Five anatomically independent vascular territories within each kidney supplied by end arteries." },
+      { "label": "Supply", "value": "Each kidney has 5 renal segments (superior, anterior superior, anterior inferior, inferior, posterior), each supplied by one segmental (end) artery with little or no collateral circulation." }
+    ],
+    "clinicalCorrelate": "Independent end-arterial supply allows surgeons to perform segmental nephrectomy without compromising blood flow to the remaining segments.",
+    "ospePearl": "Each kidney has 5 renal segments supplied by segmental END arteries (little/no collateral circulation), enabling segmental nephrectomy.",
+    "regionalRelations": "Subdivide the renal parenchyma from the renal hilum outward, with segmental arteries branching into interlobar arteries in the renal columns.",
+    "nearby": ["Kidney", "Renal Vasculature (Intrarenal Arterial & Venous Tree)", "Ureter"],
+    "lectureSource": "Gross Anatomy of the Kidney and Ureter"
+  },
+  {
+    "name": "Myocardium (Cardiac Muscle Histology)",
+    "aliases": ["Middle layer of heart wall"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Middle and thickest contractile layer of the heart wall composed of cardiac muscle fibres arranged in a spiral pattern." },
+      { "label": "Relations", "value": "Thicker in the ventricles (especially the left ventricle, which is the thickest) than in the atria; lies deep to the epicardium and superficial to the endocardium." },
+      { "label": "Landmark", "value": "Cardiac myocytes are branched, cross-striated, have 1-2 centrally located nuclei (rounded in cross-section) with adjacent lipofuscin granules, and are joined by intercalated discs to form a functional syncytium." }
+    ],
+    "clinicalCorrelate": "Intercalated discs mechanically and electrically couple individual cardiac myocytes so the myocardium contracts as a coordinated syncytium.",
+    "ospePearl": "Four classic myocardium hallmarks: Branched + Cross-striations + Centrally located 1-2 nuclei (with lipofuscin) + Intercalated discs (visible in longitudinal section).",
+    "regionalRelations": "Forms the bulk of the atrial and ventricular walls immediately external to the endocardium and Purkinje fibre network.",
+    "nearby": ["Endocardium & Purkinje Fibres", "Left Ventricle", "Apex of Heart"],
+    "lectureSource": "Cardiovascular Histology"
+  },
+  {
+    "name": "Endocardium & Purkinje Fibres",
+    "aliases": ["Inner layer of heart wall & conducting fibres"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Innermost lining of the heart chambers overlying specialized subendocardial conducting cardiac myocytes (Purkinje fibres)." },
+      { "label": "Relations", "value": "Endocardium consists of simple squamous epithelium (endothelium) supported by a thin subendothelial layer of connective tissue fibres; Purkinje fibres lie beneath the endocardium directly superficial to the myocardium." },
+      { "label": "Landmark", "value": "Purkinje fibres are distinctly more pale-staining than adjacent regular cardiac muscle fibres." }
+    ],
+    "clinicalCorrelate": "Purkinje fibres rapidly conduct electrical impulses beneath the endocardium to synchronize ventricular myocardial contraction.",
+    "ospePearl": "Histology spotter: look directly beneath the endothelium/subendothelial CT for large, PALE-STAINING Purkinje fibres sitting above the darker myocardium.",
+    "regionalRelations": "Lines the inner luminal surface of the cardiac chambers immediately internal to the myocardium.",
+    "nearby": ["Myocardium (Cardiac Muscle Histology)", "Left Ventricle", "Apex of Heart"],
+    "lectureSource": "Cardiovascular Histology"
+  },
+  {
+    "name": "Capillaries (Continuous, Fenestrated & Discontinuous/Sinusoids)",
+    "aliases": ["Microvascular exchange vessels"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Smallest blood vessels (4-10 um outer diameter) mediating diffusion and molecular/cellular exchange between blood and tissues." },
+      { "label": "Relations", "value": "Wall structure: intima = endothelium only; media = pericytes only; adventitia = none. Fenestrated capillaries have ~80 nm endothelial pores with a continuous basal lamina (found in kidneys, intestines, choroid plexus, endocrine glands). Discontinuous capillaries (sinusoids) have large intercellular gaps, larger fenestrations, irregular shape, larger diameter slowing flow, and discontinuous basal lamina (found in bone marrow, liver, spleen)." }
+    ],
+    "clinicalCorrelate": "Discontinuous basal lamina and large endothelial gaps in sinusoids permit free passage of plasma proteins and entire blood cells in bone marrow, liver, and spleen.",
+    "ospePearl": "Match capillary type to basal lamina & sites: Fenestrated = CONTINUOUS basal lamina (kidneys, intestines, choroid plexus, endocrine); Sinusoids = DISCONTINUOUS basal lamina (bone marrow, liver, spleen).",
+    "regionalRelations": "Bridge arterioles to postcapillary venules throughout tissue capillary beds.",
+    "nearby": ["Venules & Veins (Histological Classification)", "Spleen - Red Pulp", "Kidney", "Liver"],
+    "lectureSource": "Cardiovascular Histology"
+  },
+  {
+    "name": "Venules & Veins (Histological Classification)",
+    "aliases": ["Postcapillary, muscular, small & medium veins"],
+    "system": "Cardiovascular",
+    "fields": [
+      { "label": "Role", "value": "Low-pressure capacitance vessels collecting blood from capillary networks and returning it progressively through venules and veins." },
+      { "label": "Relations", "value": "1. Postcapillary venules: structurally similar to capillaries with pericytes. 2. Muscular venules: larger lumen, tunica media with 1-2 layers of smooth muscle, NO pericytes. 3. Small veins: all 3 tunics, media has 2-3 smooth muscle layers, tunica adventitia thicker than media, larger lumen than paired small muscular artery. 4. Medium veins: intima (endothelium, basal lamina, thin subendothelial layer) and thin media (circular smooth muscle, collagen, elastic fibres)." }
+    ],
+    "clinicalCorrelate": "Postcapillary venules are the primary site for white blood cell adhesion and migration during infection or tissue damage.",
+    "ospePearl": "Histology trap: Postcapillary venules have PERICYTES (site of WBC migration); Muscular venules have 1-2 smooth muscle layers and NO pericytes; Small veins have thicker adventitia than media and a wider lumen than companion arteries.",
+    "regionalRelations": "Begin immediately downstream of capillary beds and accompany muscular arteries as progressively larger venous trunks.",
+    "nearby": ["Capillaries (Continuous, Fenestrated & Discontinuous/Sinusoids)", "Veins of Arm and Forearm", "Brachial Artery"],
+    "lectureSource": "Cardiovascular Histology"
+  },
+  {
+    "name": "Spleen - Red Pulp (Splenic Cords & Venous Sinusoids)",
+    "aliases": ["Cords of Billroth & splenic sinusoids"],
+    "system": "Lymphatic",
+    "fields": [
+      { "label": "Role", "value": "Vascular blood-filtering compartment of the spleen composed of splenic cords and venous sinusoids." },
+      { "label": "Relations", "value": "Splenic cords (cords of Billroth) consist of irregular reticular connective tissue that branches and anastomoses to surround the venous sinusoids." },
+      { "label": "Landmark", "value": "Venous sinusoids are blood-filled spaces lined by elongated endothelial cells (stave cells) separated by gaps or slits." }
+    ],
+    "clinicalCorrelate": "Gaps and slits between elongated stave cells allow blood filtration and removal of aged erythrocytes within the red pulp.",
+    "ospePearl": "Pair the two red pulp components cleanly: Cords of Billroth = irregular reticular CT; Venous sinusoids = lined by elongated STAVE CELLS with slits.",
+    "regionalRelations": "Surrounds the lymphoid white pulp and central arteries within the splenic parenchyma.",
+    "nearby": ["Capillaries (Continuous, Fenestrated & Discontinuous/Sinusoids)", "Stomach", "Left Kidney", "Pancreas (Histology)"],
+    "lectureSource": "Lymphatic System Histology"
+  },
+  {
+    "name": "Pancreas (Histology - Exocrine Acini & Islets of Langerhans)",
+    "aliases": ["Exocrine and endocrine pancreas"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Mixed exocrine-endocrine gland enclosed by a thin connective tissue capsule whose septa divide the parenchyma into lobules." },
+      { "label": "Relations", "value": "Exocrine portion: secretory acini (rich in zymogen granules, surrounded by basal lamina) drained by short intercalated ducts (simple squamous/low cuboidal epithelium) to the duodenum. Endocrine portion: smaller cells clustered in variously sized pancreatic islets of Langerhans." },
+      { "label": "Landmark", "value": "Pale-staining centroacinar cells extending into the lumen of secretory acini are UNIQUE to the pancreas; pancreatic islet cells stain paler because they contain fewer rER." }
+    ],
+    "clinicalCorrelate": "Distinguishing zymogen-rich exocrine acini (with centroacinar cells) from paler endocrine islets of Langerhans is the core microscopic identifier of pancreatic tissue.",
+    "ospePearl": "Two instant pancreas spotter clues: CENTROACINAR CELLS in the acinar lumen (unique to pancreas) and PALE Islets of Langerhans (fewer rER).",
+    "regionalRelations": "Lobules of exocrine acini surround scattered endocrine islets and drain via intercellular canaliculi and intercalated ducts toward the duodenum.",
+    "nearby": ["Duodenum (Histology)", "Pancreas (Development)", "Gallbladder & Bile Duct (Histology)", "Spleen - Red Pulp"],
+    "lectureSource": "GIT Histology"
+  },
+  {
+    "name": "Gallbladder & Bile Duct (Histology)",
+    "aliases": ["Extrahepatic biliary wall histology"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Hollow pear-shaped gallbladder storing 30-50 ml of bile, connected to hepatic, cystic, and common bile ducts." },
+      { "label": "Relations", "value": "Gallbladder wall layers: mucosa (simple columnar epithelium & lamina propria), submucosa, muscularis externa, and adventitia. Hepatic, cystic, and common bile ducts are lined by simple columnar epithelium (cholangiocytes) with thin lamina propria and submucosa, some mucous glands and thin muscle in the cystic duct, and a thicker muscle layer near the duodenum forming a sphincter." }
+    ],
+    "clinicalCorrelate": "Thickening of the smooth muscle wall of the bile duct near the duodenum forms the sphincter regulating bile flow into the duodenum.",
+    "ospePearl": "Gallbladder stores 30-50 ml of bile and is lined by simple columnar epithelium; hepatic, cystic, and common bile ducts are lined by simple columnar cholangiocytes.",
+    "regionalRelations": "Gallbladder sits in its fossa on the inferior surface of the liver anterior to the 1st part of the duodenum, draining via the cystic and common bile ducts to the 2nd part of the duodenum.",
+    "nearby": ["Liver", "Porta Hepatis", "Duodenum", "Pancreas (Histology)"],
+    "lectureSource": "GIT Histology"
+  },
+  {
+    "name": "Duodenum (Histology - Brunner's Glands & Crypts of Lieberkuhn)",
+    "aliases": ["Microscopic duodenum"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Proximal small intestinal segment combining absorptive villi with mucous-secreting submucosal glands." },
+      { "label": "Relations", "value": "Mucosa: simple columnar epithelium (enterocytes, goblet cells, neuroendocrine cells), leaf-like villi (longest in duodenum), lamina propria, muscularis mucosae, and crypts of Lieberkuhn containing Paneth cells and stem cells at the base. Submucosa: loose CT, blood vessels, Meissner's plexus, and coiled branched tubular mucous-secreting Brunner's glands whose ducts open through muscularis mucosae into crypts. Muscularis propria: inner circular and outer longitudinal layers with Auerbach's plexus between them; outer serosa." },
+      { "label": "Landmark", "value": "Brunner's glands in the submucosa are the distinguishing histological feature of the duodenum." }
+    ],
+    "clinicalCorrelate": "Brunner's glands secrete alkaline mucus directly into the crypts of Lieberkuhn to protect the proximal duodenal mucosa from acidic gastric chyme.",
+    "ospePearl": "Instant histology ID: Submucosal BRUNNER'S GLANDS + leaf-like villi = Duodenum.",
+    "regionalRelations": "Continues distally from the pyloric region of the stomach into the jejunum, transitioning from submucosal Brunner's glands to prominent plicae circulares.",
+    "nearby": ["Stomach (Histology)", "Jejunum (Histology)", "Pancreas (Histology)", "Duodenum"],
+    "lectureSource": "GIT Histology"
+  },
+  {
+    "name": "Jejunum (Histology)",
+    "aliases": ["Middle small intestine histology"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Middle 2/5th of the small intestine specialized for maximal nutrient absorption via tall villi and circular mucosal folds." },
+      { "label": "Relations", "value": "Features finger-like villi (longer and thinner than duodenum/ileum), well-developed plicae circulares (found only in jejunum and ileum), crypts of Lieberkuhn, and NO glands in the submucosa." }
+    ],
+    "clinicalCorrelate": "Across the small intestine from duodenum to ileum, villi shorten, goblet cell proportion increases, and lymphoid tissue becomes more prominent in the ileum.",
+    "ospePearl": "Duodenum vs Jejunum vs Ileum spotter: Jejunum = long finger-like villi + well-developed plicae circulares + NO submucosal glands (and less lymphoid tissue than ileum).",
+    "regionalRelations": "Begins at the duodenojejunal flexure (ligament of Treitz) and continues distally into the ileum (last 3/5th of small intestine).",
+    "nearby": ["Duodenum (Histology)", "Appendix & Ileum (Lymphoid Tissue)", "Duodenum"],
+    "lectureSource": "GIT Histology"
+  },
+  {
+    "name": "Stomach (Histology - Cardiac, Fundic & Pyloric Regions)",
+    "aliases": ["Gastric wall histology"],
+    "system": "GIT",
+    "fields": [
+      { "label": "Role", "value": "Three-region glandular mucosa and three-layered muscular wall adapted for mechanical churning and secretion." },
+      { "label": "Relations", "value": "Mucosa has longitudinal rugae, simple columnar epithelium, and gastric pits; divided into cardiac (shallow gastric pits, highly coiled simple tubular mucous-secreting cardiac glands in lamina propria), fundic (fundus & body; includes mucous neck cells), and pyloric regions. Muscularis externa has 3 layers: inner oblique, middle circular, outer longitudinal; serosa is simple squamous epithelium." }
+    ],
+    "clinicalCorrelate": "The unique three-layered muscularis externa (adding an inner oblique layer) enables forceful gastric churning.",
+    "ospePearl": "Stomach muscularis has 3 layers (inner oblique, middle circular, outer longitudinal); cardiac region has shallow gastric pits and coiled simple tubular mucous glands.",
+    "regionalRelations": "Transitions abruptly from the non-keratinized stratified squamous epithelium of the oesophagus at the cardia to simple columnar epithelium, continuing distally into the duodenum.",
+    "nearby": ["Oesophagus", "Stomach", "Duodenum (Histology)"],
+    "lectureSource": "GIT Histology"
+  },
+  {
+    "name": "Waldeyer's Tonsillar Ring (Pharyngeal, Tubal, Palatine & Lingual Tonsils)",
+    "aliases": ["Tonsils of pharynx and tongue"],
+    "system": "Lymphatic",
+    "fields": [
+      { "label": "Role", "value": "Regional aggregates of mucosa-associated lymphoid tissue guarding the nasopharyngeal and oropharyngeal portals." },
+      { "label": "Relations", "value": "Nasopharyngeal (pharyngeal) tonsil: roof and posterior wall of nasopharynx. Tubal tonsil: around opening of auditory tube on lateral wall of nasopharynx. Palatine tonsil: tonsillar fossa of oropharynx between palatoglossal and palatopharyngeal arches. Lingual tonsils: dorsal surface of posterior 1/3 of tongue." }
+    ],
+    "clinicalCorrelate": "Provides first-line mucosal immune surveillance at the shared entrance of the respiratory and gastrointestinal tracts.",
+    "ospePearl": "Pinpoint all 4 tonsil sites: Nasopharyngeal (roof/post wall), Tubal (around auditory tube), Palatine (tonsillar fossa between arches), Lingual (dorsal posterior 1/3 of tongue).",
+    "regionalRelations": "Encircles the nasopharynx, oropharynx, and posterior third of the tongue immediately posterior to the choanae and isthmus of fauces.",
+    "nearby": ["Palatine Tonsil", "Nasopharynx", "Pharynx", "Oral Cavity"],
+    "lectureSource": "GIT L1"
+  },
+  {
+    "name": "Atlas (C1 - Atypical Cervical Vertebra)",
+    "aliases": ["C1 vertebra"],
+    "system": "Musculoskeletal",
+    "fields": [
+      { "label": "Role", "value": "First atypical cervical vertebra supporting the skull and pivoting around the dens of C2." },
+      { "label": "Relations", "value": "Lacks a vertebral body and lacks a spinous process; consists of an anterior arch, lateral masses, and transverse processes containing the foramen transversarium (for the vertebral artery)." },
+      { "label": "Landmark", "value": "Atypical cervical vertebrae are C1, C2, and C7; spinal cord begins at the C1 level." }
+    ],
+    "clinicalCorrelate": "Its anterior arch articulates with the dens of the axis (C2) to form the median pivot atlanto-axial joint for head rotation.",
+    "ospePearl": "Two instant C1 (Atlas) identifiers: NO vertebral body and NO spinous process.",
+    "regionalRelations": "Sits immediately inferior to the occipital bone of the skull and superior to the axis (C2), enclosing the upper end of the spinal cord.",
+    "nearby": ["Atlanto-Axial Joint", "Typical Cervical Vertebrae", "Spinal Cord (Gross & Embryological Layers)", "Vertebral Column"],
+    "lectureSource": "Vertebral Column - Cervical Vertebrae"
+  },
+  {
+    "name": "Closed Medulla Oblongata (Level of Pyramidal Decussation)",
+    "aliases": ["Lower medulla cross-section"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Caudal closed part of the medulla oblongata where descending corticospinal fibres cross to the contralateral side." },
+      { "label": "Relations", "value": "Six key internal structures at this level: 1. Fasciculus & nucleus gracilis, 2. Fasciculus & nucleus cuneatus, 3. Spinal nucleus of trigeminal nerve (CN V), 4. Decussation of pyramids (corticospinal tract), 5. Spinocerebellar tract, and 6. Spinal lemniscus (spinothalamic tract)." }
+    ],
+    "clinicalCorrelate": "Crossing of the corticospinal tract at the pyramidal decussation explains why cerebral cortical motor lesions produce contralateral limb paralysis.",
+    "ospePearl": "Spotter checklist for closed medulla at pyramidal decussation: Gracilis, Cuneatus, Spinal nucleus of CN V, Pyramidal decussation, Spinocerebellar tract, and Spinal lemniscus.",
+    "regionalRelations": "Lies immediately superior to the C1 spinal cord level and inferior to the open medulla (floor/roof of 4th ventricle).",
+    "nearby": ["Brainstem", "Corticospinal Tract", "Spinal Cord White Columns", "Pons (Ventral / Basilar Portion)"],
+    "lectureSource": "CNS - Brainstem"
+  },
+  {
+    "name": "Pons (Ventral / Basilar Portion - Transverse Pontine Fibres)",
+    "aliases": ["Basilar pons", "Pontocerebellar fibres"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Ventral brainstem relay connecting the cerebral cortex to the cerebellum via massive transverse fibre bundles." },
+      { "label": "Relations", "value": "Transverse pontine (pontocerebellar) fibres form the prominent outward bulge on the anterior surface of the pons; CN VI (abducens nerve) arises at the junction between the pons and medulla." }
+    ],
+    "clinicalCorrelate": "Descending corticospinal fibres pass through the ventral pons dispersed between the pontine nuclei and transverse pontine fibres.",
+    "ospePearl": "The prominent anterior bulge of the pons is created by TRANSVERSE PONTINE (pontocerebellar) fibres; CN VI emerges at the pontomedullary junction.",
+    "regionalRelations": "Situated between the midbrain superiorly and the medulla oblongata inferiorly, connecting posteriorly to the cerebellum.",
+    "nearby": ["Brainstem", "Cerebellum", "Closed Medulla Oblongata (Level of Pyramidal Decussation)", "Cerebral Peduncle & Interpeduncular Fossa"],
+    "lectureSource": "CNS - Brainstem"
+  },
+  {
+    "name": "Neural Tube & Neurulation (Embryonic CNS)",
+    "aliases": ["Neural plate, folds & primary brain vesicles"],
+    "system": "CNS",
+    "fields": [
+      { "label": "Role", "value": "Early embryonic process transforming the ectodermal neural plate into the neural tube, which differentiates into the brain vesicles and spinal cord." },
+      { "label": "Relations", "value": "Neural plate appears at the beginning of the 3rd week as slipper-shaped thickened ectoderm in the mid-dorsal region in front of the primitive node; lateral edges elevate as neural folds and close into the neural tube (neurulation). Primary vesicles: prosencephalon (telencephalon + diencephalon), mesencephalon, and rhombencephalon (metencephalon + myelencephalon), separated by the rhombencephalic isthmus and flexed at cephalic, pontine, and cervical flexures." },
+      { "label": "Landmark", "value": "Dorsal root ganglia arise from neural crest cells (distal processes form sensory nerve fibres, central processes grow into the spinal cord); motor nerve fibres derive from the ventral motor root of the basal plate." }
+    ],
+    "clinicalCorrelate": "Failure of neural tube closure disrupts normal CNS development.",
+    "ospePearl": "Know the 3 embryonic flexures: Cephalic (midbrain), Pontine (metencephalon/myelencephalon junction), Cervical (hindbrain/spinal cord junction); Dorsal root ganglia = NEURAL CREST.",
+    "regionalRelations": "Forms along the dorsal midline of the 3-to-8-week embryo, giving rise cranially to the cerebral hemispheres, ventricles, and brainstem and caudally to the spinal cord.",
+    "nearby": ["Developing Spinal Cord (Alar & Basal Plates)", "Diencephalon (Embryology)", "Spinal Cord (Gross & Embryological Layers)"],
+    "lectureSource": "CNS Embryology"
+  }
+]

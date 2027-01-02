@@ -7,7 +7,6 @@ import {
   Compass,
   CornerDownLeft,
   Crown,
-  ExternalLink,
   Home,
   Layers,
   Pill,
@@ -18,7 +17,6 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
-import { ANATOLAB_URL } from '../config/constants';
 import { useProAccess } from '../contexts/ProAccessContext';
 import { MODULES } from '../data/taxonomy';
 import type { ModuleId, TabId } from '../types/medchamp';
@@ -112,7 +110,7 @@ export default function CommandPalette({
   onSelectModule,
   onSelectDrug,
 }: CommandPaletteProps) {
-  const { isPro, openUpgradeModal } = useProAccess();
+  const { isPro } = useProAccess();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [drugs, setDrugs] = useState<IndexedDrug[]>([]);
@@ -302,18 +300,14 @@ export default function CommandPalette({
         id: 'tool-anatolab',
         category: 'tools',
         title: 'AnatoLab 3D',
-        subtitle: 'Launch interactive 3D anatomy companion lab in a new tab',
-        badge: !isPro ? 'PRO' : 'External',
-        keywords: 'anatolab 3d anatomy lab models dissection external',
+        subtitle: 'Interactive 3D anatomy atlas, guided tours, AI tutor & OSPE spotter',
+        badge: !isPro ? 'PRO' : activeTab === 'anatolab' ? 'Current' : '/anatolab',
+        keywords: 'anatolab 3d anatomy lab models dissection brain ospe spotter tour',
         icon: Box,
-        external: isPro,
+        external: false,
         onSelect: () => {
+          onNavigateTab('anatolab');
           onClose();
-          if (!isPro) {
-            openUpgradeModal('AnatoLab 3D');
-            return;
-          }
-          window.open(ANATOLAB_URL, '_blank', 'noopener,noreferrer');
         },
       },
     ];
@@ -341,7 +335,7 @@ export default function CommandPalette({
     }));
 
     return [...navItems, ...moduleItems, ...toolItems, ...drugItems];
-  }, [activeTab, isOwnerAdmin, isPro, openUpgradeModal, moduleCardCounts, drugs, onClose, onNavigateTab, onSelectModule, onSelectDrug]);
+  }, [activeTab, isOwnerAdmin, isPro, moduleCardCounts, drugs, onClose, onNavigateTab, onSelectModule, onSelectDrug]);
 
   const filteredItems = useMemo<PaletteItem[]>(() => {
     const q = query.trim().toLowerCase();
@@ -569,21 +563,14 @@ export default function CommandPalette({
                             {item.badge}
                           </span>
                         )}
-                        {item.external ? (
-                          <ExternalLink
-                            className="w-3.5 h-3.5 text-[var(--text-secondary)]"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <ArrowRight
-                            className={`w-3.5 h-3.5 transition-opacity ${
-                              isActive
-                                ? 'opacity-100 text-[var(--accent)]'
-                                : 'opacity-35 text-[var(--text-secondary)]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                        )}
+                        <ArrowRight
+                          className={`w-3.5 h-3.5 transition-opacity ${
+                            isActive
+                              ? 'opacity-100 text-[var(--accent)]'
+                              : 'opacity-35 text-[var(--text-secondary)]'
+                          }`}
+                          aria-hidden="true"
+                        />
                       </div>
                     </button>
                   );

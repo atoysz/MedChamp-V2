@@ -34,7 +34,6 @@ import type {
   StudyQueueFilter,
 } from '../types/medchamp';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
-import { ANATOLAB_URL } from '../config/constants';
 import { useProAccess } from '../contexts/ProAccessContext';
 import { isProStudyFormat } from '../services/subscriptionService';
 import { ProBadge } from './ProFeatureGate';
@@ -62,6 +61,7 @@ interface PracticeTabProps {
   onDrillCards?: (title: string, cards: StudyCard[]) => void;
   onLaunchOspeSim: (config: OspeSimConfig) => void;
   onLaunchMockPaper: (config: MockPaperConfig) => void;
+  onOpenAnatoLabOspe?: () => void;
 }
 
 const FORMAT_CARDS: {
@@ -129,6 +129,7 @@ export default function PracticeTab({
   onDrillCards,
   onLaunchOspeSim,
   onLaunchMockPaper,
+  onOpenAnatoLabOspe,
 }: PracticeTabProps) {
   const { isPro, openUpgradeModal } = useProAccess();
   const [subTab, setSubTab] = useState<'drill' | 'simulator'>('drill');
@@ -1156,25 +1157,14 @@ export default function PracticeTab({
                   <span>
                     No OSPE stations are loaded yet. Add some in Create → Slide to OSPE, or practise spotting structures in 3D with AnatoLab&apos;s timed OSPE Spotter.
                   </span>
-                  {isPro ? (
-                    <a
-                      href={ANATOLAB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-semibold text-mc-link dark:text-mc-link inline-flex items-center shrink-0"
-                    >
-                      Open AnatoLab OSPE Spotter ↗
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => openUpgradeModal('AnatoLab 3D')}
-                      className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-                    >
-                      <span>Open AnatoLab OSPE Spotter</span>
-                      <ProBadge size="xs" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => onOpenAnatoLabOspe?.()}
+                    className="min-h-[40px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-mc-card border border-mc-line-strong dark:border-mc-line-strong font-semibold text-mc-link dark:text-mc-link inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  >
+                    <span>Open AnatoLab OSPE Spotter</span>
+                    {!isPro && <ProBadge size="xs" />}
+                  </button>
                 </div>
               )}
 

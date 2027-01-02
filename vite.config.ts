@@ -41,6 +41,21 @@ export default defineConfig(() => {
         'motion/react',
       ],
     },
+    build: {
+      rollupOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'three-vendor',
+                test: /[\\/]node_modules[\\/](three|@react-three[\\/](fiber|drei)|three-stdlib|three-mesh-bvh)[\\/]/,
+                includeDependenciesRecursively: false,
+              },
+            ],
+          },
+        },
+      },
+    },
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
