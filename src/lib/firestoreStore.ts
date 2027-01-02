@@ -630,6 +630,7 @@ export function docToReviewState(
       String(data.missedSubItemsJson || '[]'),
       []
     ),
+    answered: true,
     stability,
     difficulty,
     reps: Math.max(0, Number(data.reps) || 1),
@@ -693,6 +694,8 @@ export function reviewStateToFirestoreDoc(
     nextReviewAt,
     lastReviewedAt,
     missedSubItemsJson: JSON.stringify(safeMissed).slice(0, 3900),
+    // Note: `answered` is intentionally local-only; firestore.rules enforces hasOnlyAllowedFields
+    // on reviewStates without `answered`, so it is derived from attempts >= 1 / lastReviewedAt > 0 on read.
     // V2 FSRS fields
     stability: Math.max(0, Math.min(3650, Number(state.stability) || 0.25)),
     difficulty: Math.max(1, Math.min(10, Number(state.difficulty) || 5.2)),

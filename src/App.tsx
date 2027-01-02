@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import type { User } from 'firebase/auth';
 import {
@@ -96,9 +96,11 @@ import type {
   MockPaperConfig,
   ModuleId,
   OspeSimConfig,
+  RecordAttemptPayload,
   ReviewStateRecord,
   StudyCard,
   StudyFormat,
+  StudyQueueFilter,
   TabId,
   VerificationStatus,
 } from './types/medchamp';
@@ -110,9 +112,19 @@ import {
   hydrateReviewStatesFromAttempts,
   isReviewDue,
   isReviewWeak,
-  rankDueCardsByFsrsUrgency,
   scheduleNextFsrsReview,
 } from './utils/fsrs';
+import {
+  buildDeckScopeKey,
+  buildPracticeFormatScopeKey,
+  clearActiveSessionCursorsByPrefix,
+  clearAllActiveSessionCursors,
+  clearReviewStatesFromLocalStorage,
+  loadReviewStatesFromLocalStorage,
+  mergeReviewStatesSafe,
+  resolveStudySessionLaunch,
+  saveReviewStatesToLocalStorage,
+} from './utils/studyProgress';
 import {
   awardStudyXp,
   getUserLeaderboardProfile,
@@ -308,7 +320,14 @@ export default function App() {
   );
   const [reviewStates, setReviewStates] = useState<
     Record<string, ReviewStateRecord>
-  >(EMPTY_HEAVY_WORKSPACE.reviewStates);
+  >(() => loadReviewStatesFromLocalStorage());
+  const reviewStatesRef = useRef<Record<string, ReviewStateRecord>>(reviewStates);
+  const sessionAttemptBaselineRef = useRef<
+    Record<string, ReviewStateRecord | undefined>
+  >({});
+  useEffect(() => {
+    reviewStatesRef.current = reviewStates;
+  }, [reviewStates]);
   const [dailyActivity, setDailyActivity] = useState<
     Record<string, DailyActivityRecord>
   >(EMPTY_HEAVY_WORKSPACE.dailyActivity);
@@ -379,12 +398,16 @@ export default function App() {
       setDeletedCardIds(data.deletedCardIds);
       setCardStatusOverrides(data.cardStatusOverrides);
       setAttempts(cleanAttempts);
-      setReviewStates((prev) => ({
-        ...(Object.keys(data.reviewStates).length > 0
-          ? data.reviewStates
-          : hydrateReviewStatesFromAttempts(cleanAttempts, [])),
-        ...prev,
-      }));
+      setReviewStates((prev) => {
+        const idbStates =
+          Object.keys(data.reviewStates).length > 0
+            ? data.reviewStates
+            : hydrateReviewStatesFromAttempts(cleanAttempts, []);
+        const merged = mergeReviewStatesSafe(prev, idbStates);
+        reviewStatesRef.current = merged;
+        saveReviewStatesToLocalStorage(merged);
+        return merged;
+      });
       setDailyActivity((prev) => ({ ...data.dailyActivity, ...prev }));
       setStreak(data.streak);
       setClonedPackIds(data.clonedPackIds);
@@ -635,9 +658,10 @@ export default function App() {
     discipline: 'ALL',
     lectureId: 'ALL',
     highYieldOnly: false,
-    dueOnly: false,
+    dueOnly: true,
     weakOnly: false,
     mtfNegativeMarking: false,
+    queueFilter: 'due',
   });
 
   const ensureModuleLoaded = useCallback(async (mod: ModuleId): Promise<StudyCard[]> => {
@@ -785,7 +809,12 @@ export default function App() {
     );
     unsubs.push(
       subscribeReviewStates(authUser.uid, (remoteStates) => {
-        setReviewStates((prev) => ({ ...prev, ...remoteStates }));
+        setReviewStates((prev) => {
+          const merged = mergeReviewStatesSafe(prev, remoteStates);
+          reviewStatesRef.current = merged;
+          saveReviewStatesToLocalStorage(merged);
+          return merged;
+        });
       })
     );
     unsubs.push(
@@ -1347,6 +1376,43 @@ export default function App() {
     }
   };
 
+  const openSmartSession = useCallback(
+    (params: {
+      scopeKey: string;
+      title: string;
+      mode: 'drill' | 'warmup';
+      allScopeCards: readonly StudyCard[];
+      queueMode: StudyQueueFilter;
+      limit?: number;
+      highYieldPriority?: boolean;
+      mtfNegativeMarking: boolean;
+      reset?: boolean;
+    }): boolean => {
+      const launched = resolveStudySessionLaunch({
+        scopeKey: params.scopeKey,
+        allScopeCards: params.allScopeCards,
+        reviewStates: reviewStatesRef.current,
+        queueMode: params.queueMode,
+        limit: params.limit,
+        highYieldPriority: params.highYieldPriority,
+        reset: params.reset,
+      });
+      if (launched.cards.length === 0) return false;
+      openSession({
+        scopeKey: params.scopeKey,
+        sessionId: `${params.scopeKey}_${Date.now()}`,
+        title: params.title,
+        mode: params.mode,
+        cards: launched.cards,
+        initialIndex: launched.initialIndex,
+        initialAnsweredIds: launched.initialAnsweredIds,
+        mtfNegativeMarking: params.mtfNegativeMarking,
+      });
+      return true;
+    },
+    [openSession]
+  );
+
   // Launch handlers
   const handleStartStudySession = async (options?: {
     title?: string;
@@ -1369,50 +1435,50 @@ export default function App() {
       return;
     }
 
-    const duePool = rankDueCardsByFsrsUrgency(
-      accessiblePool.filter((c) => c.due),
-      reviewStates
+    const scopeSuffix = options?.highYieldPriority
+      ? 'hy'
+      : options?.limit
+        ? `lim${options.limit}`
+        : 'primary';
+    const scopeKey = buildDeckScopeKey(
+      'home',
+      `${settings.scopeAllModules ? 'ALL' : settings.activeModule}_${scopeSuffix}`
     );
 
-    let orderedPool: StudyCard[];
-    if (options?.highYieldPriority) {
-      const urgentHighYield = rankDueCardsByFsrsUrgency(
-        accessiblePool.filter((c) => c.highYield || c.weak),
-        reviewStates
-      );
-      const seen = new Set(urgentHighYield.map((c) => c.id));
-      orderedPool = [
-        ...urgentHighYield,
-        ...duePool.filter((c) => !seen.has(c.id)),
-      ];
-      if (orderedPool.length === 0) orderedPool = accessiblePool;
-    } else {
-      orderedPool = duePool.length > 0 ? duePool : accessiblePool;
-    }
+    const hasDueOrUnanswered = accessiblePool.some((c) => c.due);
+    const defaultTitle = hasDueOrUnanswered
+      ? settings.scopeAllModules
+        ? 'All Modules Due Queue'
+        : `${settings.activeModule} Due Queue`
+      : '5-Min Quick Sprint';
 
-    const limit = options?.limit;
-    const chosen =
-      typeof limit === 'number' && limit > 0
-        ? orderedPool.slice(0, limit)
-        : duePool.length > 0
-          ? orderedPool
-          : orderedPool.slice(0, 10);
-
-    const defaultTitle =
-      duePool.length > 0
-        ? settings.scopeAllModules
-          ? 'All Modules Due Queue'
-          : `${settings.activeModule} Due Queue`
-        : '5-Min Quick Sprint';
-
-    openSession({
+    const launched = openSmartSession({
+      scopeKey,
       title: options?.title || defaultTitle,
       mode: 'drill',
-      cards: chosen,
+      allScopeCards: accessiblePool,
+      queueMode: hasDueOrUnanswered ? 'due' : 'all',
+      limit: options?.limit ?? (hasDueOrUnanswered ? undefined : 10),
+      highYieldPriority: options?.highYieldPriority,
       mtfNegativeMarking: options?.disableNegativeMarking
         ? false
         : practiceFilters.mtfNegativeMarking,
     });
+
+    if (!launched) {
+      openSmartSession({
+        scopeKey,
+        title: options?.title || defaultTitle,
+        mode: 'drill',
+        allScopeCards: accessiblePool,
+        queueMode: 'all',
+        limit: options?.limit ?? 10,
+        highYieldPriority: options?.highYieldPriority,
+        mtfNegativeMarking: options?.disableNegativeMarking
+          ? false
+          : practiceFilters.mtfNegativeMarking,
+      });
+    }
   };
 
   const handleStartPrimaryStudy = () => handleStartStudySession();
@@ -1428,15 +1494,20 @@ export default function App() {
       }
       return;
     }
-    openSession({
+    openSmartSession({
+      scopeKey: buildDeckScopeKey('lecture', lecture.id),
       title: `Weak Lecture Drill · ${lecture.code}`,
       mode: 'drill',
-      cards: lecCards,
+      allScopeCards: lecCards,
+      queueMode: 'all',
       mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
     });
   };
 
-  const handleLaunchFormatDrill = async (format: StudyFormat) => {
+  const handleLaunchFormatDrill = async (
+    format: StudyFormat,
+    options?: { reset?: boolean }
+  ) => {
     if (!proAccess.isPro && isProStudyFormat(format)) {
       const label =
         format === 'OSPE'
@@ -1458,20 +1529,42 @@ export default function App() {
       ? pool
       : pool.filter((c) => !c.isShared);
 
-    let matched = filterStudyCards(accessiblePool, practiceFilters, format);
-    if (matched.length === 0) {
+    let baseMatched = filterStudyCards(
+      accessiblePool,
+      { ...practiceFilters, dueOnly: false },
+      format
+    );
+    if (baseMatched.length === 0) {
       const all = buildSessionPool(await ensureAllModulesLoaded(), 'ALL');
-      matched = all.filter(
+      baseMatched = all.filter(
         (c) => c.format === format && (proAccess.isPro || !c.isShared)
       );
     }
-    if (matched.length === 0) return;
-    openSession({
+    if (baseMatched.length === 0) return;
+
+    const scopeKey = buildPracticeFormatScopeKey(format, practiceFilters);
+    const queueMode: StudyQueueFilter = practiceFilters.queueFilter ?? 'due';
+    const launched = openSmartSession({
+      scopeKey,
       title: `${format} Quick Drill`,
       mode: 'drill',
-      cards: matched,
+      allScopeCards: baseMatched,
+      queueMode,
       mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+      reset: options?.reset,
     });
+
+    if (!launched) {
+      openSmartSession({
+        scopeKey,
+        title: `${format} Quick Drill`,
+        mode: 'drill',
+        allScopeCards: baseMatched,
+        queueMode: 'all',
+        mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
+        reset: true,
+      });
+    }
   };
 
   const handleLaunchOspeSim = async (config: OspeSimConfig) => {
@@ -1572,24 +1665,35 @@ export default function App() {
       }
       return;
     }
-    openSession({
+    openSmartSession({
+      scopeKey: buildDeckScopeKey('analytics', `${module}_${discipline}`),
       title: `Instant Drill · ${module} ${discipline}`,
       mode: 'drill',
-      cards: matched,
+      allScopeCards: matched,
+      queueMode: 'all',
       mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
     });
   };
 
-  const handleRecordAttempt = (payload: {
-    card: StudyCard;
-    confidence: ConfidenceLevel;
-    errorTags: ErrorTag[];
-    scoreRatio: number;
-    mtfNetScore?: number;
-    missedSubItems?: string[];
-  }) => {
+  const handleRecordAttempt = (payload: RecordAttemptPayload) => {
+    const attemptId =
+      payload.attemptId ||
+      `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const isExistingUpdate = Boolean(
+      payload.isUpdate &&
+        Object.prototype.hasOwnProperty.call(
+          sessionAttemptBaselineRef.current,
+          attemptId
+        )
+    );
+    if (!isExistingUpdate) {
+      sessionAttemptBaselineRef.current[attemptId] =
+        reviewStatesRef.current[payload.card.id];
+    }
+    const baseline = sessionAttemptBaselineRef.current[attemptId];
+
     const newAttempt: CardAttempt = {
-      id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: attemptId,
       cardId: payload.card.id,
       module: payload.card.module,
       discipline: payload.card.discipline,
@@ -1602,11 +1706,15 @@ export default function App() {
       timestamp: new Date().toISOString(),
     };
 
-    setAttempts((prev) => [...prev, newAttempt]);
+    setAttempts((prev) =>
+      isExistingUpdate
+        ? prev.map((a) => (a.id === attemptId ? newAttempt : a))
+        : [...prev, newAttempt]
+    );
 
     const nextFsrs = scheduleNextFsrsReview({
       card: payload.card,
-      existing: reviewStates[payload.card.id],
+      existing: baseline,
       confidence: payload.confidence,
       errorTags: payload.errorTags,
       scoreRatio: payload.scoreRatio,
@@ -1615,15 +1723,17 @@ export default function App() {
       ownerId: authUser?.uid || 'local',
     });
 
-    setReviewStates((prev) => ({
-      ...prev,
+    const nextReviewMap = mergeReviewStatesSafe(reviewStatesRef.current, {
       [payload.card.id]: nextFsrs,
-    }));
+    });
+    reviewStatesRef.current = nextReviewMap;
+    saveReviewStatesToLocalStorage(nextReviewMap);
+    setReviewStates(nextReviewMap);
 
     setCardStatusOverrides((prev) => ({
       ...prev,
       [payload.card.id]: {
-        due: nextFsrs.intervalDays <= 0.25,
+        due: isReviewDue(nextFsrs, false),
         weak: isReviewWeak(nextFsrs, false),
       },
     }));
@@ -1634,50 +1744,54 @@ export default function App() {
     const isMtf = payload.card.format === 'MTF';
     const mtfNet = payload.mtfNetScore ?? 0;
 
-    setDailyActivity((prev) => {
-      const cur = prev[todayKey];
-      const nextRec: DailyActivityRecord = {
-        id: `${authUser?.uid || 'local'}_${todayKey}`,
-        ownerId: authUser?.uid || 'local',
-        dateKey: todayKey,
-        cardsReviewed: (cur?.cardsReviewed ?? 0) + 1,
-        scoreSum: Number(((cur?.scoreSum ?? 0) + scorePercent).toFixed(2)),
-        mtfAttempts: (cur?.mtfAttempts ?? 0) + (isMtf ? 1 : 0),
-        mtfNetSum: Number(((cur?.mtfNetSum ?? 0) + (isMtf ? mtfNet : 0)).toFixed(2)),
-        updatedAt: Date.now(),
-      };
-      return { ...prev, [todayKey]: nextRec };
-    });
+    if (!isExistingUpdate) {
+      setDailyActivity((prev) => {
+        const cur = prev[todayKey];
+        const nextRec: DailyActivityRecord = {
+          id: `${authUser?.uid || 'local'}_${todayKey}`,
+          ownerId: authUser?.uid || 'local',
+          dateKey: todayKey,
+          cardsReviewed: (cur?.cardsReviewed ?? 0) + 1,
+          scoreSum: Number(((cur?.scoreSum ?? 0) + scorePercent).toFixed(2)),
+          mtfAttempts: (cur?.mtfAttempts ?? 0) + (isMtf ? 1 : 0),
+          mtfNetSum: Number(((cur?.mtfNetSum ?? 0) + (isMtf ? mtfNet : 0)).toFixed(2)),
+          updatedAt: Date.now(),
+        };
+        return { ...prev, [todayKey]: nextRec };
+      });
 
-    // Increment today's reviewed count in 7-day streak
-    setStreak((prev) =>
-      prev.map((d, idx) =>
-        idx === prev.length - 1
-          ? { ...d, cardsReviewed: d.cardsReviewed + 1, active: true }
-          : d
-      )
-    );
+      // Increment today's reviewed count in 7-day streak
+      setStreak((prev) =>
+        prev.map((d, idx) =>
+          idx === prev.length - 1
+            ? { ...d, cardsReviewed: d.cardsReviewed + 1, active: true }
+            : d
+        )
+      );
+    }
 
     if (authUser) {
       void syncReviewStateDoc(nextFsrs).catch(() => {});
-      void recordDailyActivityRemote({
-        dateKey: todayKey,
-        scorePercent,
-        isMtf,
-        mtfNetScore: mtfNet,
-        existing: existingDaily,
-      }).catch(() => {});
+      if (!isExistingUpdate) {
+        void recordDailyActivityRemote({
+          dateKey: todayKey,
+          scorePercent,
+          isMtf,
+          mtfNetScore: mtfNet,
+          existing: existingDaily,
+        }).catch(() => {});
 
-      const { grade } = deriveFsrsGrade(payload.confidence, payload.scoreRatio);
-      const xpDelta = grade >= 3 ? 15 : 5;
-      void awardStudyXp(authUser.uid, xpDelta, 1, {
-        streakDays: Math.max(1, streakCount),
-      }).then((updated) => {
-        if (updated) {
-          setLeaderboardProfile(updated);
-          setLeaderboardRefreshToken((t) => t + 1);
-        }
-      });
+        const { grade } = deriveFsrsGrade(payload.confidence, payload.scoreRatio);
+        const xpDelta = grade >= 3 ? 15 : 5;
+        void awardStudyXp(authUser.uid, xpDelta, 1, {
+          streakDays: Math.max(1, streakCount),
+        }).then((updated) => {
+          if (updated) {
+            setLeaderboardProfile(updated);
+            setLeaderboardRefreshToken((t) => t + 1);
+          }
+        });
+      }
     }
   };
 
@@ -1912,6 +2026,10 @@ export default function App() {
       }
     }
     await clearLocalStudyProgress({ includeCustomCards: false });
+    clearReviewStatesFromLocalStorage();
+    clearAllActiveSessionCursors();
+    reviewStatesRef.current = {};
+    sessionAttemptBaselineRef.current = {};
     setAttempts([]);
     setReviewStates({});
     setDailyActivity({});
@@ -1933,6 +2051,10 @@ export default function App() {
       );
     }
     await clearLocalStudyProgress({ includeCustomCards: true });
+    clearReviewStatesFromLocalStorage();
+    clearAllActiveSessionCursors();
+    reviewStatesRef.current = {};
+    sessionAttemptBaselineRef.current = {};
     setCustomCards([]);
     setEditedCards({});
     setDeletedCardIds([]);
@@ -2193,17 +2315,21 @@ export default function App() {
               <PracticeTab
                 cards={cards}
                 lectures={lectures}
+                reviewStates={reviewStates}
                 flaggedCardIds={flaggedCardIds}
                 filters={practiceFilters}
                 onChangeFilters={setPracticeFilters}
                 onRequestModuleLoad={handleRequestModuleLoad}
                 onRequestAllModulesLoad={handleRequestAllModulesLoad}
-                onLaunchFormatDrill={(fmt) => void handleLaunchFormatDrill(fmt)}
+                onLaunchFormatDrill={(fmt, opts) => void handleLaunchFormatDrill(fmt, opts)}
+                onResetPracticeSessions={() => clearActiveSessionCursorsByPrefix('practice')}
                 onDrillCards={(title, deck) =>
-                  openSession({
+                  openSmartSession({
+                    scopeKey: buildDeckScopeKey('practice_custom', title),
                     title,
                     mode: 'drill',
-                    cards: deck,
+                    allScopeCards: deck,
+                    queueMode: 'all',
                     mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
                   })
                 }
@@ -2246,10 +2372,12 @@ export default function App() {
                 onRequestModuleLoad={handleRequestModuleLoad}
                 onRequestAllModulesLoad={handleRequestAllModulesLoad}
                 onDrillCards={(title, deck) =>
-                  openSession({
+                  openSmartSession({
+                    scopeKey: buildDeckScopeKey('library', title),
                     title,
                     mode: 'drill',
-                    cards: deck,
+                    allScopeCards: deck,
+                    queueMode: 'all',
                     mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
                   })
                 }
@@ -2287,10 +2415,12 @@ export default function App() {
                   void handleInstantDrillFromAnalytics(mod, disc)
                 }
                 onDrillCards={(title, deck) =>
-                  openSession({
+                  openSmartSession({
+                    scopeKey: buildDeckScopeKey('analytics', title),
                     title,
                     mode: 'drill',
-                    cards: deck,
+                    allScopeCards: deck,
+                    queueMode: 'all',
                     mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
                   })
                 }
@@ -2397,10 +2527,12 @@ export default function App() {
                     ownerUid={authUser?.uid ?? null}
                     onAddMedChampCards={handleAddCards}
                     onDrillMedChampCards={(title, deck) =>
-                      openSession({
+                      openSmartSession({
+                        scopeKey: buildDeckScopeKey('rxvault', title),
                         title,
                         mode: 'drill',
-                        cards: deck,
+                        allScopeCards: deck,
+                        queueMode: 'all',
                         mtfNegativeMarking: practiceFilters.mtfNegativeMarking,
                       })
                     }
@@ -2652,6 +2784,7 @@ export default function App() {
             />
           ) : (
             <StudyRunner
+              key={activeSession.sessionId || activeSession.scopeKey || activeSession.title}
               session={activeSession}
               savedMnemonics={savedMnemonics}
               flaggedCardIds={flaggedCardIds}

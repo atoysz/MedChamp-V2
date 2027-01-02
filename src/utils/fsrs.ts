@@ -228,6 +228,7 @@ export function scheduleNextFsrsReview(
     nextReviewAt,
     lastReviewedAt: now,
     missedSubItems: missedSubItems.slice(0, 12),
+    answered: true,
     stability,
     difficulty,
     reps,

@@ -26,6 +26,7 @@ import type {
   ActiveSession,
   ConfidenceLevel,
   ErrorTag,
+  RecordAttemptPayload,
   StudyCard,
 } from '../types/medchamp';
 import {
@@ -42,11 +43,18 @@ import {
   parseClozeSegments,
   type MtfChoice,
 } from '../utils/studyLogic';
+import {
+  clearActiveSessionCursor,
+  findFirstUnansweredAtOrAfter,
+  findNextUnansweredIndex,
+  saveActiveSessionCursor,
+} from '../utils/studyProgress';
 import { parseSeqStatedMarks } from '../utils/seqGrader';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
 import OspeDiagram from './OspeDiagram';
 import { OSPE_DIAGRAM_TITLES } from './ospeSvgs';
 import InlineCardEditor from './InlineCardEditor';
+import StudyQuestionPicker from './StudyQuestionPicker';
 import { useProAccess } from '../contexts/ProAccessContext';
 import { ProBadge } from './ProFeatureGate';
 
@@ -54,14 +62,7 @@ interface StudyRunnerProps {
   session: ActiveSession;
   savedMnemonics: Record<string, string>;
   flaggedCardIds: string[];
-  onRecordAttempt: (payload: {
-    card: StudyCard;
-    confidence: ConfidenceLevel;
-    errorTags: ErrorTag[];
-    scoreRatio: number;
-    mtfNetScore?: number;
-    missedSubItems?: string[];
-  }) => void;
+  onRecordAttempt: (payload: RecordAttemptPayload) => void;
   onToggleFlag: (cardId: string) => void;
   onSaveMnemonic: (cardId: string, note: string) => void;
   onUpdateCard?: (updated: StudyCard) => void;
@@ -97,7 +98,13 @@ export default function StudyRunner({
   onClose,
 }: StudyRunnerProps) {
   const { isPro, openUpgradeModal } = useProAccess();
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    Math.max(0, Math.min(session.initialIndex ?? 0, Math.max(0, session.cards.length - 1)))
+  );
+  const [answeredIds, setAnsweredIds] = useState<Set<string>>(
+    () => new Set(session.initialAnsweredIds ?? [])
+  );
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [sessionApiKey, setSessionApiKeyState] = useState(() =>
@@ -119,7 +126,8 @@ export default function StudyRunner({
       document.body.style.overflow = prevOverflow;
     };
   }, []);
-  const [sessionScores, setSessionScores] = useState<number[]>([]);
+  const [sessionScoresByCard, setSessionScoresByCard] = useState<Record<string, number>>({});
+  const committedAttemptIdsRef = useRef<Record<string, string>>({});
   const [editingOpen, setEditingOpen] = useState(false);
   const ratingSectionRef = useRef<HTMLElement | null>(null);
 
@@ -303,27 +311,177 @@ export default function StudyRunner({
     return evaluateClashClues(currentCard.clues, clashAnswers);
   }, [currentCard, clashAnswers]);
 
-  const computeCurrentRatio = (): number => {
+  const persistCursor = (nextIndex: number, nextAnswered: ReadonlySet<string>) => {
+    if (!session.scopeKey || session.cards.length === 0) return;
+    saveActiveSessionCursor(session.scopeKey, {
+      queueIds: session.cards.map((c) => c.id),
+      currentIndex: Math.max(0, Math.min(nextIndex, session.cards.length - 1)),
+      answeredIds: Array.from(nextAnswered),
+      updatedAt: Date.now(),
+    });
+  };
+
+  // Keep persisted session cursor initialized on mount
+  useEffect(() => {
+    if (!completed && session.scopeKey && session.cards.length > 0) {
+      persistCursor(index, answeredIds);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const computeCurrentRatio = (overrides?: {
+    confidence?: ConfidenceLevel;
+    seqEval?: ReturnType<typeof evaluateSeqRubric> | null;
+    ospeEval?: ReturnType<typeof evaluateOspeSubQuestions> | null;
+  }): number => {
     if (!currentCard) return 0.7;
     if (currentCard.format === 'MTF' && mtfScore) return mtfScore.ratio;
     if (currentCard.format === 'SBAQ') {
       return sbaqPick === currentCard.correctLetter ? 1 : 0;
     }
-    if (currentCard.format === 'SEQ' && seqEval) return seqEval.ratio;
-    if (currentCard.format === 'OSPE' && ospeEval && ospeEval.totalMarks > 0) {
-      return ospeEval.ratio;
+    const effSeqEval = overrides?.seqEval !== undefined ? overrides.seqEval : seqEval;
+    if (currentCard.format === 'SEQ' && effSeqEval) return effSeqEval.ratio;
+    const effOspeEval = overrides?.ospeEval !== undefined ? overrides.ospeEval : ospeEval;
+    if (currentCard.format === 'OSPE' && effOspeEval && effOspeEval.totalMarks > 0) {
+      return effOspeEval.ratio;
     }
     if (currentCard.format === 'CLASH' && clashEval) return clashEval.ratio;
-    if (confidence === 'Solid') return 0.95;
-    if (confidence === 'Shaky') return 0.6;
-    if (confidence === 'Blanked') return 0.25;
+    const effConfidence = overrides?.confidence ?? confidence;
+    if (effConfidence === 'Solid') return 0.95;
+    if (effConfidence === 'Shaky') return 0.6;
+    if (effConfidence === 'Blanked') return 0.25;
     return 0.75;
   };
 
-  const handleToggleTag = (tag: ErrorTag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+  const commitCurrentCard = (overrides?: {
+    confidence?: ConfidenceLevel;
+    errorTags?: ErrorTag[];
+    seqOverrides?: Record<string, boolean>;
+    ospeOverrides?: Record<string, boolean>;
+  }): Set<string> => {
+    if (!currentCard) return answeredIds;
+    const finalConfidence = overrides?.confidence ?? confidence ?? 'Solid';
+    const finalTags = overrides?.errorTags ?? selectedTags;
+
+    const effSeqEval =
+      currentCard.format === 'SEQ' && overrides?.seqOverrides
+        ? evaluateSeqRubric(
+            seqText,
+            currentCard.rubric,
+            overrides.seqOverrides,
+            parseSeqStatedMarks(currentCard.prompt)
+          )
+        : seqEval;
+
+    const effOspeEval =
+      currentCard.format === 'OSPE' && overrides?.ospeOverrides
+        ? evaluateOspeSubQuestions(
+            currentCard.subQuestions ?? [],
+            ospeAnswers,
+            overrides.ospeOverrides
+          )
+        : ospeEval;
+
+    const ratio = computeCurrentRatio({
+      confidence: finalConfidence,
+      seqEval: effSeqEval,
+      ospeEval: effOspeEval,
+    });
+
+    let missedSubItems: string[] = [];
+    if (currentCard.format === 'MTF') {
+      missedSubItems = currentCard.statements
+        .filter((s) => {
+          const pick = mtfAnswers[s.id] ?? 'abstain';
+          return pick !== 'abstain' && (pick === 'true') !== s.isTrue;
+        })
+        .map((s, idx) => s.label ?? String.fromCharCode(65 + idx));
+    } else if (currentCard.format === 'SEQ' && effSeqEval) {
+      missedSubItems = effSeqEval.missedIds;
+    } else if (currentCard.format === 'OSPE' && effOspeEval) {
+      missedSubItems = effOspeEval.missedIds;
+    }
+
+    const existingAttemptId = committedAttemptIdsRef.current[currentCard.id];
+    const isUpdate = Boolean(existingAttemptId);
+    const attemptId =
+      existingAttemptId ||
+      `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    committedAttemptIdsRef.current[currentCard.id] = attemptId;
+
+    onRecordAttempt({
+      card: currentCard,
+      confidence: finalConfidence,
+      errorTags: finalTags,
+      scoreRatio: ratio,
+      mtfNetScore: currentCard.format === 'MTF' ? (mtfScore?.netScore ?? 0) : 0,
+      missedSubItems,
+      attemptId,
+      isUpdate,
+    });
+
+    setSessionScoresByCard((prev) => ({
+      ...prev,
+      [currentCard.id]: ratio,
+    }));
+
+    const nextAnswered = new Set(answeredIds);
+    nextAnswered.add(currentCard.id);
+    setAnsweredIds(nextAnswered);
+
+    const nextCursorIdx = findFirstUnansweredAtOrAfter(
+      session.cards,
+      nextAnswered,
+      index + 1 < session.cards.length ? index + 1 : 0
     );
+    persistCursor(nextCursorIdx !== -1 ? nextCursorIdx : index, nextAnswered);
+    return nextAnswered;
+  };
+
+  const handleToggleTag = (tag: ErrorTag) => {
+    const nextTags = selectedTags.includes(tag)
+      ? selectedTags.filter((t) => t !== tag)
+      : [...selectedTags, tag];
+    setSelectedTags(nextTags);
+    if (revealed) {
+      commitCurrentCard({ errorTags: nextTags });
+    }
+  };
+
+  const handleSelectConfidence = (level: ConfidenceLevel) => {
+    setConfidence(level);
+    if (revealed) {
+      commitCurrentCard({ confidence: level });
+    }
+  };
+
+  const handleJumpToIndex = (targetIdx: number) => {
+    const clamped = Math.max(0, Math.min(targetIdx, session.cards.length - 1));
+    setIndex(clamped);
+    setCompleted(false);
+    setPickerOpen(false);
+    persistCursor(clamped, answeredIds);
+  };
+
+  const handleJumpNextUnanswered = () => {
+    const nextIdx = findNextUnansweredIndex(session.cards, answeredIds, index);
+    if (nextIdx !== -1) {
+      handleJumpToIndex(nextIdx);
+    }
+  };
+
+  const handleResetSession = () => {
+    committedAttemptIdsRef.current = {};
+    const empty = new Set<string>();
+    setAnsweredIds(empty);
+    setSessionScoresByCard({});
+    setIndex(0);
+    setCompleted(false);
+    setPickerOpen(false);
+    if (session.scopeKey) {
+      clearActiveSessionCursor(session.scopeKey);
+      persistCursor(0, empty);
+    }
   };
 
   const handleAiSeqCheck = async () => {
@@ -350,6 +508,7 @@ export default function StudyRunner({
       setSeqAiFeedback(nextFeedback);
       setSeqAiMissingStep(res.missingStep || null);
       setRevealed(true);
+      commitCurrentCard({ seqOverrides: nextOverrides });
     } catch (err) {
       const msg =
         err instanceof Error
@@ -390,6 +549,7 @@ export default function StudyRunner({
       setOspeAiFeedback(nextFeedback);
       setOspeAiMissingStep(res.missingStep || null);
       setRevealed(true);
+      commitCurrentCard({ ospeOverrides: nextOverrides });
     } catch (err) {
       const msg =
         err instanceof Error
@@ -406,38 +566,30 @@ export default function StudyRunner({
 
   const handleCommitAndNext = (chosenConfidence?: ConfidenceLevel) => {
     if (!currentCard) return;
-    const finalConfidence = chosenConfidence ?? confidence ?? 'Solid';
-    const ratio = computeCurrentRatio();
+    const nextAnswered = commitCurrentCard(
+      chosenConfidence ? { confidence: chosenConfidence } : undefined
+    );
 
-    let missedSubItems: string[] = [];
-    if (currentCard.format === 'MTF') {
-      missedSubItems = currentCard.statements
-        .filter((s) => {
-          const pick = mtfAnswers[s.id] ?? 'abstain';
-          return pick !== 'abstain' && (pick === 'true') !== s.isTrue;
-        })
-        .map((s, idx) => s.label ?? String.fromCharCode(65 + idx));
-    } else if (currentCard.format === 'SEQ' && seqEval) {
-      missedSubItems = seqEval.missedIds;
-    } else if (currentCard.format === 'OSPE' && ospeEval) {
-      missedSubItems = ospeEval.missedIds;
+    if (index + 1 < session.cards.length) {
+      const nextIdx = index + 1;
+      setIndex(nextIdx);
+      persistCursor(nextIdx, nextAnswered);
+      return;
     }
 
-    onRecordAttempt({
-      card: currentCard,
-      confidence: finalConfidence,
-      errorTags: selectedTags,
-      scoreRatio: ratio,
-      mtfNetScore: currentCard.format === 'MTF' ? (mtfScore?.netScore ?? 0) : 0,
-      missedSubItems,
-    });
-
-    setSessionScores((prev) => [...prev, ratio]);
-
-    if (index + 1 >= session.cards.length) {
-      setCompleted(true);
+    const remainingIdx = findFirstUnansweredAtOrAfter(
+      session.cards,
+      nextAnswered,
+      0
+    );
+    if (remainingIdx !== -1) {
+      setIndex(remainingIdx);
+      persistCursor(remainingIdx, nextAnswered);
     } else {
-      setIndex((i) => i + 1);
+      setCompleted(true);
+      if (session.scopeKey) {
+        clearActiveSessionCursor(session.scopeKey);
+      }
     }
   };
 
@@ -447,6 +599,7 @@ export default function StudyRunner({
     if (currentCard.format === 'FLASHCARD') {
       setClozeRevealed(true);
     }
+    commitCurrentCard();
   };
 
   const handleSaveMnemonicClick = () => {
@@ -468,7 +621,9 @@ export default function StudyRunner({
           target.isContentEditable);
 
       if (e.key === 'Escape') {
-        if (editingOpen) {
+        if (pickerOpen) {
+          setPickerOpen(false);
+        } else if (editingOpen) {
           setEditingOpen(false);
         } else {
           onClose();
@@ -480,6 +635,14 @@ export default function StudyRunner({
 
       const key = e.key;
       const lower = key.toLowerCase();
+
+      if (lower === 'g') {
+        e.preventDefault();
+        setPickerOpen((o) => !o);
+        return;
+      }
+
+      if (pickerOpen) return;
 
       if (key === ' ' || key === 'Enter') {
         e.preventDefault();
@@ -496,7 +659,7 @@ export default function StudyRunner({
         if (revealed) {
           handleCommitAndNext();
         } else if (index + 1 < session.cards.length) {
-          setIndex((i) => i + 1);
+          handleJumpToIndex(index + 1);
         }
         return;
       }
@@ -504,7 +667,7 @@ export default function StudyRunner({
       if (key === 'ArrowLeft') {
         e.preventDefault();
         if (index > 0) {
-          setIndex((i) => i - 1);
+          handleJumpToIndex(index - 1);
         }
         return;
       }
@@ -552,7 +715,7 @@ export default function StudyRunner({
         if (confidence === picked) {
           handleCommitAndNext(picked);
         } else {
-          setConfidence(picked);
+          handleSelectConfidence(picked);
         }
         return;
       }
@@ -606,10 +769,11 @@ export default function StudyRunner({
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
+  const sessionScoreValues = Object.values(sessionScoresByCard);
   const avgSessionPercent =
-    sessionScores.length > 0
+    sessionScoreValues.length > 0
       ? Math.round(
-          (sessionScores.reduce((a, b) => a + b, 0) / sessionScores.length) * 100
+          (sessionScoreValues.reduce((a, b) => a + b, 0) / sessionScoreValues.length) * 100
         )
       : 0;
 
@@ -647,10 +811,10 @@ export default function StudyRunner({
             {!completed && currentCard && (
               <p className="text-xs text-mc-muted dark:text-mc-muted truncate tabular-nums">
                 <span className="sm:hidden">
-                  {index + 1}/{session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
+                  {currentCard.module} · {currentCard.discipline} · {currentCard.format}
                 </span>
                 <span className="hidden sm:inline">
-                  Item {index + 1} of {session.cards.length} · {currentCard.module} · {currentCard.discipline} · {currentCard.format}
+                  {currentCard.module} · {currentCard.discipline} · {currentCard.format}
                   {currentCard.sourceTag ? ` · ${currentCard.sourceTag}` : ''}
                 </span>
               </p>
@@ -659,6 +823,21 @@ export default function StudyRunner({
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {!completed && currentCard && (
+            <button
+              type="button"
+              onClick={() => setPickerOpen((o) => !o)}
+              aria-expanded={pickerOpen}
+              aria-haspopup="dialog"
+              aria-label={`Open question navigator (${index + 1} of ${session.cards.length})`}
+              className="min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3 rounded-xl font-mono text-[11px] sm:text-xs font-bold tabular-nums inline-flex items-center gap-1 border bg-mc-panel hover:bg-mc-well text-mc-ink border-mc-line-strong transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>
+                Q {index + 1} / {session.cards.length}
+              </span>
+              <ChevronDown className={`w-3.5 h-3.5 text-mc-muted transition-transform ${pickerOpen ? 'rotate-180' : ''}`} />
+            </button>
+          )}
           {timerActive && (
             <button
               type="button"
@@ -793,11 +972,7 @@ export default function StudyRunner({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setIndex(0);
-                    setCompleted(false);
-                    setSessionScores([]);
-                  }}
+                  onClick={handleResetSession}
                   className="min-h-[46px] px-5 py-2.5 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-[#1E3558] border border-mc-line-strong dark:border-mc-line-strong text-mc-ink dark:text-mc-ink text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -1341,12 +1516,14 @@ export default function StudyRunner({
                                     {revealed && (
                                       <button
                                         type="button"
-                                        onClick={() =>
-                                          setSeqOverrides((prev) => ({
-                                            ...prev,
+                                        onClick={() => {
+                                          const nextOverrides = {
+                                            ...seqOverrides,
                                             [pt.id]: !pt.matched,
-                                          }))
-                                        }
+                                          };
+                                          setSeqOverrides(nextOverrides);
+                                          commitCurrentCard({ seqOverrides: nextOverrides });
+                                        }}
                                         className="text-[11px] font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer whitespace-nowrap"
                                       >
                                         {pt.matched ? 'Undo mark' : 'Award mark'}
@@ -1602,12 +1779,14 @@ export default function StudyRunner({
                                 </div>
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setOspeOverrides((prev) => ({
-                                      ...prev,
+                                  onClick={() => {
+                                    const nextOverrides = {
+                                      ...ospeOverrides,
                                       [item.id]: !item.matched,
-                                    }))
-                                  }
+                                    };
+                                    setOspeOverrides(nextOverrides);
+                                    commitCurrentCard({ ospeOverrides: nextOverrides });
+                                  }}
                                   className="text-[11px] font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer whitespace-nowrap"
                                 >
                                   {item.matched ? 'Undo mark' : 'Award mark'}
@@ -1840,7 +2019,7 @@ export default function StudyRunner({
                               type="button"
                               onClick={() => {
                                 setClozeRevealed(true);
-                                setRevealed(true);
+                                handleReveal();
                               }}
                               className={`mx-1 px-2.5 py-0.5 rounded-lg border font-semibold transition-colors cursor-pointer ${
                                 clozeRevealed || revealed
@@ -1925,7 +2104,7 @@ export default function StudyRunner({
                     {index > 0 && (
                       <button
                         type="button"
-                        onClick={() => setIndex((i) => i - 1)}
+                        onClick={() => handleJumpToIndex(index - 1)}
                         aria-label="Previous card"
                         className="min-h-[48px] px-4 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-[#1E3558] border border-mc-line-strong dark:border-mc-line-strong text-mc-sub dark:text-mc-sub inline-flex items-center justify-center cursor-pointer"
                       >
@@ -1993,7 +2172,7 @@ export default function StudyRunner({
                             key={btn.level}
                             type="button"
                             aria-pressed={isChosen}
-                            onClick={() => setConfidence(btn.level)}
+                            onClick={() => handleSelectConfidence(btn.level)}
                             className={`min-h-[54px] px-3 py-2 rounded-2xl border text-center transition-colors cursor-pointer ${
                               isChosen
                                 ? btn.active
@@ -2084,7 +2263,7 @@ export default function StudyRunner({
                     {index > 0 ? (
                       <button
                         type="button"
-                        onClick={() => setIndex((i) => i - 1)}
+                        onClick={() => handleJumpToIndex(index - 1)}
                         className="min-h-[44px] px-4 rounded-2xl bg-mc-panel hover:bg-mc-well dark:bg-mc-panel dark:hover:bg-[#1E3558] border border-mc-line-strong dark:border-mc-line-strong text-xs font-semibold text-mc-sub dark:text-mc-sub inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
@@ -2112,12 +2291,25 @@ export default function StudyRunner({
 
               {/* Subtle Desktop Keyboard Shortcut Strip */}
               <p className="hidden md:block text-center text-[11px] font-mono text-mc-muted dark:text-mc-muted">
-                Shortcuts: Space/Enter reveal or next · ←/→ prev/next · ↑/↓ move row · 1/2/3 grade or pick · E edit · M mnemonic · Esc exit
+                Shortcuts: Space/Enter reveal or next · ←/→ prev/next · ↑/↓ move row · 1/2/3 grade or pick · G picker · E edit · M mnemonic · Esc exit
               </p>
             </div>
           )}
         </div>
       </div>
+
+      {/* Question Navigator Drawer / Jump-to-Question Picker */}
+      <StudyQuestionPicker
+        open={pickerOpen}
+        cards={session.cards}
+        currentIndex={index}
+        answeredIds={answeredIds}
+        flaggedCardIds={flaggedCardIds}
+        onSelectIndex={handleJumpToIndex}
+        onJumpNextUnanswered={handleJumpNextUnanswered}
+        onResetSession={handleResetSession}
+        onClose={() => setPickerOpen(false)}
+      />
 
       {/* Inline Card Editor Modal */}
       {editingOpen && currentCard && onUpdateCard && (

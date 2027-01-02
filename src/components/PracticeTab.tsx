@@ -14,6 +14,7 @@ import {
   Layers,
   Microscope,
   Play,
+  RotateCcw,
   SlidersHorizontal,
   Stethoscope,
   Volume2,
@@ -26,9 +27,11 @@ import type {
   MockPaperConfig,
   ModuleId,
   OspeSimConfig,
+  ReviewStateRecord,
   SemesterId,
   StudyCard,
   StudyFormat,
+  StudyQueueFilter,
 } from '../types/medchamp';
 import { playStationBell, playWarningChime } from '../utils/examAudio';
 import { ANATOLAB_URL } from '../config/constants';
@@ -39,16 +42,23 @@ import {
   computeNightBeforeHotspots,
   filterStudyCards,
 } from '../utils/studyLogic';
+import {
+  buildPracticeFormatScopeKey,
+  buildSmartStudyQueue,
+  getResumableSessionBadge,
+} from '../utils/studyProgress';
 
 interface PracticeTabProps {
   cards: StudyCard[];
   lectures: Lecture[];
+  reviewStates: Record<string, ReviewStateRecord>;
   flaggedCardIds?: string[];
   filters: FilterConfig;
   onChangeFilters: (next: FilterConfig) => void;
   onRequestModuleLoad?: (mod: ModuleId) => void;
   onRequestAllModulesLoad?: () => void;
-  onLaunchFormatDrill: (format: StudyFormat) => void;
+  onLaunchFormatDrill: (format: StudyFormat, options?: { reset?: boolean }) => void;
+  onResetPracticeSessions?: () => void;
   onDrillCards?: (title: string, cards: StudyCard[]) => void;
   onLaunchOspeSim: (config: OspeSimConfig) => void;
   onLaunchMockPaper: (config: MockPaperConfig) => void;
@@ -108,12 +118,14 @@ const FORMAT_CARDS: {
 export default function PracticeTab({
   cards,
   lectures,
+  reviewStates,
   flaggedCardIds = [],
   filters,
   onChangeFilters,
   onRequestModuleLoad,
   onRequestAllModulesLoad,
   onLaunchFormatDrill,
+  onResetPracticeSessions,
   onDrillCards,
   onLaunchOspeSim,
   onLaunchMockPaper,
@@ -121,6 +133,7 @@ export default function PracticeTab({
   const { isPro, openUpgradeModal } = useProAccess();
   const [subTab, setSubTab] = useState<'drill' | 'simulator'>('drill');
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+  const [reviewAgainArmed, setReviewAgainArmed] = useState(false);
 
   // Load all modules on demand only when viewing All Modules or Exam Simulator
   useEffect(() => {
@@ -271,20 +284,73 @@ export default function PracticeTab({
     filters.mtfNegativeMarking,
   ].filter(Boolean).length;
 
+  const queueFilter: StudyQueueFilter = filters.queueFilter ?? 'due';
+
+  const baseFilteredCards = useMemo(
+    () => filterStudyCards(cards, { ...filters, dueOnly: false }),
+    [cards, filters]
+  );
+
+  const queueCounts = useMemo(() => {
+    const unanswered = buildSmartStudyQueue(
+      baseFilteredCards,
+      reviewStates,
+      'unanswered'
+    ).length;
+    const due = buildSmartStudyQueue(
+      baseFilteredCards,
+      reviewStates,
+      'due'
+    ).length;
+    const all = baseFilteredCards.length;
+    return {
+      unanswered,
+      due,
+      all,
+      answered: Math.max(0, all - unanswered),
+    };
+  }, [baseFilteredCards, reviewStates]);
+
   const formatCounts = useMemo(() => {
-    const counts = {} as Record<StudyFormat, { filtered: number; total: number }>;
+    const counts = {} as Record<
+      StudyFormat,
+      {
+        filtered: number;
+        queueCount: number;
+        total: number;
+        resumeBadge: ReturnType<typeof getResumableSessionBadge>;
+      }
+    >;
     const totals = new Map<StudyFormat, number>();
     for (const c of cards) {
       totals.set(c.format, (totals.get(c.format) ?? 0) + 1);
     }
     for (const fmt of FORMAT_CARDS) {
+      const formatBase = filterStudyCards(
+        cards,
+        { ...filters, dueOnly: false },
+        fmt.id
+      );
+      const queueCards = buildSmartStudyQueue(
+        formatBase,
+        reviewStates,
+        queueFilter
+      );
+      const scopeKey = buildPracticeFormatScopeKey(fmt.id, filters);
       counts[fmt.id] = {
-        filtered: filterStudyCards(cards, filters, fmt.id).length,
+        filtered: formatBase.length,
+        queueCount: queueCards.length,
         total: totals.get(fmt.id) ?? 0,
+        resumeBadge: getResumableSessionBadge(scopeKey, formatBase, reviewStates),
       };
     }
     return counts;
-  }, [cards, filters]);
+  }, [cards, filters, reviewStates, queueFilter]);
+
+  const hasAnyResumableFormat = useMemo(
+    () => FORMAT_CARDS.some((fmt) => Boolean(formatCounts[fmt.id].resumeBadge)),
+    [formatCounts]
+  );
 
   const handleSubTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -365,6 +431,96 @@ export default function PracticeTab({
           aria-labelledby="practice-tab-drill"
           className="space-y-5"
         >
+          {/* Smart Queue Quick Filter Pill Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div
+              className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-mc-well border border-mc-line-strong w-fit"
+              role="radiogroup"
+              aria-label="Study queue filter"
+            >
+              {(
+                [
+                  { id: 'unanswered' as const, label: 'Unanswered Only', count: queueCounts.unanswered },
+                  { id: 'due' as const, label: 'Due for Review', count: queueCounts.due },
+                  { id: 'all' as const, label: 'All Questions', count: queueCounts.all },
+                ] as const
+              ).map((pill) => {
+                const active = queueFilter === pill.id;
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => {
+                      setReviewAgainArmed(false);
+                      onChangeFilters({
+                        ...filters,
+                        queueFilter: pill.id,
+                        dueOnly: pill.id === 'due',
+                      });
+                    }}
+                    className={`min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'mc-btn-primary shadow-xs'
+                        : 'text-mc-sub hover:text-mc-ink'
+                    }`}
+                  >
+                    <span>{pill.label}</span>
+                    <span
+                      className={`font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded-md ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : 'bg-white/75 dark:bg-mc-panel text-mc-muted'
+                      }`}
+                    >
+                      {pill.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {(queueCounts.answered > 0 || hasAnyResumableFormat) && (
+              <button
+                type="button"
+                onClick={() => {
+                  onResetPracticeSessions?.();
+                  setReviewAgainArmed(true);
+                  onChangeFilters({
+                    ...filters,
+                    queueFilter: 'all',
+                    dueOnly: false,
+                  });
+                }}
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer self-start sm:self-auto ${
+                  reviewAgainArmed
+                    ? 'mc-pill-peach'
+                    : 'bg-mc-panel hover:bg-mc-well text-mc-sub hover:text-mc-ink border-mc-line-strong'
+                }`}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset / Review Again</span>
+              </button>
+            )}
+          </div>
+
+          {reviewAgainArmed && (
+            <div
+              role="status"
+              className="rounded-xl mc-pill-sky border px-3.5 py-2 text-xs font-medium flex items-center justify-between gap-2"
+            >
+              <span>Ready to review all questions from Q1 — pick any format below.</span>
+              <button
+                type="button"
+                onClick={() => setReviewAgainArmed(false)}
+                className="text-[11px] font-bold hover:underline cursor-pointer shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
           {/* Collapsible Customize Filter Trigger */}
           <div className="rounded-2xl mc-card overflow-hidden">
             <button
@@ -527,9 +683,18 @@ export default function PracticeTab({
                           type="button"
                           role="switch"
                           aria-checked={active}
-                          onClick={() =>
-                            onChangeFilters({ ...filters, [item.key]: !active })
-                          }
+                          onClick={() => {
+                            if (item.key === 'dueOnly') {
+                              const nextDue = !active;
+                              onChangeFilters({
+                                ...filters,
+                                dueOnly: nextDue,
+                                queueFilter: nextDue ? 'due' : 'all',
+                              });
+                            } else {
+                              onChangeFilters({ ...filters, [item.key]: !active });
+                            }
+                          }}
                           className={`min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                             active
                               ? 'mc-btn-primary border-transparent'
@@ -544,18 +709,20 @@ export default function PracticeTab({
 
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      setReviewAgainArmed(false);
                       onChangeFilters({
                         semester: 'ALL',
                         module: 'ALL',
                         discipline: 'ALL',
                         lectureId: 'ALL',
                         highYieldOnly: false,
-                        dueOnly: false,
+                        dueOnly: true,
                         weakOnly: false,
                         mtfNegativeMarking: false,
-                      })
-                    }
+                        queueFilter: 'due',
+                      });
+                    }}
                     className="min-h-[40px] sm:min-h-[36px] text-xs font-semibold text-mc-link dark:text-mc-link hover:underline cursor-pointer px-3 py-1.5 rounded-xl"
                   >
                     Reset filters
@@ -569,16 +736,30 @@ export default function PracticeTab({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FORMAT_CARDS.map((fmt, idx) => {
               const Icon = fmt.icon;
-              const { filtered: filteredCount, total: totalFormatCount } =
-                formatCounts[fmt.id];
+              const {
+                filtered: filteredCount,
+                queueCount,
+                total: totalFormatCount,
+                resumeBadge,
+              } = formatCounts[fmt.id];
               const isLockedPro = !isPro && isProStudyFormat(fmt.id);
               const isDisabled = !isLockedPro && filteredCount === 0 && totalFormatCount === 0;
+              const isCaughtUp =
+                !isLockedPro && !reviewAgainArmed && queueCount === 0 && filteredCount > 0;
               const portraitVariant =
                 idx % 3 === 1
                   ? 'mc-portrait-2'
                   : idx % 3 === 2
                     ? 'mc-portrait-3'
                     : 'mc-portrait-1';
+              const metaCountLabel =
+                filteredCount === 0
+                  ? `${totalFormatCount} in bank`
+                  : queueFilter === 'unanswered'
+                    ? `${queueCount} unanswered`
+                    : queueFilter === 'due'
+                      ? `${queueCount} due`
+                      : `${filteredCount} matching`;
               return (
                 <button
                   key={fmt.id}
@@ -589,7 +770,9 @@ export default function PracticeTab({
                       openUpgradeModal(fmt.name);
                       return;
                     }
-                    onLaunchFormatDrill(fmt.id);
+                    const shouldReset = reviewAgainArmed || isCaughtUp;
+                    setReviewAgainArmed(false);
+                    onLaunchFormatDrill(fmt.id, { reset: shouldReset });
                   }}
                   className={`group text-left rounded-[19px] mc-card overflow-hidden flex flex-col justify-between min-h-[192px] ${
                     isDisabled
@@ -605,12 +788,15 @@ export default function PracticeTab({
                     >
                       <Icon className="w-5 h-5" />
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap justify-end">
                       {isLockedPro && <ProBadge size="xs" />}
+                      {!isLockedPro && resumeBadge && !reviewAgainArmed && (
+                        <span className="px-2 py-0.5 rounded-full mc-pill-sage text-[11px] font-mono font-bold tabular-nums">
+                          Resume Q{resumeBadge.nextQuestionNumber}
+                        </span>
+                      )}
                       <span className="mc-portrait-meta text-xs font-mono font-semibold text-mc-ink dark:text-mc-ink tabular-nums">
-                        {filteredCount > 0
-                          ? `${filteredCount} matching`
-                          : `${totalFormatCount} in bank`}
+                        {metaCountLabel}
                       </span>
                     </div>
                   </div>
@@ -635,11 +821,17 @@ export default function PracticeTab({
                       <span className="text-xs font-semibold text-mc-ink dark:text-mc-ink">
                         {isLockedPro
                           ? 'Unlock with Pro'
-                          : filteredCount > 0
-                            ? 'Start Quick Drill'
-                            : totalFormatCount > 0
-                              ? `Drill All Available (${totalFormatCount})`
-                              : 'No cards yet'}
+                          : isCaughtUp
+                            ? 'All caught up — Review Again'
+                            : reviewAgainArmed
+                              ? 'Review Again from Q1'
+                              : resumeBadge
+                                ? `Resume at Q${resumeBadge.nextQuestionNumber}`
+                                : queueCount > 0
+                                  ? 'Start Quick Drill'
+                                  : totalFormatCount > 0
+                                    ? `Drill All Available (${totalFormatCount})`
+                                    : 'No cards yet'}
                       </span>
                       <Play
                         className={`w-3.5 h-3.5 text-mc-accent dark:text-mc-link transition-transform ${

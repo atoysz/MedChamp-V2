@@ -292,6 +292,8 @@ export interface ReviewStateRecord {
   nextReviewAt: number;
   lastReviewedAt: number;
   missedSubItems: string[];
+  // Local-only answered flag (derived from attempts >= 1 / lastReviewedAt > 0 on Firestore read)
+  answered?: boolean;
   // FSRS-4.5 DSR adaptive fields
   stability: number;
   difficulty: number;
@@ -321,6 +323,8 @@ export interface DailyActivityRecord {
   updatedAt: number;
 }
 
+export type StudyQueueFilter = 'unanswered' | 'due' | 'all';
+
 export interface FilterConfig {
   semester: SemesterId | 'ALL';
   module: ModuleId | 'ALL';
@@ -330,6 +334,7 @@ export interface FilterConfig {
   dueOnly: boolean;
   weakOnly: boolean;
   mtfNegativeMarking: boolean;
+  queueFilter?: StudyQueueFilter;
 }
 
 export interface OspeSimConfig {
@@ -364,11 +369,34 @@ export interface CohortPack {
   sampleCards: StudyCard[];
 }
 
+export interface RecordAttemptPayload {
+  card: StudyCard;
+  confidence: ConfidenceLevel;
+  errorTags: ErrorTag[];
+  scoreRatio: number;
+  mtfNetScore?: number;
+  missedSubItems?: string[];
+  attemptId?: string;
+  isUpdate?: boolean;
+}
+
+export interface ActiveSessionCursor {
+  scopeKey: string;
+  queueIds: string[];
+  currentIndex: number;
+  answeredIds: string[];
+  updatedAt: number;
+}
+
 export interface ActiveSession {
   title: string;
   mode: 'drill' | 'warmup' | 'ospe-sim' | 'mock-paper';
   cards: StudyCard[];
   mtfNegativeMarking: boolean;
+  scopeKey?: string;
+  sessionId?: string;
+  initialIndex?: number;
+  initialAnsweredIds?: string[];
   totalMinutes?: number;
   minutesPerStation?: number;
   passMarkPercent?: number;
